@@ -399,9 +399,9 @@ continuity: picks up #controlled-explosions (cylinder wall becomes the sandbox, 
 
 #### Summary
 
-Band header (Transform your process): from replacing to weaving; don't throw away your existing process, weave agents
-into it. Review is the worked example because every team runs it, but the same weave transforms triage, docs, releases
-and any other process you already run.
+Band header (Transform your process): from replacing to weaving; start from where you are and weave agents
+into your existing process. Review is the worked example because every team runs it, but the same weave transforms
+triage, docs, releases and any other process you already run.
 
 #### Keywords
 
@@ -412,7 +412,7 @@ docs, releases, pull requests
 #### Captions
 
 - The line is running. But we already have processes: review, triage, docs, releases. Do we throw them away and start over for agents?
-- No. Keep them and weave agents in. Review is the one every team runs, so it's our worked example: same pull request, same button, agents now in the loop. The same weave works for the rest.
+- No. Start from where you are and weave agents in. Review is the one every team runs, so it's our worked example: same pull request, same button, agents now in the loop. The same weave works for the rest.
 
 ### Agents review first. Humans meet a clean pull request. {#ready-for-review}
 

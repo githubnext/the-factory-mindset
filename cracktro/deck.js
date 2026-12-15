@@ -228,7 +228,7 @@
     },
     review: {
       title: "Transform your process",
-      subtitle: "Don't throw away your existing process. Weave agents into it.",
+      subtitle: "Start from where you are. Weave agents into your existing process.",
       id: "review-the-process",
       kicker: "Replacing to weaving",
       question: "Where do agents fit into the processes you already run?",
