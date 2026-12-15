@@ -232,7 +232,7 @@
       subtitle: "Engineering that makes agents safe to run every day",
       id: "process",
       kicker: "Process",
-      question: "What does it take to make agents safe enough to run every day?",
+      question: "What does it take to run a factory, safely?",
       icon: "shieldCheck",
     },
     "evidence": {
@@ -596,7 +596,7 @@
             id: "automation-ci-cd",
             group: "mindset",
             notes:
-              "What: CI/CD on GitHub Actions is the automation this room already runs: a push to main triggers build, test and deploy, the same scripted steps every run. Illustrative and qualitative; no measured claims.\nWhy: It grounds the quote's automation stage in something familiar, then shows its limit: work that needs judgment (triage, docs drift, flaky tests, cleanup, review prep) is still done by hand.\nWhen: After the quote, before the factory mindset; let the pulse ship, press → for the leftover work, press → for the empty rail, and leave what runs on it to the next slide.",
+              "What: CI/CD on GitHub Actions is the automation this room already runs: a push to main triggers build, test and deploy, the same scripted steps every run. Illustrative and qualitative; no measured claims.\nWhy: It grounds the quote's automation stage in something familiar, then shows its limit: work that needs judgment (triage, docs drift, flaky tests, cleanup, review prep) is still done by hand.\nWhen: After the quote, before the How the factory works band; let the pulse ship, press → for the leftover work, press → for the empty rail, and leave what runs on it to the band, which opens with the factory mindset.",
             el: root,
             enter(dir) {
               t0 = window.CracktroDeck.now();

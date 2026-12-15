@@ -70,7 +70,7 @@ techniques: custom:pull-quote, custom:stage-spine
 composition: single
 animation: progressive-reveal
 devices: highlight, annotation
-continuity: opens the talk right after the title with an outside three-stage lens; hands off to the factory-mindset thesis, which shows the rebuilt line as a factory
+continuity: opens the talk right after the title with an outside three-stage lens; hands off to #automation-ci-cd, which grounds the automation stage in the CI/CD pipeline the audience already runs
 
 ### CI/CD already runs the script. It stops where judgment starts. {#automation-ci-cd}
 
@@ -124,16 +124,16 @@ continuity: grounds the quote's automation stage in the CI/CD pipeline this audi
 
 #### Summary
 
-Band header (process): how the factory works; what does it take to make agents safe enough to run every day?
+Band header (process): how the factory works; what does it take to run a factory, safely?
 
 #### Keywords
 
-process, how the factory works, safety, control, review, feedback loops, scale, agentic workflows
+process, how the factory works, factory mindset, safety, control, review, feedback loops, scale, agentic workflows
 
 #### Captions
 
-- Agents running every day, unattended, sounds risky. What does it take to make that safe?
-- Engineering. Contain the agent, review its work, close the feedback loop, and scale only what you trust.
+- So what does it take to run a factory of agents, every day, and to run it safely?
+- First the shift in how we work. Then the engineering: contain the agent, review its work, close the feedback loop, and scale only what you trust.
 
 ### Stop manually translating intent into code. {#factory-mindset}
 
