@@ -234,6 +234,8 @@
       kicker: "Process",
       question: "What does it take to run a factory, safely?",
       icon: "shieldCheck",
+      // progressive agenda: Right reveals one chapter of tiles at a time
+      chapters: [["factory-mindset", "Thesis & safety"], ["ready-for-review", "Review & feedback"], ["merge-fast-unslop-daily", "Scale"]],
     },
     "evidence": {
       title: "gh-aw builds gh-aw",
@@ -285,7 +287,11 @@
     },
     captions: window.CracktroCaptions,
     voice: window.CracktroVoice,
-    slides: ({ h, s, letters, resetIndex }) => {
+    slides: ({ h, s, letters, resetIndex, stepper }) => {
+      // how(): names a stepper paint for slides that animate differently on entry, forward/back steps and PDF stills.
+      // onNext never lands on step 0 and onPrev never lands on the last step, so those mean the slide was just entered.
+      const how = (k, n, { direction, instant }) =>
+        instant ? "still" : (direction > 0 ? k === 0 : k === n) ? "enter" : direction > 0 ? "next" : "prev";
       // ---------- producer helpers ----------
       // eyebrow(): the deck's small top-left label. label(): the measured/illustrative tag (one line, uppercase pill).
       // frame(): `section.slide > div.u-slide` with extra root classes ("u-evidence" / "u-process" on those bands).
@@ -470,18 +476,21 @@
             "Augmentation and Automation fade; Reconstruction turns pink, the title ends “Rebuild it.” and a bracket under the third reads: rebuild it.",
             "The quote appears: “…the most consequential disruption resides in the third stage where workflows and markets are rebuilt around delegation, machine-to-machine interaction, continuous monitoring, and auditable constraints.” Rothschild et al., 2026, arXiv:2605.29207v2. “The third stage” is pink and four phrases are marked: delegation, machine-to-machine interaction, continuous monitoring and auditable constraints.",
           ];
+          const st = stepper(2, {
+            onStep: (k, n, o) => {
+              const via = how(k, n, o);
+              if (via === "still") { step = k; slideEl.classList.add(`${P}-still`); paint(); }
+              else go(k, via === "enter");
+            },
+            describe: k => SAY[k],
+          });
           return {
             id: "augmentation-automation-reconstruction",
             group: "quote",
             notes:
               "What: Rothschild et al. (arXiv:2605.29207v2, 2026) offer three stages, augmentation, automation and reconstruction; the first two accelerate the pre-AI workflow, and the most consequential disruption is the third, where workflows are rebuilt.\nWhy: An outside, economic framing before the thesis: speeding up the old workflow is not the shift; rebuilding it around delegation, monitoring and auditable constraints is. The quote is verbatim from the abstract.\nWhen: Right after the title; name the three words, land “Rebuild it”, then let the marked quote land and open the factory mindset.",
             el: root,
-            enter(dir) { go(dir < 0 ? 2 : 0, true); },
-            onNext() { if (step >= 2) return false; go(step + 1); return true; },
-            onPrev() { if (step <= 0) return false; go(step - 1); return true; },
-            steps() { return [step, 2]; },
-            describe(n) { return SAY[Math.max(0, Math.min(2, n))]; },
-            still() { slideEl.classList.add(`${P}-still`); paint(); },
+            ...st,
           };
         })(),
 
@@ -592,22 +601,33 @@
             "It stops where judgment starts. The pipeline fades back and three pink cards drop in below it, marked still by hand, needs judgment: triage issues, fix docs drift, chase flaky tests.",
             "A dashed rail branches from the same trigger, labelled same Actions rails: triggers, runners, permissions. Its three stations are empty, and it ends in a pull request you review.",
           ];
+          const st = stepper(2, {
+            onStep: (k, n, o) => {
+              const via = how(k, n, o);
+              if (via === "still") {
+                step = k;
+                slideEl.classList.add(`${P}-still`);
+                pulse.setAttribute("opacity", 0);
+                light(STOPS.length + 1);
+                paint();
+                return;
+              }
+              if (via === "enter") {
+                t0 = window.CracktroDeck.now();
+                light(o.direction < 0 || reduced() ? STOPS.length + 1 : 0);
+                pulse.setAttribute("opacity", 0);
+              }
+              go(k, via === "enter");
+            },
+            describe: k => SAY[k],
+          });
           return {
             id: "automation-ci-cd",
             group: "mindset",
             notes:
               "What: CI/CD on GitHub Actions is the automation this room already runs: a push to main triggers build, test and deploy, the same scripted steps every run. Illustrative and qualitative; no measured claims.\nWhy: It grounds the quote's automation stage in something familiar, then shows its limit: work that needs judgment (triage, docs drift, flaky tests, cleanup, review prep) is still done by hand.\nWhen: After the quote, before the How the factory works band; let the pulse ship, press → for the leftover work, press → for the empty rail, and leave what runs on it to the band, which opens with the factory mindset.",
             el: root,
-            enter(dir) {
-              t0 = window.CracktroDeck.now();
-              light(dir < 0 || reduced() ? STOPS.length + 1 : 0);
-              pulse.setAttribute("opacity", 0);
-              go(dir < 0 ? 2 : 0, true);
-            },
-            onNext() { if (step >= 2) return false; go(step + 1); return true; },
-            onPrev() { if (step <= 0) return false; go(step - 1); return true; },
-            steps() { return [step, 2]; },
-            describe(n) { return SAY[Math.max(0, Math.min(2, n))]; },
+            ...st,
             tick(t) {
               if (reduced()) return;
               const dt = t - t0 - DELAY;
@@ -624,12 +644,6 @@
               pulse.setAttribute("opacity", 1);
               const reached = xs.slice(1).filter(v => x >= v - 4).length;
               if (reached > lit) light(reached);
-            },
-            still() {
-              slideEl.classList.add(`${P}-still`);
-              pulse.setAttribute("opacity", 0);
-              light(STOPS.length + 1);
-              paint();
             },
           };
         })(),
@@ -811,21 +825,32 @@
             paint();
             if (jump && !reduced()) { void slideEl.offsetWidth; slideEl.classList.remove(`${P}-still`); }
           };
+          const SAY = [
+            "Stop manually translating intent into code. A person places code tiles into the mosaic by hand, one at a time; the rest lie loose.",
+            "Engineer processes that create trusted features. The same tiles snap into an ordered factory grid. Intent goes in at the top and the scan rebuilds the code row by row; each change comes out as a pull request at your review gate, where most get a check and some are sent back.",
+          ];
+          const st = stepper(1, {
+            onStep: (k, n, o) => {
+              const via = how(k, n, o);
+              if (via !== "still") { go(k, via === "enter"); return; }
+              step = k;
+              slideEl.classList.add(`${P}-still`);
+              scan.style.opacity = "0";
+              heat(-1);
+              intent.style.transform = "";
+              intent.style.opacity = step > 0 ? "1" : "0";
+              if (step === 0) place(HAND);
+              else emit(Math.max(emitted, 4));
+            },
+            describe: k => SAY[k],
+          });
           return {
             id: "factory-mindset",
             group: "process",
             notes:
               "What: The thesis: stop hand-translating intent into code and engineer the process that turns intent into trusted, reviewed features.\nWhy: The mosaic shows the shift: the same pieces, placed one at a time by hand, then assembled by a process that keeps shipping reviewed PRs. It opens the process band, so the rest of the band can be about making that line safe.\nWhen: First slide after the How the factory works header; read both lines, press → to snap the tiles into the factory, then move to controlled explosions, which starts on making the line safe.",
             el: root,
-            enter(dir) { go(dir < 0 ? 1 : 0, true); },
-            onNext() { if (step >= 1) return false; go(1); return true; },
-            onPrev() { if (step <= 0) return false; go(0); return true; },
-            steps() { return [step, 1]; },
-            describe(k) {
-              return k > 0
-                ? "Engineer processes that create trusted features. The same tiles snap into an ordered factory grid. Intent goes in at the top and the scan rebuilds the code row by row; each change comes out as a pull request at your review gate, where most get a check and some are sent back."
-                : "Stop manually translating intent into code. A person places code tiles into the mosaic by hand, one at a time; the rest lie loose.";
-            },
+            ...st,
             tick(t) {
               if (reduced()) return;
               const dt = t - t0;
@@ -842,15 +867,6 @@
               const sweep = Math.max(0, Math.min(1, (f - 0.2) / 0.6));
               scan.style.transform = `translateY(${sweep * 524}px)`;
               heat(live && f > 0.2 && f < 0.8 ? Math.min(7, Math.floor(sweep * 524 / CELL)) : -1);
-            },
-            still() {
-              slideEl.classList.add(`${P}-still`);
-              scan.style.opacity = "0";
-              heat(-1);
-              intent.style.transform = "";
-              intent.style.opacity = step > 0 ? "1" : "0";
-              if (step === 0) place(HAND);
-              else emit(Math.max(emitted, 4));
             },
           };
         })(),
@@ -1085,23 +1101,27 @@
             "Feedback: a sensor on the engine is wired to a gauge in front of the driver, twitching with every firing. Row 03: sensors.",
             "The blast rises into an agent inside the same walls, now the sandbox, under the plug, now permissions; its work leaves only through the valve, as a pull request: safe outputs. The driver's gauge now reads the pull request: review and checks. The rows fill in: sandbox; permissions, safe outputs; review, checks. Engineering makes the dangerous ordinary.",
           ];
+          const st = stepper(4, {
+            onStep: (k, n, o) => {
+              const via = how(k, n, o);
+              if (via === "still") { step = k; held = true; slideEl.classList.add(`${P}-still`); paint(); draw(HELD); return; }
+              if (via === "enter") { start = window.CracktroDeck.now(); held = false; draw(HELD); }
+              go(k, via === "enter");
+            },
+            describe: k => SAY[k],
+          });
           return {
             id: "controlled-explosions",
             group: "process",
             notes:
               "What: You drive to work sitting just behind thousands of small explosions a minute, and nobody flinches: the cylinder contains each blast, the spark fires only on time, sensors report to the driver.\nWhy: Safety is engineering, not courage; agents become routine with the same three layers: a sandbox, declared permissions and safe outputs, and review and checks. An analogy, not a guarantee: agents are less predictable than physics.\nWhen: Opens the process band; press through the three layers, land on the agent in the engine, then show how gh-aw builds the sandbox.",
             el: root,
-            enter(dir) { start = window.CracktroDeck.now(); held = false; draw(HELD); go(dir < 0 ? 4 : 0, true); },
-            onNext() { if (step >= 4) return false; go(step + 1); return true; },
-            onPrev() { if (step <= 0) return false; go(step - 1); return true; },
-            steps() { return [step, 4]; },
-            describe(n) { return SAY[Math.max(0, Math.min(4, n))]; },
+            ...st,
             tick(t) {
               if (held || window.CracktroDeck.reducedMotion()) { draw(HELD); return; }
               const e = Math.min(t - start, window.CracktroDeck.animationLoops() * CYCLE - 1);
               draw((e % CYCLE) / CYCLE);
             },
-            still() { held = true; slideEl.classList.add(`${P}-still`); paint(); draw(HELD); },
           };
         })(),
         // ---------- slide: safety-and-control ----------
@@ -1339,17 +1359,17 @@
             "RUN: assume the injection got in anyway and the agent is hijacked. It tries to send data out to attacker.example and is stopped at the sandbox wall: there are no secrets to steal and the host is not on the allowlist. In the Markdown, network defaults lights up.",
             "OUT: the hijacked agent tries to push to main and is stopped at the wall: not declared. A declared pull request leaves through safe outputs, is scanned, and a separate write job that holds the token opens it for review. In the Markdown, safe-outputs create-pull-request lights up. Assume the agent is hijacked: it still cannot write. Before the run, the compiler checks the workflow; after it, a red team keeps attacking the design.",
           ];
+          const st = stepper(LAST, {
+            onStep: (k, n, o) => show(k, how(k, n, o) !== "next" || window.CracktroDeck.reducedMotion()),
+            describe: k => SAY[k],
+          });
           return {
             id: "safety-and-control",
             group: "process",
             notes:
               "What: An illustrative run of a GitHub Agentic Workflow: Markdown declares intent and guardrails, GitHub Actions runs it, and the agent works in a sandbox. Follow one injected comment: IN, untrusted authors are filtered before the model reads them; RUN, assume it got in anyway, the sandbox holds no secrets and reaches only allowlisted hosts; OUT, the agent cannot write, it only requests declared safe outputs, which are scanned and applied by a separate job that holds the token.\nWhy: Filters miss things, so the design assumes the agent is already hijacked and limits what it can read, hold and write; defense in depth, not a guarantee.\nWhen: After the controlled-explosions metaphor; press once per boundary, land on the pull request, then hand off to how that pull request gets reviewed.",
             el: root,
-            enter(dir) { show(dir < 0 ? LAST : 0, true); },
-            onNext() { if (step >= LAST) return false; show(step + 1, window.CracktroDeck.reducedMotion()); return true; },
-            onPrev() { if (step <= 0) return false; show(step - 1, true); return true; },
-            steps() { return [step, LAST]; },
-            describe(n) { return SAY[Math.max(0, Math.min(LAST, n))]; },
+            ...st,
             remaining() {
               const start = t0[step];
               if (start == null || start === -Infinity) return 0;
@@ -1357,7 +1377,6 @@
               return Math.max(0, end - (now - start));
             },
             tick(t) { now = t; if (step && t0[step] !== -Infinity) draw(); },
-            still() { show(LAST, true); },
           };
         })(),
         // ---------- slide: ready-for-review ----------
@@ -1602,20 +1621,23 @@
             "Out comes a clean pull request, green, with its evidence: reviews applied, tests pass, evidence linked. Only now does a human appear: Mona, who reviews and merges a clean pull request.",
             "The peak, measured: a blue bracket spans from the ready card to the human, ready for review to merged, and the number reads 1.8 hours, the median from ready for review to merge on github/gh-aw, for pull requests merged 15 October to 13 November 2026, snapshot 14 November 2026. One repository, not a controlled comparison.",
           ];
+          const st = stepper(LAST, {
+            onStep: (k, n, o) => {
+              const via = how(k, n, o);
+              show(k, via !== "next" || window.CracktroDeck.reducedMotion());
+              if (via === "enter" && o.direction > 0 && !window.CracktroDeck.reducedMotion()) settled = false;
+            },
+            describe: k => SAY[k],
+          });
           return {
             id: "ready-for-review",
             group: "process",
             notes:
               "What: Illustrative flow of one pull request: marking the agent's draft ready for review flips the same card from Draft to Ready; five agent reviewers check it in parallel; PR Sous Chef takes their reviews, applies them and sends the PR back round a feedback loop for another review pass until it converges; a clean PR with evidence reaches the human. The peak is measured on github/gh-aw (PRs merged 15 Oct - 13 Nov 2026, snapshot 14 Nov 2026): median 1.8 h from ready for review to merge; one repository, not a controlled comparison. Same window, off the slide: 938 of 1,263 merged PRs were checked by agents first, with 1,337 reviews and 965 Copilot fix commits. PR Sous Chef is a real gh-aw workflow (.github/workflows/pr-sous-chef.md) that runs every 5 minutes and nudges the Copilot coding agent to answer open review threads; gh-aw's reviewers (e.g. PR Code Quality Reviewer, Test Quality Sentinel) start on ready_for_review. The five lanes follow the pptx; the three passes are illustrative.\nWhy: Agents run the review passes and close their own loop, so a person spends their review on a clean pull request, not on nits.\nWhen: After safety and control lands a pull request; press once per stage, pause as the Draft-to-Ready flip starts the reviewers and on the loop, stop on 1.8 h, then hand off to feedback loops.",
             el: root,
-            enter(dir) { show(dir < 0 ? LAST : 0, true); if (dir >= 0 && !window.CracktroDeck.reducedMotion()) settled = false; },
-            onNext() { if (step >= LAST) return false; show(step + 1, window.CracktroDeck.reducedMotion()); return true; },
-            onPrev() { if (step <= 0) return false; show(step - 1, true); return true; },
-            steps() { return [step, LAST]; },
-            describe(n) { return SAY[Math.max(0, Math.min(LAST, n))]; },
+            ...st,
             remaining() { return settled || step === 0 ? 0 : Math.max(0, STEP_END[step] - (now - t0)); },
             tick(t) { now = t; if (!settled) draw(); },
-            still() { show(LAST, true); },
           };
         })(),
         // ---------- slide: feedback-loops ----------
@@ -1853,20 +1875,23 @@
             "Inside the controller: PID, mostly P. Three black bars: a long P bar, proportional, fix in proportion to the error; short I, integral, clear drift that lingers; shorter D, derivative, damp the overshoot. The formula reads u equals Kp e plus Ki integral of e plus Kd de by dt. Too much gain thrashes, too little never arrives. On the chart a solid green closed-loop trace overshoots once and settles on the setpoint; the open-loop trace fades.",
             "The peak, an original line from this talk: Reliability isn't a property of the agent. It's a property of the loop you build.",
           ];
+          const st = stepper(LAST, {
+            onStep: (k, n, o) => {
+              const via = how(k, n, o);
+              show(k, via !== "next" || window.CracktroDeck.reducedMotion());
+              if (via === "enter" && o.direction > 0 && !window.CracktroDeck.reducedMotion()) settled = false;
+            },
+            describe: k => SAY[k],
+          });
           return {
             id: "feedback-loops",
             group: "process",
             notes:
               "What: Control-systems basics on one loop: intent is the setpoint, the agent is the plant, CI, tests, agent reviewers and evals are the sensor, and a controller turns the error (intent minus measured output) into the next fix. PID, mostly P: correct in proportion to the error; a little I clears lingering drift, a little D damps overshoot. Too much gain thrashes, too little never converges. Traces are illustrative, not measured.\nWhy: Agents left open loop drift; stability is something you engineer by closing the loop, not by writing a longer prompt.\nWhen: After ready for review's review loop; press once per stage, say the quote on the last step, then ask whether every PR still needs deep human review.",
             el: root,
-            enter(dir) { show(dir < 0 ? LAST : 0, true); if (dir >= 0 && !window.CracktroDeck.reducedMotion()) settled = false; },
-            onNext() { if (step >= LAST) return false; show(step + 1, window.CracktroDeck.reducedMotion()); return true; },
-            onPrev() { if (step <= 0) return false; show(step - 1, true); return true; },
-            steps() { return [step, LAST]; },
-            describe(n) { return SAY[Math.max(0, Math.min(LAST, n))]; },
+            ...st,
             remaining() { return settled ? 0 : Math.max(0, STEP_END[step] - (now - t0)); },
             tick(t) { now = t; if (!settled) draw(); },
-            still() { show(LAST, true); },
           };
         })(),
         // ---------- slide: trust-your-process ----------
@@ -2086,20 +2111,19 @@
             "The race over the same hour of attention. A shared clock runs from 0 to 60 minutes. The blue lane reads one pull request and merges 1. The green bar fills in 120 thirty-second slivers and 120 merge icons fill the grid: 60 minutes divided by 30 seconds is 120 skims, assuming small pull requests and no context switches.",
             "The close: Improve your process. Accelerate your factory.",
           ];
+          const st = stepper(LAST, {
+            onStep: (k, n, o) => show(k, o.direction < 0 || o.instant || window.CracktroDeck.reducedMotion(), how(k, n, o) === "enter"),
+            describe: k => SAY[k],
+          });
           return {
             id: "trust-your-process",
             group: "process",
             notes:
               "What: An illustrative race over the same hour of your attention. Blue: you read every line of one pull request, an hour of deep review, and one merges. Green: CI, tests, two agent reviewers and safe outputs already did the deep work, so a thirty-second look at intent, summary and evidence is enough, and the same hour lands 120 (60 min / 30 s). The numbers are arithmetic on the premise, not a measurement.\nWhy: If every PR needs deep human review, you don't trust your process, and more reviewers don't scale. The skim is earned by checks, not by carelessness: the human still looks.\nWhen: After feedback loops; open with the provocation, press once per lane, let the grid fill, then close: improve your process, accelerate your factory. Ask which check would let you skim your next PR.",
             el: root,
-            enter(dir) { show(dir < 0 ? LAST : 0, dir < 0 || window.CracktroDeck.reducedMotion(), true); },
-            onNext() { if (step >= LAST) return false; show(step + 1, window.CracktroDeck.reducedMotion()); return true; },
-            onPrev() { if (step <= 0) return false; show(step - 1, true); return true; },
-            steps() { return [step, LAST]; },
-            describe(n) { return SAY[Math.max(0, Math.min(LAST, n))]; },
+            ...st,
             remaining() { return settled ? 0 : Math.max(0, STEP_END[step] - (now - t0)); },
             tick(t) { now = t; if (!settled) draw(); },
-            still() { show(LAST, true); },
           };
         })(),
         // ---------- slide: merge-fast-unslop-daily ----------
@@ -2367,20 +2391,19 @@
             `The REPEAT card lights up. A strip of the same 30 days fills one square per day with an Unslopper pull request merged: ${DAYS_ON} of ${DAY_UN.length} days.`,
             `All four cards light up. Under the cycle, on one scale, the ${TOTAL} pull requests added ${fmt(ADDED)} lines (grey bar) and removed ${fmt(REMOVED)} lines (green bar); a bracket marks the difference, net minus ${fmt(NET)}. The right column fades back. Then the scale: ${NET_PCT}% of gh-aw's ${REPO_M} million non-generated lines, a trim, not a rewrite. Peak: Unsloppers deleted 10,000 more lines than they wrote, one small PR a day. Then: Lines, not a quality score. Snapshot 14 November 2026.`,
           ];
+          const st = stepper(LAST, {
+            onStep: (k, n, o) => show(k, o.direction < 0 || o.instant || window.CracktroDeck.reducedMotion(), how(k, n, o) === "enter"),
+            describe: k => SAY[k],
+          });
           return {
             id: "merge-fast-unslop-daily",
             group: "process",
             notes:
               `What: The speaker's cycle, illustrative: agents FIND duplicate code and FIX it with a refactor and tests, a human MERGEs a small delightful pull request, REPEAT daily. Then its receipts, measured on gh-aw (snapshot 14 Nov 2026, merged PRs counted by Unslopper title prefix): ${TOTAL} cleanup PRs merged all time (26 Sep 2025 – 12 Nov 2026; jsweep 144, dead-code-remover 117, code-simplifier 89, tidy 66, daily-file-diet 7, duplicate-code-detector 4), so mostly bloated JS and dead Go code, little duplication. Over 15 Oct – 13 Nov 2026 the median Unslopper PR changed ${MED_UN} lines vs ${MED_OTHER} for other PRs (all-time Unslopper mean 186, median 66), and one merged on ${DAYS_ON} of ${DAY_UN.length} days. All time they added ${fmt(ADDED)} lines and removed ${fmt(REMOVED)}: net −${fmt(NET)}, ${NET_PCT}% of gh-aw's ${fmt(REPO_LINES)} non-generated lines at c37e0fd.\nWhy: Merging fast lets some slop through; a daily cleanup loop pays it down in PRs half the usual size instead of slowing every merge. It is a steady trim, not a rewrite; fewer lines is what we measured, not a quality score or a causal effect on defects.\nWhen: After the 30-second skim; run the cycle once, light each card with its receipt in cycle order, land the −10,000 with its 0.4% scale, then ask: if one workflow can clean the factory, can a workflow build the next factory?`,
             el: root,
-            enter(dir) { show(dir < 0 ? LAST : 0, dir < 0 || window.CracktroDeck.reducedMotion(), true); },
-            onNext() { if (step >= LAST) return false; show(step + 1, window.CracktroDeck.reducedMotion()); return true; },
-            onPrev() { if (step <= 0) return false; show(step - 1, true); return true; },
-            steps() { return [step, LAST]; },
-            describe(n) { return SAY[Math.max(0, Math.min(LAST, n))]; },
+            ...st,
             remaining() { return settled ? 0 : Math.max(0, STEP_END[step] - (now - t0)); },
             tick(t) { now = t; if (!settled) draw(); },
-            still() { show(LAST, true); },
           };
         })(),
         // ---------- slide: factory-of-factories ----------
@@ -2677,20 +2700,19 @@
             `The grid dims and repo ${SEL + 1}'s factory is magnified in a panel on the right: intent, a triage agent marked as added, Claude codes, a pull request, three agent reviewers marked plus one, a person merges. Faded in place are what it dropped from the prompt's factory: the two daily improvers and the fix loop.`,
             "Everything in the grid fades except the 128 green merge dots, which grow. Under the close-up: The merge never mutates.",
           ];
+          const st = stepper(LAST, {
+            onStep: (k, n, o) => show(k, o.direction < 0 || o.instant || window.CracktroDeck.reducedMotion(), how(k, n, o) === "enter"),
+            describe: k => SAY[k],
+          });
           return {
             id: "factory-of-factories",
             group: "process",
             notes:
               `What: The speaker's prompt, "/agentic-workflows make me a factory for …", builds one repository's factory (improvers and intent → Copilot → pull request → agent reviewers → a person merges, with a fix loop). It then buds into 128 copies in a 16×8 grid sorted by gene (reviewers and improvers across, engine, triage and fix loop down), so no two are alike; one copy up close shows what it added and, faded, what it dropped; finally every merge dot lights. Illustrative: the copies are gene mixes, not measured repositories.\nWhy: Once building a factory is itself a prompt, factories multiply and adapt to each repository; the human merge is the design rule that never mutates.\nWhen: Say the prompt aloud as it types, let one factory assemble, let it bud, land the close-up, then light the merges and hand off to running many factories together.`,
             el: root,
-            enter(dir) { show(dir < 0 ? LAST : 0, dir < 0 || window.CracktroDeck.reducedMotion(), true); },
-            onNext() { if (step >= LAST) return false; show(step + 1, window.CracktroDeck.reducedMotion()); return true; },
-            onPrev() { if (step <= 0) return false; show(step - 1, true); return true; },
-            steps() { return [step, LAST]; },
-            describe(n) { return SAY[Math.max(0, Math.min(LAST, n))]; },
+            ...st,
             remaining() { return settled ? 0 : Math.max(0, STEP_END[step] - (now - t0)); },
             tick(t) { now = t; if (!settled) draw(); },
-            still() { show(LAST, true); },
           };
         })(),
         // ---------- slide: enterprise-campaigns ----------
@@ -2933,20 +2955,19 @@
             "Security is promoted to scheduled live (green pill). Workers fan out to repo factories E to K, one each; every enrolled repo's Security slot turns green. The bus ends before repo factory L, which is not enrolled and never connects. Tally: 11 of 11 repos.",
             `Compliance and Quality roll out the same way, review to limited live to scheduled live, while workers fan out to all ${ENROLLED} enrolled repos. All 33 slots turn green; repo factory L stays empty. Peak line: Change a campaign once. ${ENROLLED} repo factories follow.`,
           ];
+          const st = stepper(LAST, {
+            onStep: (k, n, o) => show(k, o.direction < 0 || o.instant || window.CracktroDeck.reducedMotion(), how(k, n, o) === "enter"),
+            describe: k => SAY[k],
+          });
           return {
             id: "enterprise-campaigns",
             group: "process",
             notes:
               `What: Illustrative, simulated rollout: one control repo (gh cao, Central Agentic Ops, a GitHub Next research prototype whose interfaces may change) holds centralized campaigns for compliance, security and quality. Its dispatcher ranks repos and sends one worker per repo with a one-mission prompt; Security is promoted from review (one repo) to limited live (four) to scheduled live (all ${ENROLLED} enrolled repos), then Compliance and Quality follow. Results stay in each repo; repo factory L is not enrolled and never connects.\nWhy: Factories differ per repo, but enterprise concerns should not be set up by hand in each one; a campaign changed once reaches every enrolled factory with staged risk.\nWhen: Close the process band here: say "change it once" as the last slots turn green, then ask whether gh-aw's own factory measurably ships.`,
             el: root,
-            enter(dir) { show(dir < 0 ? LAST : 0, dir < 0 || window.CracktroDeck.reducedMotion(), true); },
-            onNext() { if (step >= LAST) return false; show(step + 1, window.CracktroDeck.reducedMotion()); return true; },
-            onPrev() { if (step <= 0) return false; show(step - 1, true); return true; },
-            steps() { return [step, LAST]; },
-            describe(n) { return SAY[Math.max(0, Math.min(LAST, n))]; },
+            ...st,
             remaining() { return settled ? 0 : Math.max(0, STEP_END[step] - (now - t0)); },
             tick(t) { now = t; if (!settled) draw(); },
-            still() { show(LAST, true); },
           };
         })(),
 
@@ -3153,20 +3174,19 @@
             `The workflow pull requests, ${fmt(WF_N)} of them, light up purple at the foot of each bar; everything else stays grey. Purple ticks mark their medians: 55 minutes to merge, close to the overall 51, and 34 lines, far left of the overall 120.`,
             `Peak: Workflow PRs are under a third of the median PR's size, merged within the hour. Correlation, not causation: workflows scope their own pull requests. Snapshot 13 November 2026.`,
           ];
+          const st = stepper(LAST, {
+            onStep: (k, n, o) => show(k, o.direction < 0 || o.instant || window.CracktroDeck.reducedMotion(), how(k, n, o) === "enter"),
+            describe: k => SAY[k],
+          });
           return {
             id: "how-prs-land",
             group: "evidence",
             notes:
               `What: Measured on gh-aw (GitHub API, snapshot 13 Nov 2026): ${fmt(TOTAL)} PRs opened 12 Aug 2025 – GA 28 Oct 2026 and merged by 13 Nov 2026. Median time to merge 51 min (90% within 6.1 h); median size 120 lines added + removed (90% under 1,560). The ${fmt(WF_N)} PRs opened by agentic workflows: median 55 min and 34 lines. Copilot PRs from workflow-written issues 58 min / 102 lines, from human-written issues 2.2 h / 257 lines.\nWhy: A factory has to ship: small, scoped agent work reaches main about as fast as everything else, at under a third of the size. Correlation, not causation; issues drafted in the Copilot app or CLI count as human-written; size includes lock files.\nWhen: First evidence slide, right after the band header; grow time, then size, light the workflow PRs, land the Peak, then hand to a week of daily runs.`,
             el: root,
-            enter(dir) { show(dir < 0 ? LAST : 0, dir < 0 || window.CracktroDeck.reducedMotion(), true); },
-            onNext() { if (step >= LAST) return false; show(step + 1, window.CracktroDeck.reducedMotion()); return true; },
-            onPrev() { if (step <= 0) return false; show(step - 1, true); return true; },
-            steps() { return [step, LAST]; },
-            describe(n) { return SAY[Math.max(0, Math.min(LAST, n))]; },
+            ...st,
             remaining() { return settled ? 0 : Math.max(0, STEP_END[step] - (now - t0)); },
             tick(t) { now = t; if (!settled) draw(); },
-            still() { show(LAST, true); },
           };
         })(),
         // ---------- slide: week-of-daily-runs ----------
@@ -3349,20 +3369,19 @@
             `Saturday and Sunday are outlined: weekends run lighter, ${WKND} runs a day instead of ${W}, because ${WKD} workflows run on weekdays only.`,
             `Peak: the busiest hour holds under ${Math.ceil(PCT)} percent of the fleet, ${MAX} of ${W}; midnight holds none. Fuzzy schedules spread the fleet instead of stacking it.`,
           ];
+          const st = stepper(LAST, {
+            onStep: (k, n, o) => show(k, o.direction < 0 || o.instant || window.CracktroDeck.reducedMotion(), how(k, n, o) === "enter"),
+            describe: k => SAY[k],
+          });
           return {
             id: "week-of-daily-runs",
             group: "evidence",
             notes:
               `What: Measured on gh-aw (snapshot 17 Nov 2026): ${W} workflows with a daily schedule, placed by the hour of their first compiled cron (UTC). Weekdays ${W} runs a day, weekends ${WKND} (${WKD} are weekday-only); 00–01 UTC empty; busiest cell ${MAX} at 05 UTC on weekdays (${PCT}% of the fleet). Bands from the fuzzy scheduler: 00–01 never chosen, 02–05 weighted ×3, 06–23 weight 1.\nWhy: A factory runs on a schedule at fleet scale without stampeding shared infrastructure: fuzzy schedules scatter each workflow's time, so no hour carries the fleet.\nWhen: After how PRs land answers "does it ship"; this answers "does it keep running all week". Sweep the grid, show the bands, the weekends, land the Peak, then hand to how workflows evolve.`,
             el: root,
-            enter(dir) { show(dir < 0 ? LAST : 0, dir < 0 || window.CracktroDeck.reducedMotion(), true); },
-            onNext() { if (step >= LAST) return false; show(step + 1, window.CracktroDeck.reducedMotion()); return true; },
-            onPrev() { if (step <= 0) return false; show(step - 1, true); return true; },
-            steps() { return [step, LAST]; },
-            describe(n) { return SAY[Math.max(0, Math.min(LAST, n))]; },
+            ...st,
             remaining() { return settled ? 0 : Math.max(0, STEP_END[step] - (now - t0)); },
             tick(t) { now = t; if (!settled) draw(); },
-            still() { show(LAST, true); },
           };
         })(),
         // ---------- slide: workflows-evolve ----------
@@ -3605,20 +3624,19 @@
             "Peak, 15 October 2026: mutation 7, variants, ringed on the axis. experiment flips to A/B plus graders. Now its runs grade the next mutation: control against candidate prompts, graders count steps and tool failures, an eval checks the review, a call after 20 runs per variant.",
             `3 November 2026: mutation 8, metabolism. model flips from default to router/economy. 8 named of ${N} commits; still evolving.`,
           ];
+          const st = stepper(LAST, {
+            onStep: (k, n, o) => show(k, o.direction < 0 || o.instant || window.CracktroDeck.reducedMotion(), how(k, n, o) === "enter"),
+            describe: k => SAY[k],
+          });
           return {
             id: "workflows-evolve",
             group: "evidence",
             notes:
               `What: Go Fan, a daily workflow that reviews one Go dependency, began as a prompt, became a small Markdown workflow in Nov 2025, and changed through ${N} commits by 17 Nov 2026 (measured, github/gh-aw git history of go-fan.md, snapshot 2 Dec 2026); eight are named. The prompt wording and the run, audit, edit loop are an illustrative simplification.\nWhy: The first version only has to run. Each run is a fitness test: audits, graders and evals show what failed or cost too much, and a small Markdown edit fixes it. Since Oct 2026 an A/B experiment grades prompt variants on real runs; promotion is still a reviewed change.\nWhen: After the week of daily runs; sweep the dots, flip the genome rows group by group, land the Peak on the A/B graders mutation, then ask whether people adopt what the factory delivers.`,
             el: root,
-            enter(dir) { show(dir < 0 ? LAST : 0, dir < 0 || window.CracktroDeck.reducedMotion(), true); },
-            onNext() { if (step >= LAST) return false; show(step + 1, window.CracktroDeck.reducedMotion()); return true; },
-            onPrev() { if (step <= 0) return false; show(step - 1, true); return true; },
-            steps() { return [step, LAST]; },
-            describe(n) { return SAY[Math.max(0, Math.min(LAST, n))]; },
+            ...st,
             remaining() { return settled ? 0 : Math.max(0, STEP_END[step] - (now - t0)); },
             tick(t) { now = t; if (!settled) draw(); },
-            still() { show(LAST, true); },
           };
         })(),
         // ---------- slide: delivered-is-not-adopted ----------
@@ -3830,18 +3848,17 @@
             `${fmt(WAIT)} outputs, ${pct(WAIT)}, are hatched: 65 pending and 717 unknown, with no evidence yet; unknown is not zero. ${fmt(NO)}, ${pct(NO)}, were rejected: closed, unmerged or reversed.`,
             `Peak: everything else dims; one thin green ribbon remains. ${fmt(YES)} outputs, ${pct(YES)}, about 3 in 100, were adopted by a person, the only adoption that counts as value; that is ${fmt(YES)} of the ${fmt(OPEN)} outputs not settled by rule. Pull requests fared best: ${PR[0]} of ${PR[1]} merged by a person. Measure it with gh aw logs --adoption --json.`,
           ];
+          const st = stepper(LAST, {
+            onStep: (k, n, o) => show(k, o.direction < 0 || o.instant || window.CracktroDeck.reducedMotion(), o.instant || how(k, n, o) === "enter"),
+            describe: k => SAY[k],
+          });
           return {
             id: "delivered-is-not-adopted",
             group: "evidence",
             notes:
               `What: Every output gh-aw's own workflows delivered and still retain, ${fmt(DELIVERED)} between 17 Nov and 3 Dec 2026, followed to its adoption state in the Metrics Collector's lifecycle ledger (measured, snapshot 7 Dec 2026). Delivered means a safe output was actually applied; adoption is a separate decision.\nWhy: 2,972 were accepted at delivery (comments, reviews, labels), 842 are bookkeeping, 11 bot merges or legacy records, 782 pending or with no evidence yet, 479 rejected and ${YES} (${pct(YES)}) adopted by a person; pull requests did best, ${PR[0]} of ${PR[1]} merged by a person. Only that human yes counts toward value.\nWhen: Closes the evidence band before the finale. Build delivered, then automatic acceptance, unknown and rejected, and land the Peak on the green ribbon. Coverage is partial (841 runs unavailable): unknown is not zero.`,
             el: root,
-            enter(dir) { show(dir < 0 ? LAST : 0, dir < 0 || window.CracktroDeck.reducedMotion(), true); },
-            onNext() { if (step >= LAST) return false; show(step + 1, window.CracktroDeck.reducedMotion()); return true; },
-            onPrev() { if (step <= 0) return false; show(step - 1, true); return true; },
-            steps() { return [step, LAST]; },
-            describe(n) { return SAY[Math.max(0, Math.min(LAST, n))]; },
-            still() { show(LAST, true, true); },
+            ...st,
           };
         })(),
 
