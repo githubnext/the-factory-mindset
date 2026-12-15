@@ -886,7 +886,6 @@
               display: grid; grid-template-columns: 430px 244px minmax(0, 1fr); margin: 0; }
             .${P}-k { height: 46px; margin: 0; display: flex; align-items: flex-start; gap: 12px;
               font: 400 22px/1.2 var(--mono); letter-spacing: .1em; text-transform: uppercase; }
-            .${P}-k > .evb { margin-top: -6px; }
             .${P}-choices { display: grid; gap: 14px; margin: 0; padding: 0; list-style: none; }
             .${P}-choice { height: 76px; padding: 0 20px; border: 2px solid var(--u-rule);
               border-radius: var(--u-r); display: flex; align-items: center; gap: 14px; font-size: 34px; }
@@ -918,38 +917,11 @@
           `;
           if (!document.getElementById(`${P}-css`)) document.head.append(h("style", { id: `${P}-css` }, CSS));
 
-          const engineEvidence = window.CracktroDeck.evidence({
-            kind: "markdown",
-            title: "Engines and models are separate choices",
-            file: "docs/src/content/docs/reference/engines.md",
-            first: 8,
-            lines: ["An engine runs a workflow's Markdown instructions with its configured tools, sandbox, and safe outputs. This page covers selection and shared settings; engine-specific settings are in the individual references."],
-            note: "Copilot is the default. The other lanes are examples, not the full engine list. Gemini CLI is deprecated but still supported. Model availability depends on the engine, account access and policy; the retired GitHub Models API is a separate service.",
-            href: "https://github.com/github/gh-aw/blob/3c538c39a516e6d98fe0a80d7721f2cd4c0bca9e/docs/src/content/docs/reference/engines.md?plain=1#L8",
-          });
-          const guardEvidence = window.CracktroDeck.evidence({
-            kind: "markdown",
-            title: "The agent requests writes; a separate job applies them",
-            file: "docs/src/content/docs/reference/safe-outputs.md",
-            first: 10,
-            lines: ["Safe outputs separate action requests from execution: the agent requests actions through structured output, and separate permission-controlled jobs execute permitted requests. This separation limits the agent's direct permissions and supports validation, auditability and per-operation limits."],
-            note: "GitHub Agentic Workflows normally use a firewalled agent environment and read-only repository access. Declared safe outputs can be checked by threat detection before writes are applied. These are layered controls, not a guarantee of safe outcomes.",
-            href: "https://github.com/github/gh-aw/blob/3c538c39a516e6d98fe0a80d7721f2cd4c0bca9e/docs/src/content/docs/reference/safe-outputs.md?plain=1#L10",
-          });
-          const billingEvidence = window.CracktroDeck.evidence({
-            kind: "markdown",
-            title: "Compute and inference are separate costs",
-            file: "docs/src/content/docs/reference/billing.md",
-            first: 18,
-            lines: ["Inference costs depend on which engine the workflow uses."],
-            note: "GitHub Actions minutes cover compute. GitHub-hosted Copilot inference uses Copilot billing, with central organization billing available when configured. Direct third-party inference is billed by the model provider, not rolled into Actions minutes.",
-            href: "https://github.com/github/gh-aw/blob/3c538c39a516e6d98fe0a80d7721f2cd4c0bca9e/docs/src/content/docs/reference/billing.md?plain=1#L18",
-          });
-          const heading = (text, evidence) => h("p", { class: `${P}-k` }, text, evidence);
+          const heading = (text) => h("p", { class: `${P}-k` }, text);
           const terms = (className, entries) => h("dl", { class: `${P}-${className}` },
             entries.map(([term, desc]) => h("div", {}, h("dt", {}, term), h("dd", {}, desc))));
           const engines = h("div", {},
-            heading("Pick one engine / examples", engineEvidence),
+            heading("Pick one engine / examples"),
             h("ul", { class: `${P}-choices` },
               [["GitHub Copilot", "Default"], ["Claude Code"], ["OpenAI Codex"], ["Gemini CLI", "Deprecated"]].map(([name, tag], i) =>
                 h("li", { class: `${P}-choice${i === 0 ? " is-example" : ""}` },
@@ -961,12 +933,12 @@
             s("path", { class: `${P}-branch`, d: "M0 128H96Q132 128 160 83T216 38 M0 218H72Q108 218 144 128T216 38 M0 308H48Q90 308 132 173T216 38" }),
             s("path", { class: `${P}-route`, d: "M0 38H240", "marker-end": `url(#${P}-arrow)` }));
           const guard = h("div", { class: `${P}-guard ${P}-reveal` },
-            heading("Workflow guardrails", guardEvidence),
+            heading("Workflow guardrails"),
             terms("grid", [["Firewalled", "Agent execution"], ["Read-only", "By default"], ["Safe outputs", "Declared, checked writes"]]));
           const billing = h("div", { class: `${P}-billing ${P}-reveal` },
-            heading("Billed separately", billingEvidence),
-            terms("cost", [["Actions minutes", "Runner compute"], ["Model inference", "Copilot credits or provider billing"]]));
-          const root = frame(`u-process ${P}`, eyebrow("GitHub Agentic Workflows / Illustrative"),
+            heading("Workflow costs"),
+            terms("cost", [["Actions minutes", "Runner compute"], ["Model inference", "Integrated billing with Copilot"]]));
+          const root = frame(`u-process ${P}`, eyebrow("GitHub Agentic Workflows"),
             h("h2", { class: `u-h ${P}-h` }, "Pick the agent. ", h("span", { class: "u-em" }, "Keep Actions.")),
             h("p", { class: `u-lede ${P}-lede` }, "Model options include GPT, Claude Opus and Gemini, depending on your engine and access."),
             h("div", { class: `${P}-scene` }, engines, rails,
@@ -978,7 +950,7 @@
             id: "agents-on-actions",
             group: "process",
             notes:
-              "What: This illustrative schematic highlights Copilot as an example and the default, not a required engine. GitHub Agentic Workflows also document Claude Code, OpenAI Codex and Gemini CLI (deprecated but still supported). Engine, inference provider and model are different choices. GPT, Claude Opus and Gemini are examples in the Copilot catalog; a workflow's options depend on credentials, entitlements and organization policy. GitHub Models and its inference API retired July 30, 2026; they are separate from Copilot.\nWhy: Actions is the common workflow runtime, and gh-aw adds a firewalled agent run, read-only repository access by default and declared safe outputs checked before writes. Actions minutes pay for compute; inference uses Copilot billing or the configured external provider. Central Copilot billing is available for eligible organizations when configured, not a universal combined bill.\nWhen: After designing the factory process, show one engine choice on the common Actions rail. Reveal guardrails, then the two costs side by side. Ask what makes this safe enough to leave running and advance to controlled explosions.",
+              "What: Copilot is highlighted as the default, not a required engine. GitHub Agentic Workflows also document Claude Code, OpenAI Codex and Gemini CLI (deprecated but still supported). Engine, inference provider and model are different choices. GPT, Claude Opus and Gemini are examples in the Copilot catalog; a workflow's options depend on credentials, entitlements and organization policy. GitHub Models and its inference API retired July 30, 2026; they are separate from Copilot.\nWhy: Actions is the common workflow runtime, and gh-aw adds a firewalled agent run, read-only repository access by default and declared safe outputs checked before writes. Actions minutes pay for runner compute. Copilot inference can use the organization's Copilot AI Credits when central billing is enabled on an org-owned repo, the workflow uses an eligible Actions token with copilot-requests: write, and the compiled lockfile is committed. When the workflow uses a provider's API key, that provider bills inference directly.\nWhen: After designing the factory process, show one engine choice on the common Actions rail. Reveal guardrails, then the two costs side by side. Ask what makes this safe enough to leave running and advance to controlled explosions.",
             el: root,
             ...stepper(2, {
               onStep(k, n, opts) {
@@ -990,7 +962,7 @@
               },
               describe: [
                 "The GitHub Actions workflow reveals a firewalled agent run, read-only access by default and safe outputs for declared, checked writes.",
-                "Two costs appear side by side, billed separately: Actions minutes for runner compute and model inference through Copilot credits or provider billing.",
+                "Two costs appear side by side: Actions minutes for runner compute and model inference with integrated billing through Copilot.",
               ],
             }),
           };
