@@ -176,6 +176,63 @@ animation: morph, outcome-loop
 devices: direct-labels
 continuity: opens the process band right after its header and fills the empty rail from #automation-ci-cd; echoes the title slide's pixel pieces; hands off to #controlled-explosions, which starts making the line safe
 
+### Pick the agent. Keep Actions. {#agents-on-actions}
+
+#### Notes
+
+illustrative
+
+#### Summary
+
+GitHub Agentic Workflows run on GitHub Actions with a choice of coding-agent engine. Copilot is the default;
+Claude Code, OpenAI Codex and the deprecated but still supported Gemini CLI are other examples. Model
+availability depends on the engine and account access. The workflow has layered guardrails, and Actions
+compute and model inference are billed separately.
+
+#### Keywords
+
+GitHub Agentic Workflows, GitHub Actions, Copilot, Claude Code, Codex, Gemini CLI, GPT, Claude Opus, inference,
+safe outputs, read-only permissions, firewall, Actions minutes, Copilot credits, provider billing
+
+#### Captions
+
+- We've designed the factory line. Do we need a different platform every time we want to use a different agent?
+- No. This example uses Copilot, the default. You can choose a different engine; models such as GPT, Opus or Gemini depend on what your engine and account can access.
+- If I switch engines, am I also rebuilding the security around the run?
+- The workflow still runs on Actions. The agent gets a firewalled environment and read-only access by default. A separate job applies declared, checked writes.
+- Same place to run it. Does that also mean one bill?
+- Budget for two things: runner time and inference. Copilot can bill the organization when configured; a direct third-party connection bills through its provider. Now, what makes this safe to leave running?
+
+#### Steps
+
+- The Actions workflow reveals its guardrails: a firewalled agent run, read-only access by default and safe
+  outputs for declared, checked writes.
+- Two costs appear side by side and are billed separately: Actions minutes for runner compute, and model
+  inference through Copilot credits or provider billing.
+
+#### Reading
+
+[{"type":"text","text":"Illustrative. Four example coding-agent engines approach one GitHub Actions workflow. The solid line shows GitHub Copilot, the default, as the engine for this run. Dashed tracks show alternatives: Claude Code, OpenAI Codex and Gemini CLI, which is deprecated but still supported. Available models depend on the engine, account and policy. The workflow reveals three guardrails: firewalled agent execution, read-only repository access by default and safe outputs for declared, checked writes. Under the workflow, two separate cost cards show Actions minutes for compute and model inference, billed through Copilot credits or the provider. This is not a diagram of the retired GitHub Models service."}]
+
+#### Visualization
+
+slide-type: diagram
+narrative-pattern: reveal, contrast
+techniques: flow-diagram, table
+composition: single
+animation: progressive-reveal
+devices: direct-labels, highlight, annotation
+continuity: turns the factory thesis into a concrete platform choice; hands off to #controlled-explosions to explain why guardrails make the workflow safe to run routinely
+
+#### Rank
+
+total: 89.4
+scores: thesis 3, arc 3, focus 3, encoding 3, evidence 2, voice 2, memorability 2
+fingerprint: b5ff3e7cd556
+rubric: 1
+ranked: 2026-12-15
+why: The action title makes a concrete case for keeping Actions while choosing an agent. The sequence moves from engine choices to shared guardrails to separate billing; the converging paths and distinct cards support those points. Availability is caveated and examples are labeled illustrative, but sourcing is not visible on the stage. Captures do not fully confirm whether the captions name the Peak or add perspective. The idea is clear, if not especially distinctive.
+
 ### Engineering makes the dangerous ordinary. {#controlled-explosions}
 
 #### Notes
