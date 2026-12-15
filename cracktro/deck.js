@@ -99,14 +99,11 @@
     /* band header: keep the dramatic question on one line, clear of the slide row */
     .slide.bh .bh-q { width: max-content; max-width: 1640px; }
 
-    /* title: Universe bold-face opening. A giant heavy, wide wordmark with one green glyph, a flat band of original
-       rounded critter silhouettes that slides in and ends in a large character face, framed by thin grid rules. */
-    .s-title { position: absolute; inset: 0; color: var(--u-ink); background: var(--u-canvas);
-      --s-title-k1: var(--u-green-1); --s-title-k2: var(--u-mustard); --s-title-k3: var(--u-purple-dk);
-      --s-title-k4: var(--u-purple-lt); --s-title-k5: var(--u-pink); --s-title-k6: var(--u-orange-dk);
-      --s-title-k7: var(--u-purple); --s-title-k8: #8aec8e; --s-title-k9: #e24c7c; }
+    /* title: Universe bold-face opening with the event's Mona artwork and tessellation, framed by thin grid rules. */
+    .s-title { position: absolute; inset: 0; color: var(--u-ink); background: var(--u-canvas); }
     .s-title-art { position: absolute; inset: 0; width: 1920px; height: 1080px; pointer-events: none; overflow: hidden; }
     .s-title-rule { stroke: var(--u-rule); stroke-width: 2; fill: none; shape-rendering: crispEdges; }
+    .s-title-band { fill: #e9edec; }
     .s-title-kicker, .s-title-cue { position: absolute; margin: 0; font: 400 22px/1 var(--mono); letter-spacing: .14em;
       text-transform: uppercase; white-space: nowrap; }
     .s-title-kicker { left: 96px; top: 25px; color: var(--u-ink); }
@@ -118,20 +115,12 @@
     .slide.s-title .s-title-h .s-title-dot { color: var(--u-green); }
     .s-title-sub { position: absolute; right: 96px; top: 392px; margin: 0; text-align: right; font: 400 52px/1.05 var(--display);
       font-variation-settings: "wght" 600, "wdth" 112; letter-spacing: -0.02em; color: var(--u-ink); }
-    .s-title-k1 { fill: var(--s-title-k1); } .s-title-k2 { fill: var(--s-title-k2); } .s-title-k3 { fill: var(--s-title-k3); }
-    .s-title-k4 { fill: var(--s-title-k4); } .s-title-k5 { fill: var(--s-title-k5); } .s-title-k6 { fill: var(--s-title-k6); }
-    .s-title-k7 { fill: var(--s-title-k7); } .s-title-k8 { fill: var(--s-title-k8); } .s-title-k9 { fill: var(--s-title-k9); }
-    .s-title-body { fill: var(--u-purple-dk); }
-    .s-title-plate { fill: var(--u-purple-lt); }
-    .s-title-white { fill: #ffffff; }
-    .s-title-cheek { fill: var(--u-pink); }
-    .s-title-smile { fill: none; stroke: var(--u-purple-dk); stroke-width: 9; stroke-linecap: round; }
-    .s-title-row, .s-title-face { transform-box: view-box; }
+    .s-title-pattern, .s-title-mona { transform-box: view-box; }
     .active .s-title-h .ch { animation: s-title-settle .62s cubic-bezier(.2,.9,.2,1) both calc(var(--i) * 28ms + .1s); }
     .active .s-title-h .s-title-dot { animation: s-title-pop .42s cubic-bezier(.2,.9,.2,1) both 1.05s; }
     .active .s-title-sub, .active .s-title-kicker { animation: s-title-up .7s cubic-bezier(.2,.9,.2,1) both .8s; }
-    .active .s-title-row { animation: s-title-slide 1.1s cubic-bezier(.16,.84,.24,1) both calc(var(--d) * 1ms + 250ms); }
-    .active .s-title-face { animation: s-title-face .8s cubic-bezier(.2,1.2,.4,1) both 1.05s; }
+    .active .s-title-pattern { animation: s-title-slide 1.1s cubic-bezier(.16,.84,.24,1) both 250ms; }
+    .active .s-title-mona { animation: s-title-mona-in .8s cubic-bezier(.2,1.2,.4,1) both 1.05s; }
     .active .s-title-cue { animation: s-title-blink 1.2s steps(2, jump-none) 2s 6 both; }
     .s-title.s-title-still *, .s-title.s-title-still .ch { animation: none !important; }
     /* letters and labels land before they turn fully opaque, so nothing legible ever crosses another line */
@@ -139,7 +128,7 @@
     @keyframes s-title-pop { from { opacity: 0; transform: scale(.2); } 75% { opacity: .5; transform: none; } to { opacity: 1; transform: none; } }
     @keyframes s-title-up { from { opacity: 0; transform: translateY(16px); } 75% { opacity: .5; transform: none; } to { opacity: 1; transform: none; } }
     @keyframes s-title-slide { from { transform: translateX(-1400px); } to { transform: none; } }
-    @keyframes s-title-face { from { opacity: 0; transform: translateX(160px); } to { opacity: 1; transform: none; } }
+    @keyframes s-title-mona-in { from { opacity: 0; transform: translateX(160px); } to { opacity: 1; transform: none; } }
     @keyframes s-title-blink { from { opacity: 0; } to { opacity: 1; } }
 
     /* finale: three large lines and a pointer to the docs */
