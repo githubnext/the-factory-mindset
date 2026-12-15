@@ -10,9 +10,9 @@ deck. It has no product band and no workflow inventory. The talk states one idea
 quote, shows how the factory works in three bands, each a mindset shift from coding to creating processes, tests it
 against gh-aw's own measured factory in an evidence band, and closes. The title, the quote, the automation slide, the
 factory-mindset thesis and the finale are header-less solo rows. The thesis precedes the three process bands: Design
-the line (from coding to designing: agent choice, safety, the sandbox), Review the process (from reading to trusting:
-agent review, feedback loops, checks) and Scale the factory (from fixing to improving: daily improvers, a factory per
-repo, enterprise campaigns), three main-line slides each. Slides marked `illustrative` are placeholders
+the line (from coding to designing: a prompt reused and automated, agent choice, safety, the sandbox; four main-line
+slides), Review the process (from reading to trusting: agent review, feedback loops, checks) and Scale the factory (from
+fixing to improving: daily improvers, a factory per repo, enterprise campaigns), three main-line slides each. Slides marked `illustrative` are placeholders
 until their producers replace them.
 
 ### The factory mindset. {#title}
@@ -177,7 +177,67 @@ process, how the factory works, factory mindset, mindset shift, from coding to d
 #### Captions
 
 - So we stop typing every change. What do we build instead, and where does that start?
-- With the line itself: pick the agent, keep it on Actions, and declare what it may touch. You design the guardrails once instead of writing each change.
+- With a prompt you reuse and automate. Then you pick the agent, keep it on Actions, and declare what it may touch. You design the line once instead of writing each change.
+
+### Every factory starts with a prompt. {#starts-with-a-prompt}
+
+#### Notes
+
+illustrative
+
+#### Summary
+
+A factory is built by reuse, then automation: solve a task once in chat with an agent, capture what worked as a
+skill (a folder of instructions, scripts and references an agent loads on demand), then let an agentic workflow
+declare that same skill and run it on a trigger, ending in a pull request you review. The chat prompt is the real
+request behind this slide and the skill is the cracktro skill that builds this deck; the workflow file is
+illustrative.
+
+#### Keywords
+
+prompt, chat, Copilot, agent skills, SKILL.md, reuse, automate, GitHub Agentic Workflows, skills frontmatter,
+schedule, trigger, safe outputs, pull request, review, cracktro, how a factory is built, design the line
+
+#### Captions
+
+- Designing the line sounds like a big platform project. Where does a factory actually start?
+- With a prompt. You solve one task in chat with an agent. This slide started that way: "Add a slide on how the factory is built."
+- But a chat is gone once you close it. How does that become repeatable?
+- You capture what worked as a skill: a folder of instructions, scripts and references an agent loads when needed. Now anyone, or any agent, can rerun it.
+- And the factory part? Somebody still has to type the prompt.
+- Not anymore. An agentic workflow declares that same skill, runs it weekly and ends in a pull request you review. It runs on Actions. So which agent runs it?
+
+#### Steps
+
+- "Reuse it." joins the heading. A Reuse arrow runs from the chat prompt to a skill card: the githubnext/cracktro
+  skill folder with SKILL.md instructions, scripts, checks and reference guides. Its lane reads Reusable: anyone, any
+  agent.
+- "Then automate it." completes the heading. An Automate arrow runs from SKILL.md to the highlighted skills: lines
+  of an illustrative agentic workflow file that runs weekly and may create a pull request. Its lane reads Automated:
+  pull request, you review.
+
+#### Reading
+
+[{"type":"text","text":"Every factory starts with a prompt. Reuse it. Then automate it. The second sentence builds clause by clause with the steps. Three stations run left to right. 01 Chat: this slide's real prompt, \"Add a slide on how the factory is built\", typed by a person, with the agent's replies: slide drafted, checks run, preview ready. Its lane reads One-off: you, every time. A Reuse arrow leads to 02 Skill: the githubnext/cracktro skill folder with SKILL.md for instructions, scaffold.mjs for scripts, verify/ for checks and guides such as voice.md for references. Its lane reads Reusable: anyone, any agent. An Automate arrow runs from SKILL.md to 03 Agentic workflow, an illustrative file .github/workflows/refresh-deck.md whose frontmatter runs on a weekly schedule, lists the same skill, githubnext/cracktro/skills/cracktro@v0.5.4, under highlighted skills: lines, and allows a create-pull-request safe output, with the prompt \"Refresh the deck's evidence slides.\" Its lane reads Automated: pull request, you review."}]
+
+#### Visualization
+
+slide-type: diagram
+techniques: flow-diagram, code-listing
+composition: sequential
+animation: progressive-reveal
+devices: direct-labels
+continuity: opens the Design the line band by answering where the line starts; the pull request you review echoes the review gate on #factory-mindset; hands off to #agents-on-actions (which agent runs the workflow on Actions); #factory-of-factories later turns building the factory itself into a prompt
+
+#### Rank
+
+total: 92.4
+scores: thesis 3, arc 3, focus 2, encoding 3, evidence 3, voice 3, memorability 2
+fingerprint: 1bcbcad6532d
+rubric: 1
+ranked: 2026-12-15
+why: Action title builds across steps and is true at each one: 'Every factory starts with a prompt.' then 'Reuse it. Then automate it.' The three-stage flow (one-off → reusable → automated) has a meaningful order. The peak is the highlighted skills: line, which ties the workflow back to the skill. It ends on 'Pull request → you review'. The single blue accent marks only the new idea at each step. Using the slide's own real prompt and the skill that built the deck is a strong self-referential moment, and the illustrative workflow is labelled. Captions add the questions that drive the reveal and hand off to #agents-on-actions. Step 02 adds a lot at once (title line, an 8-line YAML listing, footer), and the code text is small for a mainstage. The workflow/YAML visual may also echo #agents-on-actions and #factory-of-factories.
+fix: Keep this flow-diagram plus code-listing build. In step 02, reduce the workflow card to the three frontmatter keys (schedule, skills, create-pull-request) at larger size so the highlighted skills: line is the only thing the eye lands on. Lift the bottom pill row off the chrome dot grid. Title stays as is.
 
 ### Pick the agent. Keep Actions. {#agents-on-actions}
 
