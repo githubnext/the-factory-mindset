@@ -154,7 +154,7 @@
     intro: green,
     mindset: green,
     process: { ...flat, accent: ["#168ffb", "#56adff", "#004fa4", "#e6efff"] },
-    evidence: { ...flat, accent: ["#583af7", "#ae85ff", "#583af7", "#ece6ff"], prog: [0, 2, 4, 5, 7] },
+    "evidence": { ...flat, accent: ["#583af7", "#ae85ff", "#583af7", "#ece6ff"], prog: [0, 2, 4, 5, 7] },
     finale: green,
   };
   // Starter look, kept as the neutral fallback for projectors and print (second in the T cycle).
@@ -183,7 +183,7 @@
       light: starter,
       bands: {
         process: { accent: ["#0969da", "#54aeff", "#0550ae", "#ddf4ff"] },
-        evidence: { accent: ["#8250df", "#a475f9", "#6639ba", "#fbefff"] },
+        "evidence": { accent: ["#8250df", "#a475f9", "#6639ba", "#fbefff"] },
       },
       tokens: NEUTRAL,
     },
@@ -205,7 +205,7 @@
       question: "What does it take to make agents safe enough to run every day?",
       icon: "shieldCheck",
     },
-    evidence: {
+    "evidence": {
       title: "gh-aw builds gh-aw",
       subtitle: "Measured on its own repository",
       id: "evidence",
