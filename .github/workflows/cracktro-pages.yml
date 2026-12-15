@@ -32,14 +32,13 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          # Layout release: immutable tag that supports --validate-sources.
-          # --pin keeps the immutable release tag; the name@tag form 404s on some gh versions.
+          # Keep the immutable tag in sync with .github/cracktro.md.
           # The install can silently truncate, so retry until key files exist.
           skill=.agents/skills/cracktro
           for attempt in 1 2 3; do
-            gh skill install githubnext/cracktro skills/cracktro --pin v0.5.4 \
-              --agent universal --scope project --force </dev/null || true
-            if [ -f "$skill/scaffold.mjs" ] && [ -f "$skill/starter/slides.md" ] \
+            if gh skill install githubnext/cracktro skills/cracktro@v0.5.4 \
+              --agent universal --scope project --force </dev/null \
+              && [ -f "$skill/scaffold.mjs" ] && [ -f "$skill/starter/slides.md" ] \
               && [ -f "$skill/build/cli.mjs" ]; then
               exit 0
             fi
@@ -50,20 +49,9 @@ jobs:
           exit 1
       - name: Prepare cracktro
         run: |
-          if [ -e _cracktro-site ] || [ -L _cracktro-site ]; then
-            echo "::error::Cracktro staging path already exists; choose an empty path."
-            exit 1
-          fi
-          node .agents/skills/cracktro/scaffold.mjs --validate-sources
-          # This creates only missing starter assets; existing talk content stays intact.
-          node .agents/skills/cracktro/scaffold.mjs
-          node .agents/skills/cracktro/scaffold.mjs --reading
-          mkdir -p _cracktro-site/cracktro
-          cp -R cracktro/. _cracktro-site/cracktro/
-          node .agents/skills/cracktro/build/cli.mjs --root . --deck cracktro \
-            --out-dir _cracktro-site --page cracktro
-          # Publish the built deck at the root and keep the original /cracktro/ URL working.
-          cp -R _cracktro-site/cracktro/. _cracktro-site/
+          node .agents/skills/cracktro/scaffold.mjs --stage _cracktro-site
+          # Keep the original /cracktro/ URL and slide deep links working.
+          node .agents/skills/cracktro/scaffold.mjs --stage _cracktro-site/cracktro
       # Same-run artifact upload uses the runner token; no extra GITHUB_TOKEN scope.
       - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
         with:
