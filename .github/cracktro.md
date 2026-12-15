@@ -2,7 +2,7 @@
 deck: cracktro
 slides: cracktro/slides.md
 serve: .
-url: https://githubnext.github.io/the-factory-mindset/cracktro/
+url: https://githubnext.github.io/the-factory-mindset/
 audience: "GitHub Universe attendees (developers and engineering leaders) curious about agentic automation; know GitHub, PRs and Actions but not gh-aw internals; decide whether to build software factories; confident, concrete mainstage tone; one idea per slide with measured evidence, optional detail in Show evidence and notes"
 social-title: "The factory mindset"
 social-description: "Stop manually translating intent into code. Engineer processes that create trusted features."
@@ -57,11 +57,12 @@ None. The deck is a standalone static folder `cracktro/` at the repository root.
 
 ## Deployment
 
-`.github/workflows/cracktro-pages.yml` (job `prepare-cracktro` then `deploy`) stages `cracktro/` to
-`_cracktro-site/cracktro/` and uploads the staging root so `cracktro/` is a top-level folder in
-the Pages site, not the site root. Deployment runs on pushes to `main` that touch the layout,
+`.github/workflows/cracktro-pages.yml` (job `prepare-cracktro` then `deploy`) builds the deck in
+`_cracktro-site/cracktro/`, then copies the built deck and its assets to the staging root.
+The presentation loads directly at https://githubnext.github.io/the-factory-mindset/ and the
+original `/cracktro/` URL still works. Deployment runs on pushes to `main` that touch the layout,
 workflow or deck. Pages source is set to **GitHub Actions** (enabled 15 Dec 2026); the workflow is
-zizmor-clean (`zizmor --pedantic`). URL: https://githubnext.github.io/the-factory-mindset/cracktro/
+zizmor-clean (`zizmor --pedantic`).
 
 ## Preview
 
