@@ -402,22 +402,56 @@ continuity: answers the question #feedback-loops closes on (does every PR still 
 
 ### Slop happens. Embrace Unsloppers. {#merge-fast-unslop-daily}
 
-#### Notes
-
-illustrative
-
 #### Summary
 
-Merging fast creates some slop; Unsloppers are workflows that find it, fix it and merge the cleanup, repeated daily.
+Merging fast lets some slop through, so make cleanup a daily workflow: Unsloppers are agents that find duplicate or dead
+code, refactor and test it, and open a small pull request that a human is happy to merge, every day. The cycle is
+illustrative; its receipts are measured on gh-aw in cycle order: six Unslopper workflows got 427 cleanup pull requests
+merged, about 186 lines changed each, one landed on 25 of 30 days, and together they removed 10,009 more lines than they
+added. Fewer lines is what was measured, not a quality score or a causal effect.
 
 #### Keywords
 
-unslop, Unsloppers, merge fast, code quality, cleanup, daily workflows, continuous improvement, illustrative
+unslop, Unsloppers, slop, merge fast, cleanup, improver workflows, daily workflows, refactor, dead code, duplicate code,
+small pull requests, lines added, lines removed, net lines, gh-aw, measured, show evidence, illustrative cycle
 
 #### Captions
 
-- Merging fast sounds great until the slop piles up. How do you keep quality?
-- Accept that slop happens. Unslopper workflows find it, fix it and merge the cleanup, every single day.
+- We just merged at thirty-second-skim speed. Doesn't that leave a mess behind in the codebase?
+- It does. So don't fight slop at the merge button; schedule a cleanup shift. Agents find it and fix it, and a human merges one small pull request a day.
+- Nice loop. Is it real on a busy repo, or just a diagram?
+- On gh-aw it's real, and boring in the best way: a small cleanup pull request merges most days, hundreds so far, nobody's sprint.
+- But does cleanup shrink the code, or just churn it?
+- It shrinks it. Daily Unsloppers removed ten thousand more lines than they added. Lines, not a quality score. So could a workflow build the next factory?
+
+#### Steps
+
+- Illustrative cycle from the talk: four cards appear clockwise with arrows between them. FIND, duplicate code, an agent
+  (purple); FIX, refactor and test, an agent (purple); MERGE, a small delightful PR, a human (green); REPEAT, daily (black).
+- Measured on gh-aw, the FIND and FIX cards light up: six Unslopper workflows got 427 cleanup pull requests merged, all
+  time 26 Sep 2025 – 12 Nov 2026, by title prefix (jsweep 144, dead-code-remover 117, code-simplifier 89, tidy 66,
+  daily-file-diet 7, duplicate-code-detector 4).
+- The MERGE card lights up: small pull requests a human merges, 186 lines changed per pull request (mean).
+- The REPEAT card lights up: a 30-day strip (15 Oct – 13 Nov 2026) fills one square per day with an Unslopper pull request
+  merged, 25 of 30 days.
+- All four cards light up and the right column fades back. Under the cycle, on one scale, the 427 pull requests added 34,691 lines (grey) and removed
+  44,700 (green); a bracket marks net −10,009. Peak: Daily Unsloppers removed 10,000 more lines than they added. Release: Lines,
+  not a quality score. Snapshot 14 Nov 2026.
+
+#### Reading
+
+[{"type": "text", "text": "Heading: Slop happens. Embrace Unsloppers. Lede: Unsloppers are agents that find and fix the slop fast merging leaves; a human merges each fix. Illustrative cycle: FIND duplicate code (agent), FIX refactor and test (agent), MERGE small delightful PR (human), REPEAT daily."}, {"type": "table", "caption": "FIND + FIX: merged cleanup pull requests per Unslopper workflow on gh-aw, all time 26 Sep 2025 to 12 Nov 2026, by title prefix (snapshot 14 Nov 2026)", "columns": ["Unslopper workflow", "Merged PRs"], "rows": [["jsweep", "144"], ["dead-code-remover", "117"], ["code-simplifier", "89"], ["tidy", "66"], ["daily-file-diet", "7"], ["duplicate-code-detector", "4"], ["Total", "427"]]}, {"type": "text", "text": "MERGE: small pull requests a human merges, 186 lines changed per pull request (mean). REPEAT: an Unslopper pull request was merged on 25 of the 30 days from 15 Oct to 13 Nov 2026."}, {"type": "table", "caption": "Lines changed by those 427 merged pull requests", "columns": ["Lines added", "Lines removed", "Net"], "rows": [["+34,691", "-44,700", "-10,009"]]}, {"type": "text", "text": "Peak: Daily Unsloppers removed 10,000 more lines than they added. Lines, not a quality score."}]
+
+#### Visualization
+
+slide-type: data
+analytical-intent: comparison, ranking, temporal
+narrative-pattern: reveal, accumulation
+techniques: flow-diagram, bar-chart, calendar-heatmap, big-number
+composition: juxtaposed
+animation: progressive-reveal
+devices: direct-labels, annotation, highlight, evidence-drill
+continuity: answers the question #trust-your-process leaves open (if humans only skim, what happens to the slop that gets through?) with a daily cleanup loop and its measured receipts; hands off to #factory-of-factories by asking whether a workflow can build the next factory
 
 ### Factory of factories {#factory-of-factories}
 
