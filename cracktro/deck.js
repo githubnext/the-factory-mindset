@@ -750,7 +750,8 @@
                 h("span", { class: "u-em" }, "Engineer processes that create trusted features."))),
             art);
           const slideEl = root.firstChild;
-          const check = () => s("svg", { viewBox: "0 0 16 16", "aria-hidden": "true", focusable: "false" }, s("path", { d: "M3 8.5l3.2 3.2L13 4.8" }));
+          // a checkmark glyph, not an arrowhead: opt out of the arrows.mjs geometry check
+          const check = () => s("svg", { viewBox: "0 0 16 16", "aria-hidden": "true", focusable: "false" }, s("path", { d: "M3 8.5l3.2 3.2L13 4.8", "data-cracktro-arrow": "ignore" }));
           const back = () => s("svg", { viewBox: "0 0 16 16", "aria-hidden": "true", focusable: "false" }, s("path", { d: "M6 3.5L2.5 7 6 10.5M3 7h6.5a3.5 3.5 0 0 1 0 7H8" }));
 
           let step = 0, t0 = 0, placed = -1, emitted = 0, chips = [], base = 200;
@@ -848,7 +849,7 @@
             id: "factory-mindset",
             group: "process",
             notes:
-              "What: The thesis: stop hand-translating intent into code and engineer the process that turns intent into trusted, reviewed features.\nWhy: The mosaic shows the shift: the same pieces, placed one at a time by hand, then assembled by a process that keeps shipping reviewed PRs. It opens the process band, so the rest of the band can be about making that line safe.\nWhen: First slide after the How the factory works header; read both lines, press → to snap the tiles into the factory, then move to controlled explosions, which starts on making the line safe.",
+              "What: The thesis: stop hand-translating intent into code and engineer the process that turns intent into trusted, reviewed features.\nWhy: The illustrative mosaic shows the shift: the same pieces, placed one at a time by hand, then assembled by a process that keeps shipping reviewed PRs. It opens the process band, so the rest of the band can be about making that line safe.\nWhen: First slide after the How the factory works header; read both lines, press → to snap the tiles into the factory, then move to controlled explosions, which starts on making the line safe.",
             el: root,
             ...st,
             tick(t) {
@@ -1114,7 +1115,7 @@
             id: "controlled-explosions",
             group: "process",
             notes:
-              "What: You drive to work sitting just behind thousands of small explosions a minute, and nobody flinches: the cylinder contains each blast, the spark fires only on time, sensors report to the driver.\nWhy: Safety is engineering, not courage; agents become routine with the same three layers: a sandbox, declared permissions and safe outputs, and review and checks. An analogy, not a guarantee: agents are less predictable than physics.\nWhen: Opens the process band; press through the three layers, land on the agent in the engine, then show how gh-aw builds the sandbox.",
+              "What: You drive to work sitting just behind thousands of small explosions a minute, and nobody flinches: the cylinder contains each blast, the spark fires only on time, sensors report to the driver.\nWhy: Safety is engineering, not courage; agents become routine with the same three layers: a sandbox, declared permissions and safe outputs, and review and checks. An illustrative analogy, not a guarantee: agents are less predictable than physics.\nWhen: Opens the process band; press through the three layers, land on the agent in the engine, then show how gh-aw builds the sandbox.",
             el: root,
             ...st,
             tick(t) {

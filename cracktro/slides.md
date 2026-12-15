@@ -36,8 +36,7 @@ title, factory mindset, GitHub Agentic Workflows, gh-aw, GitHub Universe, openin
 An outside, three-stage lens on AI at work: augmentation and automation accelerate the pre-AI workflow, while the most
 consequential disruption is reconstruction, workflows rebuilt around delegation, machine-to-machine interaction,
 continuous monitoring and auditable constraints. Quote, verbatim from the abstract: Rothschild et al., "From
-Augmentation to Reconstruction: Guiding the AI Disruption to the Good Place", arXiv:2605.29207v2
-(https://arxiv.org/abs/2605.29207).
+Augmentation to Reconstruction: Guiding the AI Disruption to the Good Place", arXiv:2605.29207v2.
 
 #### Keywords
 
