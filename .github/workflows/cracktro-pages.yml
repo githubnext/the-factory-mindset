@@ -37,7 +37,7 @@ jobs:
           # The install can silently truncate, so retry until key files exist.
           skill=.agents/skills/cracktro
           for attempt in 1 2 3; do
-            gh skill install githubnext/cracktro skills/cracktro --pin v0.5.3 \
+            gh skill install githubnext/cracktro skills/cracktro --pin v0.5.4 \
               --agent universal --scope project --force </dev/null || true
             if [ -f "$skill/scaffold.mjs" ] && [ -f "$skill/starter/slides.md" ] \
               && [ -f "$skill/build/cli.mjs" ]; then
