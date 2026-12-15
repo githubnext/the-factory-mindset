@@ -455,8 +455,7 @@
             h("div", { class: `${P}-col` },
               h("h2", { class: `u-h ${P}-h` },
                 h("span", {}, "Stop manually translating intent into code."), " ",
-                h("span", { class: "u-em" }, "Engineer processes that create trusted features.")),
-              label("Illustrative")),
+                h("span", { class: "u-em" }, "Engineer processes that create trusted features."))),
             art);
           const slideEl = root.firstChild;
           const check = () => s("svg", { viewBox: "0 0 16 16", "aria-hidden": "true", focusable: "false" }, s("path", { d: "M3 8.5l3.2 3.2L13 4.8" }));
@@ -591,7 +590,6 @@
           const P = "s-aar";
           const ROW = [148, 330, 512];
           const CSS = `
-            .${P}-tag { position: absolute; left: 464px; top: 404px; transform: translateX(-50%); margin: 0; white-space: nowrap; }
             .${P}-h { position: absolute; left: var(--u-mx); top: 0; margin: 0; font-size: 88px; line-height: 1; }
             .${P}-w { position: absolute; left: 0; white-space: nowrap; color: var(--u-ink-3); transition: color .5s; }
             .${P}-w.is-on { color: var(--u-ink); }
@@ -712,7 +710,6 @@
                 "From Augmentation to Reconstruction: Guiding the AI Disruption to the Good Place"),
               " · arXiv:2605.29207"));
           const root = frame(P, eyebrow("Rothschild et al., 2026 · arXiv:2605.29207"),
-            h("span", { class: `u-pill ${P}-tag` }, "Diagram illustrative · quote verbatim"),
             heading, l1, l2, l3, quote);
           const slideEl = root.firstChild;
           const lanes = [l1, l2, l3];
@@ -770,7 +767,6 @@
           const CYCLE = 1600; // one four-stroke cycle: two crank turns, one firing
           const GX = CX - 52; // the valve the agent's work leaves through at step 4
           const CSS = `
-            .${P}-tag { position: absolute; left: 464px; top: 404px; transform: translateX(-50%); margin: 0; white-space: nowrap; }
             .${P}-h { position: absolute; left: var(--u-mx); top: 150px; width: 840px; }
             .${P}-h > span { display: block; white-space: nowrap; }
             .u-slide .${P}-lede { position: absolute; left: var(--u-mx); top: 448px; width: 860px; margin: 0; font-size: 32px; line-height: 1.35; }
@@ -934,7 +930,6 @@
             h("span", { class: `${P}-map` }, h("span", { class: `${P}-src` }, a), h("span", { class: `${P}-to`, "aria-label": "becomes" }, "→"), h("span", { class: `${P}-dst` }, b)))));
 
           const root = frame(`u-process ${P}`, eyebrow("Controlled explosions"),
-            h("span", { class: `u-pill ${P}-tag` }, "Illustrative"),
             h("h2", { class: `u-h u-h-s ${P}-h` }, h("span", {}, "Engineering makes"), h("span", {}, "the dangerous"), h("span", { class: "u-em" }, "ordinary.")),
             h("p", { class: `u-lede ${P}-lede` }, "Thousands of explosions a minute by your feet, and nobody flinches."),
             rows, scene);
@@ -1017,7 +1012,6 @@
           const aw = window.CracktroDeck.aw;
           const LAST = 3;
           const CSS = `
-            .${P}-tag { position: absolute; left: 464px; top: 404px; transform: translateX(-50%); margin: 0; white-space: nowrap; }
             .${P}-h { position: absolute; left: var(--u-mx); top: 104px; }
             .${P}-h > span { display: block; white-space: nowrap; }
             .${P}-key { position: absolute; right: var(--u-mx); top: 214px; margin: 0; padding: 0; list-style: none;
@@ -1189,7 +1183,6 @@
             markdown, actions, sandbox, sources, pills, out, ways, verdicts, pkEls, before);
 
           const root = frame(`u-process ${P}`, eyebrow("GitHub Agentic Workflows"),
-            h("span", { class: `u-pill ${P}-tag` }, "Illustrative"),
             h("h2", { class: `u-h u-h-s ${P}-h` }, h("span", {}, "Assume the agent is hijacked."), h("span", { class: "u-em" }, "It still cannot write.")),
             h("ul", { class: `${P}-key ${P}-rv`, "data-w": 1, "aria-hidden": "true" },
               h("li", { class: `${P}-kb` }, h("i"), "Injected instruction"),
@@ -1275,7 +1268,6 @@
           const aw = window.CracktroDeck.aw;
           const LAST = 4;
           const CSS = `
-            .${P}-tag { position: absolute; left: 464px; top: 404px; transform: translateX(-50%); margin: 0; white-space: nowrap; }
             .${P}-h { position: absolute; left: var(--u-mx); top: 104px; }
             .${P}-h > span { display: block; white-space: nowrap; }
             .${P}-svg { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; overflow: visible; }
@@ -1445,7 +1437,6 @@
           const evSlot = h("div", { class: `${P}-ev ${P}-rv`, "data-k": 1, "data-at": 300 }, evBtn);
 
           const root = frame(`u-process ${P}`, eyebrow("Ready for review"),
-            h("span", { class: `u-pill ${P}-tag` }, "Illustrative flow"),
             h("h2", { class: `u-h u-h-s ${P}-h` }, h("span", {}, "Agents review first."), h("span", { class: "u-em" }, "Humans meet a clean pull request.")),
             svg, evSlot);
           const slideEl = root.firstChild;
@@ -1517,7 +1508,6 @@
           const P = "s-fbl";
           const LAST = 3;
           const CSS = `
-            .${P}-tag { position: absolute; left: 464px; top: 404px; transform: translateX(-50%); margin: 0; white-space: nowrap; }
             .${P}-h { position: absolute; left: var(--u-mx); top: 104px; }
             .${P}-h > span { display: block; white-space: nowrap; }
             .${P}-svg { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; overflow: visible; }
@@ -1651,7 +1641,6 @@
             s("path", { d: `M${C.x0} 370 L${C.x0} ${C.yb} L${C.x1} ${C.yb}`, class: `${P}-axis` }),
             tx(C.x0 + 12, 376, `${P}-m`, "Output"),
             tx(C.x1, C.yb + 30, `${P}-m`, "Agent rounds →", "end"),
-            tx(C.x0, C.yb + 30, `${P}-m`, "Illustrative trace"),
             s("path", { d: `M${C.x0} ${C.ys} L${C.x1} ${C.ys}`, class: `${P}-set` }),
             tx(C.x1, C.ys - 12, `${P}-m ${P}-mb`, "Setpoint · intent", "end"),
             s("g", { class: `${P}-dimmable` },
@@ -1696,9 +1685,6 @@
           const root = frame(`u-process ${P}`, eyebrow("Feedback loops"),
             h("h2", { class: `u-h u-h-s ${P}-h` }, h("span", {}, "Open loop, agents drift."), h("span", { class: "u-em" }, "Close the loop and they converge.")),
             svg);
-          const tag = label("Illustrative");
-          tag.classList.add(`${P}-tag`);
-          root.firstChild.append(tag);
           const slideEl = root.firstChild;
           const rvEls = [...root.querySelectorAll(`.${P}-rv`)];
 
@@ -1775,7 +1761,6 @@
           const LAST = 3;
           const DEEP_MS = 4000, RACE_MS = 6000;
           const CSS = `
-            .${P}-tag { position: absolute; left: 464px; top: 404px; transform: translateX(-50%); margin: 0; white-space: nowrap; }
             .${P}-h { position: absolute; left: var(--u-mx); top: 104px; white-space: nowrap; }
             .${P} .${P}-h .u-em { color: var(--u-green); }
             .${P}-lede { position: absolute; left: var(--u-mx); top: 212px; margin: 0; font-size: 40px; line-height: 1.3;
@@ -1937,9 +1922,6 @@
             h("h2", { class: `u-h u-h-s ${P}-h` }, "Add checks until ", h("span", { class: "u-em" }, "a 30-second skim is enough.")),
             h("p", { class: `${P}-lede` }, "If every PR needs deep human review, you don’t trust your process."),
             svg);
-          const tag = label("Illustrative");
-          tag.classList.add(`${P}-tag`);
-          root.firstChild.append(tag);
           const slideEl = root.firstChild;
           const rvEls = [...root.querySelectorAll(`.${P}-rv`)];
 
@@ -2039,7 +2021,6 @@
             .${P} .${P}-h .u-em { color: var(--u-green); }
             .${P}-lede { position: absolute; left: var(--u-mx); top: 212px; margin: 0; font-size: 40px; line-height: 1.3;
               color: var(--u-ink-2); white-space: nowrap; }
-            .${P}-tag { position: absolute; left: 464px; top: 412px; transform: translateX(-50%); margin: 0; white-space: nowrap; }
             .${P}-ev { position: absolute; right: var(--u-mx); top: 292px; z-index: 5; }
             .${P}-svg { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; overflow: visible; }
             .${P}-svg text { font-family: var(--sans); fill: var(--u-ink); }
@@ -2219,9 +2200,6 @@
             h("h2", { class: `u-h u-h-s ${P}-h` }, "Slop happens. ", h("span", { class: "u-em" }, "Embrace Unsloppers.")),
             h("p", { class: `${P}-lede` }, "Agents find and fix the slop fast merging leaves; a human merges each fix."),
             svg, evSlot);
-          const tag = label("Illustrative cycle");
-          tag.classList.add(`${P}-tag`);
-          root.firstChild.append(tag);
           const slideEl = root.firstChild;
           const rvEls = [...root.querySelectorAll(`.${P}-rv`)];
 
@@ -2299,7 +2277,6 @@
           const CSS = `
             .${P} .${P}-h { position: absolute; left: var(--u-mx); top: 104px; white-space: nowrap; font-size: 72px; text-wrap: nowrap; }
             .${P} .${P}-h .u-em { color: var(--u-green); }
-            .${P}-tag { position: absolute; right: var(--u-mx); top: 236px; margin: 0; }
             .${P}-prompt { position: absolute; left: var(--u-mx); top: 470px; margin: 0; white-space: nowrap;
               font: 400 64px/1.2 var(--mono); letter-spacing: 0; color: var(--u-ink);
               transition: top .6s cubic-bezier(.2,.9,.2,1), font-size .6s cubic-bezier(.2,.9,.2,1); }
@@ -2516,7 +2493,7 @@
           const RULE_AT = 500;
           const rule = rv(4, RULE_AT,
             s("text", { x: PX, y: 884, class: `${P}-peak` }, "The merge ", s("tspan", { class: `${P}-pe` }, "never mutates.")));
-          const src = tx(64, 944, `${P}-src`, "Illustrative · not a fleet measurement · 128 gene mixes of one prompt's factory · after the gh-aw cracktro #workflows-process-factory");
+          const src = tx(64, 944, `${P}-src`, "Not a fleet measurement · 128 gene mixes of one prompt's factory · after the gh-aw cracktro #workflows-process-factory");
 
           const svg = s("svg", { class: `${P}-svg`, viewBox: "0 0 1920 1080", "aria-hidden": "true", focusable: "false" },
             s("defs", {},
@@ -2540,9 +2517,6 @@
           const root = frame(`u-process ${P}`, eyebrow("Factory of factories"),
             h("h2", { class: `u-h ${P}-h` }, "Every repo's factory differs. ", h("span", { class: "u-em" }, "A person still merges.")),
             prompt, svg);
-          const tag = label("Illustrative");
-          tag.classList.add(`${P}-tag`);
-          root.firstChild.append(tag);
           const slideEl = root.firstChild;
           const rvEls = [...root.querySelectorAll(`.${P}-rv`)];
 
@@ -2615,7 +2589,6 @@
             .${P} .${P}-h .u-em { color: var(--u-green); }
             .${P}-lede { position: absolute; left: var(--u-mx); top: 196px; margin: 0; font-size: 36px; line-height: 1.3;
               color: var(--u-ink-2); white-space: nowrap; }
-            .${P}-tag { position: absolute; right: var(--u-mx); top: 196px; margin: 0; }
             .${P}-svg { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; overflow: visible; }
             .${P}-svg text { font-family: var(--sans); fill: var(--u-ink); }
             .${P} .${P}-m { font: 400 18px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; fill: var(--u-ink-2); }
@@ -2770,7 +2743,7 @@
           const peak = rv(4, PEAK_AT,
             s("text", { x: 64, y: 880, class: `${P}-peak` }, "Change a campaign once. ", s("tspan", { class: `${P}-pe` }, `${ENROLLED} repo factories follow.`)));
           const src = s("g", {},
-            tx(64, 932, `${P}-src`, "Illustrative · simulated rollout, not operational data · campaigns and repos are invented"),
+            tx(64, 932, `${P}-src`, "Simulated rollout, not operational data · campaigns and repos are invented"),
             tx(64, 958, `${P}-src`, "gh cao (Central Agentic Ops) is a GitHub Next research prototype; interfaces may change · after gh-aw cracktro #centralized-campaigns, #dispatcher-and-worker"));
 
           const svg = s("svg", { class: `${P}-svg`, viewBox: "0 0 1920 1080", "aria-hidden": "true", focusable: "false" },
@@ -2785,9 +2758,6 @@
             h("h2", { class: `u-h ${P}-h` }, "Write a campaign once. ", h("span", { class: "u-em" }, "Every enrolled repo runs it.")),
             h("p", { class: `u-lede ${P}-lede` }, "Centralized campaigns. Many repositories. Less maintenance toil."),
             svg);
-          const tag = label("Illustrative");
-          tag.classList.add(`${P}-tag`);
-          root.firstChild.append(tag);
           const slideEl = root.firstChild;
           const rvEls = [...root.querySelectorAll(`.${P}-rv`)];
 
@@ -3358,7 +3328,6 @@
             .${P}-big em { font-style: normal; color: var(--u-purple); }
             .${P}-fit { margin: 12px 0 0; padding: 0; list-style: none; font: 400 20px/1.45 var(--mono); color: var(--u-ink-2); }
             .${P}-fit b { font-weight: 400; color: var(--u-purple-ink); }
-            .${P}-pane .sh-label { margin-top: 20px; }
             .${P}-src { position: absolute; left: var(--u-mx); top: 918px; margin: 0; font: 400 16px/1.5 var(--mono);
               letter-spacing: .08em; text-transform: uppercase; color: var(--u-ink-3); white-space: nowrap; }
             .${P}-inst, .${P}-inst * { transition: none !important; animation: none !important; }
@@ -3424,8 +3393,7 @@
           const panes = [
             pane("29 Nov 2025 \u00b7 Generation 1", "A prompt becomes a workflow",
               h("p", { class: `${P}-q` }, "\u201cEvery weekday, review one Go dependency and suggest improvements.\u201d"),
-              h("p", { class: `${P}-pb` }, "Then every run is a test: run \u2192 audit \u2192 edit."),
-              label("Illustrative \u00b7 prompt and loop")),
+              h("p", { class: `${P}-pb` }, "Then every run is a test: run \u2192 audit \u2192 edit.")),
             pane("Dec 2025 \u00b7 Mutations 1\u20132", "Selection \u00b7 Immunity",
               line(1, "Review recently updated dependencies first."),
               line(2, "Run in strict mode, behind the firewall.")),
@@ -3477,7 +3445,7 @@
             svg, tbl, h("div", { class: `${P}-panes` }, panes),
             h("p", { class: `${P}-src` },
               `Measured \u00b7 github/gh-aw git history of .github/workflows/go-fan.md \u00b7 ${N} commits, 29 Nov 2025\u201317 Nov 2026 \u00b7 snapshot 2 Dec 2026`,
-              h("br"), "Genes abridged from first and current go-fan.md \u00b7 prompt and loop illustrative"));
+              h("br"), "Genes abridged from first and current go-fan.md"));
           const slideEl = root.firstChild;
 
           const SWEEP_AT = 200, SWEEP = 1800;
