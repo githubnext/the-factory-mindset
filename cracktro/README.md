@@ -36,3 +36,10 @@ ask your coding agent to follow these steps from the repository root:
 4. Read `.agents/skills/cracktro/SKILL.md`, then `.github/cracktro.md`.
    Follow `.agents/skills/cracktro/update.md` step by step, with
    `release` as the current pin and `tag_name` as the target to review.
+
+## GitHub social preview
+
+Render [og.html](og.html) at 1280 × 640 pixels and save the PNG as
+[`.github/social-preview.png`](../.github/social-preview.png). Keep it under
+1 MB, then upload it under **Settings → Social preview**. Committing the PNG
+does not update GitHub's link preview.
