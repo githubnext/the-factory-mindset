@@ -908,12 +908,11 @@ animation: progressive-reveal, staged-transition
 devices: highlight, direct-labels, annotation, evidence-drill
 continuity: answers the question #workflows-evolve hands off (does anyone use what it delivers?) with gh-aw's measured adoption ledger; closes the evidence band and hands off to #finale by naming the one number worth measuring
 
-### The factory mindset. Build human-agent processes that work for you. {#finale}
+### The factory mindset. Build human-agent processes you trust. {#finale}
 
 #### Summary
 
-The close: the factory mindset means building human-agent processes that work for you; start with GitHub Agentic
-Workflows.
+The close: build human-agent processes you trust. Start with GitHub Agentic Workflows.
 
 #### Keywords
 
