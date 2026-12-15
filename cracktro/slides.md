@@ -3,14 +3,16 @@
 Ordered slides of the factory mindset talk, linked by stable Id (`#<id>`), never by position. Format: one `###`
 section `<Heading> {#<id>}` per slide, then `####` fields Notes (optional: `illustrative`), Summary, Keywords and
 Captions. Update these sections together with `deck.js` (`scheme: "light"`, Universe skin). The runtime generates the
-process and evidence band headers from `BANDS`; they are listed here too. A docs build refreshes captions.js after changes to this list.
+process band headers (design, review, scale) and the evidence band header from `BANDS`; they are listed here too. A docs build refreshes captions.js after changes to this list.
 
 Deliberate deviation from the default deck: this is a focused remake of a mainstage talk, not a repository's default
 deck. It has no product band and no workflow inventory. The talk states one idea (the factory mindset) with an outside
-quote, shows how the factory works in a process band, tests it against gh-aw's own measured factory in an evidence band,
-and closes. The title, the quote, the automation slide, the factory-mindset thesis and the finale are header-less solo rows.
-The thesis precedes the process band, which opens with agent choice on Actions and has nine main-line slides, two above the usual seven,
-at the author's request. Slides marked `illustrative` are placeholders
+quote, shows how the factory works in three bands, each a mindset shift from coding to creating processes, tests it
+against gh-aw's own measured factory in an evidence band, and closes. The title, the quote, the automation slide, the
+factory-mindset thesis and the finale are header-less solo rows. The thesis precedes the three process bands: Design
+the line (from coding to designing: agent choice, safety, the sandbox), Review the process (from reading to trusting:
+agent review, feedback loops, checks) and Scale the factory (from fixing to improving: daily improvers, a factory per
+repo, enterprise campaigns), three main-line slides each. Slides marked `illustrative` are placeholders
 until their producers replace them.
 
 ### The factory mindset. {#title}
@@ -160,22 +162,22 @@ techniques: illustration, custom:pixel-mosaic
 composition: juxtaposed
 animation: morph, outcome-loop
 devices: direct-labels
-continuity: fills the empty rail from #automation-ci-cd and echoes the title slide's pixel pieces; hands off to the #process agenda on how to run the line safely
+continuity: fills the empty rail from #automation-ci-cd and echoes the title slide's pixel pieces; hands off to the #process band, the first of three mindset shifts on how the factory works
 
-### How the factory works {#process}
+### Design the line {#process}
 
 #### Summary
 
-Band header (process): how the factory works; what does it take to run a factory, safely?
+Band header (Design the line): from coding to designing; stop writing each change and declare where agents run and what they may touch.
 
 #### Keywords
 
-process, how the factory works, factory mindset, safety, control, review, feedback loops, scale, agentic workflows
+process, how the factory works, factory mindset, mindset shift, from coding to designing, design the line, agent choice, GitHub Actions, safety, sandbox, guardrails, agentic workflows
 
 #### Captions
 
-- So what does it take to run a factory of agents, every day, and to run it safely?
-- Start with where agents run and what they can do. Then review their work, close the feedback loop, and scale only what you trust.
+- So we stop typing every change. What do we build instead, and where does that start?
+- With the line itself: pick the agent, keep it on Actions, and declare what it may touch. You design the guardrails once instead of writing each change.
 
 ### Pick the agent. Keep Actions. {#agents-on-actions}
 
@@ -329,7 +331,22 @@ techniques: custom:boundary-map, flow-diagram
 composition: nested
 animation: progressive-reveal, staged-transition
 devices: annotation, highlight, direct-labels
-continuity: picks up #controlled-explosions (cylinder wall becomes the sandbox, valves become safe outputs) and shows how gh-aw builds it; the pull request it lands hands off to #ready-for-review
+continuity: picks up #controlled-explosions (cylinder wall becomes the sandbox, valves become safe outputs) and shows how gh-aw builds it; closes the Design the line band, and the pull request it lands hands off to #review-the-process and #ready-for-review
+
+### Review the process {#review-the-process}
+
+#### Summary
+
+Band header (Review the process): from reading to trusting; stop reading every line and build the checks and loops that earn your trust.
+
+#### Keywords
+
+review the process, how the factory works, mindset shift, from reading to trusting, code review, agent review, feedback loops, checks, trust, pull requests
+
+#### Captions
+
+- The line is running and pull requests keep arriving. Do we now read every one, line by line?
+- That's the old job. The new one is building the review: agents check first, loops correct drift, and checks pile up until a quick skim is enough.
 
 ### Agents review first. Humans meet a clean pull request. {#ready-for-review}
 
@@ -498,7 +515,22 @@ techniques: unit-chart, stacked-bar, big-number
 composition: juxtaposed
 animation: playhead, progressive-reveal
 devices: direct-labels, pictograms, annotation, highlight
-continuity: answers the question #feedback-loops closes on (does every PR still need deep human review once the loop is trusted?) by costing the human's review; hands off to #merge-fast-unslop-daily, which asks what happens to the slop that a fast merge lets through
+continuity: answers the question #feedback-loops closes on (does every PR still need deep human review once the loop is trusted?) by costing the human's review; closes the Review the process band and hands off to #scale-the-factory and #merge-fast-unslop-daily, which asks what happens to the slop that a fast merge lets through
+
+### Scale the factory {#scale-the-factory}
+
+#### Summary
+
+Band header (Scale the factory): from fixing to improving; stop fixing each change and improve the line that makes all of them.
+
+#### Keywords
+
+scale the factory, how the factory works, mindset shift, from fixing to improving, slop, Daily Improvers, factory of factories, enterprise campaigns, many repositories, consistency
+
+#### Captions
+
+- One repository's line works. What happens when slop creeps in, and when there are hundreds of repositories?
+- You stop fixing each change and improve the line instead: improvers clean up daily, every repo grows its own factory, and one campaign reaches them all.
 
 ### Slop happens. Embrace Daily Improvers. {#merge-fast-unslop-daily}
 
@@ -667,7 +699,7 @@ techniques: flow-diagram, small-multiples, custom:hub-and-spoke
 composition: sequential, juxtaposed
 animation: progressive-reveal, staged-transition, custom:travelling-workers
 devices: highlight, direct-labels, annotation
-continuity: answers the question #factory-of-factories leaves open (every repo has its own factory; how do you keep enterprise concerns consistent across them?) with one control repo whose campaigns roll out to every enrolled factory; closes the process band and hands off to #evidence, which asks whether gh-aw's own factory measurably ships
+continuity: answers the question #factory-of-factories leaves open (every repo has its own factory; how do you keep enterprise concerns consistent across them?) with one control repo whose campaigns roll out to every enrolled factory; closes the Scale the factory band and hands off to #evidence, which asks whether gh-aw's own factory measurably ships
 
 ### gh-aw builds gh-aw {#evidence}
 

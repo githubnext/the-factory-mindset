@@ -62,7 +62,7 @@
     .u-slide { position: relative; width: 100%; height: 100%; padding: calc(var(--u-my) + 96px) var(--u-mx) var(--u-my);
       color: var(--u-ink); font: 400 36px/1.35 var(--sans); text-align: left; }
     .u-evidence { --u-accent: var(--u-purple); --u-accent-ink: var(--u-purple-ink); }
-    /* process band: blue accent, mirroring .u-evidence */
+    /* process bands (design, review, scale): blue accent, mirroring .u-evidence */
     .u-process { --u-accent: var(--u-blue); --u-accent-ink: var(--u-blue-ink); }
     .u-eyebrow { position: absolute; left: var(--u-mx); top: var(--u-my); margin: 0; font: 400 22px/1 var(--mono);
       letter-spacing: .14em; text-transform: uppercase; white-space: nowrap; color: var(--u-ink); }
@@ -161,7 +161,7 @@
   // and persistent grids). accent = [band hue, bright, text-safe ink (>= 4.5:1), pale]. Green carries the GitHub
   // brand on the title, the mindset interlude and the finale; evidence is purple because every measurement is of
   // agents' own work (purple = agent processing/review), leaving green for "merged"/success and blue for tasks.
-  // The process band is blue: it shows how tasks move through the factory; its small text uses #004fa4.
+  // The process bands are blue: they show how tasks move through the factory; its small text uses #004fa4.
   const flat = { base: [241, 245, 242], pal: ["#dcf5e3", "#e6efff", "#ece6ff", "#ffe2f3"], grid: [0, 0, 0, 0, 0], pattern: "none", glow: 0, drift: 0, cell: 48, ang: 0, prog: [0] };
   const green = { ...flat, accent: ["#08872b", "#0fbf3e", "#087f2a", "#dcf5e3"] };
   // Runtime synth (M toggles; starts muted). Band music is a list of voice events; fields: runtime.d.ts SynthDef.
@@ -184,6 +184,8 @@
     mindset: { ...green, music: "mindset", prog: [0, 2, 4, 7] },
     thesis: processTheme,
     process: processTheme,
+    review: processTheme,
+    scale: processTheme,
     "evidence": { ...flat, accent: ["#583af7", "#ae85ff", "#583af7", "#ece6ff"], music: "evidence", prog: [0, 2, 4, 5, 7] },
     finale: { ...green, music: "finale" },
   };
@@ -216,6 +218,8 @@
       bands: {
         thesis: paperProcess,
         process: paperProcess,
+        review: paperProcess,
+        scale: paperProcess,
         "evidence": { accent: ["#8250df", "#a475f9", "#6639ba", "#fbefff"] },
       },
       tokens: NEUTRAL,
@@ -231,15 +235,31 @@
   // ---------- bands, solo rows and tours ----------
   // group -> header. Solo groups have no BANDS entry, so no header slide; SOLO labels their rows.
   const BANDS = {
+    // How the factory works, split into three mindset shifts: each band names what you stop doing by hand and the
+    // process you build instead. The first keeps the `process` id so existing #process links still open it.
     process: {
-      title: "How the factory works",
-      subtitle: "Engineering that makes agents safe to run every day",
+      title: "Design the line",
+      subtitle: "Stop writing each change. Declare where agents run and what they may touch.",
       id: "process",
-      kicker: "Process",
-      question: "What does it take to run a factory, safely?",
+      kicker: "Coding to designing",
+      question: "Where do agents run, and what are they allowed to do?",
       icon: "shieldCheck",
-      // progressive agenda: Right reveals one chapter of tiles at a time
-      chapters: [["agents-on-actions", "Agents & safety"], ["ready-for-review", "Review & feedback"], ["merge-fast-unslop-daily", "Scale"]],
+    },
+    review: {
+      title: "Review the process",
+      subtitle: "Stop reading every line. Build the checks and loops that earn your trust.",
+      id: "review-the-process",
+      kicker: "Reading to trusting",
+      question: "When can you trust the line without reading every line?",
+      icon: "check",
+    },
+    scale: {
+      title: "Scale the factory",
+      subtitle: "Stop fixing each change. Improve the line that makes all of them.",
+      id: "scale-the-factory",
+      kicker: "Fixing to improving",
+      question: "How does one factory become many and stay consistent?",
+      icon: "repo",
     },
     "evidence": {
       title: "gh-aw builds gh-aw",
@@ -260,8 +280,8 @@
     },
     full: {
       title: "Full talk",
-      summary: "Every slide: title, the reconstruction quote, automation today, the factory mindset, how the factory works, the gh-aw evidence band and the finale",
-      bands: ["intro", "quote", "mindset", "thesis", "process", "evidence", "finale"],
+      summary: "Every slide: title, the reconstruction quote, automation today, the factory mindset, how the factory works in three mindset shifts (design the line, review the process, scale the factory), the gh-aw evidence band and the finale",
+      bands: ["intro", "quote", "mindset", "thesis", "process", "review", "scale", "evidence", "finale"],
     },
   };
   const EYEBROW = "The factory mindset";
@@ -652,7 +672,6 @@
           };
         })(),
 
-        // ---------- band: process (header generated from BANDS.process) ----------
         // ---------- slide: factory-mindset ----------
         // The thesis. The source deck's pixel mosaic carries the idea: step 0 a pile of code-glyph tiles placed by hand,
         // one at a time and slightly crooked; step 1 the same tiles snap into an ordered factory grid that takes intent in
@@ -853,7 +872,7 @@
             id: "factory-mindset",
             group: "thesis",
             notes:
-              "What: The thesis: stop hand-translating intent into code and engineer the process that turns intent into trusted, reviewed features.\nWhy: The illustrative mosaic shows the shift: the same pieces, placed one at a time by hand, then assembled by a process that keeps shipping reviewed PRs.\nWhen: After the empty CI/CD rail, read the first line, press → to snap the tiles into the factory and reveal the second line, then advance to the How the factory works agenda.",
+              "What: The thesis: stop hand-translating intent into code and engineer the process that turns intent into trusted, reviewed features.\nWhy: The illustrative mosaic shows the shift: the same pieces, placed one at a time by hand, then assembled by a process that keeps shipping reviewed PRs.\nWhen: After the empty CI/CD rail, read the first line, press → to snap the tiles into the factory and reveal the second line, then advance to the Design the line band, the first of three mindset shifts.",
             el: root,
             ...st,
             tick(t) {
@@ -876,6 +895,7 @@
           };
         })(),
 
+        // ---------- band: process (header generated from BANDS.process) ----------
         // ---------- slide: agents-on-actions ----------
         (() => {
           const P = "s-agents-on-actions";
@@ -969,7 +989,7 @@
         })(),
 
         // ---------- slide: controlled-explosions ----------
-        // Metaphor that develops the process band's safety story after #agents-on-actions, from the talk author: "engineering makes dangerous ubiquitous -> driving
+        // Metaphor that develops the Design the line band's safety story after #agents-on-actions, from the talk author: "engineering makes dangerous ubiquitous -> driving
         // a car where the engine is exploding in front of my legs". A flat car cutaway: one cylinder fires on a capped
         // loop (tick) just past a calm mascot driver's feet. Step 1 lights the cylinder wall (containment -> sandbox),
         // step 2 the spark plug (control -> permissions, safe outputs), step 3 a sensor wired to the dashboard gauge
@@ -1211,7 +1231,7 @@
             id: "controlled-explosions",
             group: "process",
             notes:
-              "What: You drive to work sitting just behind thousands of small explosions a minute, and nobody flinches: the cylinder contains each blast, the spark fires only on time, sensors report to the driver.\nWhy: Safety is engineering, not courage; agents become routine with the same three layers: a sandbox, declared permissions and safe outputs, and review and checks. An illustrative analogy, not a guarantee: agents are less predictable than physics.\nWhen: Opens the process band; press through the three layers, land on the agent in the engine, then show how gh-aw builds the sandbox.",
+              "What: You drive to work sitting just behind thousands of small explosions a minute, and nobody flinches: the cylinder contains each blast, the spark fires only on time, sensors report to the driver.\nWhy: Safety is engineering, not courage; agents become routine with the same three layers: a sandbox, declared permissions and safe outputs, and review and checks. An illustrative analogy, not a guarantee: agents are less predictable than physics.\nWhen: Second in the Design the line band; press through the three layers, land on the agent in the engine, then show how gh-aw builds the sandbox.",
             el: root,
             ...st,
             tick(t) {
@@ -1476,6 +1496,7 @@
             tick(t) { now = t; if (step && t0[step] !== -Infinity) draw(); },
           };
         })(),
+        // ---------- band: review (header generated from BANDS.review) ----------
         // ---------- slide: ready-for-review ----------
         // Source: "The Factory Mindset.pptx" slide 8 (The Ready for Review Process) merged with the gh-aw cracktro
         // #pull-request-review-squared (github/gh-aw @030f5fb). One pull request changes state: marking it ready for review
@@ -1728,7 +1749,7 @@
           });
           return {
             id: "ready-for-review",
-            group: "process",
+            group: "review",
             notes:
               "What: Illustrative flow of one pull request: marking the agent's draft ready for review flips the same card from Draft to Ready; five agent reviewers check it in parallel; PR Sous Chef takes their reviews, applies them and sends the PR back round a feedback loop for another review pass until it converges; a clean PR with evidence reaches the human. The peak is measured on github/gh-aw (PRs merged 15 Oct - 13 Nov 2026, snapshot 14 Nov 2026): median 1.8 h from ready for review to merge; one repository, not a controlled comparison. Same window, off the slide: 938 of 1,263 merged PRs were checked by agents first, with 1,337 reviews and 965 Copilot fix commits. PR Sous Chef is a real gh-aw workflow (.github/workflows/pr-sous-chef.md) that runs every 5 minutes and nudges the Copilot coding agent to answer open review threads; gh-aw's reviewers (e.g. PR Code Quality Reviewer, Test Quality Sentinel) start on ready_for_review. The five lanes follow the pptx; the three passes are illustrative.\nWhy: Agents run the review passes and close their own loop, so a person spends their review on a clean pull request, not on nits.\nWhen: After safety and control lands a pull request; press once per stage, pause as the Draft-to-Ready flip starts the reviewers and on the loop, stop on 1.8 h, then hand off to feedback loops.",
             el: root,
@@ -1982,7 +2003,7 @@
           });
           return {
             id: "feedback-loops",
-            group: "process",
+            group: "review",
             notes:
               "What: Control-systems basics on one loop: intent is the setpoint, the agent is the plant, CI, tests, agent reviewers and evals are the sensor, and a controller turns the error (intent minus measured output) into the next fix. PID, mostly P: correct in proportion to the error; a little I clears lingering drift, a little D damps overshoot. Too much gain thrashes, too little never converges. Traces are illustrative, not measured.\nWhy: Agents left open loop drift; stability is something you engineer by closing the loop, not by writing a longer prompt.\nWhen: After ready for review's review loop; press once per stage, say the quote on the last step, then ask whether every PR still needs deep human review.",
             el: root,
@@ -2214,7 +2235,7 @@
           });
           return {
             id: "trust-your-process",
-            group: "process",
+            group: "review",
             notes:
               "What: An illustrative race over the same hour of your attention. Blue: you read every line of one pull request, an hour of deep review, and one merges. Green: CI, tests, two agent reviewers and safe outputs already did the deep work, so a thirty-second look at intent, summary and evidence is enough, and the same hour lands 120 (60 min / 30 s). The numbers are arithmetic on the premise, not a measurement.\nWhy: If every PR needs deep human review, you don't trust your process, and more reviewers don't scale. The skim is earned by checks, not by carelessness: the human still looks.\nWhen: After feedback loops; open with the provocation, press once per lane, let the grid fill, then close: improve your process, accelerate your factory. Ask which check would let you skim your next PR.",
             el: root,
@@ -2223,6 +2244,7 @@
             tick(t) { now = t; if (!settled) draw(); },
           };
         })(),
+        // ---------- band: scale (header generated from BANDS.scale) ----------
         // ---------- slide: merge-fast-unslop-daily ----------
         // Source: "The Factory Mindset.pptx" slide 10 ("Slop happens. Embrace Unsloppers.": FIND, FIX, MERGE, REPEAT) and
         // the gh-aw cracktro #merge-fast-unslop-daily @030f5fb (measured improver pull requests). Left: the speaker's daily
@@ -2494,7 +2516,7 @@
           });
           return {
             id: "merge-fast-unslop-daily",
-            group: "process",
+            group: "scale",
             notes:
               `What: The speaker's cycle, illustrative: agents FIND duplicate code and FIX it with a refactor and tests, a human MERGEs a small delightful pull request, REPEAT daily. Then its receipts, measured on gh-aw (snapshot 14 Nov 2026, merged PRs counted by Daily Improver title prefix): ${TOTAL} cleanup PRs merged all time (26 Sep 2025 – 12 Nov 2026; jsweep 144, dead-code-remover 117, code-simplifier 89, tidy 66, daily-file-diet 7, duplicate-code-detector 4), so mostly bloated JS and dead Go code, little duplication. Over 15 Oct – 13 Nov 2026 the median Daily Improver PR changed ${MED_UN} lines vs ${MED_OTHER} for other PRs (all-time Daily Improver mean 186, median 66), and one merged on ${DAYS_ON} of ${DAY_UN.length} days. All time they added ${fmt(ADDED)} lines and removed ${fmt(REMOVED)}: net −${fmt(NET)}, ${NET_PCT}% of gh-aw's ${fmt(REPO_LINES)} non-generated lines at c37e0fd.\nWhy: Merging fast lets some slop through; a daily cleanup loop pays it down in PRs half the usual size instead of slowing every merge. It is a steady trim, not a rewrite; fewer lines is what we measured, not a quality score or a causal effect on defects.\nWhen: After the 30-second skim; run the cycle once, light each card with its receipt in cycle order, land the −10,000 with its 0.4% scale, then ask: if one workflow can clean the factory, can a workflow build the next factory?`,
             el: root,
@@ -2803,7 +2825,7 @@
           });
           return {
             id: "factory-of-factories",
-            group: "process",
+            group: "scale",
             notes:
               `What: The speaker's prompt, "/agentic-workflows make me a factory for …", builds one repository's factory (improvers and intent → Copilot → pull request → agent reviewers → a person merges, with a fix loop). It then buds into 128 copies in a 16×8 grid sorted by gene (reviewers and improvers across, engine, triage and fix loop down), so no two are alike; one copy up close shows what it added and, faded, what it dropped; finally every merge dot lights. Illustrative: the copies are gene mixes, not measured repositories.\nWhy: Once building a factory is itself a prompt, factories multiply and adapt to each repository; the human merge is the design rule that never mutates.\nWhen: Say the prompt aloud as it types, let one factory assemble, let it bud, land the close-up, then light the merges and hand off to running many factories together.`,
             el: root,
@@ -3058,9 +3080,9 @@
           });
           return {
             id: "enterprise-campaigns",
-            group: "process",
+            group: "scale",
             notes:
-              `What: Illustrative, simulated rollout: one control repo (gh cao, Central Agentic Ops, a GitHub Next research prototype whose interfaces may change) holds centralized campaigns for compliance, security and quality. Its dispatcher ranks repos and sends one worker per repo with a one-mission prompt; Security is promoted from review (one repo) to limited live (four) to scheduled live (all ${ENROLLED} enrolled repos), then Compliance and Quality follow. Results stay in each repo; repo factory L is not enrolled and never connects.\nWhy: Factories differ per repo, but enterprise concerns should not be set up by hand in each one; a campaign changed once reaches every enrolled factory with staged risk.\nWhen: Close the process band here: say "change it once" as the last slots turn green, then ask whether gh-aw's own factory measurably ships.`,
+              `What: Illustrative, simulated rollout: one control repo (gh cao, Central Agentic Ops, a GitHub Next research prototype whose interfaces may change) holds centralized campaigns for compliance, security and quality. Its dispatcher ranks repos and sends one worker per repo with a one-mission prompt; Security is promoted from review (one repo) to limited live (four) to scheduled live (all ${ENROLLED} enrolled repos), then Compliance and Quality follow. Results stay in each repo; repo factory L is not enrolled and never connects.\nWhy: Factories differ per repo, but enterprise concerns should not be set up by hand in each one; a campaign changed once reaches every enrolled factory with staged risk.\nWhen: Close the Scale the factory band here: say "change it once" as the last slots turn green, then ask whether gh-aw's own factory measurably ships.`,
             el: root,
             ...st,
             remaining() { return settled ? 0 : Math.max(0, STEP_END[step] - (now - t0)); },
