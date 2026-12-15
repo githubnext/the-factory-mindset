@@ -25,7 +25,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 22
       - name: Install pinned Cracktro skill
@@ -34,8 +34,20 @@ jobs:
         run: |
           # Layout release: immutable tag that supports --validate-sources.
           # --pin keeps the immutable release tag; the name@tag form 404s on some gh versions.
-          gh skill install githubnext/cracktro skills/cracktro --pin v0.5.3 \
-            --agent universal --scope project --force </dev/null
+          # The install can silently truncate, so retry until key files exist.
+          skill=.agents/skills/cracktro
+          for attempt in 1 2 3; do
+            gh skill install githubnext/cracktro skills/cracktro --pin v0.5.3 \
+              --agent universal --scope project --force </dev/null || true
+            if [ -f "$skill/scaffold.mjs" ] && [ -f "$skill/starter/slides.md" ] \
+              && [ -f "$skill/build/cli.mjs" ]; then
+              exit 0
+            fi
+            echo "::warning::Cracktro skill install incomplete (attempt $attempt); retrying."
+            sleep 5
+          done
+          echo "::error::Cracktro skill install incomplete after 3 attempts."
+          exit 1
       - name: Prepare cracktro
         run: |
           if [ -e _cracktro-site ] || [ -L _cracktro-site ]; then

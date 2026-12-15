@@ -59,8 +59,8 @@ None. The deck is a standalone static folder `cracktro/` at the repository root.
 
 `.github/workflows/cracktro-pages.yml` (job `prepare-cracktro` then `deploy`) stages `cracktro/` to
 `_cracktro-site/cracktro/` and deploys it to GitHub Pages on pushes to `main` that touch the layout,
-workflow or deck. Pages source must be set to **GitHub Actions** by a repository administrator
-(not configured as of 15 Dec 2026). URL: https://githubnext.github.io/the-factory-mindset/cracktro/
+workflow or deck. Pages source is set to **GitHub Actions** (enabled 15 Dec 2026); the workflow is
+zizmor-clean (`zizmor --pedantic`). URL: https://githubnext.github.io/the-factory-mindset/cracktro/
 
 ## Preview
 
@@ -76,5 +76,6 @@ workflow or deck. Pages source must be set to **GitHub Actions** by a repository
 
 ## Before publishing
 
-Push to `main` with changes under `cracktro/**`; confirm Pages source is GitHub Actions; check the deployed
+Push to `main` with changes under `cracktro/**`; run `zizmor --pedantic .github/workflows/` after workflow edits;
+check the deployed
 deck loads at the URL above with captions.
