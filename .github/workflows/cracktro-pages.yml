@@ -34,7 +34,7 @@ jobs:
         run: |
           # Layout release: immutable tag that supports --validate-sources.
           # --pin keeps the immutable release tag; the name@tag form 404s on some gh versions.
-          gh skill install githubnext/cracktro skills/cracktro --pin v0.5.2 \
+          gh skill install githubnext/cracktro skills/cracktro --pin v0.5.3 \
             --agent universal --scope project --force </dev/null
       - name: Prepare cracktro
         run: |
