@@ -177,11 +177,13 @@
       finale: [...arp([60, 64, 67, 76], 0.07), { voice: "pad", note: [48, 55, 64, 72], dur: 3, vol: 0.035 }],
     },
   });
+  const processTheme = { ...flat, accent: ["#168ffb", "#56adff", "#004fa4", "#e6efff"], music: "process", prog: [0, 2, 5, 7] };
   const THEME = {
     intro: { ...green, music: "intro" },
     quote: { ...flat, accent: ["#f73678", "#ff7ded", "#cb2c62", "#ffe2f3"], music: "quote", prog: [0, 3, 5, 7] },
     mindset: { ...green, music: "mindset", prog: [0, 2, 4, 7] },
-    process: { ...flat, accent: ["#168ffb", "#56adff", "#004fa4", "#e6efff"], music: "process", prog: [0, 2, 5, 7] },
+    thesis: processTheme,
+    process: processTheme,
     "evidence": { ...flat, accent: ["#583af7", "#ae85ff", "#583af7", "#ece6ff"], music: "evidence", prog: [0, 2, 4, 5, 7] },
     finale: { ...green, music: "finale" },
   };
@@ -196,6 +198,7 @@
     glow: 0.5,
     drift: 1,
   };
+  const paperProcess = { accent: ["#0969da", "#54aeff", "#0550ae", "#ddf4ff"] };
   // Light skins overlay bands through `light`; T cycles them. None can make the deck dark.
   const SKINS = {
     universe: {
@@ -211,7 +214,8 @@
       summary: "Starter look: soft grey canvas, faint grid and green and blue glows",
       light: starter,
       bands: {
-        process: { accent: ["#0969da", "#54aeff", "#0550ae", "#ddf4ff"] },
+        thesis: paperProcess,
+        process: paperProcess,
         "evidence": { accent: ["#8250df", "#a475f9", "#6639ba", "#fbefff"] },
       },
       tokens: NEUTRAL,
@@ -225,7 +229,7 @@
     },
   };
   // ---------- bands, solo rows and tours ----------
-  // group -> header. Solo groups (intro, quote, mindset, finale) have no BANDS entry, so no header slide; SOLO labels their rows.
+  // group -> header. Solo groups have no BANDS entry, so no header slide; SOLO labels their rows.
   const BANDS = {
     process: {
       title: "How the factory works",
@@ -235,7 +239,7 @@
       question: "What does it take to run a factory, safely?",
       icon: "shieldCheck",
       // progressive agenda: Right reveals one chapter of tiles at a time
-      chapters: [["factory-mindset", "Thesis & safety"], ["ready-for-review", "Review & feedback"], ["merge-fast-unslop-daily", "Scale"]],
+      chapters: [["agents-on-actions", "Agents & safety"], ["ready-for-review", "Review & feedback"], ["merge-fast-unslop-daily", "Scale"]],
     },
     "evidence": {
       title: "gh-aw builds gh-aw",
@@ -246,7 +250,7 @@
       icon: "github",
     },
   };
-  const SOLO = { intro: "Title", quote: "Augmentation, automation, reconstruction", mindset: "Automation today", finale: "Finale" };
+  const SOLO = { intro: "Title", quote: "Augmentation, automation, reconstruction", mindset: "Automation today", thesis: "The factory mindset", finale: "Finale" };
   // name -> { title, summary, bands?, slides? }; open with #<id>&tour=<name>. Short tours list content ids only.
   const TOURS = {
     short: {
@@ -256,8 +260,8 @@
     },
     full: {
       title: "Full talk",
-      summary: "Every slide: title, the reconstruction quote, automation today, how the factory works (opening with the factory mindset), the gh-aw evidence band and the finale",
-      bands: ["intro", "quote", "mindset", "process", "evidence", "finale"],
+      summary: "Every slide: title, the reconstruction quote, automation today, the factory mindset, how the factory works, the gh-aw evidence band and the finale",
+      bands: ["intro", "quote", "mindset", "thesis", "process", "evidence", "finale"],
     },
   };
   const EYEBROW = "The factory mindset";
@@ -378,13 +382,13 @@
         id: "finale",
         group: "finale",
         notes:
-          "What: The close: the factory mindset is building human-agent processes that work for you.\nWhy: Leave one sentence to remember and one place to start.\nWhen: End here; point at the gh-aw docs link and take questions.",
+          "What: The factory mindset. Build human-agent processes you trust.\nWhy: Leave one sentence to remember and one place to start.\nWhen: End here; point at the gh-aw docs link and take questions.",
         el: h("section", { class: "slide s-finale" },
           h("p", { class: "s-finale-k" }, "GitHub Agentic Workflows"),
           h("h2", { class: "s-finale-h" },
             h("span", { "--n": 0 }, "The factory mindset."), " ",
             h("span", { "--n": 1 }, "Build human-agent processes"), " ",
-            h("span", { "--n": 2, class: "u-em" }, "that work for you.")),
+            h("span", { "--n": 2, class: "u-em" }, "you trust.")),
           h("a", { class: "u-pill u-green s-finale-link", href: "https://github.github.com/gh-aw/", target: "_blank", rel: "noopener noreferrer" },
             "github.github.com/gh-aw →"),
           px([[1, 1, "u-green"], [2, 2, "u-green"], [3, 1, "u-mustard"]])),
@@ -488,7 +492,7 @@
             id: "augmentation-automation-reconstruction",
             group: "quote",
             notes:
-              "What: Rothschild et al. (arXiv:2605.29207v2, 2026) offer three stages, augmentation, automation and reconstruction; the first two accelerate the pre-AI workflow, and the most consequential disruption is the third, where workflows are rebuilt.\nWhy: An outside, economic framing before the thesis: speeding up the old workflow is not the shift; rebuilding it around delegation, monitoring and auditable constraints is. The quote is verbatim from the abstract.\nWhen: Right after the title; name the three words, land “Rebuild it”, then let the marked quote land and open the factory mindset.",
+              "What: Rothschild et al. (arXiv:2605.29207v2, 2026) offer three stages, augmentation, automation and reconstruction; the first two accelerate the pre-AI workflow, and the most consequential disruption is the third, where workflows are rebuilt.\nWhy: An outside, economic framing before the thesis: speeding up the old workflow is not the shift; rebuilding it around delegation, monitoring and auditable constraints is. The quote is verbatim from the abstract.\nWhen: Right after the title; name the three words, land “Rebuild it”, then use CI/CD to ground the automation stage before making the case for rebuilding the line.",
             el: root,
             ...st,
           };
@@ -625,7 +629,7 @@
             id: "automation-ci-cd",
             group: "mindset",
             notes:
-              "What: CI/CD on GitHub Actions is the automation this room already runs: a push to main triggers build, test and deploy, the same scripted steps every run. Illustrative and qualitative; no measured claims.\nWhy: It grounds the quote's automation stage in something familiar, then shows its limit: work that needs judgment (triage, docs drift, flaky tests, cleanup, review prep) is still done by hand.\nWhen: After the quote, before the How the factory works band; let the pulse ship, press → for the leftover work, press → for the empty rail, and leave what runs on it to the band, which opens with the factory mindset.",
+              "What: CI/CD on GitHub Actions is the automation this room already runs: a push to main triggers build, test and deploy, the same scripted steps every run. Illustrative and qualitative; no measured claims.\nWhy: It grounds the quote's automation stage in something familiar, then shows its limit: work that needs judgment (triage, docs drift, flaky tests, cleanup, review prep) is still done by hand.\nWhen: After the quote, before the factory mindset thesis; let the pulse ship, press → for the leftover work, press → for the empty rail, and leave what runs on it to the thesis slide.",
             el: root,
             ...st,
             tick(t) {
@@ -847,9 +851,9 @@
           });
           return {
             id: "factory-mindset",
-            group: "process",
+            group: "thesis",
             notes:
-              "What: The thesis: stop hand-translating intent into code and engineer the process that turns intent into trusted, reviewed features.\nWhy: The illustrative mosaic shows the shift: the same pieces, placed one at a time by hand, then assembled by a process that keeps shipping reviewed PRs. It opens the process band, so the rest of the band can be about making that line safe.\nWhen: First slide after the How the factory works header; read both lines, press → to snap the tiles into the factory, then move to controlled explosions, which starts on making the line safe.",
+              "What: The thesis: stop hand-translating intent into code and engineer the process that turns intent into trusted, reviewed features.\nWhy: The illustrative mosaic shows the shift: the same pieces, placed one at a time by hand, then assembled by a process that keeps shipping reviewed PRs.\nWhen: After the empty CI/CD rail, read the first line, press → to snap the tiles into the factory and reveal the second line, then advance to the How the factory works agenda.",
             el: root,
             ...st,
             tick(t) {
@@ -872,8 +876,100 @@
           };
         })(),
 
+        // ---------- slide: agents-on-actions ----------
+        (() => {
+          const P = "s-agents-on-actions";
+          const CSS = `
+            .${P}-h { font-size: 104px; }
+            .u-slide .${P}-lede { margin-top: 20px; max-width: none; font-size: 36px; }
+            .${P}-scene { position: absolute; top: 350px; left: var(--u-mx); right: var(--u-mx);
+              display: grid; grid-template-columns: 430px 244px minmax(0, 1fr); margin: 0; }
+            .${P}-k { height: 46px; margin: 0; display: flex; align-items: flex-start; gap: 12px;
+              font: 400 22px/1.2 var(--mono); letter-spacing: .1em; text-transform: uppercase; }
+            .${P}-choices { display: grid; gap: 14px; margin: 0; padding: 0; list-style: none; }
+            .${P}-choice { height: 76px; padding: 0 20px; border: 2px solid var(--u-rule);
+              border-radius: var(--u-r); display: flex; align-items: center; gap: 14px; font-size: 34px; }
+            .${P}-choice.is-example { border-color: var(--u-blue-ink); color: var(--u-blue-ink); }
+            .${P}-dot { flex: 0 0 16px; height: 16px; border: 2px solid currentColor; border-radius: 50%; }
+            .${P}-choice.is-example .${P}-dot { background: currentColor; }
+            .${P}-tag { margin-left: auto; font: 400 18px/1 var(--mono); text-transform: uppercase; }
+            .${P}-rails { display: block; width: 244px; height: 360px; margin-top: 46px; }
+            .${P}-branch, .${P}-route { fill: none; stroke: var(--u-ink-3); stroke-width: 2; stroke-dasharray: 6 8; }
+            .${P}-route { stroke: var(--u-blue-ink); stroke-width: 4; stroke-dasharray: none; }
+            .${P}-head { fill: var(--u-blue-ink); }
+            .${P}-run { border: 2px solid var(--u-blue-ink); border-radius: var(--u-r); overflow: hidden;
+              background: color-mix(in srgb, var(--u-blue) 6%, var(--u-canvas)); }
+            .${P}-run h3 { margin: 0; padding: 10px 24px; font: 400 48px/1.16 var(--display); }
+            .${P}-guard { border-top: 2px solid var(--u-blue-ink); padding: 18px 24px 24px; }
+            .${P}-guard .${P}-k { height: 36px; }
+            .${P}-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 0; }
+            .${P}-grid > div + div { border-left: 2px solid var(--u-rule); padding-left: 20px; }
+            .${P}-grid dt, .${P}-cost dt { font-size: 32px; line-height: 1.15; }
+            .${P}-grid dd, .${P}-cost dd { color: var(--u-ink-2); font-size: 24px; margin: 6px 0 0; }
+            .${P}-billing { margin-top: 44px; }
+            .${P}-cost { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 0; }
+            .${P}-cost > div { border: 2px solid var(--u-ink-3); border-radius: var(--u-r); padding: 18px 24px; }
+            .${P}-cost > div + div { border-color: var(--u-blue-ink); }
+            .${P}-reveal.is-entering { animation: ${P}-reveal .38s cubic-bezier(.2,.8,.2,1) both; }
+            @keyframes ${P}-reveal { from { opacity: 0; transform: translateY(10px); } }
+            .motion-off .${P}-reveal.is-entering { animation: none; }
+            @media (prefers-reduced-motion: reduce) { .${P}-reveal.is-entering { animation: none; } }
+          `;
+          if (!document.getElementById(`${P}-css`)) document.head.append(h("style", { id: `${P}-css` }, CSS));
+
+          const heading = (text) => h("p", { class: `${P}-k` }, text);
+          const terms = (className, entries) => h("dl", { class: `${P}-${className}` },
+            entries.map(([term, desc]) => h("div", {}, h("dt", {}, term), h("dd", {}, desc))));
+          const engines = h("div", {},
+            heading("Pick one engine / examples"),
+            h("ul", { class: `${P}-choices` },
+              [["GitHub Copilot"], ["Claude Code"], ["OpenAI Codex"], ["Pi"]].map(([name, tag], i) =>
+                h("li", { class: `${P}-choice${i === 0 ? " is-example" : ""}` },
+                  h("span", { class: `${P}-dot`, "aria-hidden": "true" }), name,
+                  tag ? h("span", { class: `${P}-tag` }, tag) : null))));
+          const rails = s("svg", { class: `${P}-rails`, viewBox: "0 0 244 360", "aria-hidden": "true", focusable: "false" },
+            s("defs", {}, s("marker", { id: `${P}-arrow`, viewBox: "0 0 10 10", refX: 9, refY: 5, markerWidth: 4, markerHeight: 4, orient: "auto" },
+              s("path", { class: `${P}-head`, d: "M0 0L10 5L0 10z", "data-cracktro-arrow": "ignore" }))),
+            s("path", { class: `${P}-branch`, d: "M0 128H96Q132 128 160 83T216 38 M0 218H72Q108 218 144 128T216 38 M0 308H48Q90 308 132 173T216 38" }),
+            s("path", { class: `${P}-route`, d: "M0 38H240", "marker-end": `url(#${P}-arrow)` }));
+          const guard = h("div", { class: `${P}-guard ${P}-reveal` },
+            heading("Workflow guardrails"),
+            terms("grid", [["Firewalled", "Agent execution"], ["Read-only", "By default"], ["Safe outputs", "Declared, checked writes"]]));
+          const billing = h("div", { class: `${P}-billing ${P}-reveal` },
+            heading("Workflow costs"),
+            terms("cost", [["Actions minutes", "Runner compute"], ["Model inference", "Integrated billing with Copilot"]]));
+          const root = frame(`u-process ${P}`, eyebrow("GitHub Agentic Workflows"),
+            h("h2", { class: `u-h ${P}-h` }, "Pick the agent. ", h("span", { class: "u-em" }, "Keep Actions.")),
+            h("p", { class: `u-lede ${P}-lede` }, "Model options include GPT, Claude Opus and Gemini, depending on your engine and access."),
+            h("div", { class: `${P}-scene` }, engines, rails,
+              h("div", {},
+                heading("Run the workflow"),
+                h("div", { class: `${P}-run` }, h("h3", {}, "GitHub Actions"), guard),
+                billing)));
+          return {
+            id: "agents-on-actions",
+            group: "process",
+            notes:
+              "What: Copilot is highlighted as the default, not a required engine. GitHub Agentic Workflows also document Claude Code, OpenAI Codex and Pi (engine: pi). Engine, inference provider and model are different choices. GPT, Claude Opus and Gemini are examples in the Copilot catalog; a workflow's options depend on credentials, entitlements and organization policy. GitHub Models and its inference API retired July 30, 2026; they are separate from Copilot.\nWhy: Actions is the common workflow runtime, and gh-aw adds a firewalled agent run, read-only repository access by default and declared safe outputs checked before writes. Actions minutes pay for runner compute. Copilot inference can use the organization's Copilot AI Credits when central billing is enabled on an org-owned repo, the workflow uses an eligible Actions token with copilot-requests: write, and the compiled lockfile is committed. When the workflow uses a provider's API key, that provider bills inference directly.\nWhen: After designing the factory process, show one engine choice on the common Actions rail. Reveal guardrails, then the two costs side by side. Ask what makes this safe enough to leave running and advance to controlled explosions.",
+            el: root,
+            ...stepper(2, {
+              onStep(k, n, opts) {
+                const animate = how(k, n, opts) === "next" && !window.CracktroDeck.reducedMotion();
+                [guard, billing].forEach((el, i) => {
+                  el.hidden = k <= i;
+                  el.classList.toggle("is-entering", animate && k === i + 1);
+                });
+              },
+              describe: [
+                "The GitHub Actions workflow reveals a firewalled agent run, read-only access by default and safe outputs for declared, checked writes.",
+                "Two costs appear side by side: Actions minutes for runner compute and model inference with integrated billing through Copilot.",
+              ],
+            }),
+          };
+        })(),
+
         // ---------- slide: controlled-explosions ----------
-        // Metaphor that opens the process band's safety story after #factory-mindset, from the talk author: "engineering makes dangerous ubiquitous -> driving
+        // Metaphor that develops the process band's safety story after #agents-on-actions, from the talk author: "engineering makes dangerous ubiquitous -> driving
         // a car where the engine is exploding in front of my legs". A flat car cutaway: one cylinder fires on a capped
         // loop (tick) just past a calm mascot driver's feet. Step 1 lights the cylinder wall (containment -> sandbox),
         // step 2 the spark plug (control -> permissions, safe outputs), step 3 a sensor wired to the dashboard gauge
@@ -2132,7 +2228,7 @@
         // the gh-aw cracktro #merge-fast-unslop-daily @030f5fb (measured improver pull requests). Left: the speaker's daily
         // cycle, illustrative (agents purple, the human merge green, daily black). Right: its receipts on gh-aw in cycle
         // order, one node lit and one visual per step: (1) FIND + FIX: 427 merged cleanup PRs and what they actually found;
-        // (2) MERGE: median Unslopper PR vs median other PR, same 30 days, on one scale; (3) REPEAT: one merged on 25 of 30
+        // (2) MERGE: median Daily Improver PR vs median other PR, same 30 days, on one scale; (3) REPEAT: one merged on 25 of 30
         // days; (4) all four, the Peak: those PRs added 34,691 and removed 44,700 lines on one scale, net −10,009 against
         // gh-aw's 2.57M non-generated lines; release: lines, not a quality score. Per-workflow ranking: notes and Show evidence.
         // Data: cracktro/refresh/merge-fast-unslop-daily.md (snapshot 14 Nov 2026).
@@ -2252,7 +2348,7 @@
 
           // ----- right: the receipts on gh-aw, in cycle order, one visual per step -----
           const X0 = 960;
-          // FIND + FIX: the total, and what the Unsloppers actually found (duplicate code is the talk's example, not the bulk)
+          // FIND + FIX: the total, and what the Daily Improvers actually found (duplicate code is the talk's example, not the bulk)
           const step1 = rv(1, 0,
             s("text", { x: X0, y: 300, class: `${P}-m` }, s("tspan", { class: `${P}-mp` }, "FIND + FIX"), " · six workflows"),
             s("text", { x: X0, y: 380, class: `${P}-claim` }, s("tspan", { class: `${P}-big` }, String(TOTAL)), " cleanup PRs merged"),
@@ -2260,10 +2356,10 @@
               tx(X0, 430, `${P}-found`, "Mostly bloated JavaScript and dead Go code."),
               tx(X0, 466, `${P}-found`, `Duplicate code: ${IMPROVERS.find(([n]) => n === "duplicate-code-detector")[1]} of the ${TOTAL}.`)));
 
-          // MERGE: median lines changed per merged PR, Unslopper vs every other gh-aw PR, same 30 days, one scale
+          // MERGE: median lines changed per merged PR, Daily Improver vs every other gh-aw PR, same 30 days, one scale
           const MB_NAME = 1176, MB_X = 1196, MB_MAX = 360, MB_SC = MB_MAX / MED_OTHER, MB_AT = 300, MB_GAP = 250, MB_DUR = 600;
           const mbars = [
-            ["Unslopper", MED_UN, N_UN, `${P}-ub`],
+            ["Daily Improver", MED_UN, N_UN, `${P}-ub`],
             ["other PRs", MED_OTHER, N_OTHER, `${P}-ob`],
           ].map(([name, v, n, cls], i) => {
             const y = 612 + i * 34;
@@ -2288,7 +2384,7 @@
             s("text", { x: X0, y: 724, class: `${P}-m` }, s("tspan", { class: `${P}-mk` }, "REPEAT"), " · same 30 days"),
             days,
             rv(3, DAY_AT + DAY_UN.length * DAY_GAP,
-              s("text", { x: X0, y: 806, class: `${P}-claim` }, "Unslopper PR merged on ", s("tspan", { class: `${P}-b2` }, `${DAYS_ON} of ${DAY_UN.length}`), " days")));
+              s("text", { x: X0, y: 806, class: `${P}-claim` }, "Daily Improver PR merged on ", s("tspan", { class: `${P}-b2` }, `${DAYS_ON} of ${DAY_UN.length}`), " days")));
 
           // ----- the Peak, under the cycle: lines added vs removed on one scale -----
           const LX = 64, LNAME = 200, LBAR = 216, L_MAX = 480, L_SC = L_MAX / REMOVED, L_DUR = 900, NET_AT = 1100;
@@ -2309,7 +2405,7 @@
           const scale = rv(4, SCALE_AT,
             tx(LX, 852, `${P}-scale`, `${NET_PCT}% of gh-aw's ${REPO_M}M non-generated lines: a trim, not a rewrite.`));
           const peak = rv(4, PEAK_AT,
-            s("text", { x: 64, y: 922, class: `${P}-peak` }, "Unsloppers deleted ", s("tspan", { class: `${P}-pe` }, "10,000 more lines"), " than they wrote, one small PR a day."));
+            s("text", { x: 64, y: 922, class: `${P}-peak` }, "Daily Improvers deleted ", s("tspan", { class: `${P}-pe` }, "10,000 more lines"), " than they wrote, one small PR a day."));
           const release = rv(4, REL_AT,
             tx(1856, 852, `${P}-m2`, "Lines, not a quality score", "end"));
           const src = rv(1, 0,
@@ -2337,13 +2433,13 @@
             ],
             first: 52,
             mark: [55],
-            note: "jsweep prefixes every pull request it opens with [jsweep]; the slide counts merged Unslopper PRs by these title prefixes. All time to 12 Nov 2026: jsweep (bloated JavaScript) 144, dead-code-remover (unreachable Go) 117, code-simplifier 89, tidy (formatting) 66, daily-file-diet (oversized files) 7, duplicate-code-detector 4.",
+            note: "jsweep prefixes every pull request it opens with [jsweep]; the slide counts merged Daily Improver PRs by these title prefixes. All time to 12 Nov 2026: jsweep (bloated JavaScript) 144, dead-code-remover (unreachable Go) 117, code-simplifier 89, tidy (formatting) 66, daily-file-diet (oversized files) 7, duplicate-code-detector 4.",
             href: "https://github.com/github/gh-aw/blob/030f5fbce12609d01383913e50703ca804ef3b7c/.github/workflows/jsweep.md?plain=1#L52-L58",
           });
           const evSlot = h("div", { class: `${P}-ev ${P}-rv`, "data-k": 1, "data-at": 300 }, evBtn);
 
-          const root = frame(`u-process ${P}`, eyebrow("Unsloppers"),
-            h("h2", { class: `u-h u-h-s ${P}-h` }, "Slop happens. ", h("span", { class: "u-em" }, "Embrace Unsloppers.")),
+          const root = frame(`u-process ${P}`, eyebrow("Daily Improvers"),
+            h("h2", { class: `u-h u-h-s ${P}-h` }, "Slop happens. ", h("span", { class: "u-em" }, "Embrace Daily Improvers.")),
             h("p", { class: `${P}-lede` }, "Agents find and fix the slop fast merging leaves; a human merges each fix."),
             svg, evSlot);
           const slideEl = root.firstChild;
@@ -2387,10 +2483,10 @@
           };
           const SAY = [
             "Illustrative cycle from the talk. Four cards appear clockwise with arrows between them: FIND, duplicate code, an agent (purple); FIX, refactor and test, an agent (purple); MERGE, a small delightful pull request, a human (green); REPEAT, daily (black), back to FIND. A pill in the middle reads Illustrative cycle.",
-            `Measured on gh-aw: the FIND and FIX cards light up. Six Unslopper workflows got ${TOTAL} cleanup pull requests merged, all time from 26 September 2025 to 12 November 2026, counted by title prefix. Then what they found: mostly bloated JavaScript and dead Go code; duplicate code, the card's example, in 4 of the ${TOTAL}.`,
-            `The MERGE card lights up. Half the size of a typical gh-aw pull request: from 15 October to 13 November 2026 the median Unslopper pull request changed ${MED_UN} lines (green bar, ${N_UN} pull requests) against ${MED_OTHER} lines for every other merged pull request (grey bar, ${fmt(N_OTHER)}), on one scale.`,
-            `The REPEAT card lights up. A strip of the same 30 days fills one square per day with an Unslopper pull request merged: ${DAYS_ON} of ${DAY_UN.length} days.`,
-            `All four cards light up. Under the cycle, on one scale, the ${TOTAL} pull requests added ${fmt(ADDED)} lines (grey bar) and removed ${fmt(REMOVED)} lines (green bar); a bracket marks the difference, net minus ${fmt(NET)}. The right column fades back. Then the scale: ${NET_PCT}% of gh-aw's ${REPO_M} million non-generated lines, a trim, not a rewrite. Peak: Unsloppers deleted 10,000 more lines than they wrote, one small PR a day. Then: Lines, not a quality score. Snapshot 14 November 2026.`,
+            `Measured on gh-aw: the FIND and FIX cards light up. Six Daily Improver workflows got ${TOTAL} cleanup pull requests merged, all time from 26 September 2025 to 12 November 2026, counted by title prefix. Then what they found: mostly bloated JavaScript and dead Go code; duplicate code, the card's example, in 4 of the ${TOTAL}.`,
+            `The MERGE card lights up. Half the size of a typical gh-aw pull request: from 15 October to 13 November 2026 the median Daily Improver pull request changed ${MED_UN} lines (green bar, ${N_UN} pull requests) against ${MED_OTHER} lines for every other merged pull request (grey bar, ${fmt(N_OTHER)}), on one scale.`,
+            `The REPEAT card lights up. A strip of the same 30 days fills one square per day with a Daily Improver pull request merged: ${DAYS_ON} of ${DAY_UN.length} days.`,
+            `All four cards light up. Under the cycle, on one scale, the ${TOTAL} pull requests added ${fmt(ADDED)} lines (grey bar) and removed ${fmt(REMOVED)} lines (green bar); a bracket marks the difference, net minus ${fmt(NET)}. The right column fades back. Then the scale: ${NET_PCT}% of gh-aw's ${REPO_M} million non-generated lines, a trim, not a rewrite. Peak: Daily Improvers deleted 10,000 more lines than they wrote, one small PR a day. Then: Lines, not a quality score. Snapshot 14 November 2026.`,
           ];
           const st = stepper(LAST, {
             onStep: (k, n, o) => show(k, o.direction < 0 || o.instant || window.CracktroDeck.reducedMotion(), how(k, n, o) === "enter"),
@@ -2400,7 +2496,7 @@
             id: "merge-fast-unslop-daily",
             group: "process",
             notes:
-              `What: The speaker's cycle, illustrative: agents FIND duplicate code and FIX it with a refactor and tests, a human MERGEs a small delightful pull request, REPEAT daily. Then its receipts, measured on gh-aw (snapshot 14 Nov 2026, merged PRs counted by Unslopper title prefix): ${TOTAL} cleanup PRs merged all time (26 Sep 2025 – 12 Nov 2026; jsweep 144, dead-code-remover 117, code-simplifier 89, tidy 66, daily-file-diet 7, duplicate-code-detector 4), so mostly bloated JS and dead Go code, little duplication. Over 15 Oct – 13 Nov 2026 the median Unslopper PR changed ${MED_UN} lines vs ${MED_OTHER} for other PRs (all-time Unslopper mean 186, median 66), and one merged on ${DAYS_ON} of ${DAY_UN.length} days. All time they added ${fmt(ADDED)} lines and removed ${fmt(REMOVED)}: net −${fmt(NET)}, ${NET_PCT}% of gh-aw's ${fmt(REPO_LINES)} non-generated lines at c37e0fd.\nWhy: Merging fast lets some slop through; a daily cleanup loop pays it down in PRs half the usual size instead of slowing every merge. It is a steady trim, not a rewrite; fewer lines is what we measured, not a quality score or a causal effect on defects.\nWhen: After the 30-second skim; run the cycle once, light each card with its receipt in cycle order, land the −10,000 with its 0.4% scale, then ask: if one workflow can clean the factory, can a workflow build the next factory?`,
+              `What: The speaker's cycle, illustrative: agents FIND duplicate code and FIX it with a refactor and tests, a human MERGEs a small delightful pull request, REPEAT daily. Then its receipts, measured on gh-aw (snapshot 14 Nov 2026, merged PRs counted by Daily Improver title prefix): ${TOTAL} cleanup PRs merged all time (26 Sep 2025 – 12 Nov 2026; jsweep 144, dead-code-remover 117, code-simplifier 89, tidy 66, daily-file-diet 7, duplicate-code-detector 4), so mostly bloated JS and dead Go code, little duplication. Over 15 Oct – 13 Nov 2026 the median Daily Improver PR changed ${MED_UN} lines vs ${MED_OTHER} for other PRs (all-time Daily Improver mean 186, median 66), and one merged on ${DAYS_ON} of ${DAY_UN.length} days. All time they added ${fmt(ADDED)} lines and removed ${fmt(REMOVED)}: net −${fmt(NET)}, ${NET_PCT}% of gh-aw's ${fmt(REPO_LINES)} non-generated lines at c37e0fd.\nWhy: Merging fast lets some slop through; a daily cleanup loop pays it down in PRs half the usual size instead of slowing every merge. It is a steady trim, not a rewrite; fewer lines is what we measured, not a quality score or a causal effect on defects.\nWhen: After the 30-second skim; run the cycle once, light each card with its receipt in cycle order, land the −10,000 with its 0.4% scale, then ask: if one workflow can clean the factory, can a workflow build the next factory?`,
             el: root,
             ...st,
             remaining() { return settled ? 0 : Math.max(0, STEP_END[step] - (now - t0)); },

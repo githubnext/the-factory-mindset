@@ -8,8 +8,9 @@ process and evidence band headers from `BANDS`; they are listed here too. A docs
 Deliberate deviation from the default deck: this is a focused remake of a mainstage talk, not a repository's default
 deck. It has no product band and no workflow inventory. The talk states one idea (the factory mindset) with an outside
 quote, shows how the factory works in a process band, tests it against gh-aw's own measured factory in an evidence band,
-and closes. The title, the quote, the automation slide and the finale are header-less solo rows. The process band opens with
-the factory-mindset thesis and has nine main-line slides, two above the usual seven, at the author's request. Slides marked `illustrative` are placeholders
+and closes. The title, the quote, the automation slide, the factory-mindset thesis and the finale are header-less solo rows.
+The thesis precedes the process band, which opens with agent choice on Actions and has nine main-line slides, two above the usual seven,
+at the author's request. Slides marked `illustrative` are placeholders
 until their producers replace them.
 
 ### The factory mindset. {#title}
@@ -96,7 +97,7 @@ scripted steps, judgment, triage, docs drift, flaky tests, code cleanup, review 
 - Then why does the team still feel buried in work?
 - Because that line only runs what you can script. Sorting new issues, docs that drift, a flaky test, cleanup, getting a change ready for review: each needs judgment, so we still do it by hand.
 - Could that judgment work ride the same line?
-- Same triggers, same runners, same permissions. The stations are empty for now, and what comes out isn't a deploy but a pull request you review. Filling those stations is how the factory works.
+- Same triggers, same runners, same permissions. The stations are empty for now, and what comes out isn't a deploy but a pull request you review. Filling those stations means changing what we build: the process, not each change by hand.
 
 #### Steps
 
@@ -118,21 +119,6 @@ composition: superposed
 animation: progressive-reveal, outcome-loop
 devices: direct-labels, annotation
 continuity: grounds the quote's automation stage in the CI/CD pipeline this audience already runs; its empty dashed rail and "PR · you review" output set up the factory-mindset thesis
-
-### How the factory works {#process}
-
-#### Summary
-
-Band header (process): how the factory works; what does it take to run a factory, safely?
-
-#### Keywords
-
-process, how the factory works, factory mindset, safety, control, review, feedback loops, scale, agentic workflows
-
-#### Captions
-
-- So what does it take to run a factory of agents, every day, and to run it safely?
-- First the shift in how we work. Then the engineering: contain the agent, review its work, close the feedback loop, and scale only what you trust.
 
 ### Stop manually translating intent into code. {#factory-mindset}
 
@@ -174,7 +160,76 @@ techniques: illustration, custom:pixel-mosaic
 composition: juxtaposed
 animation: morph, outcome-loop
 devices: direct-labels
-continuity: opens the process band right after its header and fills the empty rail from #automation-ci-cd; echoes the title slide's pixel pieces; hands off to #controlled-explosions, which starts making the line safe
+continuity: fills the empty rail from #automation-ci-cd and echoes the title slide's pixel pieces; hands off to the #process agenda on how to run the line safely
+
+### How the factory works {#process}
+
+#### Summary
+
+Band header (process): how the factory works; what does it take to run a factory, safely?
+
+#### Keywords
+
+process, how the factory works, factory mindset, safety, control, review, feedback loops, scale, agentic workflows
+
+#### Captions
+
+- So what does it take to run a factory of agents, every day, and to run it safely?
+- Start with where agents run and what they can do. Then review their work, close the feedback loop, and scale only what you trust.
+
+### Pick the agent. Keep Actions. {#agents-on-actions}
+
+#### Summary
+
+GitHub Agentic Workflows run on GitHub Actions with a choice of coding-agent engine. Copilot is the default;
+Claude Code, OpenAI Codex and Pi are other examples. Model
+availability depends on the engine, account access and policy. The workflow has layered guardrails. Actions
+minutes cover runner compute. Copilot inference can be billed centrally as AI Credits when configured;
+providers bill directly when the workflow uses their API keys.
+
+#### Keywords
+
+GitHub Agentic Workflows, GitHub Actions, Copilot, Claude Code, Codex, Pi, GPT, Claude Opus, inference,
+safe outputs, read-only permissions, firewall, Actions minutes, AI Credits, integrated billing, provider billing
+
+#### Captions
+
+- We've designed the factory line. Do we need a different platform every time we want to use a different agent?
+- No. This example uses Copilot, the default. You can switch to Claude Code, Codex or Pi; models like GPT, Opus or Gemini depend on your access.
+- If I switch engines, am I also rebuilding the security around the run?
+- The workflow still runs on Actions. The agent gets a firewalled environment and read-only access by default. A separate job applies declared, checked writes.
+- Same place to run it. Does that also mean one bill?
+- Actions minutes cover compute. When configured, Copilot bills the organization for inference. Direct providers bill separately. So what makes this safe to leave running?
+
+#### Steps
+
+- The Actions workflow reveals its guardrails: a firewalled agent run, read-only access by default and safe
+  outputs for declared, checked writes.
+- Two costs appear side by side: Actions minutes for runner compute and model inference with integrated
+  billing through Copilot.
+
+#### Reading
+
+[{"type":"text","text":"Four example coding-agent engines approach one GitHub Actions workflow. The solid line shows GitHub Copilot, the default engine, as the engine for this run. Dashed tracks show alternatives: Claude Code, OpenAI Codex and Pi. Available models depend on the engine, account and policy. The workflow reveals three guardrails: firewalled agent execution, read-only repository access by default and safe outputs for declared, checked writes. Under the workflow, the cost cards show Actions minutes for runner compute and model inference with integrated billing through Copilot. Direct providers bill separately. This is not a diagram of the retired GitHub Models service."}]
+
+#### Visualization
+
+slide-type: diagram
+narrative-pattern: reveal, contrast
+techniques: flow-diagram, table
+composition: single
+animation: progressive-reveal
+devices: direct-labels, highlight, annotation
+continuity: turns the factory thesis into a concrete platform choice; hands off to #controlled-explosions to explain why guardrails make the workflow safe to run routinely
+
+#### Rank
+
+total: 89.4
+scores: thesis 3, arc 3, focus 3, encoding 3, evidence 2, voice 2, memorability 2
+fingerprint: b5ff3e7cd556
+rubric: 1
+ranked: 2026-12-15
+why: The action title makes a concrete case for keeping Actions while choosing an agent. The sequence moves from engine choices to shared guardrails to separate billing; the converging paths and distinct cards support those points. Availability is caveated and examples are labeled illustrative, but sourcing is not visible on the stage. Captures do not fully confirm whether the captions name the Peak or add perspective. The idea is clear, if not especially distinctive.
 
 ### Engineering makes the dangerous ordinary. {#controlled-explosions}
 
@@ -445,20 +500,20 @@ animation: playhead, progressive-reveal
 devices: direct-labels, pictograms, annotation, highlight
 continuity: answers the question #feedback-loops closes on (does every PR still need deep human review once the loop is trusted?) by costing the human's review; hands off to #merge-fast-unslop-daily, which asks what happens to the slop that a fast merge lets through
 
-### Slop happens. Embrace Unsloppers. {#merge-fast-unslop-daily}
+### Slop happens. Embrace Daily Improvers. {#merge-fast-unslop-daily}
 
 #### Summary
 
-Merging fast lets some slop through, so make cleanup a daily workflow: Unsloppers are agents that find slop, refactor and
+Merging fast lets some slop through, so make cleanup a daily workflow: Daily Improvers are agents that find slop, refactor and
 test it, and open a small pull request a human is happy to merge, every day. The cycle is illustrative; its receipts are
-measured on gh-aw in cycle order: six Unslopper workflows got 427 cleanup pull requests merged (mostly bloated JavaScript
+measured on gh-aw in cycle order: six Daily Improver workflows got 427 cleanup pull requests merged (mostly bloated JavaScript
 and dead Go code; duplicate code was only 4 of them), at a median 85 lines changed, half a typical gh-aw pull request's 169;
 one landed on 25 of 30 days; and together they removed 10,009 more lines than they added, 0.4% of gh-aw's 2.57M
 non-generated lines. Fewer lines is what was measured, not a quality score or a causal effect.
 
 #### Keywords
 
-unslop, Unsloppers, slop, merge fast, cleanup, improver workflows, daily workflows, refactor, dead code, duplicate code,
+Daily Improvers, unslop, slop, merge fast, cleanup, improver workflows, daily workflows, refactor, dead code, duplicate code,
 bloated JavaScript, small pull requests, median pull request size, lines added, lines removed, net lines, repo size, gh-aw,
 measured, show evidence, illustrative cycle
 
@@ -469,27 +524,27 @@ measured, show evidence, illustrative cycle
 - Nice loop. Is it real on a busy repo, or just a diagram, and is it really duplicate code?
 - Real on gh-aw: hundreds of cleanup pull requests, mostly bloated JavaScript and dead Go code, half the size of a typical pull request at the median, landing most days.
 - But does cleanup shrink the code, or just churn it?
-- It shrinks it. Unsloppers deleted ten thousand more lines than they wrote, a trim, not a rewrite. Lines, not a quality score. So could a workflow build the next factory?
+- It shrinks it. Daily Improvers deleted ten thousand more lines than they wrote, a trim, not a rewrite. Lines, not a quality score. So could a workflow build the next factory?
 
 #### Steps
 
 - Illustrative cycle from the talk: four cards appear clockwise with arrows between them. FIND, duplicate code, an agent
   (purple); FIX, refactor and test, an agent (purple); MERGE, a small delightful PR, a human (green); REPEAT, daily (black).
-- Measured on gh-aw, the FIND and FIX cards light up: six Unslopper workflows got 427 cleanup pull requests merged, all
+- Measured on gh-aw, the FIND and FIX cards light up: six Daily Improver workflows got 427 cleanup pull requests merged, all
   time 26 Sep 2025 – 12 Nov 2026, by title prefix. Mostly bloated JavaScript and dead Go code; duplicate code: 4 of
   the 427. The per-workflow ranking is in notes and Show evidence.
 - The MERGE card lights up: half the size of a typical gh-aw PR. Two bars, lines changed per pull request (median, 15 Oct –
-  13 Nov 2026): Unslopper 85 lines (32 PRs, green) against other PRs 169 lines (1,249 PRs, grey).
-- The REPEAT card lights up: a 30-day strip (15 Oct – 13 Nov 2026) fills one square per day with an Unslopper pull request
+  13 Nov 2026): Daily Improver 85 lines (32 PRs, green) against other PRs 169 lines (1,249 PRs, grey).
+- The REPEAT card lights up: a 30-day strip (15 Oct – 13 Nov 2026) fills one square per day with a Daily Improver pull request
   merged, 25 of 30 days.
 - All four cards light up and the right column fades back. Under the cycle, on one scale, the 427 pull requests added
   34,691 lines (grey) and removed 44,700 (green); a bracket marks net −10,009. Scale: 0.4% of gh-aw's 2.57M
-  non-generated lines, a trim, not a rewrite. Peak: Unsloppers deleted 10,000 more lines than they wrote, one small PR a day. Release:
+  non-generated lines, a trim, not a rewrite. Peak: Daily Improvers deleted 10,000 more lines than they wrote, one small PR a day. Release:
   Lines, not a quality score. Snapshot 14 Nov 2026.
 
 #### Reading
 
-[{"type": "text", "text": "Heading: Slop happens. Embrace Unsloppers. Lede: Agents find and fix the slop fast merging leaves; a human merges each fix. Illustrative cycle: FIND duplicate code (agent), FIX refactor and test (agent), MERGE small delightful PR (human), REPEAT daily."}, {"type": "text", "text": "FIND + FIX, measured on gh-aw: six Unslopper workflows got 427 cleanup pull requests merged, all time 26 Sep 2025 to 12 Nov 2026, by title prefix. Mostly bloated JavaScript and dead Go code. Duplicate code: 4 of the 427."}, {"type": "table", "caption": "Merged cleanup pull requests per Unslopper workflow (in notes and Show evidence, not drawn), snapshot 14 Nov 2026", "columns": ["Unslopper workflow", "What it finds", "Merged PRs"], "rows": [["jsweep", "bloated JavaScript (.cjs)", "144"], ["dead-code-remover", "unreachable Go functions", "117"], ["code-simplifier", "recently modified code to simplify", "89"], ["tidy", "formatting", "66"], ["daily-file-diet", "the largest Go file", "7"], ["duplicate-code-detector", "duplicated code", "4"], ["Total", "", "427"]]}, {"type": "table", "caption": "MERGE: lines changed per merged pull request, median, gh-aw, 15 Oct to 13 Nov 2026", "columns": ["Pull requests", "Median lines changed", "Merged PRs"], "rows": [["Unslopper", "85", "32"], ["Other PRs", "169", "1,249"]]}, {"type": "text", "text": "REPEAT: an Unslopper pull request was merged on 25 of the 30 days from 15 Oct to 13 Nov 2026."}, {"type": "table", "caption": "All four: lines changed by the 427 merged pull requests", "columns": ["Lines added", "Lines removed", "Net"], "rows": [["+34,691", "-44,700", "-10,009"]]}, {"type": "text", "text": "Scale: 0.4% of gh-aw's 2.57M non-generated lines (2,571,364 at commit c37e0fd): a trim, not a rewrite. Peak: Unsloppers deleted 10,000 more lines than they wrote, one small PR a day. Lines, not a quality score."}]
+[{"type": "text", "text": "Heading: Slop happens. Embrace Daily Improvers. Lede: Agents find and fix the slop fast merging leaves; a human merges each fix. Illustrative cycle: FIND duplicate code (agent), FIX refactor and test (agent), MERGE small delightful PR (human), REPEAT daily."}, {"type": "text", "text": "FIND + FIX, measured on gh-aw: six Daily Improver workflows got 427 cleanup pull requests merged, all time 26 Sep 2025 to 12 Nov 2026, by title prefix. Mostly bloated JavaScript and dead Go code. Duplicate code: 4 of the 427."}, {"type": "table", "caption": "Merged cleanup pull requests per Daily Improver workflow (in notes and Show evidence, not drawn), snapshot 14 Nov 2026", "columns": ["Daily Improver workflow", "What it finds", "Merged PRs"], "rows": [["jsweep", "bloated JavaScript (.cjs)", "144"], ["dead-code-remover", "unreachable Go functions", "117"], ["code-simplifier", "recently modified code to simplify", "89"], ["tidy", "formatting", "66"], ["daily-file-diet", "the largest Go file", "7"], ["duplicate-code-detector", "duplicated code", "4"], ["Total", "", "427"]]}, {"type": "table", "caption": "MERGE: lines changed per merged pull request, median, gh-aw, 15 Oct to 13 Nov 2026", "columns": ["Pull requests", "Median lines changed", "Merged PRs"], "rows": [["Daily Improver", "85", "32"], ["Other PRs", "169", "1,249"]]}, {"type": "text", "text": "REPEAT: a Daily Improver pull request was merged on 25 of the 30 days from 15 Oct to 13 Nov 2026."}, {"type": "table", "caption": "All four: lines changed by the 427 merged pull requests", "columns": ["Lines added", "Lines removed", "Net"], "rows": [["+34,691", "-44,700", "-10,009"]]}, {"type": "text", "text": "Scale: 0.4% of gh-aw's 2.57M non-generated lines (2,571,364 at commit c37e0fd): a trim, not a rewrite. Peak: Daily Improvers deleted 10,000 more lines than they wrote, one small PR a day. Lines, not a quality score."}]
 
 #### Visualization
 
@@ -853,12 +908,11 @@ animation: progressive-reveal, staged-transition
 devices: highlight, direct-labels, annotation, evidence-drill
 continuity: answers the question #workflows-evolve hands off (does anyone use what it delivers?) with gh-aw's measured adoption ledger; closes the evidence band and hands off to #finale by naming the one number worth measuring
 
-### The factory mindset. Build human-agent processes that work for you. {#finale}
+### The factory mindset. Build human-agent processes you trust. {#finale}
 
 #### Summary
 
-The close: the factory mindset means building human-agent processes that work for you; start with GitHub Agentic
-Workflows.
+The close: build human-agent processes you trust. Start with GitHub Agentic Workflows.
 
 #### Keywords
 
