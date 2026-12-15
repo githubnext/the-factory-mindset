@@ -16,12 +16,13 @@ until their producers replace them.
 
 #### Summary
 
-The title: the factory mindset, told through GitHub Agentic Workflows, opens as pixel pieces assemble into one
-composition.
+The title in the GitHub Universe bold-face style: a giant black wordmark, THE FACTORY MINDSET with one green full
+stop, settles above a flat band of the same rounded critter in many colours, like units off a line. The band slides in
+and ends in one large critter face, told through GitHub Agentic Workflows.
 
 #### Keywords
 
-title, factory mindset, GitHub Agentic Workflows, gh-aw, GitHub Universe, opening
+title, factory mindset, GitHub Agentic Workflows, gh-aw, GitHub Universe, opening, wordmark, mascots
 
 #### Captions
 
