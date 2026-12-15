@@ -4,49 +4,155 @@
 // follows the viewer's prefers-color-scheme), so colours below are written for a pale canvas only.
 (() => {
   const TITLE = "The factory mindset";
-  const css = `
-    .minimal { display: grid; align-content: center; gap: 36px; padding: 140px; color: #1f2328;
-      font: 400 40px/1.4 var(--sans); }
-    .minimal h1, .minimal h2 { margin: 0; font: 700 100px/1.1 var(--display); }
-    .minimal p { margin: 0; max-width: 1400px; color: #424a53; }
+
+  // ---------- theme: GitHub Universe 2026 light (Mainstage_U26) ----------
+  // Brand from the user-supplied "The Factory Mindset.pptx" (Mainstage_U26 light template). Hue tokens (--u-green,
+  // --u-blue, ...) are for strokes, fills and large headings (>= 3:1 on the canvas); *-ink tokens are the same hues
+  // darkened to >= 4.5:1 for small text. --u-muted and --u-rule are decorative greys, never text. Conventions:
+  // blue = tasks/interactions, purple = agent processing/review, green = ready/success, pink = secondary task,
+  // black = neutral. The paper and print skins remap every token to Primer light so slides keep working there.
+  const UNIVERSE = {
+    "--u-canvas": "#f1f5f2", "--u-ink": "#000000", "--u-ink-2": "#424a53", "--u-ink-3": "#59636e",
+    "--u-muted": "#b0bac1", "--u-rule": "#d9d9d9",
+    "--u-green": "#08872b", "--u-green-2": "#0fbf3e", "--u-green-1": "#5fed83", "--u-green-ink": "#087f2a",
+    "--u-blue": "#168ffb", "--u-blue-dk": "#004fa4", "--u-blue-ink": "#004fa4",
+    "--u-purple": "#583af7", "--u-purple-dk": "#180e27", "--u-purple-lt": "#ae85ff", "--u-purple-ink": "#583af7",
+    "--u-pink": "#f73678", "--u-pink-lt": "#ffe2f3", "--u-pink-br": "#ff7ded", "--u-pink-ink": "#cb2c62",
+    "--u-orange": "#e96e12", "--u-orange-dk": "#c05200", "--u-orange-lt": "#ffaba8", "--u-orange-ink": "#b44d00",
+    "--u-mustard": "#bba00a", "--u-mustard-ink": "#7f6d07",
+    "--u-accent": "#08872b", "--u-accent-ink": "#087f2a", "--ui-accent": "#08872b",
+  };
+  const NEUTRAL = {
+    "--u-canvas": "#f6f8fa", "--u-ink": "#1f2328", "--u-ink-2": "#424a53", "--u-ink-3": "#59636e",
+    "--u-muted": "#d1d9e0", "--u-rule": "#d1d9e0",
+    "--u-green": "#1a7f37", "--u-green-2": "#2da44e", "--u-green-1": "#aceebb", "--u-green-ink": "#1a7f37",
+    "--u-blue": "#0969da", "--u-blue-dk": "#0550ae", "--u-blue-ink": "#0969da",
+    "--u-purple": "#8250df", "--u-purple-dk": "#3e1f79", "--u-purple-lt": "#d8b9ff", "--u-purple-ink": "#8250df",
+    "--u-pink": "#bf3989", "--u-pink-lt": "#ffeff7", "--u-pink-br": "#e85aad", "--u-pink-ink": "#bf3989",
+    "--u-orange": "#bc4c00", "--u-orange-dk": "#953800", "--u-orange-lt": "#ffd8b5", "--u-orange-ink": "#bc4c00",
+    "--u-mustard": "#9a6700", "--u-mustard-ink": "#9a6700",
+    "--u-accent": "#1a7f37", "--u-accent-ink": "#1a7f37", "--ui-accent": "#1a7f37",
+  };
+  // Shared theme CSS. Every rule reads the --u-* tokens; rules that restyle runtime parts (band headers, kickers,
+  // letter titles) are scoped to the universe skin so paper and print keep the starter look.
+  const U = 'html[data-skin="universe"]';
+  const themeCss = `
+    :root { --u-mx: 64px; --u-my: 56px; --u-dwdth: 100; --u-r: 12px; --u-stroke: 2px; }
+    ${U}, ${U} body { background: var(--u-canvas); }
+    ${U} body.light { color: var(--u-ink); }
+    /* Universe headings: Mona Sans at regular weight, tight leading and tracking, two-tone via .u-em or --lg */
+    ${U} .stage .ch { font-variation-settings: "wght" 400, "wdth" var(--u-dwdth); }
+    ${U} body.light .l-grad .ch { background-image: linear-gradient(var(--lg, var(--u-ink)), var(--lg, var(--u-ink))); }
+    ${U} body.light .kicker { color: var(--u-ink); font-weight: 400; letter-spacing: .14em; }
+    /* band headers: solid two-tone title, thin outlined transparent tiles, no glows or thick rules */
+    ${U} .bh-head h2 { font-size: 140px; line-height: 1.04; letter-spacing: -0.035em; }
+    ${U} body.light .bh .l-grad .ch { background-image: linear-gradient(var(--u-ink), var(--u-ink)); }
+    ${U} body.light .bh-head h2 > .l-grad:not(:first-child):last-child .ch { background-image: linear-gradient(var(--bh), var(--bh)); }
+    ${U} body.light .bh-sub { color: var(--u-ink-2); font-variation-settings: "wght" 400, "wdth" 100; }
+    ${U} body.light .bh-q { border-left-width: var(--u-stroke); color: var(--bh2); font-variation-settings: "wght" 400, "wdth" 100; }
+    ${U} body.light .bh-mrow.on i:not(.hd) { box-shadow: none; }
+    ${U} body.light .bh-mrow i { border-radius: 0; }
+    ${U} body.light .bh-row li { border: var(--u-stroke) solid var(--u-ink); border-radius: var(--u-r); background: transparent; }
+    ${U} body.light .bh-row li:hover { border-color: var(--bh); background: transparent; }
+    ${U} body.light .bh-t { font-variation-settings: "wght" 400, "wdth" 100; }
+    ${U} body.light .bh-n { color: var(--bh2); font-weight: 400; }
+
+    /* slide kit: .u-slide root, .u-eyebrow, .u-h (+ .u-em second tone), .u-lede, .u-card, .u-pill, .u-node, .u-px */
+    .u-slide { position: relative; width: 100%; height: 100%; padding: calc(var(--u-my) + 96px) var(--u-mx) var(--u-my);
+      color: var(--u-ink); font: 400 36px/1.35 var(--sans); text-align: left; }
+    .u-evidence { --u-accent: var(--u-purple); --u-accent-ink: var(--u-purple-ink); }
+    .u-eyebrow { position: absolute; left: var(--u-mx); top: var(--u-my); margin: 0; font: 400 22px/1 var(--mono);
+      letter-spacing: .14em; text-transform: uppercase; white-space: nowrap; color: var(--u-ink); }
+    .u-h { margin: 0; font: 400 112px/1.08 var(--display); font-variation-settings: "wght" 400, "wdth" var(--u-dwdth);
+      letter-spacing: -0.035em; color: var(--u-ink); text-wrap: balance; }
+    .u-h .u-em, .u-em { color: var(--u-accent); }
+    .u-h-s { font-size: 80px; }
+    .u-lede { margin: 32px 0 0; max-width: 1300px; font-size: 40px; line-height: 1.35; color: var(--u-ink-2); }
+    .u-mono { font-family: var(--mono); letter-spacing: .08em; text-transform: uppercase; }
+    .u-ink-3 { color: var(--u-ink-3); }
+    .u-num { font: 400 160px/1 var(--display); letter-spacing: -0.04em; font-variant-numeric: tabular-nums; }
+    .u-card { --u-c: var(--u-ink); border: var(--u-stroke) solid var(--u-c); border-radius: var(--u-r); background: transparent;
+      padding: 28px 32px; }
+    .u-pill { --u-c: var(--u-ink); display: inline-flex; align-items: center; gap: 10px; padding: 8px 18px;
+      border: var(--u-stroke) solid var(--u-c); border-radius: 999px; font: 400 20px/1 var(--mono); letter-spacing: .1em;
+      text-transform: uppercase; color: var(--u-ink); white-space: nowrap; }
+    .u-pill.on { background: var(--u-c); color: var(--u-canvas); }
+    .u-node { --u-c: var(--u-ink); width: 14px; height: 14px; border-radius: 50%; background: var(--u-canvas);
+      border: var(--u-stroke) solid var(--u-c); }
+    .u-wire { stroke: var(--u-ink); stroke-width: 2; fill: none; }
+    .u-blue { --u-c: var(--u-blue); } .u-purple { --u-c: var(--u-purple); } .u-green { --u-c: var(--u-green); }
+    .u-pink { --u-c: var(--u-pink); } .u-orange { --u-c: var(--u-orange); } .u-mustard { --u-c: var(--u-mustard); }
+    .u-black { --u-c: var(--u-ink); }
+    /* pixel-art clusters: title and section-opening slides only; sharp solid squares on a --u-px grid */
+    .u-px { --u-px: 32px; position: absolute; display: grid; grid-auto-rows: var(--u-px); grid-auto-columns: var(--u-px); }
+    .u-px > i { display: block; width: var(--u-px); height: var(--u-px); background: var(--u-c, var(--u-ink)); }
   `;
-  // Partial band theme over the runtime's light default (light: true, blend: "multiply", glow: 0.5): glows tint the
-  // canvas, the pattern is faint dark ink and accent[2] is dark enough for band header text. Dots and crosses draw
-  // 2.5x the major alpha, so keep them off light bands or lower grid[3] and grid[4] to match.
-  const theme = {
+  const css = `${themeCss}
+    .minimal { display: grid; align-content: center; gap: 36px; padding: 140px var(--u-mx); color: var(--u-ink);
+      font: 400 40px/1.4 var(--sans); }
+    .minimal h1, .minimal h2 { margin: 0; font: 400 112px/1.08 var(--display); letter-spacing: -0.035em; }
+    .minimal p { margin: 0; max-width: 1400px; color: var(--u-ink-2); }
+  `;
+  // Band themes over the light default: flat #F1F5F2 canvas, no glows or pattern (the brand forbids gradients, glows
+  // and persistent grids). accent = [band hue, bright, text-safe ink (>= 4.5:1), pale]. Green carries the GitHub
+  // brand on the title, the mindset interlude and the finale; evidence is purple because every measurement is of
+  // agents' own work (purple = agent processing/review), leaving green for "merged"/success and blue for tasks.
+  const flat = { base: [241, 245, 242], pal: ["#dcf5e3", "#e6efff", "#ece6ff", "#ffe2f3"], grid: [0, 0, 0, 0, 0], pattern: "none", glow: 0, drift: 0, cell: 48, ang: 0, prog: [0] };
+  const green = { ...flat, accent: ["#08872b", "#0fbf3e", "#087f2a", "#dcf5e3"] };
+  const THEME = {
+    intro: green,
+    mindset: green,
+    evidence: { ...flat, accent: ["#583af7", "#ae85ff", "#583af7", "#ece6ff"], prog: [0, 2, 4, 5, 7] },
+    finale: green,
+  };
+  // Starter look, kept as the neutral fallback for projectors and print (second in the T cycle).
+  const starter = {
     base: [246, 248, 250],
     pal: ["#aceebb", "#b6e3ff", "#6fdd8b", "#d8b9ff"],
     grid: [31, 35, 40, 0.03, 0.05],
     accent: ["#1a7f37", "#2da44e", "#116329", "#dafbe1"],
     cell: 40,
-    ang: 0,
-    prog: [0],
+    pattern: "grid",
+    glow: 0.5,
+    drift: 1,
+  };
+  // Light skins overlay bands through `light`; T cycles them. None can make the deck dark.
+  const SKINS = {
+    universe: {
+      title: "Universe",
+      summary: "GitHub Universe 2026 light: flat pale-green canvas, black type, green and purple accents",
+      light: { ...flat },
+      tokens: UNIVERSE,
+      loader: { "--ld-bg": "#f1f5f2", "--ld-fg": "#000000", "--ld-muted": "#59636e", "--ld-accent": "#08872b", "--ld-track": "#0000001f" },
+    },
+    paper: {
+      title: "Paper",
+      summary: "Starter look: soft grey canvas, faint grid and green and blue glows",
+      light: starter,
+      bands: { evidence: { accent: ["#8250df", "#a475f9", "#6639ba", "#fbefff"] } },
+      tokens: NEUTRAL,
+    },
+    print: {
+      title: "Print",
+      summary: "Pure white, no glow or pattern, for bright projectors and print",
+      light: { base: [255, 255, 255], glow: 0, pattern: "none" },
+      tokens: { ...NEUTRAL, "--u-canvas": "#ffffff" },
+    },
   };
   window.CracktroDeck.create({
     width: 1920,
     height: 1080,
     scheme: "light",
     css,
-    themes: { intro: theme, story: theme, finale: theme },
+    // `story` is the starter placeholder band; it takes the evidence look until the planned bands replace it.
+    themes: { ...THEME, story: THEME.evidence },
+    skin: "universe",
     // The runtime inserts this header before the first slide in the story band.
     bands: { story: ["Your story", "Replace this band with your first chapter", "your-story"] },
     last: "finale",
-    tokens: { "--ui-accent": "#1a7f37" },
-    // Light skins overlay bands through `light`; T cycles them. None can make the deck dark.
-    skins: {
-      paper: { title: "Paper", summary: "Soft grey canvas with green and blue glows" },
-      print: {
-        title: "Print",
-        summary: "Pure white, no glow or pattern, for bright projectors and print",
-        light: { base: [255, 255, 255], glow: 0, pattern: "none" },
-      },
-      sky: {
-        title: "Sky",
-        summary: "Pale blue canvas with faint horizontal rules",
-        light: { base: [241, 248, 255], pal: ["#b6e3ff", "#80ccff", "#d8b9ff", "#b6e3ff"], pattern: "lines", accent: ["#0969da", "#218bff", "#0550ae", "#ddf4ff"] },
-        tokens: { "--ui-accent": "#0969da" },
-      },
-    },
+    tokens: UNIVERSE,
+    loader: { tokens: SKINS.universe.loader },
+    skins: SKINS,
     type: {
       sans: '"Mona Sans", -apple-system, "Segoe UI", sans-serif',
       mono: '"Monaspace Neon", ui-monospace, Menlo, monospace',
