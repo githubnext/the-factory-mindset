@@ -177,11 +177,13 @@
       finale: [...arp([60, 64, 67, 76], 0.07), { voice: "pad", note: [48, 55, 64, 72], dur: 3, vol: 0.035 }],
     },
   });
+  const processTheme = { ...flat, accent: ["#168ffb", "#56adff", "#004fa4", "#e6efff"], music: "process", prog: [0, 2, 5, 7] };
   const THEME = {
     intro: { ...green, music: "intro" },
     quote: { ...flat, accent: ["#f73678", "#ff7ded", "#cb2c62", "#ffe2f3"], music: "quote", prog: [0, 3, 5, 7] },
     mindset: { ...green, music: "mindset", prog: [0, 2, 4, 7] },
-    process: { ...flat, accent: ["#168ffb", "#56adff", "#004fa4", "#e6efff"], music: "process", prog: [0, 2, 5, 7] },
+    thesis: processTheme,
+    process: processTheme,
     "evidence": { ...flat, accent: ["#583af7", "#ae85ff", "#583af7", "#ece6ff"], music: "evidence", prog: [0, 2, 4, 5, 7] },
     finale: { ...green, music: "finale" },
   };
@@ -196,6 +198,7 @@
     glow: 0.5,
     drift: 1,
   };
+  const paperProcess = { accent: ["#0969da", "#54aeff", "#0550ae", "#ddf4ff"] };
   // Light skins overlay bands through `light`; T cycles them. None can make the deck dark.
   const SKINS = {
     universe: {
@@ -211,7 +214,8 @@
       summary: "Starter look: soft grey canvas, faint grid and green and blue glows",
       light: starter,
       bands: {
-        process: { accent: ["#0969da", "#54aeff", "#0550ae", "#ddf4ff"] },
+        thesis: paperProcess,
+        process: paperProcess,
         "evidence": { accent: ["#8250df", "#a475f9", "#6639ba", "#fbefff"] },
       },
       tokens: NEUTRAL,
@@ -225,7 +229,7 @@
     },
   };
   // ---------- bands, solo rows and tours ----------
-  // group -> header. Solo groups (intro, quote, mindset, finale) have no BANDS entry, so no header slide; SOLO labels their rows.
+  // group -> header. Solo groups have no BANDS entry, so no header slide; SOLO labels their rows.
   const BANDS = {
     process: {
       title: "How the factory works",
@@ -235,7 +239,7 @@
       question: "What does it take to run a factory, safely?",
       icon: "shieldCheck",
       // progressive agenda: Right reveals one chapter of tiles at a time
-      chapters: [["factory-mindset", "Thesis & safety"], ["ready-for-review", "Review & feedback"], ["merge-fast-unslop-daily", "Scale"]],
+      chapters: [["agents-on-actions", "Agents & safety"], ["ready-for-review", "Review & feedback"], ["merge-fast-unslop-daily", "Scale"]],
     },
     "evidence": {
       title: "gh-aw builds gh-aw",
@@ -246,7 +250,7 @@
       icon: "github",
     },
   };
-  const SOLO = { intro: "Title", quote: "Augmentation, automation, reconstruction", mindset: "Automation today", finale: "Finale" };
+  const SOLO = { intro: "Title", quote: "Augmentation, automation, reconstruction", mindset: "Automation today", thesis: "The factory mindset", finale: "Finale" };
   // name -> { title, summary, bands?, slides? }; open with #<id>&tour=<name>. Short tours list content ids only.
   const TOURS = {
     short: {
@@ -256,8 +260,8 @@
     },
     full: {
       title: "Full talk",
-      summary: "Every slide: title, the reconstruction quote, automation today, how the factory works (opening with the factory mindset), the gh-aw evidence band and the finale",
-      bands: ["intro", "quote", "mindset", "process", "evidence", "finale"],
+      summary: "Every slide: title, the reconstruction quote, automation today, the factory mindset, how the factory works, the gh-aw evidence band and the finale",
+      bands: ["intro", "quote", "mindset", "thesis", "process", "evidence", "finale"],
     },
   };
   const EYEBROW = "The factory mindset";
@@ -488,7 +492,7 @@
             id: "augmentation-automation-reconstruction",
             group: "quote",
             notes:
-              "What: Rothschild et al. (arXiv:2605.29207v2, 2026) offer three stages, augmentation, automation and reconstruction; the first two accelerate the pre-AI workflow, and the most consequential disruption is the third, where workflows are rebuilt.\nWhy: An outside, economic framing before the thesis: speeding up the old workflow is not the shift; rebuilding it around delegation, monitoring and auditable constraints is. The quote is verbatim from the abstract.\nWhen: Right after the title; name the three words, land “Rebuild it”, then let the marked quote land and open the factory mindset.",
+              "What: Rothschild et al. (arXiv:2605.29207v2, 2026) offer three stages, augmentation, automation and reconstruction; the first two accelerate the pre-AI workflow, and the most consequential disruption is the third, where workflows are rebuilt.\nWhy: An outside, economic framing before the thesis: speeding up the old workflow is not the shift; rebuilding it around delegation, monitoring and auditable constraints is. The quote is verbatim from the abstract.\nWhen: Right after the title; name the three words, land “Rebuild it”, then use CI/CD to ground the automation stage before making the case for rebuilding the line.",
             el: root,
             ...st,
           };
@@ -625,7 +629,7 @@
             id: "automation-ci-cd",
             group: "mindset",
             notes:
-              "What: CI/CD on GitHub Actions is the automation this room already runs: a push to main triggers build, test and deploy, the same scripted steps every run. Illustrative and qualitative; no measured claims.\nWhy: It grounds the quote's automation stage in something familiar, then shows its limit: work that needs judgment (triage, docs drift, flaky tests, cleanup, review prep) is still done by hand.\nWhen: After the quote, before the How the factory works band; let the pulse ship, press → for the leftover work, press → for the empty rail, and leave what runs on it to the band, which opens with the factory mindset.",
+              "What: CI/CD on GitHub Actions is the automation this room already runs: a push to main triggers build, test and deploy, the same scripted steps every run. Illustrative and qualitative; no measured claims.\nWhy: It grounds the quote's automation stage in something familiar, then shows its limit: work that needs judgment (triage, docs drift, flaky tests, cleanup, review prep) is still done by hand.\nWhen: After the quote, before the factory mindset thesis; let the pulse ship, press → for the leftover work, press → for the empty rail, and leave what runs on it to the thesis slide.",
             el: root,
             ...st,
             tick(t) {
@@ -847,9 +851,9 @@
           });
           return {
             id: "factory-mindset",
-            group: "process",
+            group: "thesis",
             notes:
-              "What: The thesis: stop hand-translating intent into code and engineer the process that turns intent into trusted, reviewed features.\nWhy: The illustrative mosaic shows the shift: the same pieces, placed one at a time by hand, then assembled by a process that keeps shipping reviewed PRs. It opens the process band, so the rest of the band can be about making that line safe.\nWhen: First slide after the How the factory works header; read both lines, press → to snap the tiles into the factory, then move to controlled explosions, which starts on making the line safe.",
+              "What: The thesis: stop hand-translating intent into code and engineer the process that turns intent into trusted, reviewed features.\nWhy: The illustrative mosaic shows the shift: the same pieces, placed one at a time by hand, then assembled by a process that keeps shipping reviewed PRs.\nWhen: After the empty CI/CD rail, read the first line, press → to snap the tiles into the factory and reveal the second line, then advance to the How the factory works agenda.",
             el: root,
             ...st,
             tick(t) {
@@ -993,7 +997,7 @@
         })(),
 
         // ---------- slide: controlled-explosions ----------
-        // Metaphor that opens the process band's safety story after #factory-mindset, from the talk author: "engineering makes dangerous ubiquitous -> driving
+        // Metaphor that develops the process band's safety story after #agents-on-actions, from the talk author: "engineering makes dangerous ubiquitous -> driving
         // a car where the engine is exploding in front of my legs". A flat car cutaway: one cylinder fires on a capped
         // loop (tick) just past a calm mascot driver's feet. Step 1 lights the cylinder wall (containment -> sandbox),
         // step 2 the spark plug (control -> permissions, safe outputs), step 3 a sensor wired to the dashboard gauge
