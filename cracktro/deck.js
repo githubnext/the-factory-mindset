@@ -216,7 +216,8 @@
   // group -> header. Solo groups have no BANDS entry, so no header slide; SOLO labels their rows.
   const BANDS = {
     // How the factory works, split into three mindset shifts: each band names what you stop doing by hand and the
-    // process you build instead. The first keeps the `process` id so existing #process links still open it.
+    // process you build instead. The first keeps the `process` id so existing #process links still open it; the
+    // second keeps `review-the-process` for the same reason, though its story is transforming any existing process.
     process: {
       title: "Design the line",
       subtitle: "Stop writing each change. Declare where agents run and what they may touch.",
@@ -226,11 +227,11 @@
       icon: "shieldCheck",
     },
     review: {
-      title: "Review the process",
-      subtitle: "Stop reading every line. Build the checks and loops that earn your trust.",
+      title: "Transform your process",
+      subtitle: "Start from where you are. Weave agents into your existing process.",
       id: "review-the-process",
-      kicker: "Reading to trusting",
-      question: "When can you trust the line without reading every line?",
+      kicker: "Replacing to weaving",
+      question: "Where do agents fit into the processes you already run?",
       icon: "check",
     },
     scale: {
@@ -260,7 +261,7 @@
     },
     full: {
       title: "Full talk",
-      summary: "Every slide: title, the reconstruction quote, automation today, the factory mindset, how the factory works in three mindset shifts (design the line, review the process, scale the factory), the gh-aw evidence band and the finale",
+      summary: "Every slide: title, the reconstruction quote, automation today, the factory mindset, how the factory works in three mindset shifts (design the line, transform your process, scale the factory), the gh-aw evidence band and the finale",
       bands: ["intro", "quote", "mindset", "thesis", "process", "review", "scale", "evidence", "finale"],
     },
   };
