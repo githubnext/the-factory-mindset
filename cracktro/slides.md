@@ -179,21 +179,18 @@ process, how the factory works, factory mindset, safety, control, review, feedba
 
 ### Pick the agent. Keep Actions. {#agents-on-actions}
 
-#### Notes
-
-illustrative
-
 #### Summary
 
 GitHub Agentic Workflows run on GitHub Actions with a choice of coding-agent engine. Copilot is the default;
 Claude Code, OpenAI Codex and the deprecated but still supported Gemini CLI are other examples. Model
-availability depends on the engine and account access. The workflow has layered guardrails, and Actions
-compute and model inference are billed separately.
+availability depends on the engine, account access and policy. The workflow has layered guardrails. Actions
+minutes cover runner compute. Copilot inference can be billed centrally as AI Credits when configured;
+providers bill directly when the workflow uses their API keys.
 
 #### Keywords
 
 GitHub Agentic Workflows, GitHub Actions, Copilot, Claude Code, Codex, Gemini CLI, GPT, Claude Opus, inference,
-safe outputs, read-only permissions, firewall, Actions minutes, Copilot credits, provider billing
+safe outputs, read-only permissions, firewall, Actions minutes, AI Credits, integrated billing, provider billing
 
 #### Captions
 
@@ -202,18 +199,18 @@ safe outputs, read-only permissions, firewall, Actions minutes, Copilot credits,
 - If I switch engines, am I also rebuilding the security around the run?
 - The workflow still runs on Actions. The agent gets a firewalled environment and read-only access by default. A separate job applies declared, checked writes.
 - Same place to run it. Does that also mean one bill?
-- Budget for two things: runner time and inference. Copilot can bill the organization when configured; a direct third-party connection bills through its provider. Now, what makes this safe to leave running?
+- Actions minutes cover compute. When configured, Copilot bills the organization for inference. Direct providers bill separately. So what makes this safe to leave running?
 
 #### Steps
 
 - The Actions workflow reveals its guardrails: a firewalled agent run, read-only access by default and safe
   outputs for declared, checked writes.
-- Two costs appear side by side and are billed separately: Actions minutes for runner compute, and model
-  inference through Copilot credits or provider billing.
+- Two costs appear side by side: Actions minutes for runner compute and model inference with integrated
+  billing through Copilot.
 
 #### Reading
 
-[{"type":"text","text":"Illustrative. Four example coding-agent engines approach one GitHub Actions workflow. The solid line shows GitHub Copilot, the default, as the engine for this run. Dashed tracks show alternatives: Claude Code, OpenAI Codex and Gemini CLI, which is deprecated but still supported. Available models depend on the engine, account and policy. The workflow reveals three guardrails: firewalled agent execution, read-only repository access by default and safe outputs for declared, checked writes. Under the workflow, two separate cost cards show Actions minutes for compute and model inference, billed through Copilot credits or the provider. This is not a diagram of the retired GitHub Models service."}]
+[{"type":"text","text":"Four example coding-agent engines approach one GitHub Actions workflow. The solid line shows GitHub Copilot, the default, as the engine for this run. Dashed tracks show alternatives: Claude Code, OpenAI Codex and Gemini CLI, which is deprecated but still supported. Available models depend on the engine, account and policy. The workflow reveals three guardrails: firewalled agent execution, read-only repository access by default and safe outputs for declared, checked writes. Under the workflow, the cost cards show Actions minutes for runner compute and model inference with integrated billing through Copilot. Direct providers bill separately. This is not a diagram of the retired GitHub Models service."}]
 
 #### Visualization
 
