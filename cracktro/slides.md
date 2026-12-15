@@ -1,0 +1,870 @@
+# Cracktro slide list
+
+Ordered slides of the factory mindset talk, linked by stable Id (`#<id>`), never by position. Format: one `###`
+section `<Heading> {#<id>}` per slide, then `####` fields Notes (optional: `illustrative`), Summary, Keywords and
+Captions. Update these sections together with `deck.js` (`scheme: "light"`, Universe skin). The runtime generates the
+process and evidence band headers from `BANDS`; they are listed here too. A docs build refreshes captions.js after changes to this list.
+
+Deliberate deviation from the default deck: this is a focused remake of a mainstage talk, not a repository's default
+deck. It has no product band and no workflow inventory. The talk states one idea (the factory mindset) with an outside
+quote, shows how the factory works in a process band, tests it against gh-aw's own measured factory in an evidence band,
+and closes. The title, the quote, the automation slide and the finale are header-less solo rows. The process band opens with
+the factory-mindset thesis and has nine main-line slides, two above the usual seven, at the author's request. Slides marked `illustrative` are placeholders
+until their producers replace them.
+
+### The factory mindset. {#title}
+
+#### Summary
+
+The title in the GitHub Universe bold-face style: a giant black wordmark, THE FACTORY MINDSET with one green full
+stop, settles above a flat band of the same rounded critter in many colours, like units off a line. The band slides in
+and ends in one large critter face, told through GitHub Agentic Workflows.
+
+#### Keywords
+
+title, factory mindset, GitHub Agentic Workflows, gh-aw, GitHub Universe, opening, wordmark, mascots
+
+#### Captions
+
+- Everyone here ships through pull requests and Actions. So what actually changes when agents join the line?
+- We stop typing every change by hand and start building the process that turns intent into reviewed work.
+
+### Don’t speed up the old line. Rebuild it. {#augmentation-automation-reconstruction}
+
+#### Summary
+
+An outside, three-stage lens on AI at work: augmentation and automation accelerate the pre-AI workflow, while the most
+consequential disruption is reconstruction, workflows rebuilt around delegation, machine-to-machine interaction,
+continuous monitoring and auditable constraints. Quote, verbatim from the abstract: Rothschild et al., "From
+Augmentation to Reconstruction: Guiding the AI Disruption to the Good Place", arXiv:2605.29207v2.
+
+#### Keywords
+
+augmentation, automation, reconstruction, Rothschild, AI disruption, three-stage lens, delegation, machine-to-machine
+interaction, continuous monitoring, auditable constraints, workflow redesign, quote, arXiv
+
+#### Captions
+
+- Before any factory talk, an outside view: a recent economics paper names three stages of AI at work. Where are most teams sitting today?
+- Mostly the first two. A person gets a faster tool, or an agent takes over the same steps. Either way it is the old workflow, only quicker.
+- Then where do they say the real disruption happens?
+- In stage three, when you stop speeding up the old line and rebuild it: work handed off, machines talking to machines, everything watched and every limit auditable. They mean whole markets; we'll apply it to the delivery line, and that rebuilt line is the factory.
+
+#### Steps
+
+- Augmentation and Automation fade; Reconstruction turns pink, "Rebuild it." completes the title and a "Rebuild it"
+  bracket appears under stage 3.
+- The verbatim quote rises in below the three stages, "the third stage" in pink and its four phrases already marked:
+  delegation, machine-to-machine interaction, continuous monitoring and auditable constraints.
+
+#### Reading
+
+[{"type":"text","text":"Title: Don’t speed up the old line. Below it, three large words in a row, numbered 01 to 03: Augmentation. Automation. Reconstruction. A bracket under the first two reads \"Accelerate the pre-AI workflow\". Then the first two words fade, Reconstruction turns pink, the title gains \"Rebuild it.\" in pink and a bracket under the third reads \"Rebuild it\". Last, a quote appears below: \"…the most consequential disruption resides in the third stage where workflows and markets are rebuilt around delegation, machine-to-machine interaction, continuous monitoring, and auditable constraints.\" Rothschild et al., 2026, arXiv:2605.29207v2, abstract, From Augmentation to Reconstruction: Guiding the AI Disruption to the Good Place. In it, \"the third stage\" is pink and the four phrases delegation, machine-to-machine interaction, continuous monitoring and auditable constraints are marked."}]
+
+#### Visualization
+
+slide-type: concept
+narrative-pattern: contrast
+techniques: custom:pull-quote, custom:stage-spine
+composition: single
+animation: progressive-reveal
+devices: highlight, annotation
+continuity: opens the talk right after the title with an outside three-stage lens; hands off to #automation-ci-cd, which grounds the automation stage in the CI/CD pipeline the audience already runs
+
+### CI/CD already runs the script. It stops where judgment starts. {#automation-ci-cd}
+
+#### Notes
+
+illustrative
+
+#### Summary
+
+CI/CD on GitHub Actions is automation the audience already runs: a push to main triggers build, test and
+deploy, the same scripted steps every run with nobody typing them. It automates only what can be scripted; work that
+needs judgment, such as triage, docs drift, flaky-test investigation, code cleanup and review prep, is still done by
+hand. The same rails (triggers, runners, permissions) could carry that work and end in a pull request a person reviews.
+
+#### Keywords
+
+automation, CI/CD, GitHub Actions, pipeline, build, test, deploy, triggers, runners, permissions, deterministic,
+scripted steps, judgment, triage, docs drift, flaky tests, code cleanup, review prep, manual work, pull request
+
+#### Captions
+
+- Everyone here already automates. What happens on your repository the moment a change lands on main?
+- Actions picks it up: build, test, deploy. Same steps every time, and nobody types them. That's the automation stage from the quote.
+- Then why does the team still feel buried in work?
+- Because that line only runs what you can script. Sorting new issues, docs that drift, a flaky test, cleanup, getting a change ready for review: each needs judgment, so we still do it by hand.
+- Could that judgment work ride the same line?
+- Same triggers, same runners, same permissions. The stations are empty for now, and what comes out isn't a deploy but a pull request you review. Filling those stations is how the factory works.
+
+#### Steps
+
+- "It stops where judgment starts." completes the title; the pipeline fades back and three pink cards drop in below
+  it under "Still by hand · needs judgment": triage issues, fix docs drift, chase flaky tests.
+- A dashed rail branches off the same trigger under "Same Actions rails: triggers, runners, permissions"; its three
+  stations are empty and it ends in a "PR · you review" pill.
+
+#### Reading
+
+[{"type":"text","text":"Title: CI/CD already runs the script. Below it, a pipeline: a blue trigger pill, \"push to main\", feeds three stations on one line, Build, Test and Deploy, ending in a green \"Shipped\" pill. A pulse runs the line and each station turns green. Under it: \"Scripted · same steps every run · nobody types them\". Next the title gains \"It stops where judgment starts.\" in pink, the pipeline fades back, and three pink cards appear below it under \"Still by hand · needs judgment\": Triage issues, Fix docs drift, Chase flaky tests. Last, a dashed rail branches down from the same trigger, labelled \"Same Actions rails: triggers, runners, permissions\". Its three stations are empty dashed squares, and it ends in a green \"PR · you review\" pill."}]
+
+#### Visualization
+
+slide-type: diagram
+narrative-pattern: contrast
+techniques: flow-diagram, custom:empty-rail
+composition: superposed
+animation: progressive-reveal, outcome-loop
+devices: direct-labels, annotation
+continuity: grounds the quote's automation stage in the CI/CD pipeline this audience already runs; its empty dashed rail and "PR · you review" output set up the factory-mindset thesis
+
+### How the factory works {#process}
+
+#### Summary
+
+Band header (process): how the factory works; what does it take to run a factory, safely?
+
+#### Keywords
+
+process, how the factory works, factory mindset, safety, control, review, feedback loops, scale, agentic workflows
+
+#### Captions
+
+- So what does it take to run a factory of agents, every day, and to run it safely?
+- First the shift in how we work. Then the engineering: contain the agent, review its work, close the feedback loop, and scale only what you trust.
+
+### Stop manually translating intent into code. {#factory-mindset}
+
+#### Notes
+
+illustrative
+
+#### Summary
+
+Engineer processes that create trusted features: the same code tiles, placed one at a time by hand, snap into a
+factory grid that takes intent in and ships pull requests through your review.
+
+#### Keywords
+
+factory mindset, intent, process, trusted features, reviewed pull requests, agentic workflows, thesis, mosaic
+
+#### Captions
+
+- Before we make anything safe, look at what we're building. Loose parts everywhere, and you place each one by hand. Every tile is a line of code someone typed. Is that really the job?
+- It's how most of us still work: read the request, translate it, place one piece, then the next. Slow, and a bit crooked.
+- So what changes when the same pieces become a process instead?
+- Intent goes in at the top and the line rebuilds the code, row by row. You move to the gate at the end: most pull requests get your check, some go back. We design the line; now let's make it safe to leave running.
+
+#### Steps
+
+- "Engineer processes that create trusted features." The same tiles snap into an ordered factory grid. Intent goes in
+  at the top and the scan rebuilds the code row by row; each change comes out as a pull request at your review gate,
+  where most get a check and some are sent back.
+
+#### Reading
+
+[{"type":"text","text":"Illustrative. Two statements: \"Stop manually translating intent into code.\" and \"Engineer processes that create trusted features.\" Beside them, a pixel mosaic of coloured tiles, some holding code glyphs. First only the first statement shows; loose, faded tiles lie around the mosaic frame and a person places them into it by hand, one at a time and slightly crooked. On the next step the second statement appears and the same tiles snap into an ordered grid that works as a factory: an intent card drops in at the top, a scan line passes through the grid lighting each row it rebuilds, and each change comes out as a pull request at a \"you review\" gate, where most get a check and some are sent back, again and again."}]
+
+#### Visualization
+
+slide-type: concept
+narrative-pattern: transformation
+techniques: illustration, custom:pixel-mosaic
+composition: juxtaposed
+animation: morph, outcome-loop
+devices: direct-labels
+continuity: opens the process band right after its header and fills the empty rail from #automation-ci-cd; echoes the title slide's pixel pieces; hands off to #controlled-explosions, which starts making the line safe
+
+### Engineering makes the dangerous ordinary. {#controlled-explosions}
+
+#### Notes
+
+illustrative
+
+#### Summary
+
+A car engine is thousands of small explosions a minute just past the driver's feet, made ordinary by engineering:
+containment, control and feedback. Agents become routine with the same three layers: a sandbox, declared permissions
+and safe outputs, and review and checks.
+
+#### Keywords
+
+engineering, controlled explosions, car engine, containment, control, feedback, sandbox, permissions, safe outputs,
+review, checks, agent safety, metaphor, illustrative
+
+#### Captions
+
+- Driving to work, you sit just behind thousands of small explosions a minute. Why does nobody flinch?
+- Because engineering made them boring. The cylinder contains each blast, the spark fires only on time, and sensors tell the driver before anything goes wrong.
+- So an agent is the same kind of raw power?
+- Same playbook: a sandbox contains it, permissions and safe outputs control what gets out, review and checks feed back. Agents aren't physics, so the layers are necessary, not sufficient; but they make it routine.
+
+#### Steps
+
+- Containment: the cylinder wall and head light up. Row 01: cylinder wall.
+- Control: the spark plug fires only at the right moment and a valve decides what leaves. Row 02: spark and valves.
+- Feedback: a sensor on the engine is wired to a gauge in front of the driver, twitching with every firing. Row 03:
+  sensors.
+- The blast rises into an agent inside the same walls, now the sandbox, under the plug, now permissions; its work leaves
+  only through the valve, as a pull request: safe outputs. The driver's gauge now reads the pull request: review and
+  checks. The rows fill in: sandbox; permissions, safe outputs; review, checks.
+
+#### Reading
+
+[{"type": "text", "text": "Illustrative analogy. Heading: Engineering makes the dangerous ordinary. Lede: thousands of explosions a minute by your feet, and nobody flinches. A flat cutaway of a car: one engine cylinder fires again and again, an orange explosion pushing the piston down, just past the feet of a calm mascot driver holding the wheel. Three engineering layers light in turn, each with a row: 01 Containment, the cylinder wall; 02 Control, the spark and the valves; 03 Feedback, an engine sensor wired to a dashboard gauge. Last, the blast rises into an agent that sits inside the same walls, now the sandbox, under the plug, now permissions; its work leaves only through a valve as a pull request, the safe outputs, and the driver's gauge now reads the pull request: review and checks. The rows fill in: cylinder wall becomes the sandbox; spark and valves become permissions and safe outputs; sensors become review and checks."}]
+
+#### Visualization
+
+slide-type: concept
+narrative-pattern: transformation, reveal
+techniques: illustration, table
+composition: juxtaposed
+animation: morph, progressive-reveal, ambient
+devices: highlight, direct-labels, annotation
+continuity: picks up the reconstruction quote's auditable constraints and continuous monitoring as engineering an audience already trusts; hands off to #safety-and-control, which shows how gh-aw builds the sandbox
+
+### Assume the agent is hijacked. It still cannot write. {#safety-and-control}
+
+#### Notes
+
+illustrative
+
+#### Summary
+
+An agentic workflow is Markdown that declares intent and guardrails, run by GitHub Actions, with the agent in a sandbox.
+Every run is designed as if the agent were already hijacked: only trusted input reaches it (IN), it runs with no secrets
+and only allowlisted hosts (RUN), and its only writes are declared, scanned requests that a separate job applies (OUT).
+One injected comment is stopped at each boundary while a declared pull request gets out for review.
+
+#### Keywords
+
+GitHub Agentic Workflows, gh-aw, safety and control, prompt injection, hijacked agent, Markdown, guardrails, GitHub
+Actions, sandbox, min-integrity, network allowlist, no secrets, safe outputs, write job, pull request, compiler checks,
+red teaming, illustrative
+
+#### Captions
+
+- An agent reads issues and comments from anyone. What stops one poisoned comment from taking over the run?
+- We design every run as if it already has. Markdown declares the guardrails, GitHub Actions runs it, and the agent sits in a sandbox.
+- So follow the injected comment. Where does it get stopped?
+- At the door: untrusted authors are filtered out. If it gets in anyway, the sandbox holds no secrets and blocks unlisted hosts.
+- And if the hijacked agent tries to push to main?
+- It can't write at all. It only requests declared outputs; a separate job holding the token applies the scanned pull request. Illustrative run.
+
+#### Steps
+
+- IN: the maintainer's issue reaches the agent; the stranger's injected comment is stopped at the sandbox wall,
+  filtered as an untrusted author. The Markdown line min-integrity: approved lights up.
+- RUN: assume it got in and the agent is hijacked; its call to attacker.example is stopped at the sandbox floor: no
+  secrets to steal, host not allowlisted. The Markdown line network: defaults lights up.
+- OUT: the hijacked agent's push to main is stopped, not declared; a declared pull request leaves through safe outputs,
+  is scanned, and a separate write job holding the token opens it for review. The Markdown line create-pull-request
+  lights up. Once the pull request lands: before the run, the compiler checks it; after, a red team keeps attacking.
+
+#### Reading
+
+[{"type": "text", "text": "Illustrative run. Heading: Assume the agent is hijacked. It still cannot write. Left, a Markdown file holds the intent and guardrails: on: issues; tools: github with min-integrity: approved; network: defaults; safe-outputs: create-pull-request; then the task, Fix the bug in the issue. It is compiled to a GitHub Actions workflow, which runs it. Inside Actions, the agent works in a green sandbox, a controlled environment, with three boundaries."}, {"type": "table", "caption": "One injected instruction, three boundaries", "columns": ["Boundary", "Guardrail in the Markdown", "Injected instruction", "Trusted work"], "rows": [["IN: what the agent reads", "min-integrity: approved", "Stopped: a stranger's comment is filtered as an untrusted author", "The maintainer's issue reaches the agent"], ["RUN: what the agent holds", "network: defaults", "Stopped: no secrets to steal, attacker.example not allowlisted", "The agent works in the sandbox"], ["OUT: what the agent writes", "safe-outputs: create-pull-request", "Stopped: push to main is not declared", "A declared, scanned pull request is applied by a separate write job that holds the token"]]}, {"type": "text", "text": "Before the run, the compiler checks the workflow; after it, a red team keeps attacking the design."}]
+
+#### Visualization
+
+slide-type: diagram
+narrative-pattern: journey, contrast
+techniques: custom:boundary-map, flow-diagram
+composition: nested
+animation: progressive-reveal, staged-transition
+devices: annotation, highlight, direct-labels
+continuity: picks up #controlled-explosions (cylinder wall becomes the sandbox, valves become safe outputs) and shows how gh-aw builds it; the pull request it lands hands off to #ready-for-review
+
+### Agents review first. Humans meet a clean pull request. {#ready-for-review}
+
+#### Notes
+
+illustrative
+
+#### Summary
+
+Marking a pull request ready for review is a state change: the same pull request goes from draft to ready, and that
+event starts agent reviewers in parallel (code, tests, security, maintainability, specs). PR Sous Chef takes their
+reviews, applies them and sends the pull request back to the reviewers in a feedback loop until it converges, so a
+person only meets a clean pull request with its evidence. On github/gh-aw, pull requests merged 15 Oct to 13 Nov 2026
+went from ready for review to merged in a median 1.8 hours (snapshot 14 Nov 2026; one repository, not a controlled
+comparison). The flow is illustrative; the number is measured.
+
+#### Keywords
+
+ready for review, pull request review, draft pull request, ready pull request, state change, parallel reviewers, agentic
+review, code review, tests, security, maintainability, specs, PR Sous Chef, feedback loop, review pass, converge, Copilot
+coding agent, evidence, time to merge, median, github/gh-aw, show evidence, measured, illustrative
+
+#### Captions
+
+- An agent opens a draft pull request. Does a human now read every line of it?
+- Not yet. Ready for review flips that same pull request from draft to ready, and the flip starts five agent reviewers at once.
+- Five reviews landing at once. Who acts on all of them?
+- PR Sous Chef. It eats the reviews, applies them and sends the pull request round again, so agents check the fixes, not you.
+- So a person only shows up at the end, on a clean pull request?
+- Right. On gh-aw, ready for review to merged took a median 1.8 hours. One repo, not a controlled test.
+
+#### Steps
+
+- The flip starts the reviewers: the Ready for review button is pressed and the same pull request card changes state,
+  from a dashed grey Draft to a solid green Ready; that event fans out to five purple agent reviewers in parallel: code,
+  tests, security, maintainability, specs. Each bar fills at its own pace and ticks when done.
+- PR Sous Chef: the reviews flow into a purple PR Sous Chef node that applies them; a purple feedback loop runs from
+  Sous Chef back to the reviewers, a dot rides it once per review pass, three pass marks light and the label turns to
+  converged.
+- Clean PR: a green clean pull request comes out with its evidence (reviews applied, tests pass, evidence linked). Only
+  now does a person appear: Mona reviews and merges a clean pull request.
+- Peak, measured: a blue bracket spans ready for review to merged, and the number reads 1.8 h, the median on github/gh-aw
+  for pull requests merged 15 Oct to 13 Nov 2026 (snapshot 14 Nov 2026; one repository, not a controlled comparison).
+
+#### Reading
+
+[{"type": "text", "text": "Illustrative flow, left to right. Heading: Agents review first. Humans meet a clean pull request."}, {"type": "table", "caption": "One pull request through ready for review (illustrative)", "columns": ["Stage", "Who", "What happens"], "rows": [["Draft pull request", "Agent", "The agent opens the pull request as a draft and is still working on it"], ["Ready for review", "Event", "The same pull request changes state from Draft to Ready; that event starts the reviewers"], ["Parallel reviewers", "Five agents", "Code, tests, security, maintainability and specs review at the same time"], ["PR Sous Chef", "Agent", "Takes the reviews and applies them"], ["Feedback loop", "PR Sous Chef to reviewers", "Sends the pull request back for another review pass until it converges"], ["Clean PR + evidence", "Human", "Reviews applied, tests pass, evidence linked; a person reviews and merges a clean pull request"]]}, {"type": "text", "text": "Measured: median 1.8 hours from ready for review to merge on github/gh-aw, pull requests merged 15 Oct to 13 Nov 2026, snapshot 14 Nov 2026, n = 678 reviewed pull requests; one repository, not a controlled comparison. Also 938 of 1,263 merged pull requests checked by agents first, 1,337 reviews and 965 Copilot fix commits. In gh-aw, reviewer workflows start on ready_for_review and the PR Sous Chef workflow (.github/workflows/pr-sous-chef.md) nudges the Copilot coding agent to apply their reviews; the five reviewer lanes follow the talk's slide and the three review passes are illustrative."}]
+
+#### Visualization
+
+slide-type: data
+analytical-intent: flow
+narrative-pattern: journey, reveal
+techniques: flow-diagram, big-number
+composition: sequential
+animation: progressive-reveal
+devices: annotation, highlight, direct-labels, evidence-drill
+continuity: picks up the pull request #safety-and-control lets out, flips it from draft to ready and follows it through the PR Sous Chef review loop to a person; hands off to #feedback-loops, which generalizes that loop into the factory's feedback loops
+
+### Open loop, agents drift. Close the loop and they converge. {#feedback-loops}
+
+#### Notes
+
+illustrative
+
+#### Summary
+
+An agent run open loop, fire and forget, drifts away from its intent. Control systems keep a process on target by
+closing the loop: the intent is the setpoint, the agent is the plant, CI, tests, agent reviewers and evals are the
+sensor, and a controller turns the error between intent and measured output into the next fix. Mostly proportional (P)
+correction does the work; a little integral clears lingering drift and a little derivative damps overshoot. Too much
+gain thrashes, too little never arrives. Reliability is a property of the loop you build, not of the agent. The traces
+are illustrative.
+
+#### Keywords
+
+feedback loops, control systems, control theory, closed loop, open loop, PID controller, proportional control, integral,
+derivative, gain, setpoint, error, plant, sensor, controller, CI, tests, agent reviewers, evals, stability, convergence,
+drift, overshoot, reliability, illustrative
+
+#### Captions
+
+- Last slide the reviewers looped on one pull request. Isn't a sharper prompt enough to keep an agent on track?
+- A prompt is open loop: fire and forget. Nothing measures the output, so it drifts off the intent. These traces are illustrative, not measured.
+- So what changes when you close the loop?
+- A sensor, your CI, tests, reviewers and evals, measures the output. The gap to the intent is the error, and a controller turns it into the next fix.
+- Control engineers say PID. How much of that do we need?
+- Mostly P: fix in proportion to the error. A little I for drift, a little D for overshoot. Reliability isn't in the agent; it's in the loop you build.
+
+#### Steps
+
+- Open loop, illustrative: intent goes straight to the agent, fire and forget. On the chart of output over agent rounds
+  a dashed orange trace rises toward the blue dotted setpoint, overshoots it and keeps drifting away.
+- Close the loop: a green sensor (CI, tests, reviewers, evals) measures the output and feeds it back; it is compared
+  with the intent, the orange difference is the error, and a black controller turns the error into the next fix. A
+  signal circulates the loop; an orange bracket marks the error on the chart.
+- PID, mostly P: inside the controller three black bars, a long P (fix in proportion to the error), a short I (clear
+  drift that lingers) and a shorter D (damp the overshoot), with u = Kp·e + Ki·∫e dt + Kd·de/dt. Too much gain
+  thrashes, too little never arrives. A solid green closed-loop trace overshoots once and settles on the setpoint.
+- Peak, an original line from this talk: “Reliability isn't a property of the agent. It's a property of the loop you
+  build.”
+
+#### Reading
+
+[{"type": "text", "text": "Illustrative control-loop diagram beside an illustrative output trace. Heading: Open loop, agents drift. Close the loop and they converge."}, {"type": "table", "caption": "The control loop mapped to agents (illustrative)", "columns": ["Control-systems part", "In the factory", "Role"], "rows": [["Setpoint", "Intent: the spec in the issue", "Where the output should be"], ["Plant", "The agent and the codebase it changes", "The system being driven"], ["Sensor", "CI, tests, agent reviewers, evals", "Measures the output"], ["Error", "Intent minus measured output", "How far off the work is"], ["Controller", "The process that turns the error into the next prompt or fix", "Correction, mostly proportional"]]}, {"type": "table", "caption": "PID weights, mostly P (illustrative)", "columns": ["Term", "Weight", "What it does"], "rows": [["P, proportional", "Large", "Fix in proportion to the error"], ["I, integral", "Small", "Clear drift that lingers"], ["D, derivative", "Smaller", "Damp the overshoot"]]}, {"type": "text", "text": "Formula: u = Kp·e + Ki·∫e dt + Kd·de/dt. Too much gain thrashes, too little never arrives. Illustrative trace: open loop rises, overshoots and drifts away from the setpoint; closed loop overshoots once and settles on it. Quote, an original line from this talk: Reliability isn't a property of the agent. It's a property of the loop you build."}]
+
+#### Visualization
+
+slide-type: diagram
+techniques: flow-diagram, line-chart
+composition: juxtaposed
+animation: progressive-reveal, outcome-loop
+devices: annotation, direct-labels, reference-line, highlight
+continuity: generalizes the review loop in #ready-for-review into a control loop; hands off to #trust-your-process, which asks why every pull request would still need deep human review once the loop is trusted
+
+### Add checks until a 30-second skim is enough. {#trust-your-process}
+
+#### Notes
+
+illustrative
+
+#### Summary
+
+If every pull request needs deep human review, you don't trust your process. Reading every line of one pull request
+costs an hour of a person's attention; when CI, tests, agent code and security reviewers and safe outputs have already
+done the deep work, a thirty-second look at intent, summary and evidence is enough, and the same hour of attention can
+land many pull requests instead of one. The skim is earned by the checks, not by carelessness: the human still looks.
+Improve your process, accelerate your factory. The race is illustrative arithmetic, not a measurement.
+
+#### Keywords
+
+human review, deep review, skim, trust, process, review time, review cost, human attention, pull requests, CI, tests,
+agent reviewers, security review, safe outputs, checks, merge, throughput, accelerate, side-by-side race, illustrative
+
+#### Captions
+
+- The loop is closed. So why does every agent pull request still eat an hour of someone's careful review?
+- Because the checks aren't trusted. If every PR needs deep human review, you don't trust your process. That's a process bug, not a people problem.
+- Then what lets a person get away with thirty seconds instead?
+- CI, tests, an agent code reviewer, a security reviewer and safe outputs already did the deep work. You still look: intent, summary, evidence.
+- And what does that buy over one hour of attention?
+- One pull request, or a hundred and twenty. Illustrative arithmetic, not a measurement. Improve your process. Accelerate your factory.
+
+#### Steps
+
+- Illustrative. The blue lane, 1H REVIEW: you read every line of one pull request because the checks aren't trusted; a
+  60-minute bar of your attention fills as the lines turn blue, and one pull request is merged.
+- The green lane, 30SEC SKIM, earns its speed first: named checks stack up and tick green (CI build, tests, purple agent
+  code review and agent security review, safe outputs), and you still look at each pull request's intent, summary and
+  evidence.
+- The race over the same hour: a shared clock runs 0 to 60 minutes; the blue lane merges 1 while the green bar fills in
+  120 thirty-second slivers and 120 merge icons fill the same grid (60 min ÷ 30 s = 120 skims, assuming small PRs and
+  no context switches).
+- Close, from the talk: Improve your process. Accelerate your factory.
+
+#### Reading
+
+[{"type": "text", "text": "Illustrative side-by-side race over the same hour of human attention. Heading: Add checks until a 30-second skim is enough. Lede: If every PR needs deep human review, you don't trust your process."}, {"type": "table", "caption": "Two ways to spend one hour of review (illustrative)", "columns": ["Lane", "What the human does", "Already checked", "Time per pull request", "Merged in the hour"], "rows": [["1H REVIEW (blue)", "Reads every line of one pull request", "Checks aren't trusted", "60 min", "1"], ["30SEC SKIM (green)", "Looks at intent, summary and evidence", "CI build, tests, agent code review, agent security review, safe outputs", "30 s", "120 (60 min ÷ 30 s)"]]}, {"type": "text", "text": "The counts are arithmetic on the premise, not a measurement. Close: Improve your process. Accelerate your factory."}]
+
+#### Visualization
+
+slide-type: data
+analytical-intent: comparison
+narrative-pattern: contrast, accumulation
+techniques: unit-chart, stacked-bar, big-number
+composition: juxtaposed
+animation: playhead, progressive-reveal
+devices: direct-labels, pictograms, annotation, highlight
+continuity: answers the question #feedback-loops closes on (does every PR still need deep human review once the loop is trusted?) by costing the human's review; hands off to #merge-fast-unslop-daily, which asks what happens to the slop that a fast merge lets through
+
+### Slop happens. Embrace Unsloppers. {#merge-fast-unslop-daily}
+
+#### Summary
+
+Merging fast lets some slop through, so make cleanup a daily workflow: Unsloppers are agents that find slop, refactor and
+test it, and open a small pull request a human is happy to merge, every day. The cycle is illustrative; its receipts are
+measured on gh-aw in cycle order: six Unslopper workflows got 427 cleanup pull requests merged (mostly bloated JavaScript
+and dead Go code; duplicate code was only 4 of them), at a median 85 lines changed, half a typical gh-aw pull request's 169;
+one landed on 25 of 30 days; and together they removed 10,009 more lines than they added, 0.4% of gh-aw's 2.57M
+non-generated lines. Fewer lines is what was measured, not a quality score or a causal effect.
+
+#### Keywords
+
+unslop, Unsloppers, slop, merge fast, cleanup, improver workflows, daily workflows, refactor, dead code, duplicate code,
+bloated JavaScript, small pull requests, median pull request size, lines added, lines removed, net lines, repo size, gh-aw,
+measured, show evidence, illustrative cycle
+
+#### Captions
+
+- We just merged at thirty-second-skim speed. Doesn't that leave a mess behind in the codebase?
+- It does. So don't fight slop at the merge button; schedule a cleanup shift. Agents find it and fix it, and a human merges one small pull request a day.
+- Nice loop. Is it real on a busy repo, or just a diagram, and is it really duplicate code?
+- Real on gh-aw: hundreds of cleanup pull requests, mostly bloated JavaScript and dead Go code, half the size of a typical pull request at the median, landing most days.
+- But does cleanup shrink the code, or just churn it?
+- It shrinks it. Unsloppers deleted ten thousand more lines than they wrote, a trim, not a rewrite. Lines, not a quality score. So could a workflow build the next factory?
+
+#### Steps
+
+- Illustrative cycle from the talk: four cards appear clockwise with arrows between them. FIND, duplicate code, an agent
+  (purple); FIX, refactor and test, an agent (purple); MERGE, a small delightful PR, a human (green); REPEAT, daily (black).
+- Measured on gh-aw, the FIND and FIX cards light up: six Unslopper workflows got 427 cleanup pull requests merged, all
+  time 26 Sep 2025 – 12 Nov 2026, by title prefix. Mostly bloated JavaScript and dead Go code; duplicate code: 4 of
+  the 427. The per-workflow ranking is in notes and Show evidence.
+- The MERGE card lights up: half the size of a typical gh-aw PR. Two bars, lines changed per pull request (median, 15 Oct –
+  13 Nov 2026): Unslopper 85 lines (32 PRs, green) against other PRs 169 lines (1,249 PRs, grey).
+- The REPEAT card lights up: a 30-day strip (15 Oct – 13 Nov 2026) fills one square per day with an Unslopper pull request
+  merged, 25 of 30 days.
+- All four cards light up and the right column fades back. Under the cycle, on one scale, the 427 pull requests added
+  34,691 lines (grey) and removed 44,700 (green); a bracket marks net −10,009. Scale: 0.4% of gh-aw's 2.57M
+  non-generated lines, a trim, not a rewrite. Peak: Unsloppers deleted 10,000 more lines than they wrote, one small PR a day. Release:
+  Lines, not a quality score. Snapshot 14 Nov 2026.
+
+#### Reading
+
+[{"type": "text", "text": "Heading: Slop happens. Embrace Unsloppers. Lede: Agents find and fix the slop fast merging leaves; a human merges each fix. Illustrative cycle: FIND duplicate code (agent), FIX refactor and test (agent), MERGE small delightful PR (human), REPEAT daily."}, {"type": "text", "text": "FIND + FIX, measured on gh-aw: six Unslopper workflows got 427 cleanup pull requests merged, all time 26 Sep 2025 to 12 Nov 2026, by title prefix. Mostly bloated JavaScript and dead Go code. Duplicate code: 4 of the 427."}, {"type": "table", "caption": "Merged cleanup pull requests per Unslopper workflow (in notes and Show evidence, not drawn), snapshot 14 Nov 2026", "columns": ["Unslopper workflow", "What it finds", "Merged PRs"], "rows": [["jsweep", "bloated JavaScript (.cjs)", "144"], ["dead-code-remover", "unreachable Go functions", "117"], ["code-simplifier", "recently modified code to simplify", "89"], ["tidy", "formatting", "66"], ["daily-file-diet", "the largest Go file", "7"], ["duplicate-code-detector", "duplicated code", "4"], ["Total", "", "427"]]}, {"type": "table", "caption": "MERGE: lines changed per merged pull request, median, gh-aw, 15 Oct to 13 Nov 2026", "columns": ["Pull requests", "Median lines changed", "Merged PRs"], "rows": [["Unslopper", "85", "32"], ["Other PRs", "169", "1,249"]]}, {"type": "text", "text": "REPEAT: an Unslopper pull request was merged on 25 of the 30 days from 15 Oct to 13 Nov 2026."}, {"type": "table", "caption": "All four: lines changed by the 427 merged pull requests", "columns": ["Lines added", "Lines removed", "Net"], "rows": [["+34,691", "-44,700", "-10,009"]]}, {"type": "text", "text": "Scale: 0.4% of gh-aw's 2.57M non-generated lines (2,571,364 at commit c37e0fd): a trim, not a rewrite. Peak: Unsloppers deleted 10,000 more lines than they wrote, one small PR a day. Lines, not a quality score."}]
+
+#### Visualization
+
+slide-type: data
+analytical-intent: comparison, temporal, part-to-whole
+narrative-pattern: reveal, accumulation
+techniques: flow-diagram, bar-chart, calendar-heatmap, big-number
+composition: juxtaposed
+animation: progressive-reveal
+devices: direct-labels, annotation, highlight, evidence-drill
+continuity: answers the question #trust-your-process leaves open (if humans only skim, what happens to the slop that gets through?) with a daily cleanup loop and its measured receipts; hands off to #factory-of-factories by asking whether a workflow can build the next factory
+
+### Every repo's factory differs. A person still merges. {#factory-of-factories}
+
+#### Notes
+
+illustrative
+
+#### Summary
+
+Building a factory is itself a prompt: "/agentic-workflows make me a factory for …" produces one repository's factory
+(daily improvers and intent, a coding agent, a pull request, agent reviewers and a person who merges, with a fix loop).
+That factory can be copied and adapted for every repository, so factories multiply and each one differs: more or fewer
+reviewers and improvers, a triage agent, a fix loop, a different engine. What never mutates is the human merge. The
+factories, mutations and counts are illustrative.
+
+#### Keywords
+
+factory of factories, /agentic-workflows, prompt, workflow generation, process factory, budding, small multiples,
+mutation, no two alike, agent reviewers, daily improvers, triage agent, fix loop, engine, Copilot, Claude, person merges,
+human in the loop, scale, 128 repositories, close-up, illustrative
+
+#### Captions
+
+- If a workflow can clean the factory, can a workflow build the next factory?
+- Yes. You type one prompt: make me a factory for this repo. Out comes improvers, a coding agent, agent reviewers, and a person who merges.
+- One factory is nice. What happens when every repository wants one?
+- It buds. Each copy adapts to its repo: more reviewers, no improvers, a triage agent, a different engine. Sorted by gene, no two cells match.
+- Pick any copy. What changed, and what didn't?
+- Repo 105 added triage and a reviewer, and dropped the improvers and the fix loop. Light every merge dot: that's the design rule. Illustrative, not a fleet count.
+
+#### Steps
+
+- Illustrative. The speaker's prompt types itself across the slide: /agentic-workflows (green) make me a factory for …
+- The prompt shrinks to a command bar ("… for this repo") and produces one factory: two daily improvers file intent as an
+  issue, Copilot codes it, a pull request, two agent reviewers, a person merges (green ring), with a dashed fix loop back
+  to Copilot.
+- The factory folds into its cell of a 16×8 grid and buds, faster and faster, into 128 copies, one per combination of
+  five genes, sorted so the grid reads by gene: columns are blocks of 1–4 reviewers with 0–3 improvers inside; rows are
+  Copilot or Claude, with or without a triage agent and a fix loop. Every copy keeps a green merge dot. Below, a gene key:
+  across, reviewers and improvers; down, engine, triage and fix loop.
+- The grid dims and repo 105's factory is magnified: a triage agent and a third reviewer marked as added, Claude codes, and,
+  faded in place, the daily improvers and fix loop it dropped; a person still merges.
+- Everything in the grid fades except the 128 merge dots, which grow. Under the close-up: The merge never mutates.
+
+#### Reading
+
+[{"type":"text","text":"Illustrative diagram. Heading: Every repo's factory differs. A person still merges. First, a prompt types itself in large monospace: \"/agentic-workflows\" in green, then \"make me a factory for …\". The prompt shrinks to a command bar ending \"this repo\" and a factory assembles left to right: two daily improver agents above feed an intent issue; Copilot codes it into a pull request; two agent reviewers check it; a person, ringed in green, merges; a dashed fix loop runs from the reviewers back to Copilot. The factory folds into its cell of a 16 by 8 grid and buds into 128 tiny copies, one per combination of five genes, sorted so the grid reads by gene: columns are blocks of 1 to 4 reviewers, each with 0 to 3 improvers; rows are Copilot or Claude, with or without a triage agent and a fix loop. Every copy ends in a green merge dot. The grid is headed \"One factory per repo, 128 repos, no two alike\", with a gene key below: across, reviewers and improvers; down, engine, triage and fix loop. Next, the grid dims and repo 105's factory is magnified in a panel: a triage agent and a third reviewer marked as added, Claude codes, and the daily improvers and fix loop it dropped shown faded; a person still merges. Last, everything in the grid fades except the 128 merge dots, which grow, and a line under the close-up reads: The merge never mutates. Source line: Illustrative, not a fleet measurement, 128 gene mixes of one prompt's factory, after the gh-aw cracktro #workflows-process-factory."}]
+
+#### Visualization
+
+slide-type: diagram
+techniques: small-multiples, flow-diagram
+composition: sequential, nested
+animation: progressive-reveal, morph, semantic-zoom, custom:budding
+devices: highlight, direct-labels, annotation
+continuity: answers the question #merge-fast-unslop-daily closes on (can a workflow build the next factory?) with the speaker's prompt and its budding copies; hands off to #enterprise-campaigns, which coordinates work across many repositories' factories
+
+### Write a campaign once. Every enrolled repo runs it. {#enterprise-campaigns}
+
+#### Notes
+
+illustrative
+
+#### Summary
+
+Scaling up to enterprise problems: one control repository (gh cao, Central Agentic Ops, a GitHub Next research
+prototype whose interfaces may change) holds centralized campaigns for compliance, security and quality. A dispatcher
+ranks the repositories and sends one worker per repository with a one-mission prompt; each enrolled repo factory runs the
+campaign locally and keeps the result. A campaign is promoted from review to limited live to scheduled live, and a repo
+that is not enrolled never connects. Centralized campaigns, many repositories, less maintenance toil. Simulated and
+illustrative, not operational data.
+
+#### Keywords
+
+enterprise, centralized campaigns, gh cao, Central Agentic Ops, control repo, dispatcher, worker, one repo per worker,
+one mission per prompt, repo factories, compliance, security, quality, staged rollout, review, limited live, scheduled
+live, enrolled, not enrolled, hub and spoke, less maintenance toil, research prototype, illustrative
+
+#### Captions
+
+- Every repo now has its own factory. But who keeps compliance, security and quality consistent across a thousand of them?
+- One control repo. It holds centralized campaigns: compliance, security, quality. Change a campaign there, not in every repo.
+- How does a campaign reach the repos without one giant agent touching everything?
+- A dispatcher ranks the repos and sends one worker per repo, one mission per prompt. Security goes to one repo for review first.
+- And when review looks good?
+- Promote it: four repos, then every enrolled repo on a schedule. The unenrolled one never connects. Illustrative, and gh cao is a research prototype.
+
+#### Steps
+
+- Illustrative. The control repo card (gh cao, research prototype) lists three centralized campaigns: Compliance,
+  Security, Quality. A dashed worker prompt reads: one repo, one mission, "Audit this repo. File one issue." To the right,
+  a grid of twelve repo factories, A to K enrolled and L dashed grey: not enrolled, never connects.
+- The dispatcher appears between them and wires to every enrolled factory. Security enters review: one worker travels to
+  repo factory A, whose Security slot turns green. Tally: 1 of 11 repos.
+- Security is promoted to limited live: workers go to B, C and D, one each; their Security slots turn green. Tally: 4 of 11.
+- Security is promoted to scheduled live: workers fan out to E through K and every enrolled Security slot turns green; L
+  stays disconnected. Tally: 11 of 11.
+- Peak: Compliance and Quality roll out the same way; every slot of every enrolled factory is green and all three
+  campaigns read scheduled live. Below: Change a campaign once. 11 repo factories follow.
+
+#### Reading
+
+[{"type":"text","text":"Illustrative diagram. Eyebrow: Scaling up to enterprise problems. Heading: Write a campaign once. Every enrolled repo runs it. Lede: Centralized campaigns. Many repositories. Less maintenance toil. On the left, a control repo card labelled gh cao, research prototype, lists three centralized campaigns in purple: Compliance, Security and Quality, each with a stage pill and a tally of repos. Under it a dashed worker prompt reads: one repo, one mission, Audit this repo. File one issue. A purple dispatcher node that ranks repos connects the campaigns to a trunk feeding a grid of twelve repo factory cards, A to L, each with three slots for compliance, security and quality. Repo factory L is dashed grey: not enrolled, never connects. Step by step, Security moves from review to limited live to scheduled live: a single worker dot travels to repo factory A, then to B, C and D, then to E through K, and each Security slot turns green as its worker finishes; the tally climbs from 1 to 4 to 11 of 11 repos. At the peak, Compliance and Quality roll out the same way, every slot of the eleven enrolled factories turns green, all three pills read scheduled live, and a line reads: Change a campaign once. 11 repo factories follow. Source lines: Illustrative, simulated rollout, not operational data, campaigns and repos are invented; gh cao, Central Agentic Ops, is a GitHub Next research prototype whose interfaces may change; after the gh-aw cracktro centralized campaigns and dispatcher and worker slides."}]
+
+#### Visualization
+
+slide-type: diagram
+techniques: flow-diagram, small-multiples, custom:hub-and-spoke
+composition: sequential, juxtaposed
+animation: progressive-reveal, staged-transition, custom:travelling-workers
+devices: highlight, direct-labels, annotation
+continuity: answers the question #factory-of-factories leaves open (every repo has its own factory; how do you keep enterprise concerns consistent across them?) with one control repo whose campaigns roll out to every enrolled factory; closes the process band and hands off to #evidence, which asks whether gh-aw's own factory measurably ships
+
+### gh-aw builds gh-aw {#evidence}
+
+#### Summary
+
+Band header (evidence): gh-aw builds itself with agentic workflows; does a factory of agentic workflows actually
+ship, run and get adopted?
+
+#### Keywords
+
+evidence, gh-aw, measured, dogfooding, pull requests, workflow runs, adoption
+
+#### Captions
+
+- Big claims are easy. Does any team actually run its own project like a factory?
+- The gh-aw team does: its own agentic workflows help build it. So let's check what that line ships, runs and keeps.
+
+### Workflow PRs merge in 55 minutes with a median of 34 lines. {#how-prs-land}
+
+#### Summary
+
+The first test of a factory is shipping: does agent work reach main? Measured on gh-aw: 18,137 pull requests opened from
+12 Aug 2025 to the 28 Oct 2026 launch and merged by 13 Nov 2026. The median one merged in 51 minutes (90% within 6.1 h)
+and changed 120 lines. The 2,724 pull requests opened by agentic workflows merged in a median 55 minutes with a median of
+34 lines: under a third of the median pull request's size, merged within the hour. Correlation, not causation: workflows
+scope their own pull requests.
+
+#### Keywords
+
+how PRs land, time to merge, lines changed, pull request size, median, histogram, distribution, workflow PRs,
+Copilot coding agent, small pull requests, merged, gh-aw, measured, GitHub API, show evidence
+
+#### Captions
+
+- First test of any factory: does the work actually reach main, or pile up waiting for someone?
+- It lands. Eighteen thousand merged pull requests on gh-aw, and the middle one merged in under an hour.
+- Fine, but who opened them? Agents dumping giant diffs on reviewers?
+- The opposite. Pull requests opened by workflows are tiny: thirty-four lines at the median, under a third of a typical one, and still merged within the hour.
+- So small means fast?
+- Small means reviewable. It's a correlation, not causation; workflows scope their own work. But that's the factory shipping. Does it keep running all week?
+
+#### Steps
+
+- Measured on gh-aw: a grey histogram of time to merge for 18,137 pull requests grows, bins from under 10 minutes to over
+  7 days; a dashed tick marks the median, 51 minutes; 90% merged within 6.1 h.
+- A second grey histogram, lines changed per pull request (added + removed, lock files included), bins from under 10 to
+  5,000+; a dashed tick marks the median, 120 lines; 90% are under 1,560.
+- The 2,724 workflow pull requests light up purple at the foot of every bar, everything else stays grey (Copilot coding
+  agent and people, 15,413); purple ticks mark their medians, 55 minutes and 34 lines.
+- Peak: Workflow PRs: under a third of the median PR's size, merged within the hour. Correlation, not causation.
+  Snapshot 13 Nov 2026.
+
+#### Reading
+
+[
+  {"type": "text", "text": "Heading: Workflow PRs merge in 55 minutes with a median of 34 lines. Measured on gh-aw with the GitHub API (snapshot 13 Nov 2026): 18,137 pull requests opened 12 Aug 2025 to 28 Oct 2026 and merged by 13 Nov 2026. Time to merge is merged minus opened; size is lines added plus removed, lock files included."},
+  {"type": "table", "caption": "Time to merge, pull requests per bin: workflow PRs and all origins", "columns": ["Bin", "Workflow PRs", "All PRs"], "rows": [["under 10 min", "638", "2,231"], ["10 to 30 min", "447", "4,317"], ["30 min to 1 h", "324", "3,231"], ["1 to 6 h", "1,047", "6,497"], ["6 to 24 h", "243", "1,633"], ["1 to 7 days", "25", "205"], ["over 7 days", "0", "23"], ["Median", "55 min", "51 min"]]},
+  {"type": "table", "caption": "Lines changed per pull request, pull requests per bin: workflow PRs and all origins", "columns": ["Bin", "Workflow PRs", "All PRs"], "rows": [["under 10", "519", "1,991"], ["10 to 49", "1,172", "4,174"], ["50 to 199", "676", "4,716"], ["200 to 999", "317", "4,757"], ["1,000 to 4,999", "31", "1,939"], ["5,000 and more", "9", "560"], ["Median", "34", "120"]]},
+  {"type": "text", "text": "90% of all pull requests merged within 6.1 hours and changed under 1,560 lines. Other origins: Copilot coding agent from a workflow-written issue 58 min and 102 lines, from a human-written issue 2.2 h and 257 lines, with no linked issue 39 min and 176 lines; other authors 35 min and 187 lines. Peak: Workflow PRs: under a third of the median PR's size, merged within the hour. Correlation, not causation: workflows scope their own pull requests; issues drafted in the Copilot app or CLI count as human-written."}
+]
+
+#### Visualization
+
+slide-type: data
+analytical-intent: distribution, comparison
+narrative-pattern: reveal, contrast
+techniques: histogram, stacked-bar
+composition: juxtaposed
+animation: progressive-reveal
+devices: highlight, annotation, direct-labels, reference-line, evidence-drill
+continuity: answers the first part of the question #evidence leaves open (does a factory of agentic workflows actually ship?) with measured merge times and sizes; hands off to #week-of-daily-runs by asking whether the factory keeps running all week
+
+### No midnight, no stampede: 144 daily workflows, at most 17 an hour. {#week-of-daily-runs}
+
+#### Summary
+
+A factory has to keep running when nobody is watching, without stampeding the infrastructure it shares. Measured on gh-aw
+(snapshot 17 Nov 2026): 144 workflows run on a daily schedule. Placed by the UTC hour of their compiled cron, they fill
+every weekday with 144 runs and every weekend day with 111 (33 run on weekdays only). Fuzzy schedules never pick 00–01
+UTC, weight 02–05 UTC three times, and scatter the rest: the busiest hour holds 17 workflows, under 12% of the fleet, and
+midnight holds none.
+
+#### Keywords
+
+week of daily runs, schedule, daily, fuzzy schedule, scattered cron, cron, UTC, heat map, weekday, weekend, load spikes,
+thundering herd, fleet, GitHub Actions, gh-aw, measured, show evidence
+
+#### Captions
+
+- It ships. But a factory runs every day, nobody watching. A hundred and forty-four daily workflows: what happens at midnight?
+- Nothing. Every weekday the grid fills hour by hour, and 00 and 01 UTC stay empty.
+- So where do they all go?
+- The scheduler scatters them. It prefers 02 to 05 UTC, three times the weight, but even the busiest hour holds just seventeen.
+- And weekends?
+- Lighter: thirty-three are weekday-only. Under twelve percent of the fleet at peak, none at midnight. Spread, not stacked. So how do workflows get better?
+
+#### Steps
+
+- Measured on gh-aw: a grid of seven weekdays by 24 UTC hours fills as a playhead sweeps the day; each cell counts the
+  daily workflows whose compiled cron fires in that hour, deeper purple for more; runs a day count up on the right, 144 on
+  weekdays and 111 on weekends.
+- The scheduler's bands: a dashed outline marks 00–01 UTC, never chosen and empty; a purple outline marks 02–05 UTC,
+  weighted ×3, the busiest stretch; the busiest cell is outlined: 17 at 05 UTC on weekdays.
+- Saturday and Sunday are outlined: weekends run lighter, 111 runs a day instead of 144, because 33 workflows run on
+  weekdays only.
+- Peak: The busiest hour holds under 12% of the fleet. Midnight holds none. Snapshot 17 Nov 2026.
+
+#### Reading
+
+[
+  {"type": "text", "text": "Heading: No midnight, no stampede: 144 daily workflows, at most 17 an hour. Measured on gh-aw (snapshot 17 Nov 2026): 144 workflows in .github/workflows with a daily schedule, placed by the UTC hour of the first cron in each compiled lock file. Monday to Friday share one row of counts; Saturday and Sunday share another."},
+  {"type": "table", "caption": "Daily workflows per UTC hour, weekdays and weekends", "columns": ["UTC hour", "Mon–Fri", "Sat–Sun"], "rows": [["00", "0", "0"], ["01", "0", "0"], ["02", "8", "7"], ["03", "13", "11"], ["04", "8", "8"], ["05", "17", "15"], ["06", "4", "4"], ["07", "7", "5"], ["08", "9", "7"], ["09", "7", "6"], ["10", "7", "4"], ["11", "11", "7"], ["12", "6", "4"], ["13", "5", "2"], ["14", "11", "4"], ["15", "6", "4"], ["16", "0", "0"], ["17", "3", "3"], ["18", "5", "5"], ["19", "3", "3"], ["20", "6", "6"], ["21", "1", "1"], ["22", "3", "1"], ["23", "4", "4"], ["Runs a day", "144", "111"]]},
+  {"type": "text", "text": "The fuzzy scheduler never picks 00–01 UTC and weights 02–05 UTC three times over 06–23 UTC. The busiest cell is 17 workflows at 05 UTC on weekdays, under 12% of the fleet; 33 workflows run on weekdays only. Peak: The busiest hour holds under 12% of the fleet. Midnight holds none."}
+]
+
+#### Visualization
+
+slide-type: data
+analytical-intent: distribution, temporal
+narrative-pattern: overview-to-detail, rhythm
+techniques: heatmap, bar-chart
+composition: juxtaposed
+animation: playhead
+devices: highlight, annotation, direct-labels, evidence-drill
+continuity: answers the question #how-prs-land hands off (does the factory keep running all week?) with a measured week of daily schedules; hands off to #workflows-evolve by asking how the workflows themselves get better
+
+### Forty-two mutations shaped Go Fan. Now its own runs grade the next one. {#workflows-evolve}
+
+#### Summary
+
+A factory improves itself. Measured on gh-aw (snapshot 2 Dec 2026): Go Fan, a daily workflow that reviews one Go
+dependency, began as a prompt, became a small Markdown workflow on 29 Nov 2025, and changed through 42 commits by 17 Nov
+2026. Eight of those commits are named mutations: selection, strict-mode immunity, a shared import, a cache repair, a
+new output, a network fallback, an A/B experiment with graders and an eval, and economy model routing. Since October its
+own runs grade prompt variants against each other. The generation 1 prompt and the run, audit, edit loop are an
+illustrative simplification.
+
+#### Keywords
+
+workflows evolve, Go Fan, go-fan.md, mutation, selection, genome, git history, commits, A/B experiment, graders, evals,
+fitness, continuous improvement, model routing, gh-aw, measured, show evidence
+
+#### Captions
+
+- So how do the workflows themselves get better? Take Go Fan: it reviews one Go dependency every weekday.
+- It started as one prompt in November 2025. A year later its Markdown had changed forty-two times.
+- Same file the whole time? What changed?
+- Eight named mutations. Review recent dependencies first, run in strict mode, import shared tools, fix the cache, fall back when the network is blocked.
+- And in October?
+- An A/B experiment. Graders and an eval score every run, so its own runs grade the next mutation. Still evolving. But does anyone use what it delivers?
+
+#### Steps
+
+- Measured on gh-aw: 42 grey dots sweep onto a time axis from Nov 2025 to Dec 2026, one per commit to go-fan.md, stacked
+  by week; generation 1 on 29 Nov 2025 with an illustrative prompt and run, audit, edit loop; a genome table lists eight
+  genes at their first values.
+- Dec 2025: mutations 1 and 2 turn purple on the axis; deps flips any → recent first (selection), strict flips false →
+  true (immunity).
+- Apr–May 2026: mutations 3 to 5; imports reporting → go-source-analysis (gene transfer), cache implicit → state.json
+  (repair), output discussion → issue (mutation).
+- Aug 2026: mutation 6; network required → fallback (adaptation).
+- Peak: 15 Oct 2026, mutation 7 is ringed; experiment — → A/B + graders. Now its runs grade the next mutation: control vs
+  candidate prompt, graders for steps and tool failures, an eval for review completeness, a call after 20 runs per variant.
+- 3 Nov 2026: mutation 8; model default → router/economy (metabolism). 8 named of 42 commits. Still evolving.
+
+#### Reading
+
+[
+  {"type": "text", "text": "Heading: Forty-two mutations shaped Go Fan. Now its own runs grade the next one. Measured on github/gh-aw (snapshot 2 Dec 2026): the git history of .github/workflows/go-fan.md holds 42 commits from 29 Nov 2025 to 17 Nov 2026. Go Fan reviews one Go dependency every weekday. Genes are abridged from the first and current go-fan.md; the generation 1 prompt and the run, audit, edit loop are illustrative."},
+  {"type": "table", "caption": "Go Fan's eight named mutations", "columns": ["#", "Changed", "Mutation", "Gene", "First", "Now"], "rows": [["1", "10 Dec 2025", "Selection", "deps", "any", "recent first"], ["2", "19 Dec 2025", "Immunity", "strict", "false", "true"], ["3", "2 Apr 2026", "Gene transfer", "imports", "reporting", "go-source-analysis"], ["4", "1 May 2026", "Repair", "cache", "implicit", "state.json"], ["5", "8 May 2026", "Mutation", "output", "discussion", "issue"], ["6", "27 Aug 2026", "Adaptation", "network", "required", "fallback"], ["7", "15 Oct 2026", "Variants", "experiment", "none", "A/B + graders"], ["8", "3 Nov 2026", "Metabolism", "model", "default", "router/economy"]]},
+  {"type": "text", "text": "Peak: since 15 Oct 2026 Go Fan's runs grade the next mutation. An A/B experiment splits runs between a control and a candidate prompt; graders count execution steps and tool failures, an eval checks the module review is complete, and the call waits for 20 runs per variant. 8 named of 42 commits; still evolving."}
+]
+
+#### Visualization
+
+slide-type: data
+analytical-intent: temporal, comparison
+narrative-pattern: journey, transformation
+techniques: timeline, dot-plot, table
+composition: juxtaposed
+animation: progressive-reveal
+devices: highlight, annotation, direct-labels, evidence-drill
+continuity: answers the question #week-of-daily-runs hands off (how do workflows get better?) with Go Fan's measured lineage; hands off to #delivered-is-not-adopted by asking whether anyone uses what the factory delivers
+
+### Of 5,250 delivered outputs, only 3 in 100 were adopted by a person. {#delivered-is-not-adopted}
+
+#### Summary
+
+Delivered is not adopted. Measured on gh-aw's own workflows (Metrics Collector lifecycle ledger, snapshot 7 Dec 2026):
+5,250 safe outputs delivered between 17 Nov and 3 Dec 2026 flow to their adoption state. 3,825 (72.9%) were accepted
+with no person asked: 2,972 at delivery, 842 bookkeeping, 11 bot merges or legacy records. 782 (14.9%) are pending or
+have no evidence yet, and unknown is not zero; 479 (9.1%) were rejected. Only 164 (3.1%), about 3 in 100, were adopted by
+a person, the only adoption that counts as value: 164 of the 1,425 outputs not settled by rule (11.5%). Pull requests
+fared best: 103 of 142 merged by a person. Measure that ribbon with gh aw logs --adoption --json before claiming value.
+
+#### Keywords
+
+delivered, adopted, adoption, acceptance, explicit human adoption, safe outputs, lifecycle ledger, metrics collector,
+sankey, unknown is not zero, rejected, pull requests merged, value attribution, gh aw logs --adoption, gh-aw, measured,
+show evidence
+
+#### Captions
+
+- Over two weeks, gh-aw's own workflows delivered more than five thousand outputs. That's value, right?
+- Delivered only means applied. Most were accepted by rule at delivery: comments, reviews, labels, or bookkeeping. No person was asked.
+- And the hundreds with no answer yet, or the ones people closed? Count those as failures?
+- Unknown isn't zero, and rejected is honest. Only a person's yes counts: about three in a hundred. Pull requests fared best. Measure that ribbon before you claim value.
+
+#### Steps
+
+- Measured on gh-aw, snapshot 7 Dec 2026: a purple bar of 5,250 outputs delivered by gh-aw's own workflows over two weeks
+  splits into seven pale purple ribbons, one per adoption state; the title's second line waits in grey. Delivered means
+  applied; adopted means a person said yes.
+- 3,825 (72.9%) turn grey, accepted with no person asked: 2,972 at delivery (comments, reviews, labels), 842 not
+  applicable bookkeeping, 11 bot merges or legacy records.
+- 782 (14.9%) are hatched: 65 pending and 717 unknown with no evidence yet; unknown is not zero. 479 (9.1%) rejected:
+  closed, unmerged or reversed.
+- Peak: everything else dims, the title's second line turns green and one thin green ribbon remains: 164 (3.1%) adopted
+  by a person, the only adoption that counts as value; 164 of the 1,425 not settled by rule (11.5%). Pull requests fared
+  best, 103 of 142 merged by a person. Measure it with gh aw logs --adoption --json.
+
+#### Reading
+
+[
+  {"type": "text", "text": "Heading: Of 5,250 delivered outputs, only 3 in 100 were adopted by a person. Measured on github/gh-aw: the Metrics Collector lifecycle ledger (metrics/lifecycle.json), 5,250 retained deliveries from 17 Nov to 3 Dec 2026, snapshot 7 Dec 2026. Delivered means an agent's safe output was applied; adopted means a person said yes."},
+  {"type": "table", "caption": "Where 5,250 delivered outputs ended up", "columns": ["Adoption state", "Outputs", "Share of delivered", "What it means"], "rows": [["Adopted by a person", "164", "3.1%", "the only kind that counts as value"], ["Bot merge or legacy rule", "11", "0.2%", "3 bot merges, 8 legacy records"], ["Accepted at delivery", "2,972", "56.6%", "comments, reviews, labels: no person"], ["Not applicable", "842", "16.0%", "ledger, memory, coverage uploads"], ["Pending", "65", "1.2%", "still open, awaiting a decision"], ["Unknown", "717", "13.7%", "no evidence yet: not a zero"], ["Rejected", "479", "9.1%", "closed, unmerged or reversed"]]},
+  {"type": "text", "text": "Peak: only 164 outputs (3.1%), about 3 in 100, were adopted by a person: 164 of the 1,425 outputs not settled by rule (11.5%). Pull requests fared best: 103 of 142 merged by a person. Coverage is partial (841 runs unavailable), so unknown is not zero. Measure your own fleet with gh aw logs --adoption --json before claiming value."}
+]
+
+#### Visualization
+
+slide-type: data
+analytical-intent: flow, part-to-whole
+narrative-pattern: reveal, contrast
+techniques: sankey, big-number
+composition: single
+animation: progressive-reveal, staged-transition
+devices: highlight, direct-labels, annotation, evidence-drill
+continuity: answers the question #workflows-evolve hands off (does anyone use what it delivers?) with gh-aw's measured adoption ledger; closes the evidence band and hands off to #finale by naming the one number worth measuring
+
+### The factory mindset. Build human-agent processes that work for you. {#finale}
+
+#### Summary
+
+The close: the factory mindset means building human-agent processes that work for you; start with GitHub Agentic
+Workflows.
+
+#### Keywords
+
+finale, factory mindset, human-agent processes, GitHub Agentic Workflows, gh-aw, docs, next step
+
+#### Captions
+
+- If people leave with one idea, what should they build next week?
+- Not another script. A process where people set intent, agents do the work, and every change still earns review.
