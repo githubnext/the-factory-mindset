@@ -11,7 +11,8 @@ quote, shows how the factory works in three bands, each a mindset shift from cod
 against gh-aw's own measured factory in an evidence band, and closes. The title, the quote, the automation slide, the
 factory-mindset thesis and the finale are header-less solo rows. The thesis precedes the three process bands: Design
 the line (from coding to designing: a prompt reused and automated, agent choice, safety, the sandbox; four main-line
-slides), Review the process (from reading to trusting: agent review, feedback loops, checks) and Scale the factory (from
+slides), Transform your process (from repeating to rebuilding: an existing process rebuilt around agents, with review
+as the worked example: agent review, feedback loops, checks) and Scale the factory (from
 fixing to improving: daily improvers, a factory per repo, enterprise campaigns), three main-line slides each. Slides marked `illustrative` are placeholders
 until their producers replace them.
 
@@ -392,22 +393,26 @@ techniques: custom:boundary-map, flow-diagram
 composition: nested
 animation: progressive-reveal, staged-transition
 devices: annotation, highlight, direct-labels
-continuity: picks up #controlled-explosions (cylinder wall becomes the sandbox, valves become safe outputs) and shows how gh-aw builds it; closes the Design the line band, and the pull request it lands hands off to #review-the-process and #ready-for-review
+continuity: picks up #controlled-explosions (cylinder wall becomes the sandbox, valves become safe outputs) and shows how gh-aw builds it; closes the Design the line band, and the pull request it lands hands off to the Transform your process band (#review-the-process) and #ready-for-review
 
-### Review the process {#review-the-process}
+### Transform your process {#review-the-process}
 
 #### Summary
 
-Band header (Review the process): from reading to trusting; stop reading every line and build the checks and loops that earn your trust.
+Band header (Transform your process): from repeating to rebuilding; don't bolt agents onto today's process, rebuild it
+around them. Review is the worked example because every team runs it, but the same moves transform triage, docs,
+releases and any other process you already run.
 
 #### Keywords
 
-review the process, how the factory works, mindset shift, from reading to trusting, code review, agent review, feedback loops, checks, trust, pull requests
+transform your process, review the process, how the factory works, mindset shift, from repeating to rebuilding,
+reconstruction, existing processes, code review, agent review, feedback loops, checks, trust, triage, docs, releases,
+pull requests
 
 #### Captions
 
-- The line is running and pull requests keep arriving. Do we now read every one, line by line?
-- That's the old job. The new one is building the review: agents check first, loops correct drift, and checks pile up until a quick skim is enough.
+- The line is running. But we already have processes: review, triage, docs, releases. Do we just drop an agent into each one and go faster?
+- That's speeding up the old line. Instead we rebuild the process around agents. Review is the one every team runs, so it's our worked example; the same moves transform the rest.
 
 ### Agents review first. Humans meet a clean pull request. {#ready-for-review}
 
@@ -432,8 +437,8 @@ coding agent, evidence, time to merge, median, github/gh-aw, show evidence, meas
 
 #### Captions
 
-- An agent opens a draft pull request. Does a human now read every line of it?
-- Not yet. Ready for review flips that same pull request from draft to ready, and the flip starts five agent reviewers at once.
+- Start with review. An agent opens a draft pull request. Does a human still read every line of it, like before?
+- Not in the rebuilt process. Ready for review flips that same pull request from draft to ready, and the flip starts five agent reviewers at once.
 - Five reviews landing at once. Who acts on all of them?
 - PR Sous Chef. It eats the reviews, applies them and sends the pull request round again, so agents check the fixes, not you.
 - So a person only shows up at the end, on a clean pull request?
@@ -465,7 +470,7 @@ techniques: flow-diagram, big-number
 composition: sequential
 animation: progressive-reveal
 devices: annotation, highlight, direct-labels, evidence-drill
-continuity: picks up the pull request #safety-and-control lets out, flips it from draft to ready and follows it through the PR Sous Chef review loop to a person; hands off to #feedback-loops, which generalizes that loop into the factory's feedback loops
+continuity: opens the Transform your process band with its worked example, review rebuilt around agents; picks up the pull request #safety-and-control lets out, flips it from draft to ready and follows it through the PR Sous Chef review loop to a person; hands off to #feedback-loops, which lifts that loop out of review into a pattern for any process
 
 ### Open loop, agents drift. Close the loop and they converge. {#feedback-loops}
 
@@ -495,7 +500,7 @@ drift, overshoot, reliability, illustrative
 - So what changes when you close the loop?
 - A sensor, your CI, tests, reviewers and evals, measures the output. The gap to the intent is the error, and a controller turns it into the next fix.
 - Control engineers say PID. How much of that do we need?
-- Mostly P: fix in proportion to the error. A little I for drift, a little D for overshoot. Reliability isn't in the agent; it's in the loop you build.
+- Mostly P: fix in proportion to the error. A little I for drift, a little D for overshoot. Review was one loop; triage, docs and releases close the same way. Reliability isn't in the agent; it's in the loop you build.
 
 #### Steps
 
@@ -521,7 +526,7 @@ techniques: flow-diagram, line-chart
 composition: juxtaposed
 animation: progressive-reveal, outcome-loop
 devices: annotation, direct-labels, reference-line, highlight
-continuity: generalizes the review loop in #ready-for-review into a control loop; hands off to #trust-your-process, which asks why every pull request would still need deep human review once the loop is trusted
+continuity: lifts the review loop in #ready-for-review out of review into a control loop any transformed process can close; hands off to #trust-your-process, which asks why every pull request would still need deep human review once the loop is trusted
 
 ### Add checks until a 30-second skim is enough. {#trust-your-process}
 
@@ -576,7 +581,7 @@ techniques: unit-chart, stacked-bar, big-number
 composition: juxtaposed
 animation: playhead, progressive-reveal
 devices: direct-labels, pictograms, annotation, highlight
-continuity: answers the question #feedback-loops closes on (does every PR still need deep human review once the loop is trusted?) by costing the human's review; closes the Review the process band and hands off to #scale-the-factory and #merge-fast-unslop-daily, which asks what happens to the slop that a fast merge lets through
+continuity: answers the question #feedback-loops closes on (does every PR still need deep human review once the loop is trusted?) by costing the human's review, showing what the person's job becomes once a process is transformed; closes the Transform your process band and hands off to #scale-the-factory and #merge-fast-unslop-daily, which asks what happens to the slop that a fast merge lets through
 
 ### Scale the factory {#scale-the-factory}
 
