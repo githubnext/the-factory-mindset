@@ -244,7 +244,7 @@
       icon: "github",
     },
   };
-  const SOLO = { intro: "Title", quote: "Augmentation, automation, reconstruction", mindset: "The factory mindset", finale: "Finale" };
+  const SOLO = { intro: "Title", quote: "Augmentation, automation, reconstruction", mindset: "Automation today", finale: "Finale" };
   // name -> { title, summary, bands?, slides? }; open with #<id>&tour=<name>. Short tours list content ids only.
   const TOURS = {
     short: {
@@ -254,7 +254,7 @@
     },
     full: {
       title: "Full talk",
-      summary: "Every slide: title, the reconstruction quote, the factory mindset, how the factory works, the gh-aw evidence band and the finale",
+      summary: "Every slide: title, the reconstruction quote, automation today, how the factory works (opening with the factory mindset), the gh-aw evidence band and the finale",
       bands: ["intro", "quote", "mindset", "process", "evidence", "finale"],
     },
   };
@@ -634,6 +634,7 @@
           };
         })(),
 
+        // ---------- band: process (header generated from BANDS.process) ----------
         // ---------- slide: factory-mindset ----------
         // The thesis. The source deck's pixel mosaic carries the idea: step 0 a pile of code-glyph tiles placed by hand,
         // one at a time and slightly crooked; step 1 the same tiles snap into an ordered factory grid that takes intent in
@@ -728,7 +729,7 @@
           const mode = h("p", { class: `${P}-mode` });
           const art = h("div", { class: `${P}-box`, role: "img" },
             h("i", { class: `${P}-frame` }), tiles.map(t => t.el), scan, intent, you, rev, out, mode);
-          const root = frame(P, eyebrow(),
+          const root = frame(`u-process ${P}`, eyebrow(),
             h("div", { class: `${P}-col` },
               h("h2", { class: `u-h ${P}-h` },
                 h("span", {}, "Stop manually translating intent into code."), " ",
@@ -812,9 +813,9 @@
           };
           return {
             id: "factory-mindset",
-            group: "mindset",
+            group: "process",
             notes:
-              "What: The thesis: stop hand-translating intent into code and engineer the process that turns intent into trusted, reviewed features.\nWhy: The mosaic shows the shift: the same pieces, placed one at a time by hand, then assembled by a process that keeps shipping reviewed PRs.\nWhen: Read both lines, press → to snap the tiles into the factory, then move to the gh-aw evidence.",
+              "What: The thesis: stop hand-translating intent into code and engineer the process that turns intent into trusted, reviewed features.\nWhy: The mosaic shows the shift: the same pieces, placed one at a time by hand, then assembled by a process that keeps shipping reviewed PRs. It opens the process band, so the rest of the band can be about making that line safe.\nWhen: First slide after the How the factory works header; read both lines, press → to snap the tiles into the factory, then move to controlled explosions, which starts on making the line safe.",
             el: root,
             enter(dir) { go(dir < 0 ? 1 : 0, true); },
             onNext() { if (step >= 1) return false; go(1); return true; },
@@ -854,9 +855,8 @@
           };
         })(),
 
-        // ---------- band: process (header generated from BANDS.process) ----------
         // ---------- slide: controlled-explosions ----------
-        // Metaphor opener for the process band, from the talk author: "engineering makes dangerous ubiquitous -> driving
+        // Metaphor that opens the process band's safety story after #factory-mindset, from the talk author: "engineering makes dangerous ubiquitous -> driving
         // a car where the engine is exploding in front of my legs". A flat car cutaway: one cylinder fires on a capped
         // loop (tick) just past a calm mascot driver's feet. Step 1 lights the cylinder wall (containment -> sandbox),
         // step 2 the spark plug (control -> permissions, safe outputs), step 3 a sensor wired to the dashboard gauge

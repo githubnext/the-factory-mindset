@@ -8,8 +8,8 @@ process and evidence band headers from `BANDS`; they are listed here too. A docs
 Deliberate deviation from the default deck: this is a focused remake of a mainstage talk, not a repository's default
 deck. It has no product band and no workflow inventory. The talk states one idea (the factory mindset) with an outside
 quote, shows how the factory works in a process band, tests it against gh-aw's own measured factory in an evidence band,
-and closes. The title, the two mindset slides and the finale are header-less solo rows. The process band has eight
-main-line slides, one above the usual seven, at the author's request. Slides marked `illustrative` are placeholders
+and closes. The title, the quote, the automation slide and the finale are header-less solo rows. The process band opens with
+the factory-mindset thesis and has nine main-line slides, two above the usual seven, at the author's request. Slides marked `illustrative` are placeholders
 until their producers replace them.
 
 ### The factory mindset. {#title}
@@ -97,7 +97,7 @@ scripted steps, judgment, triage, docs drift, flaky tests, code cleanup, review 
 - Then why does the team still feel buried in work?
 - Because that line only runs what you can script. Sorting new issues, docs that drift, a flaky test, cleanup, getting a change ready for review: each needs judgment, so we still do it by hand.
 - Could that judgment work ride the same line?
-- Same triggers, same runners, same permissions. The stations are empty for now, and what comes out isn't a deploy but a pull request you review. That's the next idea.
+- Same triggers, same runners, same permissions. The stations are empty for now, and what comes out isn't a deploy but a pull request you review. Filling those stations is how the factory works.
 
 #### Steps
 
@@ -120,6 +120,21 @@ animation: progressive-reveal, outcome-loop
 devices: direct-labels, annotation
 continuity: grounds the quote's automation stage in the CI/CD pipeline this audience already runs; its empty dashed rail and "PR · you review" output set up the factory-mindset thesis
 
+### How the factory works {#process}
+
+#### Summary
+
+Band header (process): how the factory works; what does it take to make agents safe enough to run every day?
+
+#### Keywords
+
+process, how the factory works, safety, control, review, feedback loops, scale, agentic workflows
+
+#### Captions
+
+- Agents running every day, unattended, sounds risky. What does it take to make that safe?
+- Engineering. Contain the agent, review its work, close the feedback loop, and scale only what you trust.
+
 ### Stop manually translating intent into code. {#factory-mindset}
 
 #### Notes
@@ -137,10 +152,10 @@ factory mindset, intent, process, trusted features, reviewed pull requests, agen
 
 #### Captions
 
-- Look at the bench: loose parts everywhere, and you place each one by hand. Every tile is a line of code someone typed. Is that really the job?
+- Before we make anything safe, look at what we're building. Loose parts everywhere, and you place each one by hand. Every tile is a line of code someone typed. Is that really the job?
 - It's how most of us still work: read the request, translate it, place one piece, then the next. Slow, and a bit crooked.
 - So what changes when the same pieces become a process instead?
-- Intent goes in at the top and the line rebuilds the code, row by row. You move to the gate at the end: most pull requests get your check, some go back. We design the line; it keeps shipping.
+- Intent goes in at the top and the line rebuilds the code, row by row. You move to the gate at the end: most pull requests get your check, some go back. We design the line; now let's make it safe to leave running.
 
 #### Steps
 
@@ -160,22 +175,7 @@ techniques: illustration, custom:pixel-mosaic
 composition: juxtaposed
 animation: morph, outcome-loop
 devices: direct-labels
-continuity: echoes the title slide's pixel pieces; hands off to the evidence band's reviewed pull requests
-
-### How the factory works {#process}
-
-#### Summary
-
-Band header (process): how the factory works; what does it take to make agents safe enough to run every day?
-
-#### Keywords
-
-process, how the factory works, safety, control, review, feedback loops, scale, agentic workflows
-
-#### Captions
-
-- Agents running every day, unattended, sounds risky. What does it take to make that safe?
-- Engineering. Contain the agent, review its work, close the feedback loop, and scale only what you trust.
+continuity: opens the process band right after its header and fills the empty rail from #automation-ci-cd; echoes the title slide's pixel pieces; hands off to #controlled-explosions, which starts making the line safe
 
 ### Engineering makes the dangerous ordinary. {#controlled-explosions}
 
