@@ -156,14 +156,16 @@
     muted: true,
     music: {
       intro: [...arp([60, 64, 67, 72]), { voice: "pad", note: [48, 55, 64], dur: 2.4, vol: 0.03 }],
+      quote: [...arp([57, 64, 69, 72], 0.04), { voice: "pad", note: [45, 52, 57, 64], dur: 2.6, vol: 0.025 }],
       mindset: [...arp([60, 67, 72, 76], 0.045), { voice: "pad", note: [48, 55, 60, 67], dur: 2.2, vol: 0.025 }],
       process: arp([62, 65, 69, 74]),
-      evidence: arp([59, 62, 66, 71]),
+      "evidence": arp([59, 62, 66, 71]),
       finale: [...arp([60, 64, 67, 76], 0.07), { voice: "pad", note: [48, 55, 64, 72], dur: 3, vol: 0.035 }],
     },
   });
   const THEME = {
     intro: { ...green, music: "intro" },
+    quote: { ...flat, accent: ["#f73678", "#ff7ded", "#cb2c62", "#ffe2f3"], music: "quote", prog: [0, 3, 5, 7] },
     mindset: { ...green, music: "mindset", prog: [0, 2, 4, 7] },
     process: { ...flat, accent: ["#168ffb", "#56adff", "#004fa4", "#e6efff"], music: "process", prog: [0, 2, 5, 7] },
     "evidence": { ...flat, accent: ["#583af7", "#ae85ff", "#583af7", "#ece6ff"], music: "evidence", prog: [0, 2, 4, 5, 7] },
@@ -209,7 +211,7 @@
     },
   };
   // ---------- bands, solo rows and tours ----------
-  // group -> header. Solo groups (intro, mindset, finale) have no BANDS entry, so no header slide; SOLO labels their rows.
+  // group -> header. Solo groups (intro, quote, mindset, finale) have no BANDS entry, so no header slide; SOLO labels their rows.
   const BANDS = {
     process: {
       title: "How the factory works",
@@ -228,7 +230,7 @@
       icon: "github",
     },
   };
-  const SOLO = { intro: "Title", mindset: "The factory mindset", finale: "Finale" };
+  const SOLO = { intro: "Title", quote: "Augmentation, automation, reconstruction", mindset: "The factory mindset", finale: "Finale" };
   // name -> { title, summary, bands?, slides? }; open with #<id>&tour=<name>. Short tours list content ids only.
   const TOURS = {
     short: {
@@ -238,8 +240,8 @@
     },
     full: {
       title: "Full talk",
-      summary: "Every slide: title, the factory mindset and the reconstruction quote, how the factory works, the gh-aw evidence band and the finale",
-      bands: ["intro", "mindset", "process", "evidence", "finale"],
+      summary: "Every slide: title, the reconstruction quote, the factory mindset, how the factory works, the gh-aw evidence band and the finale",
+      bands: ["intro", "quote", "mindset", "process", "evidence", "finale"],
     },
   };
   const EYEBROW = "The factory mindset";
@@ -356,6 +358,105 @@
 
       return [
         titleSlide,
+
+        // ---------- slide: augmentation-automation-reconstruction ----------
+        // Quote band, first after the title. Source: Rothschild, Hofman, Mobius, Lucier, Dillon, Goldstein, Immorlica,
+        // Slivkins, "From Augmentation to Reconstruction: Guiding the AI Disruption to the Good Place", arXiv:2605.29207v2
+        // (23 Nov 2026), https://arxiv.org/abs/2605.29207 (abstract). The three stage words are the paper's own lens and
+        // the slide's spine; the bracket labels paraphrase the abstract ("accelerate workflows designed for a pre-AI
+        // world" / "rebuilt"); the action title is our reading of it. Step 0: the title's first half and the spine, with
+        // the third bracket withheld. Step 1: the first two stages recede, Reconstruction and "the third
+        // stage" take the pink accent, "Rebuild it." lands in the title and under stage 3, and the verbatim quote rises in. Step 2: its four "rebuilt around" phrases are marked.
+        (() => {
+          const P = "s-aar";
+          const CSS = `
+            .${P} { --u-accent: var(--u-pink); --u-accent-ink: var(--u-pink-ink); }
+            .${P} .${P}-t { font-size: 64px; line-height: 1.08; }
+            .${P} .${P}-t .u-em, .${P}-spine .${P}-c2 { opacity: 0; transition: opacity .6s .2s, color .6s, border-color .6s; }
+            .${P}.is-q .${P}-t .u-em, .${P}.is-q .${P}-spine .${P}-c2 { opacity: 1; }
+            .${P}.is-q .${P}-t .u-em { color: var(--u-pink-ink); }
+            .${P}-spine { position: absolute; left: var(--u-mx); top: 288px; display: grid;
+              grid-template-columns: repeat(3, auto); column-gap: 64px; row-gap: 20px; justify-content: start; }
+            .${P}-spine .${P}-h { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; margin: 0;
+              font: 400 72px/1 var(--display); font-variation-settings: "wght" 400, "wdth" var(--u-dwdth); letter-spacing: -0.035em; }
+            .${P}-w3, .${P}-spine .${P}-c2 { margin-left: 72px; }
+            .${P}-w { white-space: nowrap; color: var(--u-ink); transition: color .6s; }
+            .${P}-w::before { content: attr(data-n) / ""; display: block; margin-bottom: 16px; font: 400 20px/1 var(--mono); letter-spacing: .14em; color: var(--u-ink-3); }
+            .${P}-br { box-sizing: border-box; height: 16px; border: var(--u-stroke) solid var(--u-ink-3); border-top: 0; transition: border-color .6s; }
+            .${P}-bl { margin: 0; font: 400 20px/1.2 var(--mono); letter-spacing: .12em; text-transform: uppercase;
+              color: var(--u-ink-3); transition: color .6s; }
+            .${P}-c1 { grid-column: 1 / 3; } .${P}-c2 { grid-column: 3; }
+            .${P}.is-q .${P}-w { color: var(--u-ink-3); }
+            .${P}.is-q .${P}-w3, .${P}.is-q .${P}-bl.${P}-c2, .${P}.is-q .${P}-third { color: var(--u-pink-ink); }
+            .${P}.is-q .${P}-br.${P}-c2 { border-color: var(--u-pink); }
+            .${P}-q { position: absolute; left: var(--u-mx); top: 520px; width: 1640px; margin: 0;
+              opacity: 0; transform: translateY(16px); transition: opacity .7s, transform .7s cubic-bezier(.2,.9,.2,1); }
+            .${P}.is-q .${P}-q { opacity: 1; transform: none; }
+            .${P}-qt { margin: 0; text-indent: -.4em; font: 400 60px/1.22 var(--display); letter-spacing: -0.015em;
+              font-variation-settings: "wght" 400, "wdth" 100; color: var(--u-ink); }
+            .${P}-third { transition: color .6s; }
+            .${P}-qk { padding: 0 .06em; margin: 0 -.06em; border-radius: 6px; box-decoration-break: clone; -webkit-box-decoration-break: clone;
+              transition: background-color .5s calc(var(--i) * 260ms); }
+            .${P}.is-k .${P}-qk { background-color: var(--u-pink-lt); }
+            .${P}-cite { display: block; margin-top: 36px; font: 400 22px/1.5 var(--mono); letter-spacing: .04em;
+              font-style: normal; color: var(--u-ink-3); }
+            .${P}-cite a { display: block; color: var(--u-ink-3); text-decoration: underline 1px; text-underline-offset: 5px; }
+            .${P}-cite a:focus-visible { outline: 3px solid var(--u-pink); outline-offset: 3px; }
+            .${P}-still, .${P}-still *, .motion-off .${P} * { transition: none !important; }
+            @media (prefers-reduced-motion: reduce) { .${P}, .${P} * { transition: none !important; } }
+          `;
+          if (!document.getElementById(`${P}-css`)) document.head.append(h("style", { id: `${P}-css` }, CSS));
+
+          const SRC = "https://arxiv.org/abs/2605.29207";
+          const words = ["Augmentation.", "Automation.", "Reconstruction."].map((w, i) =>
+            h("span", { class: `${P}-w ${P}-w${i + 1}`, "data-n": `0${i + 1}` }, w));
+          const spine = h("div", { class: `${P}-spine` },
+            h("p", { class: `${P}-h` }, words[0], " ", words[1], " ", words[2]),
+            h("i", { class: `${P}-br ${P}-c1`, "aria-hidden": "true" }), h("i", { class: `${P}-br ${P}-c2`, "aria-hidden": "true" }),
+            h("p", { class: `${P}-bl ${P}-c1` }, "Accelerate the pre-AI workflow"), h("p", { class: `${P}-bl ${P}-c2` }, "Rebuild it"));
+          const qk = (i, text) => h("span", { class: `${P}-qk`, "--i": i }, text);
+          const quote = h("blockquote", { class: `${P}-q`, cite: SRC },
+            h("p", { class: `${P}-qt` },
+              "“…the most consequential disruption resides in ", h("span", { class: `${P}-third` }, "the third stage"),
+              " where workflows and markets are rebuilt around ", qk(0, "delegation"), ", ", qk(1, "machine-to-machine interaction"),
+              ", ", qk(2, "continuous monitoring"), ", and ", qk(3, "auditable constraints"), ".”"),
+            h("cite", { class: `${P}-cite` }, "Rothschild et al., 2026 · arXiv:2605.29207v2 · abstract",
+              h("a", { href: SRC, target: "_blank", rel: "noopener noreferrer" },
+                "From Augmentation to Reconstruction: Guiding the AI Disruption to the Good Place")));
+          const title = h("h2", { class: `u-h ${P}-t` }, "Don’t speed up the old line. ", h("span", { class: "u-em" }, "Rebuild it."));
+          const root = frame(P, eyebrow("A three-stage lens · Rothschild et al., 2026"), title, spine, quote);
+          const slideEl = root.firstChild;
+
+          let step = 0;
+          const paint = () => {
+            slideEl.classList.toggle("is-q", step >= 1);
+            slideEl.classList.toggle("is-k", step >= 2);
+          };
+          const go = (n, jump) => {
+            step = n;
+            slideEl.classList.toggle(`${P}-still`, !!jump || window.CracktroDeck.reducedMotion());
+            paint();
+            if (jump && !window.CracktroDeck.reducedMotion()) { void slideEl.offsetWidth; slideEl.classList.remove(`${P}-still`); }
+          };
+          const SAY = [
+            "Don’t speed up the old line. A three-stage lens from Rothschild et al., 2026: Augmentation, Automation, Reconstruction. A bracket under the first two reads: accelerate the pre-AI workflow.",
+            "Augmentation and Automation fade; Reconstruction turns pink, the title ends “Rebuild it.” and a bracket under the third reads: rebuild it. The quote appears: “…the most consequential disruption resides in the third stage where workflows and markets are rebuilt around delegation, machine-to-machine interaction, continuous monitoring, and auditable constraints.” Rothschild et al., 2026, arXiv:2605.29207v2.",
+            "Four phrases in the quote are marked in pink, one after another: delegation, machine-to-machine interaction, continuous monitoring and auditable constraints, what the third stage rebuilds workflows around.",
+          ];
+          return {
+            id: "augmentation-automation-reconstruction",
+            group: "quote",
+            notes:
+              "What: Rothschild et al. (arXiv:2605.29207v2, 2026) offer three stages, augmentation, automation and reconstruction; the first two accelerate the pre-AI workflow, and the most consequential disruption is the third, where workflows are rebuilt.\nWhy: An outside, economic framing before the thesis: speeding up the old workflow is not the shift; rebuilding it around delegation, monitoring and auditable constraints is. The quote is verbatim from the abstract.\nWhen: Right after the title; name the three words, let the quote land, mark the four phrases, then open the factory mindset.",
+            el: root,
+            enter(dir) { go(dir < 0 ? 2 : 0, true); },
+            onNext() { if (step >= 2) return false; go(step + 1); return true; },
+            onPrev() { if (step <= 0) return false; go(step - 1); return true; },
+            steps() { return [step, 2]; },
+            describe(n) { return SAY[Math.max(0, Math.min(2, n))]; },
+            still() { slideEl.classList.add(`${P}-still`); paint(); },
+          };
+        })(),
 
         // ---------- slide: factory-mindset ----------
         // The thesis. The source deck's pixel mosaic carries the idea: step 0 a pile of code-glyph tiles placed by hand,
@@ -574,178 +675,6 @@
               if (step === 0) place(HAND);
               else emit(Math.max(emitted, 4));
             },
-          };
-        })(),
-
-        // ---------- slide: augmentation-automation-reconstruction ----------
-        // Quote interlude. Source: Rothschild, Hofman, Mobius, Lucier, Dillon, Goldstein, Immorlica, Slivkins,
-        // "From Augmentation to Reconstruction: Guiding the AI Disruption to the Good Place", arXiv:2605.29207v2
-        // (23 Nov 2026), https://arxiv.org/abs/2605.29207 (abstract, quoted verbatim). The three stage words are the
-        // heading, one per lane. Step 0 augmentation: the old four-station workflow, a person with a faster tool. Step 1
-        // automation: the same lane slides down unchanged and an agent takes the coding station; reviews pile up. Step 2
-        // reconstruction: the old stations dissolve and the lane is rebuilt around delegation, machine-to-machine
-        // interaction, continuous monitoring and auditable constraints. Step 3: the verbatim quote; its phrases light the
-        // matching labels. The diagram is illustrative; only the quote is from the source.
-        (() => {
-          const P = "s-aar";
-          const ROW = [148, 330, 512];
-          const CSS = `
-            .${P}-h { position: absolute; left: var(--u-mx); top: 0; margin: 0; font-size: 88px; line-height: 1; }
-            .${P}-w { position: absolute; left: 0; white-space: nowrap; color: var(--u-ink-3); transition: color .5s; }
-            .${P}-w.is-on { color: var(--u-ink); }
-            .${P}-h .${P}-w.u-em { color: var(--u-ink-3); }
-            .${P}-h .${P}-w.u-em.is-on { color: var(--u-green); }
-            .${P}-n { display: block; margin-bottom: 10px; font: 400 18px/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--u-ink-3); }
-            .${P}-lane { position: absolute; left: 860px; width: 996px; opacity: 0; transition: opacity .35s, transform .6s cubic-bezier(.2,.9,.2,1); }
-            .${P}-lane.is-on { opacity: 1; }
-            .${P}-l2 { transform: translateY(${ROW[0] - ROW[1]}px); }
-            .${P}-l2.is-on { transform: none; }
-            .${P}-lane svg { position: absolute; left: 0; top: 0; overflow: visible; }
-            .${P}-wire { fill: none; stroke: var(--u-ink); stroke-width: 2; }
-            .${P}-g .${P}-wire { stroke: var(--u-green); }
-            .${P}-m2m { fill: none; stroke: var(--u-purple); stroke-width: 2; stroke-dasharray: 4 5; }
-            .${P}-fence { fill: none; stroke: var(--u-green); stroke-width: 2; stroke-dasharray: 10 7; }
-            .${P}-head { fill: var(--u-ink); } .${P}-g .${P}-head { fill: var(--u-green); }
-            .${P}-st { position: absolute; box-sizing: border-box; height: 64px; display: grid; place-items: center;
-              border: var(--u-stroke) solid var(--u-ink); border-radius: var(--u-r); background: var(--u-canvas);
-              font: 400 26px/1 var(--sans); color: var(--u-ink); }
-            .${P}-pile { box-shadow: 8px -8px 0 -2px var(--u-canvas), 8px -8px 0 0 var(--u-ink), 16px -16px 0 -2px var(--u-canvas), 16px -16px 0 0 var(--u-ink); }
-            .${P}-who { position: absolute; transform: translateX(-50%); }
-            .${P}-who.u-purple.on, .${P}-ag { color: var(--u-canvas); }
-            .${P}-ag { position: absolute; box-sizing: border-box; width: 140px; height: 44px; display: grid; place-items: center;
-              border-radius: 999px; background: var(--u-purple); font: 400 18px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; }
-            .${P}-cap { position: absolute; left: 0; margin: 0; font: 400 18px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--u-ink-3); }
-            .${P}-k { position: absolute; margin: 0; padding: 4px 8px; border-radius: 6px; background: var(--u-canvas);
-              font: 400 16px/1.25 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--u-green-ink);
-              transition: background-color .4s, color .4s; }
-            .${P}-k.is-lit { background: var(--u-green-ink); color: var(--u-canvas); }
-            .${P}-eye { position: absolute; width: 28px; height: 28px; fill: none; stroke: var(--u-green); stroke-width: 2; }
-            .${P}-scan { position: absolute; left: 326px; width: 168px; height: 3px; top: 40px; background: var(--u-green); opacity: 0; }
-            .${P}-l3.is-on .${P}-scan { animation: ${P}-sweep 2.4s ease-in-out .9s var(--${P}-loops, 3) both; }
-            @keyframes ${P}-sweep { 0% { opacity: 0; transform: translateY(0); } 10%, 90% { opacity: .9; } 100% { opacity: 0; transform: translateY(176px); } }
-            .${P}-ghost { position: absolute; inset: 0; transform: translateY(${ROW[1] - ROW[2]}px); opacity: .6; }
-            .${P}-ghost .${P}-st { border-style: dashed; border-color: var(--u-muted); color: var(--u-ink-3); }
-            .${P}-l3.is-on .${P}-ghost { transform: none; opacity: 0; transition: transform .6s cubic-bezier(.2,.9,.2,1), opacity .4s .6s; }
-            .${P}-new { opacity: 0; }
-            .${P}-l3.is-on .${P}-new { opacity: 1; transition: opacity .45s calc(.8s + var(--i, 0) * 120ms); }
-            .${P}-q { position: absolute; left: var(--u-mx); top: 808px; width: 1792px; margin: 0; }
-            .${P}-qt { margin: 0; text-indent: -.42em; font: 400 38px/1.3 var(--sans); color: var(--u-ink); opacity: 0;
-              transform: translateY(12px); transition: opacity .5s, transform .5s cubic-bezier(.2,.9,.2,1); }
-            .${P}-q.is-on .${P}-qt { opacity: 1; transform: none; }
-            .${P}-qk { text-decoration: underline 3px var(--u-green); text-underline-offset: 7px; }
-            .${P}-cite { display: block; margin-top: 18px; font: 400 20px/1.3 var(--mono); letter-spacing: .06em; color: var(--u-ink-3); font-style: normal; }
-            .${P}-cite a { color: var(--u-green-ink); text-decoration: underline 1px; text-underline-offset: 4px; }
-            .${P}-cite a:focus-visible { outline: 3px solid var(--u-green); outline-offset: 3px; }
-            .${P}-still, .${P}-still * { transition: none !important; animation: none !important; }
-            @media (prefers-reduced-motion: reduce) {
-              .${P}, .${P} * { transition: none !important; animation: none !important; }
-            }
-          `;
-          if (!document.getElementById(`${P}-css`)) document.head.append(h("style", { id: `${P}-css` }, CSS));
-
-          const at = (x, y, w) => ({ left: `${x}px`, top: `${y}px`, ...(w ? { width: `${w}px` } : {}) });
-          const marker = id => s("defs", {}, s("marker", { id, viewBox: "0 0 10 10", refX: 9, refY: 5, markerWidth: 7, markerHeight: 7, orient: "auto-start-reverse" },
-            s("path", { d: "M0 0L10 5L0 10z", class: `${P}-head` })));
-          const svg = (w, ht, ...kids) => s("svg", { width: w, height: ht, viewBox: `0 0 ${w} ${ht}`, "aria-hidden": "true", focusable: "false" }, ...kids);
-          const station = (x, y, w, text, extra = "") => h("div", { class: `${P}-st ${extra}`.trim(), style: at(x, y, w) }, text);
-          const who = (cx, y, text, cls = "u-black") => h("span", { class: `u-pill ${P}-who ${cls}`, style: at(cx, y) }, text);
-          // the pre-AI workflow: four stations at fixed x, so stage 2 lines up under stage 1
-          const STX = [0, 260, 520, 780];
-          const NAMES = ["Ticket", "Write code", "Review", "Merge"];
-          const oldLane = (id, extra = "") => [
-            svg(996, 170, marker(`${P}-a${id}`),
-              STX.slice(1).map(x => s("line", { x1: x - 58, y1: 88, x2: x - 6, y2: 88, class: `${P}-wire`, "marker-end": `url(#${P}-a${id})` }))),
-            STX.map((x, i) => station(x, 56, 200, NAMES[i], i === 2 ? extra : "")),
-          ];
-          const l1 = h("div", { class: `${P}-lane ${P}-l1`, style: { top: `${ROW[0]}px` } },
-            oldLane(1),
-            [0, 2, 3].map(i => who(STX[i] + 100, 0, "you")),
-            who(STX[1] + 100, 0, "you + AI tool", "u-blue"),
-            h("p", { class: `${P}-cap`, style: { top: "140px" } }, "A person with a faster tool"));
-          const l2 = h("div", { class: `${P}-lane ${P}-l2`, style: { top: `${ROW[1]}px` } },
-            oldLane(2, `${P}-pile`),
-            [0, 2, 3].map(i => who(STX[i] + 100, 0, "you")),
-            who(STX[1] + 100, 0, "agent", "u-purple on"),
-            h("p", { class: `${P}-cap`, style: { top: "140px" } }, "The same workflow, run by an agent"));
-
-          // stage 3: intent -> delegated agents inside a fence of auditable constraints -> merge; scan = monitoring
-          const AGY = [40, 108, 176];
-          const k = (key, x, y, text, i) => h("p", { class: `${P}-k ${P}-new`, "data-k": key, style: { ...at(x, y), "--i": i } }, text);
-          const fan = svg(996, 250, marker(`${P}-a3`),
-            s("rect", { x: 310, y: 16, width: 430, height: 224, rx: 12, class: `${P}-fence ${P}-new`, style: "--i:0" }),
-            AGY.map((y, i) => s("path", { d: `M150 130 C 240 130, 250 ${y + 22}, 334 ${y + 22}`, class: `${P}-wire ${P}-new`, "marker-end": `url(#${P}-a3)`, style: `--i:${1 + i}` })),
-            AGY.slice(1).map((y, i) => s("line", { x1: 410, y1: AGY[i] + 47, x2: 410, y2: y - 3, class: `${P}-m2m ${P}-new`, style: "--i:4" })),
-            s("line", { x1: 742, y1: 130, x2: 794, y2: 130, class: `${P}-wire ${P}-new`, "marker-end": `url(#${P}-a3)`, style: "--i:5" }));
-          const l3 = h("div", { class: `${P}-lane ${P}-l3 ${P}-g`, style: { top: `${ROW[2]}px`, height: "250px", [`--${P}-loops`]: (n => (n === Infinity ? "infinite" : String(n)))(window.CracktroDeck.animationLoops()) } },
-            h("div", { class: `${P}-ghost`, "aria-hidden": "true" }, STX.map((x, i) => station(x, 56 + 42, 200, NAMES[i]))),
-            fan,
-            h("div", { class: `${P}-new`, style: { "--i": 0 } },
-              station(0, 98, 150, "Intent"), who(75, 52, "you"),
-              station(800, 98, 180, "Merge"), who(890, 52, "you")),
-            AGY.map((y, i) => h("span", { class: `${P}-ag ${P}-new`, style: { ...at(340, y), "--i": 1 + i } }, "agent")),
-            h("i", { class: `${P}-scan`, "aria-hidden": "true" }),
-            k("delegation", 156, 40, "delegation", 2),
-            k("constraints", 326, 2, "auditable constraints", 1),
-            k("m2m", 494, 88, "machine-to-\nmachine", 4),
-            s("svg", { class: `${P}-eye ${P}-new`, style: "left:500px;top:164px;--i:5", viewBox: "0 0 28 28", "aria-hidden": "true", focusable: "false" },
-              s("path", { d: "M2 14C6 7 10 5 14 5s8 2 12 9c-4 7-8 9-12 9S6 21 2 14z" }), s("circle", { cx: 14, cy: 14, r: 4 })),
-            k("monitoring", 534, 152, "continuous\nmonitoring", 5),
-            h("p", { class: `${P}-cap ${P}-new`, style: { top: "260px", "--i": 6 } }, "The workflow, rebuilt"));
-          l3.querySelectorAll(`.${P}-k`).forEach(el => (el.style.whiteSpace = "pre"));
-
-          const words = [
-            ["Augmentation.", "Stage 1"], ["Automation.", "Stage 2"], ["Reconstruction.", "Stage 3"],
-          ].map(([w, n], i) => h("span", { class: `${P}-w${i === 2 ? " u-em" : ""}`, style: { top: `${ROW[i] + (i === 2 ? 130 : 88) - 72}px` } },
-            h("span", { class: `${P}-n` }, n), w));
-          const heading = h("h2", { class: `u-h ${P}-h` }, words[0], " ", words[1], " ", words[2]);
-
-          const qk = (key, text) => h("span", { class: `${P}-qk`, "data-k": key }, text);
-          const quote = h("blockquote", { class: `${P}-q`, cite: "https://arxiv.org/abs/2605.29207" },
-            h("p", { class: `${P}-qt` },
-              "“…the most consequential disruption resides in the third stage where workflows and markets are rebuilt around ",
-              qk("delegation", "delegation"), ", ", qk("m2m", "machine-to-machine interaction"), ", ",
-              qk("monitoring", "continuous monitoring"), ", and ", qk("constraints", "auditable constraints"), ".”"),
-            h("cite", { class: `${P}-cite` }, "Rothschild et al., 2026 · ",
-              h("a", { href: "https://arxiv.org/abs/2605.29207", target: "_blank", rel: "noopener" },
-                "From Augmentation to Reconstruction: Guiding the AI Disruption to the Good Place"),
-              " · arXiv:2605.29207"));
-          const root = frame(P, eyebrow("Rothschild et al., 2026 · arXiv:2605.29207"),
-            heading, l1, l2, l3, quote);
-          const slideEl = root.firstChild;
-          const lanes = [l1, l2, l3];
-          const keys = [...l3.querySelectorAll(`.${P}-k`)];
-
-          let step = 0;
-          const paint = () => {
-            lanes.forEach((l, i) => l.classList.toggle("is-on", step >= i));
-            words.forEach((w, i) => w.classList.toggle("is-on", step >= i));
-            quote.classList.toggle("is-on", step >= 3);
-            keys.forEach(el => el.classList.toggle("is-lit", step >= 3));
-          };
-          const go = (n, jump) => {
-            step = n;
-            slideEl.classList.toggle(`${P}-still`, !!jump || window.CracktroDeck.reducedMotion());
-            paint();
-            if (jump && !window.CracktroDeck.reducedMotion()) { void slideEl.offsetWidth; slideEl.classList.remove(`${P}-still`); }
-          };
-          const SAY = [
-            "Augmentation: the pre-AI workflow of ticket, write code, review and merge, a person at every station; at write code the person has an AI tool to go faster.",
-            "Automation: the same four stations in the same order slide down unchanged. An agent now writes the code; reviews pile up waiting for you.",
-            "Reconstruction: the old stations dissolve and the workflow is rebuilt. You state intent; it is delegated to three agents that work with each other inside a fence of auditable constraints, under continuous monitoring, and the result comes to you to merge. Illustrative diagram.",
-            "Quote, Rothschild et al., 2026, arXiv:2605.29207: “the most consequential disruption resides in the third stage where workflows and markets are rebuilt around delegation, machine-to-machine interaction, continuous monitoring, and auditable constraints.” The four phrases light the matching labels in the rebuilt workflow.",
-          ];
-          return {
-            id: "augmentation-automation-reconstruction",
-            group: "mindset",
-            notes:
-              "What: Rothschild et al. (arXiv:2605.29207, 2026) give AI disruption three stages, augmentation, automation and reconstruction, and put the most consequential change in the third: workflows rebuilt around delegation, monitoring and auditable constraints.\nWhy: An outside, economic framing of the factory mindset: speeding up the old workflow, by hand or by agent, is not the shift; rebuilding it is. The lanes are our illustration; the quote is verbatim.\nWhen: After the thesis; press through the three stages, land on the quote, then open the process band.",
-            el: root,
-            enter(dir) { go(dir < 0 ? 3 : 0, true); },
-            onNext() { if (step >= 3) return false; go(step + 1); return true; },
-            onPrev() { if (step <= 0) return false; go(step - 1); return true; },
-            steps() { return [step, 3]; },
-            describe(n) { return SAY[Math.max(0, Math.min(3, n))]; },
-            still() { slideEl.classList.add(`${P}-still`); paint(); },
           };
         })(),
 
