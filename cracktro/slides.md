@@ -11,8 +11,8 @@ quote, shows how the factory works in three bands, each a mindset shift from cod
 against gh-aw's own measured factory in an evidence band, and closes. The title, the quote, the automation slide, the
 factory-mindset thesis and the finale are header-less solo rows. The thesis precedes the three process bands: Design
 the line (from coding to designing: a prompt reused and automated, agent choice, safety, the sandbox; four main-line
-slides), Transform your process (from repeating to rebuilding: an existing process rebuilt around agents, with review
-as the worked example: agent review, feedback loops, checks) and Scale the factory (from
+slides), Transform your process (from replacing to weaving: keep an existing process and weave agents into it, with
+review as the worked example: agent review, feedback loops, checks) and Scale the factory (from
 fixing to improving: daily improvers, a factory per repo, enterprise campaigns), three main-line slides each. Slides marked `illustrative` are placeholders
 until their producers replace them.
 
@@ -399,20 +399,20 @@ continuity: picks up #controlled-explosions (cylinder wall becomes the sandbox, 
 
 #### Summary
 
-Band header (Transform your process): from repeating to rebuilding; don't bolt agents onto today's process, rebuild it
-around them. Review is the worked example because every team runs it, but the same moves transform triage, docs,
-releases and any other process you already run.
+Band header (Transform your process): from replacing to weaving; don't throw away your existing process, weave agents
+into it. Review is the worked example because every team runs it, but the same weave transforms triage, docs, releases
+and any other process you already run.
 
 #### Keywords
 
-transform your process, review the process, how the factory works, mindset shift, from repeating to rebuilding,
-reconstruction, existing processes, code review, agent review, feedback loops, checks, trust, triage, docs, releases,
-pull requests
+transform your process, review the process, how the factory works, mindset shift, from replacing to weaving, weave
+agents in, keep your process, existing processes, code review, agent review, feedback loops, checks, trust, triage,
+docs, releases, pull requests
 
 #### Captions
 
-- The line is running. But we already have processes: review, triage, docs, releases. Do we just drop an agent into each one and go faster?
-- That's speeding up the old line. Instead we rebuild the process around agents. Review is the one every team runs, so it's our worked example; the same moves transform the rest.
+- The line is running. But we already have processes: review, triage, docs, releases. Do we throw them away and start over for agents?
+- No. Keep them and weave agents in. Review is the one every team runs, so it's our worked example: same pull request, same button, agents now in the loop. The same weave works for the rest.
 
 ### Agents review first. Humans meet a clean pull request. {#ready-for-review}
 
@@ -438,7 +438,7 @@ coding agent, evidence, time to merge, median, github/gh-aw, show evidence, meas
 #### Captions
 
 - Start with review. An agent opens a draft pull request. Does a human still read every line of it, like before?
-- Not in the rebuilt process. Ready for review flips that same pull request from draft to ready, and the flip starts five agent reviewers at once.
+- Not anymore. We keep the same pull request and the same button, and weave agents in: Ready for review flips that same pull request from draft to ready, and the flip starts five agent reviewers at once.
 - Five reviews landing at once. Who acts on all of them?
 - PR Sous Chef. It eats the reviews, applies them and sends the pull request round again, so agents check the fixes, not you.
 - So a person only shows up at the end, on a clean pull request?
@@ -470,7 +470,7 @@ techniques: flow-diagram, big-number
 composition: sequential
 animation: progressive-reveal
 devices: annotation, highlight, direct-labels, evidence-drill
-continuity: opens the Transform your process band with its worked example, review rebuilt around agents; picks up the pull request #safety-and-control lets out, flips it from draft to ready and follows it through the PR Sous Chef review loop to a person; hands off to #feedback-loops, which lifts that loop out of review into a pattern for any process
+continuity: opens the Transform your process band with its worked example, the review process teams already run with agents woven in; picks up the pull request #safety-and-control lets out, flips it from draft to ready and follows it through the PR Sous Chef review loop to a person; hands off to #feedback-loops, which lifts that loop out of review into a pattern for any process
 
 ### Open loop, agents drift. Close the loop and they converge. {#feedback-loops}
 

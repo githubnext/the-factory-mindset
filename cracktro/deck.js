@@ -228,10 +228,10 @@
     },
     review: {
       title: "Transform your process",
-      subtitle: "Don't bolt agents onto today's process. Rebuild it around them, starting with review.",
+      subtitle: "Don't throw away your existing process. Weave agents into it.",
       id: "review-the-process",
-      kicker: "Repeating to rebuilding",
-      question: "What happens to the processes you already run when agents join them?",
+      kicker: "Replacing to weaving",
+      question: "Where do agents fit into the processes you already run?",
       icon: "check",
     },
     scale: {
