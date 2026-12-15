@@ -923,7 +923,7 @@
           const engines = h("div", {},
             heading("Pick one engine / examples"),
             h("ul", { class: `${P}-choices` },
-              [["GitHub Copilot", "Default"], ["Claude Code"], ["OpenAI Codex"], ["Gemini CLI", "Deprecated"]].map(([name, tag], i) =>
+              [["GitHub Copilot"], ["Claude Code"], ["OpenAI Codex"], ["Pi"]].map(([name, tag], i) =>
                 h("li", { class: `${P}-choice${i === 0 ? " is-example" : ""}` },
                   h("span", { class: `${P}-dot`, "aria-hidden": "true" }), name,
                   tag ? h("span", { class: `${P}-tag` }, tag) : null))));
@@ -950,7 +950,7 @@
             id: "agents-on-actions",
             group: "process",
             notes:
-              "What: Copilot is highlighted as the default, not a required engine. GitHub Agentic Workflows also document Claude Code, OpenAI Codex and Gemini CLI (deprecated but still supported). Engine, inference provider and model are different choices. GPT, Claude Opus and Gemini are examples in the Copilot catalog; a workflow's options depend on credentials, entitlements and organization policy. GitHub Models and its inference API retired July 30, 2026; they are separate from Copilot.\nWhy: Actions is the common workflow runtime, and gh-aw adds a firewalled agent run, read-only repository access by default and declared safe outputs checked before writes. Actions minutes pay for runner compute. Copilot inference can use the organization's Copilot AI Credits when central billing is enabled on an org-owned repo, the workflow uses an eligible Actions token with copilot-requests: write, and the compiled lockfile is committed. When the workflow uses a provider's API key, that provider bills inference directly.\nWhen: After designing the factory process, show one engine choice on the common Actions rail. Reveal guardrails, then the two costs side by side. Ask what makes this safe enough to leave running and advance to controlled explosions.",
+              "What: Copilot is highlighted as the default, not a required engine. GitHub Agentic Workflows also document Claude Code, OpenAI Codex and Pi (engine: pi). Engine, inference provider and model are different choices. GPT, Claude Opus and Gemini are examples in the Copilot catalog; a workflow's options depend on credentials, entitlements and organization policy. GitHub Models and its inference API retired July 30, 2026; they are separate from Copilot.\nWhy: Actions is the common workflow runtime, and gh-aw adds a firewalled agent run, read-only repository access by default and declared safe outputs checked before writes. Actions minutes pay for runner compute. Copilot inference can use the organization's Copilot AI Credits when central billing is enabled on an org-owned repo, the workflow uses an eligible Actions token with copilot-requests: write, and the compiled lockfile is committed. When the workflow uses a provider's API key, that provider bills inference directly.\nWhen: After designing the factory process, show one engine choice on the common Actions rail. Reveal guardrails, then the two costs side by side. Ask what makes this safe enough to leave running and advance to controlled explosions.",
             el: root,
             ...stepper(2, {
               onStep(k, n, opts) {

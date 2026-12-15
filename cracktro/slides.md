@@ -182,20 +182,20 @@ process, how the factory works, factory mindset, safety, control, review, feedba
 #### Summary
 
 GitHub Agentic Workflows run on GitHub Actions with a choice of coding-agent engine. Copilot is the default;
-Claude Code, OpenAI Codex and the deprecated but still supported Gemini CLI are other examples. Model
+Claude Code, OpenAI Codex and Pi are other examples. Model
 availability depends on the engine, account access and policy. The workflow has layered guardrails. Actions
 minutes cover runner compute. Copilot inference can be billed centrally as AI Credits when configured;
 providers bill directly when the workflow uses their API keys.
 
 #### Keywords
 
-GitHub Agentic Workflows, GitHub Actions, Copilot, Claude Code, Codex, Gemini CLI, GPT, Claude Opus, inference,
+GitHub Agentic Workflows, GitHub Actions, Copilot, Claude Code, Codex, Pi, GPT, Claude Opus, inference,
 safe outputs, read-only permissions, firewall, Actions minutes, AI Credits, integrated billing, provider billing
 
 #### Captions
 
 - We've designed the factory line. Do we need a different platform every time we want to use a different agent?
-- No. This example uses Copilot, the default. You can choose a different engine; models such as GPT, Opus or Gemini depend on what your engine and account can access.
+- No. This example uses Copilot, the default. You can switch to Claude Code, Codex or Pi; models like GPT, Opus or Gemini depend on your access.
 - If I switch engines, am I also rebuilding the security around the run?
 - The workflow still runs on Actions. The agent gets a firewalled environment and read-only access by default. A separate job applies declared, checked writes.
 - Same place to run it. Does that also mean one bill?
@@ -210,7 +210,7 @@ safe outputs, read-only permissions, firewall, Actions minutes, AI Credits, inte
 
 #### Reading
 
-[{"type":"text","text":"Four example coding-agent engines approach one GitHub Actions workflow. The solid line shows GitHub Copilot, the default, as the engine for this run. Dashed tracks show alternatives: Claude Code, OpenAI Codex and Gemini CLI, which is deprecated but still supported. Available models depend on the engine, account and policy. The workflow reveals three guardrails: firewalled agent execution, read-only repository access by default and safe outputs for declared, checked writes. Under the workflow, the cost cards show Actions minutes for runner compute and model inference with integrated billing through Copilot. Direct providers bill separately. This is not a diagram of the retired GitHub Models service."}]
+[{"type":"text","text":"Four example coding-agent engines approach one GitHub Actions workflow. The solid line shows GitHub Copilot, the default engine, as the engine for this run. Dashed tracks show alternatives: Claude Code, OpenAI Codex and Pi. Available models depend on the engine, account and policy. The workflow reveals three guardrails: firewalled agent execution, read-only repository access by default and safe outputs for declared, checked writes. Under the workflow, the cost cards show Actions minutes for runner compute and model inference with integrated billing through Copilot. Direct providers bill separately. This is not a diagram of the retired GitHub Models service."}]
 
 #### Visualization
 
