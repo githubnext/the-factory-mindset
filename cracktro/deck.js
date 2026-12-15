@@ -62,7 +62,7 @@
     .u-slide { position: relative; width: 100%; height: 100%; padding: calc(var(--u-my) + 96px) var(--u-mx) var(--u-my);
       color: var(--u-ink); font: 400 36px/1.35 var(--sans); text-align: left; }
     .u-evidence { --u-accent: var(--u-purple); --u-accent-ink: var(--u-purple-ink); }
-    /* process bands (design, review, scale): blue accent, mirroring .u-evidence */
+    /* process bands (design, review, steady, scale): blue accent, mirroring .u-evidence */
     .u-process { --u-accent: var(--u-blue); --u-accent-ink: var(--u-blue-ink); }
     .u-eyebrow { position: absolute; left: var(--u-mx); top: var(--u-my); margin: 0; font: 400 22px/1 var(--mono);
       letter-spacing: .14em; text-transform: uppercase; white-space: nowrap; color: var(--u-ink); }
@@ -165,6 +165,7 @@
     thesis: processTheme,
     process: processTheme,
     review: processTheme,
+    steady: processTheme,
     scale: processTheme,
     "evidence": { ...flat, accent: ["#583af7", "#ae85ff", "#583af7", "#ece6ff"], music: "evidence", prog: [0, 2, 4, 5, 7] },
     finale: { ...green, music: "finale" },
@@ -199,6 +200,7 @@
         thesis: paperProcess,
         process: paperProcess,
         review: paperProcess,
+        steady: paperProcess,
         scale: paperProcess,
         "evidence": { accent: ["#8250df", "#a475f9", "#6639ba", "#fbefff"] },
       },
@@ -215,7 +217,7 @@
   // ---------- bands, solo rows and tours ----------
   // group -> header. Solo groups have no BANDS entry, so no header slide; SOLO labels their rows.
   const BANDS = {
-    // How the factory works, split into three mindset shifts: each band names what you stop doing by hand and the
+    // How the factory works, split into four mindset shifts: each band names what you stop doing by hand and the
     // process you build instead. The first keeps the `process` id so existing #process links still open it; the
     // second keeps `review-the-process` for the same reason, though its story is transforming any existing process.
     process: {
@@ -234,11 +236,19 @@
       question: "Where do agents fit into the processes you already run?",
       icon: "check",
     },
+    steady: {
+      title: "Steady beats sparks",
+      subtitle: "Stop chasing bursts. Run slow, steady agents you can predict and manage.",
+      id: "steady-beats-sparks",
+      kicker: "Bursts to subscriptions",
+      question: "Why do steady, manageable agents beat an uncontrolled swarm?",
+      icon: "calendar",
+    },
     scale: {
       title: "Scale the factory",
-      subtitle: "Stop fixing each change. Improve the line that makes all of them.",
+      subtitle: "Stop building each factory by hand. Grow one into many and keep them consistent.",
       id: "scale-the-factory",
-      kicker: "Fixing to improving",
+      kicker: "One repo to many",
       question: "How does one factory become many and stay consistent?",
       icon: "repo",
     },
@@ -261,8 +271,8 @@
     },
     full: {
       title: "Full talk",
-      summary: "Every slide: title, the reconstruction quote, automation today, the factory mindset, how the factory works in three mindset shifts (design the line, transform your process, scale the factory), the gh-aw evidence band and the finale",
-      bands: ["intro", "quote", "mindset", "thesis", "process", "review", "scale", "evidence", "finale"],
+      summary: "Every slide: title, the reconstruction quote, automation today, the factory mindset, how the factory works in four mindset shifts (design the line, transform your process, steady beats sparks, scale the factory), the gh-aw evidence band and the finale",
+      bands: ["intro", "quote", "mindset", "thesis", "process", "review", "steady", "scale", "evidence", "finale"],
     },
   };
   const EYEBROW = "The factory mindset";

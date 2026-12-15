@@ -263,7 +263,7 @@ window.CracktroDeck.slide({
     });
     return {
       id: "merge-fast-unslop-daily",
-      group: "scale",
+      group: "steady",
       notes:
         `What: The speaker's cycle, illustrative: agents FIND duplicate code and FIX it with a refactor and tests, a human MERGEs a small delightful pull request, REPEAT daily. Then its receipts, measured on gh-aw (snapshot 14 Nov 2026, merged PRs counted by Daily Improver title prefix): ${TOTAL} cleanup PRs merged all time (26 Sep 2025 – 12 Nov 2026; jsweep 144, dead-code-remover 117, code-simplifier 89, tidy 66, daily-file-diet 7, duplicate-code-detector 4), so mostly bloated JS and dead Go code, little duplication. Over 15 Oct – 13 Nov 2026 the median Daily Improver PR changed ${MED_UN} lines vs ${MED_OTHER} for other PRs (all-time Daily Improver mean 186, median 66), and one merged on ${DAYS_ON} of ${DAY_UN.length} days. All time they added ${fmt(ADDED)} lines and removed ${fmt(REMOVED)}: net −${fmt(NET)}, ${NET_PCT}% of gh-aw's ${fmt(REPO_LINES)} non-generated lines at c37e0fd.\nWhy: Merging fast lets some slop through; a daily cleanup loop pays it down in PRs half the usual size instead of slowing every merge. It is a steady trim, not a rewrite; fewer lines is what we measured, not a quality score or a causal effect on defects.\nWhen: After the 30-second skim; run the cycle once, light each card with its receipt in cycle order, land the −10,000 with its 0.4% scale, then ask: if one workflow can clean the factory, can a workflow build the next factory?`,
       el: root,

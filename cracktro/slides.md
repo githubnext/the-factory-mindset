@@ -3,17 +3,19 @@
 Ordered slides of the factory mindset talk, linked by stable Id (`#<id>`), never by position. Format: one `###`
 section `<Heading> {#<id>}` per slide, then `####` fields Notes (optional: `illustrative`), Summary, Keywords and
 Captions. Update these sections together with `deck.js` (`scheme: "light"`, Universe skin). The runtime generates the
-process band headers (design, review, scale) and the evidence band header from `BANDS`; they are listed here too. A docs build refreshes captions.js after changes to this list.
+process band headers (design, review, steady, scale) and the evidence band header from `BANDS`; they are listed here too. A docs build refreshes captions.js after changes to this list.
 
 Deliberate deviation from the default deck: this is a focused remake of a mainstage talk, not a repository's default
 deck. It has no product band and no workflow inventory. The talk states one idea (the factory mindset) with an outside
-quote, shows how the factory works in three bands, each a mindset shift from coding to creating processes, tests it
+quote, shows how the factory works in four bands, each a mindset shift from coding to creating processes, tests it
 against gh-aw's own measured factory in an evidence band, and closes. The title, the quote, the automation slide, the
-factory-mindset thesis and the finale are header-less solo rows. The thesis precedes the three process bands: Design
+factory-mindset thesis and the finale are header-less solo rows. The thesis precedes the four process bands: Design
 the line (from coding to designing: agent choice, safety, the sandbox; three main-line slides), Transform your process
 (from replacing to weaving: start from where you are, a prompt you already use reused and automated, then weave agents
-into review as the worked example: agent review, feedback loops, checks; four main-line slides) and Scale the factory
-(from fixing to improving: daily improvers, a factory per repo, enterprise campaigns; three main-line slides). Slides marked `illustrative` are placeholders
+into review as the worked example: agent review, feedback loops, checks; four main-line slides), Steady beats sparks
+(from bursts to subscriptions: the tortoise and the hare, freight trains not race cars, subscriptions to goodness, daily
+improvers as the worked example; four main-line slides) and Scale the factory (from one repo to many: a factory per repo,
+enterprise campaigns; two main-line slides). Slides marked `illustrative` are placeholders
 until their producers replace them.
 
 ### The factory mindset. {#title}
@@ -164,7 +166,7 @@ techniques: illustration, custom:pixel-mosaic
 composition: juxtaposed
 animation: morph, outcome-loop
 devices: direct-labels
-continuity: fills the empty rail from #automation-ci-cd and echoes the title slide's pixel pieces; hands off to the #process band, the first of three mindset shifts on how the factory works
+continuity: fills the empty rail from #automation-ci-cd and echoes the title slide's pixel pieces; hands off to the #process band, the first of four mindset shifts on how the factory works
 
 ### Design the line {#process}
 
@@ -583,22 +585,83 @@ techniques: unit-chart, stacked-bar, big-number
 composition: juxtaposed
 animation: playhead, progressive-reveal
 devices: direct-labels, pictograms, annotation, highlight
-continuity: answers the question #feedback-loops closes on (does every PR still need deep human review once the loop is trusted?) by costing the human's review, showing what the person's job becomes once a process is transformed; closes the Transform your process band and hands off to #scale-the-factory and #merge-fast-unslop-daily, which asks what happens to the slop that a fast merge lets through
+continuity: answers the question #feedback-loops closes on (does every PR still need deep human review once the loop is trusted?) by costing the human's review, showing what the person's job becomes once a process is transformed; closes the Transform your process band and hands off to #steady-beats-sparks, which asks why not unleash a swarm of agents once the checks are trusted
 
-### Scale the factory {#scale-the-factory}
+### Steady beats sparks {#steady-beats-sparks}
 
 #### Summary
 
-Band header (Scale the factory): from fixing to improving; stop fixing each change and improve the line that makes all of them.
+Band header (Steady beats sparks): from bursts to subscriptions; a factory pays off by being reliable, predictable and manageable, so slow, steady agents beat an uncontrolled swarm.
 
 #### Keywords
 
-scale the factory, how the factory works, mindset shift, from fixing to improving, slop, Daily Improvers, factory of factories, enterprise campaigns, many repositories, consistency
+steady beats sparks, how the factory works, mindset shift, from bursts to subscriptions, reliability, predictability, manageability, steady agents, agent swarms, tortoise and hare, freight train, subscriptions to goodness, Daily Improvers
 
 #### Captions
 
-- One repository's line works. What happens when slop creeps in, and when there are hundreds of repositories?
-- You stop fixing each change and improve the line instead: improvers clean up daily, every repo grows its own factory, and one campaign reaches them all.
+- The checks are trusted and the skim is fast. So why not unleash a hundred agents at once?
+- Because a factory pays off by being boring: reliable, predictable, manageable. Steady agents you can manage beat a swarm you can't.
+
+### Slow and steady wins the race. {#tortoise-and-hare}
+
+#### Notes
+
+illustrative
+
+#### Summary
+
+Placeholder: an uncontrolled swarm of agents sprints ahead in a burst, then stalls on conflicts and a flooded review queue;
+one slow, steady agent you can manage keeps delivering and wins. A peekaboo hint at La Fontaine's fable of the hare and the
+tortoise. Illustrative.
+
+#### Keywords
+
+tortoise and hare, La Fontaine, slow and steady, agent swarm, burst, steady agents, reliability, predictability, manageability, illustrative
+
+#### Captions
+
+- Why not just unleash a swarm of agents and let them race?
+- Because sprinters nap. Slow and steady, the agent you can manage wins the race.
+
+### Automation is a freight train, not a race car. {#freight-not-race-cars}
+
+#### Notes
+
+illustrative
+
+#### Summary
+
+Placeholder: a race car is fast from the first second; a freight train needs rails and a depot before it moves, then carries
+far more for far less. Automation is the train: setup takes a while, then it becomes massively more efficient. Illustrative.
+
+#### Keywords
+
+freight train, race car, rails, setup cost, efficiency, throughput, automation, agentic workflows, payoff, illustrative
+
+#### Captions
+
+- Building workflows takes a while. Isn't a quick prompt faster?
+- For one trip, yes. A race car wins the first lap; a freight train, once the rails are down, moves the whole load.
+
+### Don't buy one-offs. Subscribe to goodness. {#subscriptions-to-goodness}
+
+#### Notes
+
+illustrative
+
+#### Summary
+
+Placeholder: a one-off prompt delivers once and stops; a scheduled agentic workflow is a subscription that keeps delivering
+small, reviewable improvements every day, so the factory harvests goodness constantly. Illustrative.
+
+#### Keywords
+
+subscriptions to goodness, one-off, subscription, scheduled workflows, daily workflows, harvest, continuous improvement, compounding, illustrative
+
+#### Captions
+
+- Once the rails are down, what should run on them?
+- Subscriptions, not one-offs. Each workflow delivers a little goodness every day, and you just harvest it.
 
 ### Slop happens. Embrace Daily Improvers. {#merge-fast-unslop-daily}
 
@@ -655,7 +718,22 @@ techniques: flow-diagram, bar-chart, calendar-heatmap, big-number
 composition: juxtaposed
 animation: progressive-reveal
 devices: direct-labels, annotation, highlight, evidence-drill
-continuity: answers the question #trust-your-process leaves open (if humans only skim, what happens to the slop that gets through?) with a daily cleanup loop and its measured receipts; hands off to #factory-of-factories by asking whether a workflow can build the next factory
+continuity: the worked example of #subscriptions-to-goodness, a slow, steady and manageable way to maintain software: a daily cleanup loop pays down the slop fast merging lets through, with measured receipts; closes the Steady beats sparks band and hands off to #scale-the-factory and #factory-of-factories by asking whether a workflow can build the next factory
+
+### Scale the factory {#scale-the-factory}
+
+#### Summary
+
+Band header (Scale the factory): from one repo to many; stop building each factory by hand, grow one into many and keep them consistent.
+
+#### Keywords
+
+scale the factory, how the factory works, mindset shift, from one repo to many, factory of factories, enterprise campaigns, many repositories, consistency
+
+#### Captions
+
+- One repository's factory runs steady. What happens when there are hundreds of repositories?
+- You stop building each factory by hand: one prompt grows a factory per repo, and one campaign reaches them all.
 
 ### Every repo's factory differs. A person still merges. {#factory-of-factories}
 
@@ -711,7 +789,7 @@ techniques: small-multiples, flow-diagram
 composition: sequential, nested
 animation: progressive-reveal, morph, semantic-zoom, custom:budding
 devices: highlight, direct-labels, annotation
-continuity: answers the question #merge-fast-unslop-daily closes on (can a workflow build the next factory?) with the speaker's prompt and its budding copies; hands off to #enterprise-campaigns, which coordinates work across many repositories' factories
+continuity: opens the Scale the factory band by answering the question #merge-fast-unslop-daily closes on (can a workflow build the next factory?) with the speaker's prompt and its budding copies; hands off to #enterprise-campaigns, which coordinates work across many repositories' factories
 
 ### Write a campaign once. Every enrolled repo runs it. {#enterprise-campaigns}
 
