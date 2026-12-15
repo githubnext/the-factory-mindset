@@ -52,15 +52,14 @@ interaction, continuous monitoring, auditable constraints, workflow redesign, qu
 
 #### Steps
 
-- Augmentation and Automation fade; Reconstruction and the words "the third stage" turn pink, "Rebuild it." completes the
-  title and a "Rebuild it" bracket appears under stage 3, as the verbatim quote rises
-  in below the three stages.
-- Four phrases in the quote are marked in pink, one after another: delegation, machine-to-machine interaction,
-  continuous monitoring and auditable constraints.
+- Augmentation and Automation fade; Reconstruction turns pink, "Rebuild it." completes the title and a "Rebuild it"
+  bracket appears under stage 3.
+- The verbatim quote rises in below the three stages, "the third stage" in pink and its four phrases already marked:
+  delegation, machine-to-machine interaction, continuous monitoring and auditable constraints.
 
 #### Reading
 
-[{"type":"text","text":"Title: Don’t speed up the old line. Below it, three large words in a row, numbered 01 to 03: Augmentation. Automation. Reconstruction. A bracket under the first two reads \"Accelerate the pre-AI workflow\". Then the first two words fade, Reconstruction turns pink, the title gains \"Rebuild it.\" in pink and a bracket under the third reads \"Rebuild it\", as a quote appears below: \"…the most consequential disruption resides in the third stage where workflows and markets are rebuilt around delegation, machine-to-machine interaction, continuous monitoring, and auditable constraints.\" Rothschild et al., 2026, arXiv:2605.29207v2, abstract, From Augmentation to Reconstruction: Guiding the AI Disruption to the Good Place. Last, the four phrases delegation, machine-to-machine interaction, continuous monitoring and auditable constraints are marked in pink."}]
+[{"type":"text","text":"Title: Don’t speed up the old line. Below it, three large words in a row, numbered 01 to 03: Augmentation. Automation. Reconstruction. A bracket under the first two reads \"Accelerate the pre-AI workflow\". Then the first two words fade, Reconstruction turns pink, the title gains \"Rebuild it.\" in pink and a bracket under the third reads \"Rebuild it\". Last, a quote appears below: \"…the most consequential disruption resides in the third stage where workflows and markets are rebuilt around delegation, machine-to-machine interaction, continuous monitoring, and auditable constraints.\" Rothschild et al., 2026, arXiv:2605.29207v2, abstract, From Augmentation to Reconstruction: Guiding the AI Disruption to the Good Place. In it, \"the third stage\" is pink and the four phrases delegation, machine-to-machine interaction, continuous monitoring and auditable constraints are marked."}]
 
 #### Visualization
 

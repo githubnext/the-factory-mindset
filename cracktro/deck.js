@@ -365,8 +365,9 @@
         // (23 Nov 2026), https://arxiv.org/abs/2605.29207 (abstract). The three stage words are the paper's own lens and
         // the slide's spine; the bracket labels paraphrase the abstract ("accelerate workflows designed for a pre-AI
         // world" / "rebuilt"); the action title is our reading of it. Step 0: the title's first half and the spine, with
-        // the third bracket withheld. Step 1: the first two stages recede, Reconstruction and "the third
-        // stage" take the pink accent, "Rebuild it." lands in the title and under stage 3, and the verbatim quote rises in. Step 2: its four "rebuilt around" phrases are marked.
+        // the third bracket withheld. Step 1: the first two stages recede, Reconstruction takes the pink accent and
+        // "Rebuild it." lands in the title and under stage 3. Step 2: the verbatim quote rises in, "the third stage" in pink
+        // and its four "rebuilt around" phrases already marked.
         (() => {
           const P = "s-aar";
           const CSS = `
@@ -387,17 +388,15 @@
               color: var(--u-ink-3); transition: color .6s; }
             .${P}-c1 { grid-column: 1 / 3; } .${P}-c2 { grid-column: 3; }
             .${P}.is-q .${P}-w { color: var(--u-ink-3); }
-            .${P}.is-q .${P}-w3, .${P}.is-q .${P}-bl.${P}-c2, .${P}.is-q .${P}-third { color: var(--u-pink-ink); }
+            .${P}.is-q .${P}-w3, .${P}.is-q .${P}-bl.${P}-c2, .${P}-third { color: var(--u-pink-ink); }
             .${P}.is-q .${P}-br.${P}-c2 { border-color: var(--u-pink); }
             .${P}-q { position: absolute; left: var(--u-mx); top: 520px; width: 1640px; margin: 0;
               opacity: 0; transform: translateY(16px); transition: opacity .7s, transform .7s cubic-bezier(.2,.9,.2,1); }
-            .${P}.is-q .${P}-q { opacity: 1; transform: none; }
+            .${P}.is-k .${P}-q { opacity: 1; transform: none; }
             .${P}-qt { margin: 0; text-indent: -.4em; font: 400 60px/1.22 var(--display); letter-spacing: -0.015em;
               font-variation-settings: "wght" 400, "wdth" 100; color: var(--u-ink); }
-            .${P}-third { transition: color .6s; }
-            .${P}-qk { padding: 0 .06em; margin: 0 -.06em; border-radius: 6px; box-decoration-break: clone; -webkit-box-decoration-break: clone;
-              transition: background-color .5s calc(var(--i) * 260ms); }
-            .${P}.is-k .${P}-qk { background-color: var(--u-pink-lt); }
+            .${P}-qk { padding: 0 .06em; margin: 0 -.06em; border-radius: 6px; background-color: var(--u-pink-lt);
+              box-decoration-break: clone; -webkit-box-decoration-break: clone; }
             .${P}-cite { display: block; margin-top: 36px; font: 400 22px/1.5 var(--mono); letter-spacing: .04em;
               font-style: normal; color: var(--u-ink-3); }
             .${P}-cite a { display: block; color: var(--u-ink-3); text-decoration: underline 1px; text-underline-offset: 5px; }
@@ -414,12 +413,12 @@
             h("p", { class: `${P}-h` }, words[0], " ", words[1], " ", words[2]),
             h("i", { class: `${P}-br ${P}-c1`, "aria-hidden": "true" }), h("i", { class: `${P}-br ${P}-c2`, "aria-hidden": "true" }),
             h("p", { class: `${P}-bl ${P}-c1` }, "Accelerate the pre-AI workflow"), h("p", { class: `${P}-bl ${P}-c2` }, "Rebuild it"));
-          const qk = (i, text) => h("span", { class: `${P}-qk`, "--i": i }, text);
+          const qk = text => h("span", { class: `${P}-qk` }, text);
           const quote = h("blockquote", { class: `${P}-q`, cite: SRC },
             h("p", { class: `${P}-qt` },
               "“…the most consequential disruption resides in ", h("span", { class: `${P}-third` }, "the third stage"),
-              " where workflows and markets are rebuilt around ", qk(0, "delegation"), ", ", qk(1, "machine-to-machine interaction"),
-              ", ", qk(2, "continuous monitoring"), ", and ", qk(3, "auditable constraints"), ".”"),
+              " where workflows and markets are rebuilt around ", qk("delegation"), ", ", qk("machine-to-machine interaction"),
+              ", ", qk("continuous monitoring"), ", and ", qk("auditable constraints"), ".”"),
             h("cite", { class: `${P}-cite` }, "Rothschild et al., 2026 · arXiv:2605.29207v2 · abstract",
               h("a", { href: SRC, target: "_blank", rel: "noopener noreferrer" },
                 "From Augmentation to Reconstruction: Guiding the AI Disruption to the Good Place")));
@@ -440,14 +439,14 @@
           };
           const SAY = [
             "Don’t speed up the old line. A three-stage lens from Rothschild et al., 2026: Augmentation, Automation, Reconstruction. A bracket under the first two reads: accelerate the pre-AI workflow.",
-            "Augmentation and Automation fade; Reconstruction turns pink, the title ends “Rebuild it.” and a bracket under the third reads: rebuild it. The quote appears: “…the most consequential disruption resides in the third stage where workflows and markets are rebuilt around delegation, machine-to-machine interaction, continuous monitoring, and auditable constraints.” Rothschild et al., 2026, arXiv:2605.29207v2.",
-            "Four phrases in the quote are marked in pink, one after another: delegation, machine-to-machine interaction, continuous monitoring and auditable constraints, what the third stage rebuilds workflows around.",
+            "Augmentation and Automation fade; Reconstruction turns pink, the title ends “Rebuild it.” and a bracket under the third reads: rebuild it.",
+            "The quote appears: “…the most consequential disruption resides in the third stage where workflows and markets are rebuilt around delegation, machine-to-machine interaction, continuous monitoring, and auditable constraints.” Rothschild et al., 2026, arXiv:2605.29207v2. “The third stage” is pink and four phrases are marked: delegation, machine-to-machine interaction, continuous monitoring and auditable constraints.",
           ];
           return {
             id: "augmentation-automation-reconstruction",
             group: "quote",
             notes:
-              "What: Rothschild et al. (arXiv:2605.29207v2, 2026) offer three stages, augmentation, automation and reconstruction; the first two accelerate the pre-AI workflow, and the most consequential disruption is the third, where workflows are rebuilt.\nWhy: An outside, economic framing before the thesis: speeding up the old workflow is not the shift; rebuilding it around delegation, monitoring and auditable constraints is. The quote is verbatim from the abstract.\nWhen: Right after the title; name the three words, let the quote land, mark the four phrases, then open the factory mindset.",
+              "What: Rothschild et al. (arXiv:2605.29207v2, 2026) offer three stages, augmentation, automation and reconstruction; the first two accelerate the pre-AI workflow, and the most consequential disruption is the third, where workflows are rebuilt.\nWhy: An outside, economic framing before the thesis: speeding up the old workflow is not the shift; rebuilding it around delegation, monitoring and auditable constraints is. The quote is verbatim from the abstract.\nWhen: Right after the title; name the three words, land “Rebuild it”, then let the marked quote land and open the factory mindset.",
             el: root,
             enter(dir) { go(dir < 0 ? 2 : 0, true); },
             onNext() { if (step >= 2) return false; go(step + 1); return true; },
