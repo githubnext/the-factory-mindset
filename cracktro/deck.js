@@ -150,12 +150,24 @@
   // The process band is blue: it shows how tasks move through the factory; its small text uses #004fa4.
   const flat = { base: [241, 245, 242], pal: ["#dcf5e3", "#e6efff", "#ece6ff", "#ffe2f3"], grid: [0, 0, 0, 0, 0], pattern: "none", glow: 0, drift: 0, cell: 48, ang: 0, prog: [0] };
   const green = { ...flat, accent: ["#08872b", "#0fbf3e", "#087f2a", "#dcf5e3"] };
+  // Runtime synth (M toggles; starts muted). Band music is a list of voice events; fields: runtime.d.ts SynthDef.
+  const arp = (note, vol = 0.06) => [{ voice: "bell", note, every: 0.09, vol }];
+  const sound = window.CracktroDeck.synth({
+    muted: true,
+    music: {
+      intro: [...arp([60, 64, 67, 72]), { voice: "pad", note: [48, 55, 64], dur: 2.4, vol: 0.03 }],
+      mindset: [...arp([60, 67, 72, 76], 0.045), { voice: "pad", note: [48, 55, 60, 67], dur: 2.2, vol: 0.025 }],
+      process: arp([62, 65, 69, 74]),
+      evidence: arp([59, 62, 66, 71]),
+      finale: [...arp([60, 64, 67, 76], 0.07), { voice: "pad", note: [48, 55, 64, 72], dur: 3, vol: 0.035 }],
+    },
+  });
   const THEME = {
-    intro: green,
-    mindset: green,
-    process: { ...flat, accent: ["#168ffb", "#56adff", "#004fa4", "#e6efff"] },
-    "evidence": { ...flat, accent: ["#583af7", "#ae85ff", "#583af7", "#ece6ff"], prog: [0, 2, 4, 5, 7] },
-    finale: green,
+    intro: { ...green, music: "intro" },
+    mindset: { ...green, music: "mindset", prog: [0, 2, 4, 7] },
+    process: { ...flat, accent: ["#168ffb", "#56adff", "#004fa4", "#e6efff"], music: "process", prog: [0, 2, 5, 7] },
+    "evidence": { ...flat, accent: ["#583af7", "#ae85ff", "#583af7", "#ece6ff"], music: "evidence", prog: [0, 2, 4, 5, 7] },
+    finale: { ...green, music: "finale" },
   };
   // Starter look, kept as the neutral fallback for projectors and print (second in the T cycle).
   const starter = {
@@ -175,6 +187,7 @@
       summary: "GitHub Universe 2026 light: flat pale-green canvas, black type, green, blue and purple accents",
       light: { ...flat },
       tokens: UNIVERSE,
+      sound: { wave: "sine", echo: 0.4 },
       loader: { "--ld-bg": "#f1f5f2", "--ld-fg": "#000000", "--ld-muted": "#59636e", "--ld-accent": "#08872b", "--ld-track": "#0000001f" },
     },
     paper: {
@@ -192,6 +205,7 @@
       summary: "Pure white, no glow or pattern, for bright projectors and print",
       light: { base: [255, 255, 255], glow: 0, pattern: "none" },
       tokens: { ...NEUTRAL, "--u-canvas": "#ffffff" },
+      sound: { music: false, echo: 0, volume: 0.7 },
     },
   };
   // ---------- bands, solo rows and tours ----------
@@ -244,6 +258,7 @@
     tokens: UNIVERSE,
     loader: { tokens: SKINS.universe.loader },
     skins: SKINS,
+    sound,
     type: {
       sans: '"Mona Sans", -apple-system, "Segoe UI", sans-serif',
       mono: '"Monaspace Neon", ui-monospace, Menlo, monospace',
