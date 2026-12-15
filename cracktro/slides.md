@@ -3,13 +3,14 @@
 Ordered slides of the factory mindset talk, linked by stable Id (`#<id>`), never by position. Format: one `###`
 section `<Heading> {#<id>}` per slide, then `####` fields Notes (optional: `illustrative`), Summary, Keywords and
 Captions. Update these sections together with `deck.js` (`scheme: "light"`, Universe skin). The runtime generates the
-evidence band header from `BANDS`; it is listed here too. A docs build refreshes captions.js after changes to this list.
+process and evidence band headers from `BANDS`; they are listed here too. A docs build refreshes captions.js after changes to this list.
 
 Deliberate deviation from the default deck: this is a focused remake of a mainstage talk, not a repository's default
-deck. It has no product band, no workflow inventory and no animated flow explainer. The talk states one idea (the
-factory mindset), tests it against gh-aw's own measured factory in a single evidence band, and closes. The title,
-mindset interlude and finale are header-less solo slides. Evidence slides marked `illustrative` are placeholders until
-their producers replace them with measured slides.
+deck. It has no product band and no workflow inventory. The talk states one idea (the factory mindset) with an outside
+quote, shows how the factory works in a process band, tests it against gh-aw's own measured factory in an evidence band,
+and closes. The title, the two mindset slides and the finale are header-less solo rows. The process band has eight
+main-line slides, one above the usual seven, at the author's request. Slides marked `illustrative` are placeholders
+until their producers replace them.
 
 ### The factory mindset. {#title}
 
@@ -68,6 +69,201 @@ composition: juxtaposed
 animation: morph, outcome-loop
 devices: direct-labels
 continuity: echoes the title slide's pixel pieces; hands off to the evidence band's reviewed pull requests
+
+### Augmentation. Automation. Reconstruction. {#augmentation-automation-reconstruction}
+
+#### Notes
+
+illustrative
+
+#### Summary
+
+Rothschild et al. describe three stages of AI disruption (augmentation, automation and reconstruction) and place the
+most consequential change in reconstruction: workflows rebuilt around delegation, machine-to-machine interaction,
+continuous monitoring and auditable constraints. Source: arXiv:2605.29207 (https://arxiv.org/abs/2605.29207).
+
+#### Keywords
+
+augmentation, automation, reconstruction, Rothschild, AI disruption, delegation, continuous monitoring, auditable constraints, quote, arXiv
+
+#### Captions
+
+- Economists have a name for where this is heading. Is AI just helping us do the same work a bit faster?
+- That's augmentation, then automation. The big shift is reconstruction: rebuilding the work around delegation, monitoring and auditable constraints. That's a factory.
+
+### How the factory works {#process}
+
+#### Summary
+
+Band header (process): how the factory works; what does it take to make agents safe enough to run every day?
+
+#### Keywords
+
+process, how the factory works, safety, control, review, feedback loops, scale, agentic workflows
+
+#### Captions
+
+- Agents running every day, unattended, sounds risky. What does it take to make that safe?
+- Engineering. Contain the agent, review its work, close the feedback loop, and scale only what you trust.
+
+### Engineering makes the dangerous ordinary. {#controlled-explosions}
+
+#### Notes
+
+illustrative
+
+#### Summary
+
+Every car runs on contained explosions inches from the driver's legs; containment, timing and feedback made that
+routine, and agents need the same engineering before they run every day.
+
+#### Keywords
+
+engineering, containment, controlled explosions, car engine, safety, metaphor, agents, illustrative
+
+#### Captions
+
+- Would you sit inches from an explosion every time you drive to work?
+- You already do: an engine is contained explosions. Containment, timing and feedback made it routine. Agents need that same engineering.
+
+### GitHub Agentic Workflows {#safety-and-control}
+
+#### Notes
+
+illustrative
+
+#### Summary
+
+An agentic workflow is Markdown that states intent and guardrails, run by GitHub Actions, with the agent confined to a
+sandbox: a controlled environment.
+
+#### Keywords
+
+GitHub Agentic Workflows, gh-aw, safety and control, Markdown, guardrails, GitHub Actions, sandbox, illustrative
+
+#### Captions
+
+- So where does an agentic workflow actually run, and what keeps it in bounds?
+- You write intent and guardrails in Markdown. GitHub Actions runs it, and the agent works inside a sandbox it can't escape.
+
+### The Ready for Review process {#ready-for-review}
+
+#### Notes
+
+illustrative
+
+#### Summary
+
+Marking a draft pull request ready for review starts parallel agentic reviewers and a final agentic step that delivers
+a finished pull request with evidence.
+
+#### Keywords
+
+ready for review, pull request review, draft pull request, parallel reviewers, agentic review, evidence, illustrative
+
+#### Captions
+
+- An agent opens a draft pull request. Then what? Does a human read every line?
+- Marking it ready starts parallel agent reviewers and a final agentic step. You get a finished pull request with evidence attached.
+
+### Build feedback loops, not prompts. {#feedback-loops}
+
+#### Notes
+
+illustrative
+
+#### Summary
+
+Control-systems fundamentals keep agents stable: a setpoint, the measured error, a controller, the plant and a sensor
+closing the loop, with mostly proportional (P) correction.
+
+#### Keywords
+
+feedback loops, control systems, PID controller, proportional control, setpoint, error, sensor, stability, illustrative
+
+#### Captions
+
+- Isn't the fix for a flaky agent just a better prompt?
+- Prompts drift. Control loops don't: set a target, measure the error, correct in proportion. That's what keeps agents stable.
+
+### If every PR needs deep human review, you don't trust your process. {#trust-your-process}
+
+#### Notes
+
+illustrative
+
+#### Summary
+
+When every pull request needs an hour of deep review instead of a thirty-second skim, the process is not trusted yet;
+improve the process to accelerate the factory.
+
+#### Keywords
+
+human review, trust, process, review time, pull requests, accelerate, illustrative
+
+#### Captions
+
+- If every agent pull request needs an hour of careful review, what does that tell you?
+- That you don't trust your process yet. Fix the process until a thirty-second skim is enough, and the factory speeds up.
+
+### Slop happens. Embrace Unsloppers. {#merge-fast-unslop-daily}
+
+#### Notes
+
+illustrative
+
+#### Summary
+
+Merging fast creates some slop; Unsloppers are workflows that find it, fix it and merge the cleanup, repeated daily.
+
+#### Keywords
+
+unslop, Unsloppers, merge fast, code quality, cleanup, daily workflows, continuous improvement, illustrative
+
+#### Captions
+
+- Merging fast sounds great until the slop piles up. How do you keep quality?
+- Accept that slop happens. Unslopper workflows find it, fix it and merge the cleanup, every single day.
+
+### Factory of factories {#factory-of-factories}
+
+#### Notes
+
+illustrative
+
+#### Summary
+
+Building a factory is itself a process: ask /agentic-workflows to make a factory for a task, and the workflows that run
+it are created for you.
+
+#### Keywords
+
+factory of factories, /agentic-workflows, workflow generation, process factory, scale, illustrative
+
+#### Captions
+
+- Building one factory takes real work. Do you hand-build every one after that?
+- No. You ask an agentic workflow to make you a factory. The factory builds factories.
+
+### Scaling up to enterprise problems {#enterprise-campaigns}
+
+#### Notes
+
+illustrative
+
+#### Summary
+
+Central campaigns dispatch work to each repository's factory and roll the results up into compliance, security and
+quality across an enterprise.
+
+#### Keywords
+
+enterprise, campaigns, dispatcher, worker, repository factories, compliance, security, quality, scale, illustrative
+
+#### Captions
+
+- That works in one repository. What about a thousand of them across an enterprise?
+- Run central campaigns. They dispatch work to each repository's factory and roll up compliance, security and quality.
 
 ### gh-aw builds gh-aw {#evidence}
 

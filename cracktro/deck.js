@@ -62,6 +62,8 @@
     .u-slide { position: relative; width: 100%; height: 100%; padding: calc(var(--u-my) + 96px) var(--u-mx) var(--u-my);
       color: var(--u-ink); font: 400 36px/1.35 var(--sans); text-align: left; }
     .u-evidence { --u-accent: var(--u-purple); --u-accent-ink: var(--u-purple-ink); }
+    /* process band: blue accent, mirroring .u-evidence */
+    .u-process { --u-accent: var(--u-blue); --u-accent-ink: var(--u-blue-ink); }
     .u-eyebrow { position: absolute; left: var(--u-mx); top: var(--u-my); margin: 0; font: 400 22px/1 var(--mono);
       letter-spacing: .14em; text-transform: uppercase; white-space: nowrap; color: var(--u-ink); }
     .u-h { margin: 0; font: 400 112px/1.08 var(--display); font-variation-settings: "wght" 400, "wdth" var(--u-dwdth);
@@ -145,11 +147,13 @@
   // and persistent grids). accent = [band hue, bright, text-safe ink (>= 4.5:1), pale]. Green carries the GitHub
   // brand on the title, the mindset interlude and the finale; evidence is purple because every measurement is of
   // agents' own work (purple = agent processing/review), leaving green for "merged"/success and blue for tasks.
+  // The process band is blue: it shows how tasks move through the factory; its small text uses #004fa4.
   const flat = { base: [241, 245, 242], pal: ["#dcf5e3", "#e6efff", "#ece6ff", "#ffe2f3"], grid: [0, 0, 0, 0, 0], pattern: "none", glow: 0, drift: 0, cell: 48, ang: 0, prog: [0] };
   const green = { ...flat, accent: ["#08872b", "#0fbf3e", "#087f2a", "#dcf5e3"] };
   const THEME = {
     intro: green,
     mindset: green,
+    process: { ...flat, accent: ["#168ffb", "#56adff", "#004fa4", "#e6efff"] },
     evidence: { ...flat, accent: ["#583af7", "#ae85ff", "#583af7", "#ece6ff"], prog: [0, 2, 4, 5, 7] },
     finale: green,
   };
@@ -168,7 +172,7 @@
   const SKINS = {
     universe: {
       title: "Universe",
-      summary: "GitHub Universe 2026 light: flat pale-green canvas, black type, green and purple accents",
+      summary: "GitHub Universe 2026 light: flat pale-green canvas, black type, green, blue and purple accents",
       light: { ...flat },
       tokens: UNIVERSE,
       loader: { "--ld-bg": "#f1f5f2", "--ld-fg": "#000000", "--ld-muted": "#59636e", "--ld-accent": "#08872b", "--ld-track": "#0000001f" },
@@ -177,7 +181,10 @@
       title: "Paper",
       summary: "Starter look: soft grey canvas, faint grid and green and blue glows",
       light: starter,
-      bands: { evidence: { accent: ["#8250df", "#a475f9", "#6639ba", "#fbefff"] } },
+      bands: {
+        process: { accent: ["#0969da", "#54aeff", "#0550ae", "#ddf4ff"] },
+        evidence: { accent: ["#8250df", "#a475f9", "#6639ba", "#fbefff"] },
+      },
       tokens: NEUTRAL,
     },
     print: {
@@ -190,6 +197,14 @@
   // ---------- bands, solo rows and tours ----------
   // group -> header. Solo groups (intro, mindset, finale) have no BANDS entry, so no header slide; SOLO labels their rows.
   const BANDS = {
+    process: {
+      title: "How the factory works",
+      subtitle: "Engineering that makes agents safe to run every day",
+      id: "process",
+      kicker: "Process",
+      question: "What does it take to make agents safe enough to run every day?",
+      icon: "shieldCheck",
+    },
     evidence: {
       title: "gh-aw builds gh-aw",
       subtitle: "Measured on its own repository",
@@ -204,13 +219,13 @@
   const TOURS = {
     short: {
       title: "Five-minute tour",
-      summary: "The idea, how agent pull requests land, whether they are adopted, and the close",
-      slides: ["title", "factory-mindset", "how-prs-land", "delivered-is-not-adopted", "finale"],
+      summary: "The idea, how a workflow runs safely and gets reviewed, how agent pull requests land, whether they are adopted, and the close",
+      slides: ["title", "factory-mindset", "safety-and-control", "ready-for-review", "how-prs-land", "delivered-is-not-adopted", "finale"],
     },
     full: {
       title: "Full talk",
-      summary: "Every slide: title, the factory mindset, the gh-aw evidence band and the finale",
-      bands: ["intro", "mindset", "evidence", "finale"],
+      summary: "Every slide: title, the factory mindset and the reconstruction quote, how the factory works, the gh-aw evidence band and the finale",
+      bands: ["intro", "mindset", "process", "evidence", "finale"],
     },
   };
   const EYEBROW = "The factory mindset";
@@ -242,24 +257,25 @@
     slides: ({ h, s, letters, resetIndex }) => {
       // ---------- producer helpers ----------
       // eyebrow(): the deck's small top-left label. label(): the measured/illustrative tag (one line, uppercase pill).
-      // frame(): `section.slide > div.u-slide` with extra root classes ("u-evidence" on evidence slides).
+      // frame(): `section.slide > div.u-slide` with extra root classes ("u-evidence" / "u-process" on those bands).
       // px(cells): a .u-px pixel cluster from [col, row, colourClass, delayMs] cells (title/openers only).
-      // stub(): a placeholder slide; producers replace the whole stub object with their slide.
+      // stub(): a placeholder slide; producers replace the whole stub object with their slide. `title` is a string or
+      // [plain, accent] (the second part takes the .u-em tone); `kicker` sets the eyebrow, `tag` the label pill.
       const eyebrow = (text = EYEBROW) => h("p", { class: "u-eyebrow" }, text);
       const label = (text = "Illustrative") => h("span", { class: "u-pill sh-label" }, text);
       const frame = (extra, ...kids) => h("section", { class: "slide" }, h("div", { class: `u-slide ${extra || ""}`.trim() }, ...kids));
       const px = (cells, attrs = {}) =>
         h("div", { class: "u-px", "aria-hidden": "true", ...attrs },
           cells.map(([c, r, hue, d = 0]) => h("i", { class: hue, "--c": c, "--r": r, "--d": d })));
-      const stub = ({ id, group, title, lede, notes, evidence = false }) => ({
+      const stub = ({ id, group, title, lede, notes, evidence = false, process = false, kicker = EYEBROW, tag = "Illustrative · placeholder" }) => ({
         id,
         group,
         notes,
-        el: frame(`sh-stub${evidence ? " u-evidence" : ""}`,
-          eyebrow(),
-          h("h2", { class: "u-h" }, title),
+        el: frame(`sh-stub${evidence ? " u-evidence" : ""}${process ? " u-process" : ""}`,
+          eyebrow(kicker),
+          h("h2", { class: "u-h" }, Array.isArray(title) ? [title[0], h("span", { class: "u-em" }, title[1])] : title),
           h("p", { class: "u-lede" }, lede),
-          label("Illustrative · placeholder")),
+          label(tag)),
       });
 
       // ---------- slide: title ----------
@@ -546,6 +562,129 @@
             },
           };
         })(),
+
+        // ---------- slide: augmentation-automation-reconstruction ----------
+        // Quote interlude. Source: Rothschild, Hofman, Mobius, Lucier, Dillon, Goldstein, Immorlica, Slivkins,
+        // "From Augmentation to Reconstruction: Guiding the AI Disruption to the Good Place", arXiv:2605.29207v2
+        // (23 Nov 2026), https://arxiv.org/abs/2605.29207 (abstract, quoted verbatim).
+        stub({
+          id: "augmentation-automation-reconstruction",
+          group: "mindset",
+          kicker: "Rothschild et al. · arXiv 2026",
+          tag: "Illustrative",
+          title: ["Augmentation. Automation. ", "Reconstruction."],
+          lede: "“The most consequential disruption resides in the third stage where workflows and markets are rebuilt around delegation, machine-to-machine interaction, continuous monitoring, and auditable constraints.” Rothschild et al., From Augmentation to Reconstruction (arXiv:2605.29207, 2026)",
+          notes:
+            "What: A three-stage lens on AI disruption from Rothschild et al.: augmentation, automation, then reconstruction, where workflows are rebuilt around delegation, monitoring and auditable constraints.\nWhy: An outside, economic framing for the factory mindset: the payoff comes from rebuilding the process, not speeding up the old one.\nWhen: After the thesis; read the quote, then move to how the factory works. Source: arXiv:2605.29207v2.",
+        }),
+
+        // ---------- band: process (header generated from BANDS.process) ----------
+        // ---------- slide: controlled-explosions ----------
+        // Metaphor opener for the band: a car engine is contained explosions inches from the driver's legs.
+        stub({
+          id: "controlled-explosions",
+          group: "process",
+          process: true,
+          kicker: "Engineering · containment",
+          tag: "Illustrative",
+          title: ["Engineering makes the dangerous ", "ordinary."],
+          lede: "Every car runs on contained explosions inches from the driver's legs. Containment, timing and feedback made that routine. Agents need the same engineering.",
+          notes:
+            "What: A car engine is a series of contained explosions a few inches from the driver's legs, and nobody thinks twice.\nWhy: Engineering (containment, timing, feedback) turns something dangerous into something ordinary; agents need the same treatment before they run every day.\nWhen: Open the process band with this image, then show how gh-aw contains its agents.",
+        }),
+        // ---------- slide: safety-and-control ----------
+        // Source: "The Factory Mindset.pptx" slide 7 and the gh-aw cracktro #safety-and-control.
+        stub({
+          id: "safety-and-control",
+          group: "process",
+          process: true,
+          kicker: "Safety and control",
+          tag: "Illustrative",
+          title: ["GitHub ", "Agentic Workflows"],
+          lede: "Markdown holds the intent and the guardrails. GitHub Actions runs the workflow. The agent works inside a sandbox: a controlled environment.",
+          notes:
+            "What: An agentic workflow is Markdown (intent plus guardrails), run by GitHub Actions, with the agent confined to a sandbox.\nWhy: This is the containment: the agent gets a controlled environment and only the permissions the guardrails grant.\nWhen: Walk left to right: Markdown, Actions, sandbox; then show what happens to the work it produces.",
+        }),
+        // ---------- slide: ready-for-review ----------
+        // Source: "The Factory Mindset.pptx" slide 8 and the gh-aw cracktro #pull-request-review-squared.
+        stub({
+          id: "ready-for-review",
+          group: "process",
+          process: true,
+          kicker: "Pull request review",
+          tag: "Illustrative",
+          title: ["The Ready for Review ", "process"],
+          lede: "A draft pull request is marked ready for review. Parallel agentic reviewers check it, a final agentic step consolidates, and out comes a finished pull request with evidence.",
+          notes:
+            "What: Draft PR, marked ready for review, fans out to parallel agentic reviewers, then a final agentic step produces a finished PR with evidence.\nWhy: Review becomes a process the factory runs, so the human sees finished work and the evidence behind it.\nWhen: Step through the fan-out and the merge back; stop on the finished PR and its evidence.",
+        }),
+        // ---------- slide: feedback-loops ----------
+        // Control-systems fundamentals (setpoint, error, controller, plant, sensor), mostly proportional (P) control,
+        // plus an inspirational quote about building feedback loops that keep agents stable.
+        stub({
+          id: "feedback-loops",
+          group: "process",
+          process: true,
+          kicker: "Control systems",
+          tag: "Illustrative",
+          title: ["Build feedback loops, ", "not prompts."],
+          lede: "Setpoint, error, controller, plant, sensor. Measure how far the output is from the goal and correct in proportion: mostly proportional (P) control keeps agents stable.",
+          notes:
+            "What: Control-systems basics: a setpoint, the measured error, a controller that corrects, the plant it drives and the sensor that closes the loop; mostly proportional (P) correction.\nWhy: Stable agents come from feedback loops that measure and correct, not from ever-longer prompts.\nWhen: Trace one loop around the diagram; land on the quote about building loops, not prompts.",
+        }),
+        // ---------- slide: trust-your-process ----------
+        // Source: "The Factory Mindset.pptx" slide 9 and the gh-aw cracktro
+        // #if-every-pr-needs-deep-human-review-you-dont-trust-your-process.
+        stub({
+          id: "trust-your-process",
+          group: "process",
+          process: true,
+          kicker: "Review and trust",
+          tag: "Illustrative",
+          title: ["If every PR needs deep human review, ", "you don't trust your process."],
+          lede: "One hour of review against a thirty-second skim. Improve your process. Accelerate your factory.",
+          notes:
+            "What: A one-hour deep review against a thirty-second skim of the same pull request.\nWhy: Needing deep review on every PR is a signal that the process is not yet trusted; fix the process and review gets fast.\nWhen: Contrast the two timings, then say the two lines: improve your process, accelerate your factory.",
+        }),
+        // ---------- slide: merge-fast-unslop-daily ----------
+        // Source: "The Factory Mindset.pptx" slide 10 and the gh-aw cracktro #merge-fast-unslop-daily.
+        stub({
+          id: "merge-fast-unslop-daily",
+          group: "process",
+          process: true,
+          kicker: "Unsloppers",
+          tag: "Illustrative",
+          title: ["Slop happens. ", "Embrace Unsloppers."],
+          lede: "Find the slop, fix it, merge the fix, repeat daily: cleanup is a workflow the factory runs, not a chore someone remembers.",
+          notes:
+            "What: Unsloppers are workflows that find slop, fix it and merge the cleanup, every day.\nWhy: Merging fast creates some slop; a daily cleanup loop keeps quality up without slowing the line.\nWhen: Run the find, fix, merge, repeat loop once; then show how one factory makes more.",
+        }),
+        // ---------- slide: factory-of-factories ----------
+        // Source: "The Factory Mindset.pptx" slide 11 and the gh-aw cracktro #workflows-process-factory.
+        stub({
+          id: "factory-of-factories",
+          group: "process",
+          process: true,
+          kicker: "/agentic-workflows",
+          tag: "Illustrative",
+          title: ["Factory of ", "factories"],
+          lede: "“/agentic-workflows make me a factory for …”: the factory builds the next factory.",
+          notes:
+            "What: A prompt to /agentic-workflows asks for a new factory, and the workflows that make it appear.\nWhy: Once building a factory is itself a process, every team can have one.\nWhen: Type the prompt, let the new factory assemble, then scale out to the enterprise.",
+        }),
+        // ---------- slide: enterprise-campaigns ----------
+        // Source: "The Factory Mindset.pptx" slide 12 and the gh-aw cracktro #dispatcher-and-worker.
+        stub({
+          id: "enterprise-campaigns",
+          group: "process",
+          process: true,
+          kicker: "Campaigns",
+          tag: "Illustrative",
+          title: ["Scaling up to ", "enterprise problems"],
+          lede: "Central campaigns dispatch work to each repository's factory (A, B, C) and roll the results up into compliance, security and quality.",
+          notes:
+            "What: Central campaigns fan out to repository factories A, B and C and gather compliance, security and quality results.\nWhy: The same factory pattern scales from one repository to an enterprise.\nWhen: Close the process band here; next, check what gh-aw's own factory measurably ships.",
+        }),
 
         // ---------- band: evidence (header generated from BANDS.evidence) ----------
         // ---------- slide: how-prs-land ----------
