@@ -1,4 +1,5 @@
-// Light authoring skeleton: edit this file and the matching sections of the canonical slide list together.
+// The factory mindset: deck shell (title, mindset interlude, evidence band, finale). Edit this file and the matching
+// sections of slides.md together; slide producers replace one stub at a time between its `---------- slide:` markers.
 // Rerunning scaffold.mjs updates engine files but preserves this talk, even without --scheme light.
 // The scheme is the author's choice: `scheme: "light"` keeps every band light for every viewer (the runtime never
 // follows the viewer's prefers-color-scheme), so colours below are written for a pale canvas only.
@@ -87,11 +88,58 @@
     .u-px { --u-px: 32px; position: absolute; display: grid; grid-auto-rows: var(--u-px); grid-auto-columns: var(--u-px); }
     .u-px > i { display: block; width: var(--u-px); height: var(--u-px); background: var(--u-c, var(--u-ink)); }
   `;
+  // ---------- shell CSS: producer helpers, title and finale ----------
+  // Content slides render `section.slide > div.u-slide` (the runtime positions .slide; .u-slide is the kit's padded
+  // frame). Shared helper classes use the sh- prefix; slide-local classes use s-<slide-id>-.
   const css = `${themeCss}
-    .minimal { display: grid; align-content: center; gap: 36px; padding: 140px var(--u-mx); color: var(--u-ink);
-      font: 400 40px/1.4 var(--sans); }
-    .minimal h1, .minimal h2 { margin: 0; font: 400 112px/1.08 var(--display); letter-spacing: -0.035em; }
-    .minimal p { margin: 0; max-width: 1400px; color: var(--u-ink-2); }
+    .sh-label { margin-top: 48px; }
+    .sh-stub .u-lede { max-width: 1400px; }
+    /* band header: keep the dramatic question on one line, clear of the slide row */
+    .slide.bh .bh-q { width: max-content; max-width: 1640px; }
+
+    /* title: demo opening; a pixel composition assembles on the right while the title letters settle */
+    .s-title { position: absolute; inset: 0; color: var(--u-ink); }
+    .s-title-kicker { position: absolute; left: 96px; top: 104px; margin: 0; font: 400 24px/1 var(--mono);
+      letter-spacing: .14em; text-transform: uppercase; color: var(--u-ink); }
+    .s-title-h { position: absolute; left: 88px; top: 168px; width: 1120px; margin: 0; --lg: var(--u-ink);
+      font: 400 208px/1 var(--display); letter-spacing: -0.045em; color: var(--u-ink); }
+    .s-title-h .line { display: block; white-space: nowrap; }
+    .s-title-h .ch { font-variation-settings: "wght" 400, "wdth" 100; }
+    .s-title-sub { position: absolute; left: 96px; bottom: 232px; margin: 0; font: 400 64px/1.1 var(--display);
+      font-variation-settings: "wght" 400, "wdth" 100; letter-spacing: -0.025em; color: var(--u-ink); }
+    .s-title-cue { position: absolute; left: 96px; bottom: 168px; margin: 0; font: 400 22px/1 var(--mono);
+      letter-spacing: .12em; text-transform: uppercase; color: var(--u-ink-3); }
+    .s-title-art { position: absolute; inset: 0; width: 1920px; height: 1080px; pointer-events: none; }
+    .s-title-pdk { fill: var(--u-purple-dk); }
+    .s-title-orb { fill: var(--u-purple); }
+    .s-title-g { fill: var(--u-green); } .s-title-g2 { fill: var(--u-green-2); } .s-title-mu { fill: var(--u-mustard); }
+    .s-title-pc { transform-box: fill-box; transform-origin: center; }
+    .s-title .u-px { --u-px: 40px; }
+    .s-title .u-px > i { grid-column: var(--c); grid-row: var(--r); }
+    .active .s-title-h .ch { animation: settle .7s cubic-bezier(.2,.9,.2,1) both calc(var(--i) * 32ms + .1s); }
+    .active .s-title-kicker, .active .s-title-sub { animation: rise .8s cubic-bezier(.2,.9,.2,1) both .9s; }
+    .active .s-title-cue { animation: s-title-blink 1.2s steps(2, jump-none) 1.8s 6 both; }
+    .active .s-title-pc, .s-title.active .u-px > i { animation: s-title-in .48s steps(4, end) both calc(var(--d) * 1ms + 150ms); }
+    .active .s-title-orb.s-title-pc { animation-name: s-title-pop; animation-timing-function: steps(5, end); }
+    .s-title.s-title-still *, .s-title.s-title-still .ch { animation: none !important; }
+    @keyframes s-title-in { from { opacity: 0; transform: translate(var(--dx, 0), var(--dy, 0)); } to { opacity: 1; transform: none; } }
+    @keyframes s-title-pop { from { opacity: 0; transform: scale(.2); } to { opacity: 1; transform: none; } }
+    @keyframes s-title-blink { from { opacity: 0; } to { opacity: 1; } }
+
+    /* finale: three large lines and a pointer to the docs */
+    .s-finale { position: absolute; inset: 0; color: var(--u-ink); }
+    .s-finale-k { position: absolute; left: 96px; top: 136px; margin: 0; font: 400 44px/1.1 var(--display);
+      font-variation-settings: "wght" 400, "wdth" 100; letter-spacing: -0.02em; color: var(--u-ink); }
+    .s-finale-h { position: absolute; left: 92px; top: 268px; margin: 0; font: 400 120px/1.1 var(--display);
+      font-variation-settings: "wght" 400, "wdth" 100; letter-spacing: -0.035em; color: var(--u-ink); }
+    .s-finale-h > span { display: block; white-space: nowrap; }
+    .s-finale-link { position: absolute; left: 96px; top: 744px; text-decoration: none; }
+    .s-finale-link:hover { background: var(--u-green); border-color: var(--u-green); color: var(--u-canvas); }
+    .s-finale-link:focus-visible { outline: 3px solid var(--u-green); outline-offset: 4px; }
+    .s-finale .u-px { --u-px: 32px; right: 128px; top: 136px; }
+    .s-finale .u-px > i { grid-column: var(--c); grid-row: var(--r); }
+    .active .s-finale-h > span { animation: rise .8s cubic-bezier(.2,.9,.2,1) both calc(var(--n) * 180ms + .15s); }
+    .active .s-finale-link { animation: rise .8s cubic-bezier(.2,.9,.2,1) both .8s; }
   `;
   // Band themes over the light default: flat #F1F5F2 canvas, no glows or pattern (the brand forbids gradients, glows
   // and persistent grids). accent = [band hue, bright, text-safe ink (>= 4.5:1), pale]. Green carries the GitHub
@@ -139,16 +187,44 @@
       tokens: { ...NEUTRAL, "--u-canvas": "#ffffff" },
     },
   };
+  // ---------- bands, solo rows and tours ----------
+  // group -> header. Solo groups (intro, mindset, finale) have no BANDS entry, so no header slide; SOLO labels their rows.
+  const BANDS = {
+    evidence: {
+      title: "gh-aw builds gh-aw",
+      subtitle: "Measured on its own repository",
+      id: "evidence",
+      kicker: "Evidence",
+      question: "Does a factory of agentic workflows actually ship, run and get adopted?",
+      icon: "github",
+    },
+  };
+  const SOLO = { intro: "Title", mindset: "The factory mindset", finale: "Finale" };
+  // name -> { title, summary, bands?, slides? }; open with #<id>&tour=<name>. Short tours list content ids only.
+  const TOURS = {
+    short: {
+      title: "Five-minute tour",
+      summary: "The idea, how agent pull requests land, whether they are adopted, and the close",
+      slides: ["title", "factory-mindset", "how-prs-land", "delivered-is-not-adopted", "finale"],
+    },
+    full: {
+      title: "Full talk",
+      summary: "Every slide: title, the factory mindset, the gh-aw evidence band and the finale",
+      bands: ["intro", "mindset", "evidence", "finale"],
+    },
+  };
+  const EYEBROW = "The factory mindset";
+
   window.CracktroDeck.create({
     width: 1920,
     height: 1080,
     scheme: "light",
     css,
-    // `story` is the starter placeholder band; it takes the evidence look until the planned bands replace it.
-    themes: { ...THEME, story: THEME.evidence },
+    themes: THEME,
     skin: "universe",
-    // The runtime inserts this header before the first slide in the story band.
-    bands: { story: ["Your story", "Replace this band with your first chapter", "your-story"] },
+    bands: BANDS,
+    solo: SOLO,
+    tours: TOURS,
     last: "finale",
     tokens: UNIVERSE,
     loader: { tokens: SKINS.universe.loader },
@@ -163,25 +239,147 @@
     },
     captions: window.CracktroCaptions,
     voice: window.CracktroVoice,
-    slides: ({ h }) => [
-      {
+    slides: ({ h, s, letters, resetIndex }) => {
+      // ---------- producer helpers ----------
+      // eyebrow(): the deck's small top-left label. label(): the measured/illustrative tag (one line, uppercase pill).
+      // frame(): `section.slide > div.u-slide` with extra root classes ("u-evidence" on evidence slides).
+      // px(cells): a .u-px pixel cluster from [col, row, colourClass, delayMs] cells (title/openers only).
+      // stub(): a placeholder slide; producers replace the whole stub object with their slide.
+      const eyebrow = (text = EYEBROW) => h("p", { class: "u-eyebrow" }, text);
+      const label = (text = "Illustrative") => h("span", { class: "u-pill sh-label" }, text);
+      const frame = (extra, ...kids) => h("section", { class: "slide" }, h("div", { class: `u-slide ${extra || ""}`.trim() }, ...kids));
+      const px = (cells, attrs = {}) =>
+        h("div", { class: "u-px", "aria-hidden": "true", ...attrs },
+          cells.map(([c, r, hue, d = 0]) => h("i", { class: hue, "--c": c, "--r": r, "--d": d })));
+      const stub = ({ id, group, title, lede, notes, evidence = false }) => ({
+        id,
+        group,
+        notes,
+        el: frame(`sh-stub${evidence ? " u-evidence" : ""}`,
+          eyebrow(),
+          h("h2", { class: "u-h" }, title),
+          h("p", { class: "u-lede" }, lede),
+          label("Illustrative · placeholder")),
+      });
+
+      // ---------- slide: title ----------
+      // The factory mindset: pixel pieces assemble into the Universe composition while the title settles.
+      const cell = 40;
+      const pieces = [];
+      const piece = (x, y, w, ht, cls, d, dx = 0, dy = 0) =>
+        pieces.push(s("rect", { x, y, width: w, height: ht, class: `s-title-pc ${cls}`, style: `--d:${d};--dx:${dx}px;--dy:${dy}px` }));
+      piece(1240, 520, 320, 440, "s-title-pdk", 0, 0, 120);
+      piece(1560, 320, 280, 440, "s-title-gp", 120, 120, 0);
+      // stairs: columns of 40px squares rising up-right from the dark panel toward the green panel
+      for (let k = 0; k < 6; k++) {
+        for (let j = 0; j <= k; j++) {
+          piece(1280 + k * cell, 480 - j * cell, cell, cell, k % 2 ? "s-title-g2" : "s-title-mu", 420 + k * 70 + j * 30, 0, -2 * cell);
+        }
+      }
+      const art = s("svg", { class: "s-title-art", viewBox: "0 0 1920 1080", "aria-hidden": "true", focusable: "false" },
+        s("defs", {},
+          s("pattern", { id: "s-title-chk", width: 80, height: 80, patternUnits: "userSpaceOnUse" },
+            s("rect", { width: 80, height: 80, class: "s-title-g" }),
+            s("rect", { width: 40, height: 40, class: "s-title-g2" }),
+            s("rect", { x: 40, y: 40, width: 40, height: 40, class: "s-title-g2" }))),
+        pieces,
+        s("circle", { cx: 1700, cy: 540, r: 116, class: "s-title-pc s-title-orb", style: "--d:300" }));
+      // the green panel is filled with its two-tone pixel pattern
+      art.querySelector(".s-title-gp").setAttribute("fill", "url(#s-title-chk)");
+      resetIndex();
+      const titleEl = h("section", { class: "slide s-title" },
+          art,
+          px([[1, 2, "u-pink", 1000], [2, 1, "u-mustard", 1060], [3, 2, "u-green", 1120], [2, 3, "u-pink", 1180]], { style: "left: 1680px; top: 80px;" }),
+          px([[1, 1, "u-green", 1240], [2, 2, "u-green", 1300]], { style: "left: 1120px; top: 880px;" }),
+          h("p", { class: "s-title-kicker" }, "GitHub Universe 2026"),
+          h("h1", { class: "s-title-h" }, letters("The factory", "l-grad"), " ", letters("mindset.", "l-grad")),
+          h("p", { class: "s-title-sub" }, "GitHub Agentic Workflows"),
+          h("p", { class: "s-title-cue" }, "Press → to start"));
+      const titleSlide = {
         id: "title",
         group: "intro",
-        notes: "What: The title of this talk.\nWhy: Give the audience a clear starting point.\nWhen: Open your presentation here.",
-        el: h("section", { class: "slide minimal" }, h("h1", {}, TITLE), h("p", {}, "Your audience. Your story.")),
-      },
-      {
-        id: "first-idea",
-        group: "story",
-        notes: "What: Your first idea.\nWhy: Every slide should make one useful point.\nWhen: Replace this placeholder with your own content.",
-        el: h("section", { class: "slide minimal" }, h("h2", {}, "One clear idea"), h("p", {}, "Replace this with the first point you want your audience to remember.")),
-      },
-      {
-        id: "next-step",
+        notes:
+          "What: The talk's title, The factory mindset, told through GitHub Agentic Workflows.\nWhy: Name the idea first; the pixel pieces assembling into one composition hint at a process that builds something piece by piece.\nWhen: Let the squares land, then press → to start.",
+        el: titleEl,
+        // reduced motion (Q or the system setting) shows the finished composition at once
+        enter() { titleEl.classList.toggle("s-title-still", window.CracktroDeck.reducedMotion()); },
+        still() { titleEl.classList.add("s-title-still"); },
+      };
+
+      // ---------- slide: finale ----------
+      const finale = {
+        id: "finale",
         group: "finale",
-        notes: "What: The audience's next step.\nWhy: End with a concrete action.\nWhen: Close the talk with your invitation.",
-        el: h("section", { class: "slide minimal" }, h("h2", {}, "What happens next?"), h("p", {}, "Give your audience one action to take.")),
-      },
-    ],
+        notes:
+          "What: The close: the factory mindset is building human-agent processes that work for you.\nWhy: Leave one sentence to remember and one place to start.\nWhen: End here; point at the gh-aw docs link and take questions.",
+        el: h("section", { class: "slide s-finale" },
+          h("p", { class: "s-finale-k" }, "GitHub Agentic Workflows"),
+          h("h2", { class: "s-finale-h" },
+            h("span", { "--n": 0 }, "The factory mindset."), " ",
+            h("span", { "--n": 1 }, "Build human-agent processes"), " ",
+            h("span", { "--n": 2, class: "u-em" }, "that work for you.")),
+          h("a", { class: "u-pill u-green s-finale-link", href: "https://github.github.com/gh-aw/", target: "_blank", rel: "noopener noreferrer" },
+            "github.github.com/gh-aw →"),
+          px([[1, 1, "u-green"], [2, 2, "u-green"], [3, 1, "u-mustard"]])),
+      };
+
+      return [
+        titleSlide,
+
+        // ---------- slide: factory-mindset ----------
+        stub({
+          id: "factory-mindset",
+          group: "mindset",
+          title: "Stop manually translating intent into code.",
+          lede: "Engineer processes that create trusted features instead of hand-translating intent into code.",
+          notes:
+            "What: The thesis: engineer the process that turns intent into trusted features, instead of hand-translating intent into code.\nWhy: Every later slide tests this idea against gh-aw's own factory.\nWhen: Pause on the heading before moving to the evidence.",
+        }),
+
+        // ---------- band: evidence (header generated from BANDS.evidence) ----------
+        // ---------- slide: how-prs-land ----------
+        stub({
+          id: "how-prs-land",
+          group: "evidence",
+          evidence: true,
+          title: "How PRs land",
+          lede: "Placeholder: how pull requests opened by gh-aw's agentic workflows are reviewed and merged.",
+          notes:
+            "What: Placeholder for how gh-aw's agent-authored pull requests get reviewed and land.\nWhy: Shipping is the first test of a factory: work has to reach the main branch.\nWhen: Illustrative until the measured slide replaces this stub.",
+        }),
+        // ---------- slide: week-of-daily-runs ----------
+        stub({
+          id: "week-of-daily-runs",
+          group: "evidence",
+          evidence: true,
+          title: "A week of daily runs",
+          lede: "Placeholder: one week of gh-aw's scheduled workflow runs, day by day.",
+          notes:
+            "What: Placeholder for a week of gh-aw's scheduled daily workflow runs.\nWhy: A factory runs every day, not once in a demo.\nWhen: Illustrative until the measured slide replaces this stub.",
+        }),
+        // ---------- slide: workflows-evolve ----------
+        stub({
+          id: "workflows-evolve",
+          group: "evidence",
+          evidence: true,
+          title: "Workflows evolve. Runs select.",
+          lede: "Placeholder: gh-aw's workflows change over time, and their runs show which ones keep their place.",
+          notes:
+            "What: Placeholder for how gh-aw's workflows are added, edited and retired as their runs prove useful or not.\nWhy: A factory improves its own line; the process is a product too.\nWhen: Illustrative until the measured slide replaces this stub.",
+        }),
+        // ---------- slide: delivered-is-not-adopted ----------
+        stub({
+          id: "delivered-is-not-adopted",
+          group: "evidence",
+          evidence: true,
+          title: "Delivered is not adopted",
+          lede: "Placeholder: the gap between what gh-aw's agents deliver and what maintainers keep.",
+          notes:
+            "What: Placeholder separating agent output that was delivered from output that was adopted.\nWhy: It answers the band's question: shipping and running only count if people keep the result.\nWhen: Illustrative until the measured slide replaces this stub; close the evidence band here.",
+        }),
+
+        finale,
+      ];
+    },
   });
 })();
