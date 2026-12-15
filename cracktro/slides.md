@@ -19,9 +19,10 @@ until their producers replace them.
 
 #### Summary
 
-The title in the GitHub Universe bold-face style: a giant black wordmark, THE FACTORY MINDSET with one green full
-stop, settles above the event's tessellated Mona hero artwork. The pattern sweeps in and the official Mona image
-arrives from the right, grounding the talk in the event before it turns to GitHub Agentic Workflows.
+The title in the GitHub Universe bold-face style under a GITHUB AGENTIC WORKFLOWS kicker: a giant black wordmark,
+THE FACTORY MINDSET with one green full stop, assembles letter by letter like the UNIVERSE'26 logo (a green bar
+flashes, then each letter scales in), above the event's tessellated Mona hero. The tiles stream in from the left and
+Mona glides in behind them, replayed with the site's timing.
 
 #### Keywords
 
