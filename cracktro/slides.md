@@ -78,18 +78,47 @@ illustrative
 
 #### Summary
 
-Rothschild et al. describe three stages of AI disruption (augmentation, automation and reconstruction) and place the
-most consequential change in reconstruction: workflows rebuilt around delegation, machine-to-machine interaction,
-continuous monitoring and auditable constraints. Source: arXiv:2605.29207 (https://arxiv.org/abs/2605.29207).
+Speeding up the old workflow is not the shift: augmentation gives a person a faster tool and automation hands the same
+stations to an agent, while reconstruction rebuilds the workflow around delegation, machine-to-machine interaction,
+continuous monitoring and auditable constraints. Quote: Rothschild et al., "From Augmentation to Reconstruction",
+arXiv:2605.29207 (https://arxiv.org/abs/2605.29207); the lanes are an illustration.
 
 #### Keywords
 
-augmentation, automation, reconstruction, Rothschild, AI disruption, delegation, continuous monitoring, auditable constraints, quote, arXiv
+augmentation, automation, reconstruction, Rothschild, AI disruption, delegation, machine-to-machine interaction,
+continuous monitoring, auditable constraints, workflow redesign, quote, arXiv
 
 #### Captions
 
-- Economists have a name for where this is heading. Is AI just helping us do the same work a bit faster?
-- That's augmentation, then automation. The big shift is reconstruction: rebuilding the work around delegation, monitoring and auditable constraints. That's a factory.
+- An economics paper splits this shift into three stages. Stage one, augmentation: is that just the same old workflow with a faster tool in your hand?
+- Pretty much. Stage two, automation, slides that same line down and hands the coding station to an agent. Same four stations, and now the reviews pile up on you.
+- So what does the third stage, reconstruction, actually change?
+- The line itself. You state intent, agents take delegated work inside auditable constraints, watched continuously. That rebuilt line is the factory. The quote is theirs; the drawing is ours.
+
+#### Steps
+
+- Automation: the same four stations in the same order slide down unchanged. An agent now writes the code; reviews
+  pile up waiting for you.
+- Reconstruction: the old stations dissolve and the workflow is rebuilt. You state intent; it is delegated to three
+  agents that work with each other inside a fence of auditable constraints, under continuous monitoring, and the
+  result comes to you to merge. Illustrative diagram.
+- The quote appears, verbatim: "the most consequential disruption resides in the third stage where workflows and
+  markets are rebuilt around delegation, machine-to-machine interaction, continuous monitoring, and auditable
+  constraints." Its four phrases light the matching labels in the rebuilt workflow.
+
+#### Reading
+
+[{"type":"text","text":"Illustrative diagram with a verbatim quote. The heading is three stacked words, Augmentation, Automation and Reconstruction, each beside a lane. Stage 1, augmentation: four stations in a row, Ticket, Write code, Review and Merge, with \"you\" above each; above Write code it reads \"you + AI tool\". Caption: a person with a faster tool. Stage 2, automation: the same four stations slide down in the same order; an agent now sits at Write code and the Review station is stacked with waiting work. Caption: the same workflow, run by an agent. Stage 3, reconstruction, in green: the old stations dissolve. You state intent; wires labelled delegation fan out to three agents linked to each other (machine-to-machine), inside a dashed fence labelled auditable constraints, with an eye labelled continuous monitoring and a scan line passing over the agents; the result goes to you to merge. Caption: the workflow, rebuilt. Last, the quote: \"…the most consequential disruption resides in the third stage where workflows and markets are rebuilt around delegation, machine-to-machine interaction, continuous monitoring, and auditable constraints.\" Rothschild et al., 2026, From Augmentation to Reconstruction: Guiding the AI Disruption to the Good Place, arXiv:2605.29207. Its four phrases light the matching labels."}]
+
+#### Visualization
+
+slide-type: concept
+narrative-pattern: transformation
+techniques: flow-diagram, small-multiples
+composition: juxtaposed
+animation: morph, progressive-reveal
+devices: direct-labels, highlight
+continuity: follows the factory-mindset mosaic (by hand, then by process) with an outside three-stage lens; hands off to the process band, which shows how the rebuilt line is engineered
 
 ### How the factory works {#process}
 
