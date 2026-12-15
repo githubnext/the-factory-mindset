@@ -99,33 +99,47 @@
     /* band header: keep the dramatic question on one line, clear of the slide row */
     .slide.bh .bh-q { width: max-content; max-width: 1640px; }
 
-    /* title: demo opening; a pixel composition assembles on the right while the title letters settle */
-    .s-title { position: absolute; inset: 0; color: var(--u-ink); }
-    .s-title-kicker { position: absolute; left: 96px; top: 104px; margin: 0; font: 400 24px/1 var(--mono);
-      letter-spacing: .14em; text-transform: uppercase; color: var(--u-ink); }
-    .s-title-h { position: absolute; left: 88px; top: 168px; width: 1120px; margin: 0; --lg: var(--u-ink);
-      font: 400 208px/1 var(--display); letter-spacing: -0.045em; color: var(--u-ink); }
-    .s-title-h .line { display: block; white-space: nowrap; }
-    .s-title-h .ch { font-variation-settings: "wght" 400, "wdth" 100; }
-    .s-title-sub { position: absolute; left: 96px; bottom: 232px; margin: 0; font: 400 64px/1.1 var(--display);
-      font-variation-settings: "wght" 400, "wdth" 100; letter-spacing: -0.025em; color: var(--u-ink); }
-    .s-title-cue { position: absolute; left: 96px; bottom: 168px; margin: 0; font: 400 22px/1 var(--mono);
-      letter-spacing: .12em; text-transform: uppercase; color: var(--u-ink-3); }
-    .s-title-art { position: absolute; inset: 0; width: 1920px; height: 1080px; pointer-events: none; }
-    .s-title-pdk { fill: var(--u-purple-dk); }
-    .s-title-orb { fill: var(--u-purple); }
-    .s-title-g { fill: var(--u-green); } .s-title-g2 { fill: var(--u-green-2); } .s-title-mu { fill: var(--u-mustard); }
-    .s-title-pc { transform-box: fill-box; transform-origin: center; }
-    .s-title .u-px { --u-px: 40px; }
-    .s-title .u-px > i { grid-column: var(--c); grid-row: var(--r); }
-    .active .s-title-h .ch { animation: settle .7s cubic-bezier(.2,.9,.2,1) both calc(var(--i) * 32ms + .1s); }
-    .active .s-title-kicker, .active .s-title-sub { animation: rise .8s cubic-bezier(.2,.9,.2,1) both .9s; }
-    .active .s-title-cue { animation: s-title-blink 1.2s steps(2, jump-none) 1.8s 6 both; }
-    .active .s-title-pc, .s-title.active .u-px > i { animation: s-title-in .48s steps(4, end) both calc(var(--d) * 1ms + 150ms); }
-    .active .s-title-orb.s-title-pc { animation-name: s-title-pop; animation-timing-function: steps(5, end); }
+    /* title: Universe bold-face opening. A giant heavy, wide wordmark with one green glyph, a flat band of original
+       rounded critter silhouettes that slides in and ends in a large character face, framed by thin grid rules. */
+    .s-title { position: absolute; inset: 0; color: var(--u-ink); background: var(--u-canvas);
+      --s-title-k1: var(--u-green-1); --s-title-k2: var(--u-mustard); --s-title-k3: var(--u-purple-dk);
+      --s-title-k4: var(--u-purple-lt); --s-title-k5: var(--u-pink); --s-title-k6: var(--u-orange-dk);
+      --s-title-k7: var(--u-purple); --s-title-k8: #8aec8e; --s-title-k9: #e24c7c; }
+    .s-title-art { position: absolute; inset: 0; width: 1920px; height: 1080px; pointer-events: none; overflow: hidden; }
+    .s-title-rule { stroke: var(--u-rule); stroke-width: 2; fill: none; shape-rendering: crispEdges; }
+    .s-title-kicker, .s-title-cue { position: absolute; margin: 0; font: 400 22px/1 var(--mono); letter-spacing: .14em;
+      text-transform: uppercase; white-space: nowrap; }
+    .s-title-kicker { left: 96px; top: 25px; color: var(--u-ink); }
+    .s-title-cue { left: 96px; top: 1029px; color: var(--u-ink-3); }
+    .slide.s-title .s-title-h { position: absolute; left: 80px; top: 82px; margin: 0; font: 400 212px/1.08 var(--display);
+      letter-spacing: -0.012em; text-transform: uppercase; color: var(--u-ink); white-space: nowrap; }
+    .slide.s-title .s-title-h .line { display: block; }
+    .slide.s-title .s-title-h .ch { font-variation-settings: "wght" 900, "wdth" 125; }
+    .slide.s-title .s-title-h .s-title-dot { color: var(--u-green); }
+    .s-title-sub { position: absolute; right: 96px; top: 392px; margin: 0; text-align: right; font: 400 52px/1.05 var(--display);
+      font-variation-settings: "wght" 600, "wdth" 112; letter-spacing: -0.02em; color: var(--u-ink); }
+    .s-title-k1 { fill: var(--s-title-k1); } .s-title-k2 { fill: var(--s-title-k2); } .s-title-k3 { fill: var(--s-title-k3); }
+    .s-title-k4 { fill: var(--s-title-k4); } .s-title-k5 { fill: var(--s-title-k5); } .s-title-k6 { fill: var(--s-title-k6); }
+    .s-title-k7 { fill: var(--s-title-k7); } .s-title-k8 { fill: var(--s-title-k8); } .s-title-k9 { fill: var(--s-title-k9); }
+    .s-title-body { fill: var(--u-purple-dk); }
+    .s-title-plate { fill: var(--u-purple-lt); }
+    .s-title-white { fill: #ffffff; }
+    .s-title-cheek { fill: var(--u-pink); }
+    .s-title-smile { fill: none; stroke: var(--u-purple-dk); stroke-width: 9; stroke-linecap: round; }
+    .s-title-row, .s-title-face { transform-box: view-box; }
+    .active .s-title-h .ch { animation: s-title-settle .62s cubic-bezier(.2,.9,.2,1) both calc(var(--i) * 28ms + .1s); }
+    .active .s-title-h .s-title-dot { animation: s-title-pop .42s cubic-bezier(.2,.9,.2,1) both 1.05s; }
+    .active .s-title-sub, .active .s-title-kicker { animation: s-title-up .7s cubic-bezier(.2,.9,.2,1) both .8s; }
+    .active .s-title-row { animation: s-title-slide 1.1s cubic-bezier(.16,.84,.24,1) both calc(var(--d) * 1ms + 250ms); }
+    .active .s-title-face { animation: s-title-face .8s cubic-bezier(.2,1.2,.4,1) both 1.05s; }
+    .active .s-title-cue { animation: s-title-blink 1.2s steps(2, jump-none) 2s 6 both; }
     .s-title.s-title-still *, .s-title.s-title-still .ch { animation: none !important; }
-    @keyframes s-title-in { from { opacity: 0; transform: translate(var(--dx, 0), var(--dy, 0)); } to { opacity: 1; transform: none; } }
-    @keyframes s-title-pop { from { opacity: 0; transform: scale(.2); } to { opacity: 1; transform: none; } }
+    /* letters and labels land before they turn fully opaque, so nothing legible ever crosses another line */
+    @keyframes s-title-settle { from { opacity: 0; transform: translateY(.18em); } 75% { opacity: .5; transform: none; } to { opacity: 1; transform: none; } }
+    @keyframes s-title-pop { from { opacity: 0; transform: scale(.2); } 75% { opacity: .5; transform: none; } to { opacity: 1; transform: none; } }
+    @keyframes s-title-up { from { opacity: 0; transform: translateY(16px); } 75% { opacity: .5; transform: none; } to { opacity: 1; transform: none; } }
+    @keyframes s-title-slide { from { transform: translateX(-1400px); } to { transform: none; } }
+    @keyframes s-title-face { from { opacity: 0; transform: translateX(160px); } to { opacity: 1; transform: none; } }
     @keyframes s-title-blink { from { opacity: 0; } to { opacity: 1; } }
 
     /* finale: three large lines and a pointer to the docs */
@@ -294,43 +308,57 @@
       });
 
       // ---------- slide: title ----------
-      // The factory mindset: pixel pieces assemble into the Universe composition while the title settles.
-      const cell = 40;
-      const pieces = [];
-      const piece = (x, y, w, ht, cls, d, dx = 0, dy = 0) =>
-        pieces.push(s("rect", { x, y, width: w, height: ht, class: `s-title-pc ${cls}`, style: `--d:${d};--dx:${dx}px;--dy:${dy}px` }));
-      piece(1240, 520, 320, 440, "s-title-pdk", 0, 0, 120);
-      piece(1560, 320, 280, 440, "s-title-gp", 120, 120, 0);
-      // stairs: columns of 40px squares rising up-right from the dark panel toward the green panel
-      for (let k = 0; k < 6; k++) {
-        for (let j = 0; j <= k; j++) {
-          piece(1280 + k * cell, 480 - j * cell, cell, cell, k % 2 ? "s-title-g2" : "s-title-mu", 420 + k * 70 + j * 30, 0, -2 * cell);
+      // The factory mindset: a Universe bold-face opening. Rows of original rounded critters (one silhouette, built
+      // in many colours, like units off a line) slide in and end in one large critter face; the wordmark settles.
+      // All artwork is drawn here; no mascot or site imagery is used.
+      const BAND = { x: 64, y: 528, w: 1792, h: 472 };
+      // one silhouette in a 242 x 180 box: rounded back, round crown, a snout bump at the right, flat base, antenna knob
+      const CRITTER = "M0 180C0 84 52 12 132 12C188 12 222 52 224 96C240 101 244 123 228 131C220 162 190 180 150 180Z";
+      // `body` extends the base downward so the row below always lands on colour, never on the canvas
+      const critter = (x, y, k, cls, body = 0) => s("g", { class: cls, transform: `translate(${x} ${y})${k === 1 ? "" : ` scale(${k})`}` },
+        body ? s("rect", { x: 0, y: 150, width: 200, height: body }) : null,
+        s("path", { d: CRITTER }), s("circle", { cx: 150, cy: 10, r: 12 }), s("rect", { x: 146, y: 10, width: 8, height: 12 }));
+      // rows stack top to bottom; within a row the left critter overlaps its right neighbour, so every snout shows
+      const rows = [];
+      for (let r = 0; r < 3; r++) {
+        const tiles = [];
+        const x0 = BAND.x - 150 - (r % 2) * 90;
+        const last = Math.floor((1470 - x0 - 244) / 172);
+        for (let c = last; c >= 0; c--) {
+          tiles.push(critter(x0 + c * 172, BAND.y - 24 + r * 160, 1, `s-title-k${((c + 2 * r) % 9) + 1}`, c === last ? 0 : 120));
         }
+        rows.push(s("g", { class: "s-title-row", "--d": r * 120 }, tiles));
       }
+      // the large face: the same silhouette at 2.7x, with a lavender face plate, one big eye, a cheek and a smile
+      const face = s("g", { class: "s-title-face" },
+        critter(1188, BAND.y - 34, 2.7, "s-title-body"),
+        s("path", { class: "s-title-plate", d: "M1586 640C1660 612 1752 650 1772 742C1800 760 1812 800 1782 822C1764 912 1694 968 1616 964C1546 960 1500 906 1500 820C1500 734 1530 662 1586 640Z" }),
+        s("ellipse", { class: "s-title-white", cx: 1640, cy: 752, rx: 52, ry: 66 }),
+        s("ellipse", { class: "s-title-body", cx: 1658, cy: 762, rx: 32, ry: 46 }),
+        s("circle", { class: "s-title-white", cx: 1670, cy: 740, r: 12 }),
+        s("circle", { class: "s-title-cheek", cx: 1690, cy: 866, r: 22 }),
+        s("path", { class: "s-title-smile", d: "M1726 880Q1752 896 1774 872" }));
+      const rule = (x1, y1, x2, y2) => s("line", { class: "s-title-rule", x1, y1, x2, y2 });
       const art = s("svg", { class: "s-title-art", viewBox: "0 0 1920 1080", "aria-hidden": "true", focusable: "false" },
-        s("defs", {},
-          s("pattern", { id: "s-title-chk", width: 80, height: 80, patternUnits: "userSpaceOnUse" },
-            s("rect", { width: 80, height: 80, class: "s-title-g" }),
-            s("rect", { width: 40, height: 40, class: "s-title-g2" }),
-            s("rect", { x: 40, y: 40, width: 40, height: 40, class: "s-title-g2" }))),
-        pieces,
-        s("circle", { cx: 1700, cy: 540, r: 116, class: "s-title-pc s-title-orb", style: "--d:300" }));
-      // the green panel is filled with its two-tone pixel pattern
-      art.querySelector(".s-title-gp").setAttribute("fill", "url(#s-title-chk)");
+        s("defs", {}, s("clipPath", { id: "s-title-clip" }, s("rect", { x: BAND.x, y: BAND.y, width: BAND.w, height: BAND.h }))),
+        s("g", { "clip-path": "url(#s-title-clip)" }, face, rows),
+        rule(0, 72, 1920, 72), rule(0, BAND.y, 1920, BAND.y), rule(0, BAND.y + BAND.h, 1920, BAND.y + BAND.h),
+        rule(BAND.x, 0, BAND.x, 1080), rule(BAND.x + BAND.w, 0, BAND.x + BAND.w, 1080),
+        rule(960, 0, 960, 72), rule(960, BAND.y + BAND.h, 960, 1080));
       resetIndex();
+      const word2 = letters("mindset");
+      word2.append(h("span", { class: "ch s-title-dot", "--i": 17 }, "."));
       const titleEl = h("section", { class: "slide s-title" },
           art,
-          px([[1, 2, "u-pink", 1000], [2, 1, "u-mustard", 1060], [3, 2, "u-green", 1120], [2, 3, "u-pink", 1180]], { style: "left: 1680px; top: 80px;" }),
-          px([[1, 1, "u-green", 1240], [2, 2, "u-green", 1300]], { style: "left: 1120px; top: 880px;" }),
           h("p", { class: "s-title-kicker" }, "GitHub Universe 2026"),
-          h("h1", { class: "s-title-h" }, letters("The factory", "l-grad"), " ", letters("mindset.", "l-grad")),
-          h("p", { class: "s-title-sub" }, "GitHub Agentic Workflows"),
+          h("h1", { class: "s-title-h" }, letters("The factory"), " ", word2),
+          h("p", { class: "s-title-sub" }, "GitHub Agentic", h("br"), "Workflows"),
           h("p", { class: "s-title-cue" }, "Press → to start"));
       const titleSlide = {
         id: "title",
         group: "intro",
         notes:
-          "What: The talk's title, The factory mindset, told through GitHub Agentic Workflows.\nWhy: Name the idea first; the pixel pieces assembling into one composition hint at a process that builds something piece by piece.\nWhen: Let the squares land, then press → to start.",
+          "What: The talk's title, The factory mindset, told through GitHub Agentic Workflows.\nWhy: Name the idea first; rows of the same critter, built in every colour like units off a line, end in one face: a process that makes things, with someone behind it.\nWhen: Let the band slide in and the wordmark settle, then press → to start.",
         el: titleEl,
         // reduced motion (Q or the system setting) shows the finished composition at once
         enter() { titleEl.classList.toggle("s-title-still", window.CracktroDeck.reducedMotion()); },
