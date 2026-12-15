@@ -500,20 +500,20 @@ animation: playhead, progressive-reveal
 devices: direct-labels, pictograms, annotation, highlight
 continuity: answers the question #feedback-loops closes on (does every PR still need deep human review once the loop is trusted?) by costing the human's review; hands off to #merge-fast-unslop-daily, which asks what happens to the slop that a fast merge lets through
 
-### Slop happens. Embrace Unsloppers. {#merge-fast-unslop-daily}
+### Slop happens. Embrace Daily Improvers. {#merge-fast-unslop-daily}
 
 #### Summary
 
-Merging fast lets some slop through, so make cleanup a daily workflow: Unsloppers are agents that find slop, refactor and
+Merging fast lets some slop through, so make cleanup a daily workflow: Daily Improvers are agents that find slop, refactor and
 test it, and open a small pull request a human is happy to merge, every day. The cycle is illustrative; its receipts are
-measured on gh-aw in cycle order: six Unslopper workflows got 427 cleanup pull requests merged (mostly bloated JavaScript
+measured on gh-aw in cycle order: six Daily Improver workflows got 427 cleanup pull requests merged (mostly bloated JavaScript
 and dead Go code; duplicate code was only 4 of them), at a median 85 lines changed, half a typical gh-aw pull request's 169;
 one landed on 25 of 30 days; and together they removed 10,009 more lines than they added, 0.4% of gh-aw's 2.57M
 non-generated lines. Fewer lines is what was measured, not a quality score or a causal effect.
 
 #### Keywords
 
-unslop, Unsloppers, slop, merge fast, cleanup, improver workflows, daily workflows, refactor, dead code, duplicate code,
+Daily Improvers, unslop, slop, merge fast, cleanup, improver workflows, daily workflows, refactor, dead code, duplicate code,
 bloated JavaScript, small pull requests, median pull request size, lines added, lines removed, net lines, repo size, gh-aw,
 measured, show evidence, illustrative cycle
 
@@ -524,27 +524,27 @@ measured, show evidence, illustrative cycle
 - Nice loop. Is it real on a busy repo, or just a diagram, and is it really duplicate code?
 - Real on gh-aw: hundreds of cleanup pull requests, mostly bloated JavaScript and dead Go code, half the size of a typical pull request at the median, landing most days.
 - But does cleanup shrink the code, or just churn it?
-- It shrinks it. Unsloppers deleted ten thousand more lines than they wrote, a trim, not a rewrite. Lines, not a quality score. So could a workflow build the next factory?
+- It shrinks it. Daily Improvers deleted ten thousand more lines than they wrote, a trim, not a rewrite. Lines, not a quality score. So could a workflow build the next factory?
 
 #### Steps
 
 - Illustrative cycle from the talk: four cards appear clockwise with arrows between them. FIND, duplicate code, an agent
   (purple); FIX, refactor and test, an agent (purple); MERGE, a small delightful PR, a human (green); REPEAT, daily (black).
-- Measured on gh-aw, the FIND and FIX cards light up: six Unslopper workflows got 427 cleanup pull requests merged, all
+- Measured on gh-aw, the FIND and FIX cards light up: six Daily Improver workflows got 427 cleanup pull requests merged, all
   time 26 Sep 2025 – 12 Nov 2026, by title prefix. Mostly bloated JavaScript and dead Go code; duplicate code: 4 of
   the 427. The per-workflow ranking is in notes and Show evidence.
 - The MERGE card lights up: half the size of a typical gh-aw PR. Two bars, lines changed per pull request (median, 15 Oct –
-  13 Nov 2026): Unslopper 85 lines (32 PRs, green) against other PRs 169 lines (1,249 PRs, grey).
-- The REPEAT card lights up: a 30-day strip (15 Oct – 13 Nov 2026) fills one square per day with an Unslopper pull request
+  13 Nov 2026): Daily Improver 85 lines (32 PRs, green) against other PRs 169 lines (1,249 PRs, grey).
+- The REPEAT card lights up: a 30-day strip (15 Oct – 13 Nov 2026) fills one square per day with a Daily Improver pull request
   merged, 25 of 30 days.
 - All four cards light up and the right column fades back. Under the cycle, on one scale, the 427 pull requests added
   34,691 lines (grey) and removed 44,700 (green); a bracket marks net −10,009. Scale: 0.4% of gh-aw's 2.57M
-  non-generated lines, a trim, not a rewrite. Peak: Unsloppers deleted 10,000 more lines than they wrote, one small PR a day. Release:
+  non-generated lines, a trim, not a rewrite. Peak: Daily Improvers deleted 10,000 more lines than they wrote, one small PR a day. Release:
   Lines, not a quality score. Snapshot 14 Nov 2026.
 
 #### Reading
 
-[{"type": "text", "text": "Heading: Slop happens. Embrace Unsloppers. Lede: Agents find and fix the slop fast merging leaves; a human merges each fix. Illustrative cycle: FIND duplicate code (agent), FIX refactor and test (agent), MERGE small delightful PR (human), REPEAT daily."}, {"type": "text", "text": "FIND + FIX, measured on gh-aw: six Unslopper workflows got 427 cleanup pull requests merged, all time 26 Sep 2025 to 12 Nov 2026, by title prefix. Mostly bloated JavaScript and dead Go code. Duplicate code: 4 of the 427."}, {"type": "table", "caption": "Merged cleanup pull requests per Unslopper workflow (in notes and Show evidence, not drawn), snapshot 14 Nov 2026", "columns": ["Unslopper workflow", "What it finds", "Merged PRs"], "rows": [["jsweep", "bloated JavaScript (.cjs)", "144"], ["dead-code-remover", "unreachable Go functions", "117"], ["code-simplifier", "recently modified code to simplify", "89"], ["tidy", "formatting", "66"], ["daily-file-diet", "the largest Go file", "7"], ["duplicate-code-detector", "duplicated code", "4"], ["Total", "", "427"]]}, {"type": "table", "caption": "MERGE: lines changed per merged pull request, median, gh-aw, 15 Oct to 13 Nov 2026", "columns": ["Pull requests", "Median lines changed", "Merged PRs"], "rows": [["Unslopper", "85", "32"], ["Other PRs", "169", "1,249"]]}, {"type": "text", "text": "REPEAT: an Unslopper pull request was merged on 25 of the 30 days from 15 Oct to 13 Nov 2026."}, {"type": "table", "caption": "All four: lines changed by the 427 merged pull requests", "columns": ["Lines added", "Lines removed", "Net"], "rows": [["+34,691", "-44,700", "-10,009"]]}, {"type": "text", "text": "Scale: 0.4% of gh-aw's 2.57M non-generated lines (2,571,364 at commit c37e0fd): a trim, not a rewrite. Peak: Unsloppers deleted 10,000 more lines than they wrote, one small PR a day. Lines, not a quality score."}]
+[{"type": "text", "text": "Heading: Slop happens. Embrace Daily Improvers. Lede: Agents find and fix the slop fast merging leaves; a human merges each fix. Illustrative cycle: FIND duplicate code (agent), FIX refactor and test (agent), MERGE small delightful PR (human), REPEAT daily."}, {"type": "text", "text": "FIND + FIX, measured on gh-aw: six Daily Improver workflows got 427 cleanup pull requests merged, all time 26 Sep 2025 to 12 Nov 2026, by title prefix. Mostly bloated JavaScript and dead Go code. Duplicate code: 4 of the 427."}, {"type": "table", "caption": "Merged cleanup pull requests per Daily Improver workflow (in notes and Show evidence, not drawn), snapshot 14 Nov 2026", "columns": ["Daily Improver workflow", "What it finds", "Merged PRs"], "rows": [["jsweep", "bloated JavaScript (.cjs)", "144"], ["dead-code-remover", "unreachable Go functions", "117"], ["code-simplifier", "recently modified code to simplify", "89"], ["tidy", "formatting", "66"], ["daily-file-diet", "the largest Go file", "7"], ["duplicate-code-detector", "duplicated code", "4"], ["Total", "", "427"]]}, {"type": "table", "caption": "MERGE: lines changed per merged pull request, median, gh-aw, 15 Oct to 13 Nov 2026", "columns": ["Pull requests", "Median lines changed", "Merged PRs"], "rows": [["Daily Improver", "85", "32"], ["Other PRs", "169", "1,249"]]}, {"type": "text", "text": "REPEAT: a Daily Improver pull request was merged on 25 of the 30 days from 15 Oct to 13 Nov 2026."}, {"type": "table", "caption": "All four: lines changed by the 427 merged pull requests", "columns": ["Lines added", "Lines removed", "Net"], "rows": [["+34,691", "-44,700", "-10,009"]]}, {"type": "text", "text": "Scale: 0.4% of gh-aw's 2.57M non-generated lines (2,571,364 at commit c37e0fd): a trim, not a rewrite. Peak: Daily Improvers deleted 10,000 more lines than they wrote, one small PR a day. Lines, not a quality score."}]
 
 #### Visualization
 
