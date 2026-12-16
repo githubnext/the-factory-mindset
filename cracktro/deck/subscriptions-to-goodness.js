@@ -108,9 +108,8 @@ window.CracktroDeck.slide({
 
     const ph = s("line", { x1: 0, x2: 0, y1: 330, y2: RY0 + 5 * RH + 6, class: `${P}-ph` });
     const peak = rv(PEAK_AT,
-      s("text", { x: 64, y: 880, class: `${P}-peak` }, "gh-aw already runs ", s("tspan", { class: `${P}-pe` }, "144 daily workflows."),
-        " Each one is a subscription."),
-      tx(64, 920, `${P}-src`, "Measured · gh-aw .github/workflows with a daily schedule · snapshot 17 Nov 2026"));
+      s("text", { x: 64, y: 880, class: `${P}-peak` }, "gh-aw already runs ", s("tspan", { class: `${P}-pe` }, "many daily workflows."),
+        " Each one is a subscription."));
     const close = rv(CLOSE_AT,
       s("text", { x: 64, y: 1000, class: `${P}-q` }, "Harvest goodness constantly. ",
         s("tspan", { class: `${P}-qe` }, "Every small win stays.")));
@@ -169,7 +168,7 @@ window.CracktroDeck.slide({
       id: "subscriptions-to-goodness",
       group: "steady",
       notes:
-        "What: An illustrative month, day by day. Top lane, a one-off: one giant agent PR lands on day one as a big spike, then the value it still pays off decays as docs drift, tests rot and deps age. Below, five subscriptions (docs freshness, test coverage, dependency hygiene, dead-code cleanup, issue triage), each a scheduled agentic workflow that drops one small, reviewable PR every day; the tiles stay. Measured: gh-aw already runs 144 daily workflows (snapshot 17 Nov 2026, the count from No midnight, no stampede; refresh with cracktro/refresh/week-of-daily-runs.md).\nWhy: It answers what to ship once the rails run on a timetable: not one-offs that decay, but subscriptions that deliver goodness every day. Harvest goodness constantly.\nWhen: After Automation is a freight train, not a race car. Ask what you ship on the timetable, let the month run by itself (about twelve seconds: spike, decay, daily tiles, Peak, close), then advance to Slop happens. Embrace Daily Improvers, the measured worked example.",
+        "What: An illustrative month, day by day. Top lane, a one-off: one giant agent PR lands on day one as a big spike, then the value it still pays off decays as docs drift, tests rot and deps age. Below, five subscriptions (docs freshness, test coverage, dependency hygiene, dead-code cleanup, issue triage), each a scheduled agentic workflow that drops one small, reviewable PR every day; the tiles stay. Measured: gh-aw already runs many daily workflows (144 with a daily schedule at the snapshot, said on stage as many; snapshot 17 Nov 2026, the count from No midnight, no stampede; refresh with cracktro/refresh/week-of-daily-runs.md).\nWhy: It answers what to ship once the rails run on a timetable: not one-offs that decay, but subscriptions that deliver goodness every day. Harvest goodness constantly.\nWhen: After Automation is a freight train, not a race car. Ask what you ship on the timetable, let the month run by itself (about twelve seconds: spike, decay, daily tiles, Peak, close), then advance to Slop happens. Embrace Daily Improvers, the measured worked example.",
       el: root,
       enter() {
         if (window.CracktroDeck.reducedMotion()) return finish();

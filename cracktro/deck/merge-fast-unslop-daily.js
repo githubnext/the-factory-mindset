@@ -3,7 +3,7 @@ window.CracktroDeck.slide({
   scope: true,
   build: ({ h, s, stepper, how, eyebrow, frame }) => {
     const P = "s-mfu";
-    const LAST = 5;
+    const LAST = 4;
     // measured on gh-aw (snapshot 14 Nov 2026): merged PRs per improver, all time (26 Sep 2025 – 12 Nov 2026), by title prefix
     // (notes, reading and Show evidence only; the stage shows the total)
     const IMPROVERS = [
@@ -251,7 +251,7 @@ window.CracktroDeck.slide({
       if (inst) { void slideEl.offsetWidth; slideEl.classList.remove(`${P}-inst`); }
     };
     const SAY = [
-      "Illustrative cycle from the talk. Four cards appear clockwise with arrows between them: FIND, duplicate code, an agent (purple); FIX, refactor and test, an agent (purple); MERGE, a small delightful pull request, a human (green); REPEAT, daily (black), back to FIND. A pill in the middle reads Illustrative cycle.",
+      "Illustrative cycle from the talk. Four cards appear clockwise with arrows between them: FIND, duplicate code, an agent (purple); FIX, refactor and test, an agent (purple); MERGE, a small delightful pull request, a human (green); REPEAT, daily (black), back to FIND.",
       `Measured on gh-aw: the FIND and FIX cards light up. Six Daily Improver workflows got ${TOTAL} cleanup pull requests merged, all time from 26 September 2025 to 12 November 2026, counted by title prefix. Then what they found: mostly bloated JavaScript and dead Go code; duplicate code, the card's example, in 4 of the ${TOTAL}.`,
       `The MERGE card lights up. Half the size of a typical gh-aw pull request: from 15 October to 13 November 2026 the median Daily Improver pull request changed ${MED_UN} lines (green bar, ${N_UN} pull requests) against ${MED_OTHER} lines for every other merged pull request (grey bar, ${fmt(N_OTHER)}), on one scale.`,
       `The REPEAT card lights up. A strip of the same 30 days fills one square per day with a Daily Improver pull request merged: ${DAYS_ON} of ${DAY_UN.length} days.`,
@@ -265,7 +265,7 @@ window.CracktroDeck.slide({
       id: "merge-fast-unslop-daily",
       group: "steady",
       notes:
-        `What: The speaker's cycle, illustrative: agents FIND duplicate code and FIX it with a refactor and tests, a human MERGEs a small delightful pull request, REPEAT daily. Then its receipts, measured on gh-aw (snapshot 14 Nov 2026, merged PRs counted by Daily Improver title prefix): ${TOTAL} cleanup PRs merged all time (26 Sep 2025 – 12 Nov 2026; jsweep 144, dead-code-remover 117, code-simplifier 89, tidy 66, daily-file-diet 7, duplicate-code-detector 4), so mostly bloated JS and dead Go code, little duplication. Over 15 Oct – 13 Nov 2026 the median Daily Improver PR changed ${MED_UN} lines vs ${MED_OTHER} for other PRs (all-time Daily Improver mean 186, median 66), and one merged on ${DAYS_ON} of ${DAY_UN.length} days. All time they added ${fmt(ADDED)} lines and removed ${fmt(REMOVED)}: net −${fmt(NET)}, ${NET_PCT}% of gh-aw's ${fmt(REPO_LINES)} non-generated lines at c37e0fd.\nWhy: Merging fast lets some slop through; a daily cleanup loop pays it down in PRs half the usual size instead of slowing every merge. It is a steady trim, not a rewrite; fewer lines is what we measured, not a quality score or a causal effect on defects.\nWhen: After the 30-second skim; run the cycle once, light each card with its receipt in cycle order, land the −10,000 with its 0.4% scale, then ask: if one workflow can clean the factory, can a workflow build the next factory?`,
+        `What: The speaker's cycle, illustrative: agents FIND duplicate code and FIX it with a refactor and tests, a human MERGEs a small delightful pull request, REPEAT daily. Then its receipts, measured on gh-aw (snapshot 14 Nov 2026, merged PRs counted by Daily Improver title prefix): ${TOTAL} cleanup PRs merged all time (26 Sep 2025 – 12 Nov 2026; jsweep 144, dead-code-remover 117, code-simplifier 89, tidy 66, daily-file-diet 7, duplicate-code-detector 4), so mostly bloated JS and dead Go code, little duplication. Over 15 Oct – 13 Nov 2026 the median Daily Improver PR changed ${MED_UN} lines vs ${MED_OTHER} for other PRs (all-time Daily Improver mean 186, median 66), and one merged on ${DAYS_ON} of ${DAY_UN.length} days. All time they added ${fmt(ADDED)} lines and removed ${fmt(REMOVED)}: net −${fmt(NET)}, ${NET_PCT}% of gh-aw's ${fmt(REPO_LINES)} non-generated lines at c37e0fd.\nWhy: This is a subscription to goodness, measured: a slow, steady, manageable loop that pays down the slop fast merging lets through, in PRs half the usual size a human merges most days, instead of slowing every merge. It is a steady trim, not a rewrite; fewer lines is what we measured, not a quality score or a causal effect on defects.\nWhen: Right after #subscriptions-to-goodness, as the measured worked example that closes The Steady Factory; run the cycle once, light each card with its receipt in cycle order, land the −10,000 with its 0.4% scale, then hand off to Scale the Factory: if one steady workflow can maintain the factory, can a workflow build the next factory?`,
       el: root,
       ...st,
       remaining() { return settled ? 0 : Math.max(0, STEP_END[step] - (now - t0)); },

@@ -707,14 +707,14 @@ fix: Use the action-title recipe: “Lay the rails once; ship more on every trip
 A self-running illustrative month, plus one measured figure. A one-off, one giant agent pull request, lands on day one as a big
 spike, then the value it still pays off decays as docs drift, tests rot and dependencies age. Below it, five subscriptions
 (docs freshness, test coverage, dependency hygiene, dead-code cleanup, issue triage), each a scheduled agentic workflow, drop
-one small, reviewable pull request every day, and every tile stays. Measured on gh-aw: 144 workflows already run on a daily
-schedule (snapshot 17 Nov 2026, the count from #week-of-daily-runs). Harvest goodness constantly.
+one small, reviewable pull request every day, and every tile stays. On gh-aw, many workflows already run on a daily schedule,
+and each one is a subscription. Harvest goodness constantly.
 
 #### Keywords
 
 subscriptions to goodness, one-off, burst, giant pull request, decay, subscription, scheduled workflows, daily workflows,
 docs freshness, test coverage, dependency hygiene, dead-code cleanup, issue triage, small pull requests, reviewable, harvest,
-continuous improvement, calendar, gh-aw, 144 daily workflows, measured, show evidence, illustrative month
+continuous improvement, calendar, gh-aw, many daily workflows, measured, show evidence, illustrative month
 
 #### Captions
 
@@ -723,11 +723,11 @@ continuous improvement, calendar, gh-aw, 144 daily workflows, measured, show evi
 - So what fills the timetable instead?
 - Subscriptions. Each workflow owns one chore, docs, tests, dependencies, dead code, triage, and drops a small pull request every day. Every tile stays.
 - Is anyone actually running that many?
-- gh-aw already runs a hundred and forty-four daily workflows. The month is illustrative; that count is measured. Harvest goodness constantly. So what does one look like up close?
+- gh-aw already runs many daily workflows, and each one is a subscription. The month is illustrative. Harvest goodness constantly. So what does one look like up close?
 
 #### Reading
 
-[{"type": "text", "text": "Illustrative month, not a measurement, that plays by itself in about twelve seconds, plus one measured figure. Heading: Don't buy one-offs. Subscribe to goodness. Lede: A one-off spikes once, then decays. (A subscription delivers every day. joins the lede on day eight, about 2.6 seconds in.) Tag: Illustrative month, one tile = one small PR."}, {"type": "text", "text": "Self-running, about twelve seconds, no presses (reduced motion and stills show the final frame). A playhead walks a 30-day calendar, one day every 0.3 seconds. 0.5 s, day one: the One-off lane (pink, One giant agent PR; bar: value still paying off) shows a tall spike, Big burst, done once; the five Subscriptions rows (green, scheduled agentic workflows, one small PR a day each) each get their first tile. Days 2–30, about 0.8–9.2 s: the one-off bars shrink day by day, labelled Docs drift (day 9), Tests rot (day 17) and Deps age (day 25), while every subscription row adds one tile a day and keeps them all. About 9.5 s, end of the month: the one-off lane reads Done once. Then it decays.; a bracket on the subscriptions reads Every day. Small, reviewable, and it all stays. About 10 s, the Peak: gh-aw already runs 144 daily workflows. Each one is a subscription. with its source line and a Show evidence button. About 11 s, the close lands."}, {"type": "table", "caption": "Two ways to spend the timetable (illustrative month)", "columns": ["Lane", "Day one", "Days 2–30", "End of the month"], "rows": [["One-off (pink): one giant agent PR", "A big spike, done once", "Value decays: docs drift, tests rot, deps age", "Done once. Then it decays."], ["Subscriptions (green): docs freshness, test coverage, dependency hygiene, dead-code cleanup, issue triage", "One small PR each", "One small, reviewable PR each, every day", "Thirty tiles per row, and they all stay"]]}, {"type": "text", "text": "Measured: gh-aw already runs 144 daily workflows, workflows in github/gh-aw .github/workflows with a daily schedule, snapshot 17 Nov 2026 (the point-in-time count shown on #week-of-daily-runs; recount with cracktro/refresh/week-of-daily-runs.md, whose 15 Dec 2026 re-measure found 146, not material). Show evidence quotes gh-aw's schedule syntax docs (fuzzy daily schedules). Close: Harvest goodness constantly. Every small win stays."}]
+[{"type": "text", "text": "Illustrative month, not a measurement, that plays by itself in about twelve seconds, plus one measured figure. Heading: Don't buy one-offs. Subscribe to goodness. Lede: A one-off spikes once, then decays. (A subscription delivers every day. joins the lede on day eight, about 2.6 seconds in.) Tag: Illustrative month, one tile = one small PR."}, {"type": "text", "text": "Self-running, about twelve seconds, no presses (reduced motion and stills show the final frame). A playhead walks a 30-day calendar, one day every 0.3 seconds. 0.5 s, day one: the One-off lane (pink, One giant agent PR; bar: value still paying off) shows a tall spike, Big burst, done once; the five Subscriptions rows (green, scheduled agentic workflows, one small PR a day each) each get their first tile. Days 2–30, about 0.8–9.2 s: the one-off bars shrink day by day, labelled Docs drift (day 9), Tests rot (day 17) and Deps age (day 25), while every subscription row adds one tile a day and keeps them all. About 9.5 s, end of the month: the one-off lane reads Done once. Then it decays.; a bracket on the subscriptions reads Every day. Small, reviewable, and it all stays. About 10 s, the Peak: gh-aw already runs many daily workflows. Each one is a subscription. with a Show evidence button. About 11 s, the close lands."}, {"type": "table", "caption": "Two ways to spend the timetable (illustrative month)", "columns": ["Lane", "Day one", "Days 2–30", "End of the month"], "rows": [["One-off (pink): one giant agent PR", "A big spike, done once", "Value decays: docs drift, tests rot, deps age", "Done once. Then it decays."], ["Subscriptions (green): docs freshness, test coverage, dependency hygiene, dead-code cleanup, issue triage", "One small PR each", "One small, reviewable PR each, every day", "Thirty tiles per row, and they all stay"]]}, {"type": "text", "text": "Measured: gh-aw already runs many daily workflows (144 workflows in github/gh-aw .github/workflows with a daily schedule, snapshot 17 Nov 2026 (the point-in-time count shown on #week-of-daily-runs; recount with cracktro/refresh/week-of-daily-runs.md, whose 15 Dec 2026 re-measure found 146, not material); the stage says many. Show evidence quotes gh-aw's schedule syntax docs (fuzzy daily schedules). Close: Harvest goodness constantly. Every small win stays."}]
 
 #### Visualization
 
@@ -736,7 +736,7 @@ techniques: unit-chart, bar-chart, illustration
 composition: juxtaposed
 animation: playhead, progressive-reveal
 devices: direct-labels, annotation, pictograms, evidence-drill, highlight
-continuity: answers the question #freight-not-race-cars hands off (once the rails run on a timetable, what do you ship on them?) with a calendar month where a one-off spike decays while five daily subscriptions add a small tile every day, citing the 144 daily workflows measured on #week-of-daily-runs; releases into #merge-fast-unslop-daily, which shows one subscription up close, Daily Improvers, as the measured worked example
+continuity: answers the question #freight-not-race-cars hands off (once the rails run on a timetable, what do you ship on them?) with a calendar month where a one-off spike decays while five daily subscriptions add a small tile every day, noting that gh-aw already runs many daily workflows; releases into #merge-fast-unslop-daily, which shows one subscription up close, Daily Improvers, as the measured worked example
 
 #### Rank
 
@@ -752,32 +752,32 @@ fix: Apply the visual-language.md 'one accent' technique with a juxtaposed small
 
 #### Summary
 
-Merging fast lets some slop through, so make cleanup a daily workflow: Daily Improvers are agents that find slop, refactor and
-test it, and open a small pull request a human is happy to merge, every day. The cycle is illustrative; its receipts are
+A subscription to goodness, measured: merging fast lets some slop through, so make cleanup a slow, steady, manageable daily
+workflow. Daily Improvers are agents that find slop, refactor and test it, and open a small pull request a human is happy to
+merge, every day. The cycle is illustrative; its receipts are
 measured on gh-aw in cycle order: six Daily Improver workflows got 427 cleanup pull requests merged (mostly bloated JavaScript
 and dead Go code; duplicate code was only 4 of them), at a median 85 lines changed, half a typical gh-aw pull request's 169;
 one landed on 25 of 30 days; and together they removed 10,009 more lines than they added, 0.4% of gh-aw's 2.57M
-non-generated lines. Fewer lines is what was measured, not a quality score or a causal effect.
+non-generated lines. Fewer lines is what was measured, not a quality score or a causal effect. It closes The Steady Factory
+and asks whether a workflow could build the next factory.
 
 #### Keywords
 
-Daily Improvers, unslop, slop, merge fast, cleanup, improver workflows, daily workflows, refactor, dead code, duplicate code,
+Daily Improvers, subscription to goodness, steady, unslop, slop, merge fast, cleanup, improver workflows, daily workflows, refactor, dead code, duplicate code,
 bloated JavaScript, small pull requests, median pull request size, lines added, lines removed, net lines, repo size, gh-aw,
 measured, show evidence, illustrative cycle
 
 #### Captions
 
-- We just merged at thirty-second-skim speed. Doesn't that leave a mess behind in the codebase?
-- It does. So don't fight slop at the merge button; schedule a cleanup shift. Agents find it and fix it, and a human merges one small pull request a day.
-- Nice loop. Is it real on a busy repo, or just a diagram, and is it really duplicate code?
+- Subscriptions sound nice. What does one actually look like when you measure it on a busy repo?
+- A cleanup shift that never stops. Fast merging lets slop through, so agents find it and fix it, and a human merges one small pull request a day.
+- Steady is good, but is it real, and is that small pull request really duplicate code?
 - Real on gh-aw: hundreds of cleanup pull requests, mostly bloated JavaScript and dead Go code, half the size of a typical pull request at the median, landing most days.
-- But does cleanup shrink the code, or just churn it?
+- So does that slow drip shrink the code, or just churn it?
 - It shrinks it. Daily Improvers deleted ten thousand more lines than they wrote, a trim, not a rewrite. Lines, not a quality score. So could a workflow build the next factory?
 
 #### Steps
 
-- Illustrative cycle from the talk: four cards appear clockwise with arrows between them. FIND, duplicate code, an agent
-  (purple); FIX, refactor and test, an agent (purple); MERGE, a small delightful PR, a human (green); REPEAT, daily (black).
 - Measured on gh-aw, the FIND and FIX cards light up: six Daily Improver workflows got 427 cleanup pull requests merged, all
   time 26 Sep 2025 – 12 Nov 2026, by title prefix. Mostly bloated JavaScript and dead Go code; duplicate code: 4 of
   the 427. The per-workflow ranking is in notes and Show evidence.
@@ -803,7 +803,7 @@ techniques: flow-diagram, bar-chart, calendar-heatmap, big-number
 composition: juxtaposed
 animation: progressive-reveal
 devices: direct-labels, annotation, highlight, evidence-drill
-continuity: the worked example of #subscriptions-to-goodness, a slow, steady and manageable way to maintain software: a daily cleanup loop pays down the slop fast merging lets through, with measured receipts; closes the The Steady Factory band and hands off to #scale-the-factory and #factory-of-factories by asking whether a workflow can build the next factory
+continuity: answers #subscriptions-to-goodness (what does a subscription to goodness look like when it's measured?) with its worked example, a slow, steady and manageable way to maintain software: a daily cleanup loop pays down the slop fast merging lets through, with measured receipts; closes The Steady Factory band and hands off to #scale-the-factory and #factory-of-factories by asking whether a workflow can build the next factory
 
 ### Scale the factory {#scale-the-factory}
 
