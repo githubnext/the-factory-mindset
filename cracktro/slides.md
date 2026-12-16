@@ -604,24 +604,54 @@ steady beats sparks, how the factory works, mindset shift, from bursts to subscr
 
 ### Slow and steady wins the race. {#tortoise-and-hare}
 
-#### Notes
-
-illustrative
-
 #### Summary
 
-Placeholder: an uncontrolled swarm of agents sprints ahead in a burst, then stalls on conflicts and a flooded review queue;
-one slow, steady agent you can manage keeps delivering and wins. A peekaboo hint at La Fontaine's fable of the hare and the
-tortoise. Illustrative.
+A conceptual race, not a measurement: an uncontrolled swarm of agents bursts ahead and merges a quick handful, then stalls
+at review as pull requests pile up, agents conflict, merges are reverted and a human has to rescue it; one steady agent keeps
+a constant pace, merges on a regular beat, passes review with a small pull request and finishes first. A small hare and
+tortoise peek in with La Fontaine's line from Le Lièvre et la Tortue. A factory pays off by being reliable, predictable and
+manageable.
 
 #### Keywords
 
-tortoise and hare, La Fontaine, slow and steady, agent swarm, burst, steady agents, reliability, predictability, manageability, illustrative
+tortoise and hare, La Fontaine, Le Lièvre et la Tortue, Rien ne sert de courir, slow and steady, agent swarm, burst, stall,
+review queue, merge conflicts, reverts, steady agents, constant pace, reliability, predictability, manageability, conceptual
 
 #### Captions
 
-- Why not just unleash a swarm of agents and let them race?
-- Because sprinters nap. Slow and steady, the agent you can manage wins the race.
+- The checks are trusted now. So why not unleash a swarm of agents and let them race?
+- A swarm looks great for a minute. Twelve agents sprint off and merge a handful while the steady agent is barely a fifth of the way.
+- So where does the swarm lose the lead?
+- At review. Pull requests pile up, agents collide, merges get reverted and someone has to rescue it. All that speed turns into your cleanup.
+- And the single agent just keeps going?
+- Same pace, small pull requests, a quick skim each time, and it finishes first. La Fontaine knew: rien ne sert de courir, il faut partir à point.
+- Then what's the real lesson for a factory?
+- It pays off by being reliable, predictable and manageable. You can't schedule a burst, but you can plan around a steady beat.
+
+#### Steps
+
+- The burst: on the pink Swarm lane twelve agents launch at once and race far ahead, merging a quick handful of pull
+  requests ("Fast start"); on the blue Steady agent lane one agent sets off at a constant pace.
+- The stall ("Then it hits review." joins the lede): the swarm jams at the Review gate; pull request cards pile up ("Reviews pile up"), conflict marks flash
+  ("Conflicts"), two agents fall back and two of their merges turn into reverts ("Reverted"), and a person icon appears
+  ("Needs rescue"); the steady agent keeps its pace, merges on a regular beat and passes review ("Small PR, quick skim").
+- The finish: the steady agent crosses the Finish line first ("Finished first") with ten evenly spaced merges while the swarm
+  is "Still stuck" under the jam (replacing "Conflicts") and only one agent squeezes through, its other labels muted; a small sleeping hare peeks out by the jam and a small tortoise at the
+  finish, with La Fontaine's line « Rien ne sert de courir ; il faut partir à point. »
+- The close: A factory pays off by being reliable, predictable, manageable.
+
+#### Reading
+
+[{"type": "text", "text": "Conceptual race, not a measurement. Heading: Slow and steady wins the race. Lede: A swarm sprints. Then it hits review. (the second sentence arrives with the stall)"}, {"type": "table", "caption": "Two lanes in the same race (conceptual)", "columns": ["Lane", "Start", "At review", "Merges", "Finish"], "rows": [["Swarm (pink): many agents at once", "Bursts far ahead", "Reviews pile up, conflicts, reverts, needs rescue", "A quick handful, then two reverted and one late", "Still stuck at the gate"], ["Steady agent (blue): one pace you manage", "Constant pace", "Small PR, quick skim", "Ten, evenly spaced", "Finished first"]]}, {"type": "text", "text": "Peekaboo: a sleeping hare and a tortoise, with La Fontaine, Le Lièvre et la Tortue: « Rien ne sert de courir ; il faut partir à point. » (There's no use running; you have to set off on time.) Close: A factory pays off by being reliable, predictable, manageable."}]
+
+#### Visualization
+
+slide-type: concept
+techniques: swimlane, unit-chart, illustration
+composition: juxtaposed
+animation: playhead, progressive-reveal
+devices: direct-labels, pictograms, annotation, highlight
+continuity: answers the question #trust-your-process hands off (once checks are trusted, why not unleash a swarm?) by racing a swarm against one steady agent through the same review gate, calling back that lane's quick skim; opens The Steady Factory band after #the-steady-factory and releases into #freight-not-race-cars, which asks why, if steady wins, setting it up feels slow at first
 
 ### Automation is a freight train, not a race car. {#freight-not-race-cars}
 
