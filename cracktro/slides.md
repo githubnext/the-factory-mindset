@@ -1239,10 +1239,11 @@ continuity: answers the question #workflows-evolve hands off (does anyone use wh
 
 #### Summary
 
-The close: build human-agent processes you trust. Start with GitHub Agentic Workflows. Behind the words, a
-dimmed, decorative RepoTown (https://githubnext.github.io/repotown/) runs one synthetic town of 64 NPCs
-delegating a backlog to Copilot, coding and reviewing feature pull requests. The town is set up entirely by
-RepoTown's `?configz=` URL flag, loads when the slide is shown and unloads when it is left.
+The close: build human-agent processes you trust. Start with GitHub Agentic Workflows. Behind the words,
+the RepoTown (https://githubnext.github.io/repotown/) backdrop fills the slide at 20% opacity. It runs one
+synthetic town of 64 NPCs delegating a backlog to Copilot, coding and reviewing feature pull requests.
+The town is set up entirely by RepoTown's `?configz=` URL flag, loads when the slide is shown and unloads
+when it is left.
 
 #### Keywords
 

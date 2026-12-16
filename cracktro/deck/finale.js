@@ -38,8 +38,9 @@ window.CracktroDeck.slide({
   css: `
     .s-finale-town { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
     .s-finale-town iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0;
+      transform: scale(2.6); transform-origin: 50% 65%;
       opacity: 0; filter: saturate(.6); transition: opacity 1.2s ease; }
-    .s-finale-town iframe.on { opacity: .16; }
+    .s-finale-town iframe.on { opacity: .2; }
     .motion-off .s-finale-town iframe { transition: none; }
   `,
   build: ({ h, px }) => {
