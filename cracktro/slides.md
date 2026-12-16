@@ -1238,7 +1238,8 @@ continuity: answers the question #workflows-evolve hands off (does anyone use wh
 
 #### Summary
 
-The last slide, titled The factory mindset: the metaphor in three pictures that grow in scale from left to right.
+The last slide asks "can I automate a part of this?" under the title The factory mindset.
+Three pictures show the metaphor growing in scale from left to right.
 A cordless drill with a Copilot badge buzzes over "Agents are power tools." Three Copilot machine tools (triage,
 code, review) stamp pull requests that ripen along a moving belt over "Agentic workflows are processes using machine
 tools." A sawtooth-roofed factory with smoking chimneys, whose rows of windows light up left to right like production
@@ -1254,10 +1255,11 @@ review, pull requests, closing
 
 - Agents are power tools. Agentic workflows are processes using machine tools.
 - And processes make factories. That is the factory mindset.
+- Ask yourself: can I automate a part of this?
 
 #### Reading
 
-[{"type":"text","text":"Agents are power tools."},{"type":"text","text":"Agentic workflows are processes using machine tools."},{"type":"text","text":"Processes make factories."}]
+[{"type":"text","text":"can I automate a part of this?"},{"type":"text","text":"Agents are power tools."},{"type":"text","text":"Agentic workflows are processes using machine tools."},{"type":"text","text":"Processes make factories."}]
 
 #### Visualization
 
