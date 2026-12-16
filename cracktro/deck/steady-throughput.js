@@ -290,7 +290,7 @@
       });
       const evSlot = h("div", { class: `${P}-ev` }, evBtn);
 
-      const root = frame(`u-process ${P}`, eyebrow("Scale the factory · Flow"),
+      const root = frame(`u-process ${P}`, eyebrow("The Steady Factory · Flow"),
         h("h2", { class: `u-h u-h-s ${P}-h` }, "Steady achieves ", h("span", { class: "u-em" }, "throughput.")),
         h("p", { class: `${P}-lede` }, "Two simulated highways, identical road and demand. Flood the on-ramps and the whole road jams; meter them and the road runs near capacity."),
         canvas, A.el, B.el, ...tags, legend, take, evSlot, ...(nogl ? [nogl] : []));
@@ -352,9 +352,9 @@
       });
       const reduced = () => window.CracktroDeck.reducedMotion();
       return {
-        group: "scale",
+        group: "steady",
         notes:
-          "What: Two simulated highways, same road and same demand from three on-ramps fed in platoons by cross-street signals. A second-order macroscopic traffic model (Saint-Venant/Payne–Whitham form with a Kerner–Konhäuser equilibrium speed) runs in a Web Worker. Unmetered, platoons merge at once and the merges break down into stop-and-go waves that discharge below capacity. Metered (ALINEA-style feedback on downstream density), cars wait briefly at the ramp signal and the freeway holds near capacity, so more cars leave the exit. Interchanges are drawn with clothoid spiral–arc–spiral ramps, a parallel acceleration lane and a taper. Illustrative, not calibrated.\nWhy: Throughput comes from steady intake, not from pushing more work in at once. A factory that floods review with agent pull requests jams the same way.\nWhen: After Daily Improvers; let the top road jam end to end, then press for the takeaway before the factory of factories.",
+          "What: Two simulated highways, same road and same demand from three on-ramps fed in platoons by cross-street signals. A second-order macroscopic traffic model (Saint-Venant/Payne–Whitham form with a Kerner–Konhäuser equilibrium speed) runs in a Web Worker. Unmetered, platoons merge at once and the merges break down into stop-and-go waves that discharge below capacity. Metered (ALINEA-style feedback on downstream density), cars wait briefly at the ramp signal and the freeway holds near capacity, so more cars leave the exit. Interchanges are drawn with clothoid spiral–arc–spiral ramps, a parallel acceleration lane and a taper. Illustrative, not calibrated.\nWhy: Throughput comes from steady intake, not from pushing more work in at once. A factory that floods review with agent pull requests jams the same way.\nWhen: Opens The Steady Factory band, right after its header; let the top road jam end to end, then press for the takeaway before the tortoise and the hare.",
         reading: {
           summary: "Illustrative simulation: ramp metering keeps a freeway near capacity; unmetered platoons trigger stop-and-go waves and lower throughput.",
           blocks: [
