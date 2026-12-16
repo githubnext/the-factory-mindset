@@ -12,7 +12,7 @@ against gh-aw's own measured factory in an evidence band, and closes. The title,
 factory-mindset thesis and the finale are header-less solo rows. The thesis precedes the four process bands: Design
 the line (from coding to designing: agent choice, safety, the sandbox; three main-line slides), Transform your process
 (from replacing to weaving: start from where you are, a prompt you already use reused and automated, then weave agents
-into review as the worked example: agent review, feedback loops, checks; four main-line slides), Steady beats sparks
+into review as the worked example: agent review, feedback loops, checks; four main-line slides), The Steady Factory
 (from bursts to subscriptions: the tortoise and the hare, freight trains not race cars, subscriptions to goodness, daily
 improvers as the worked example; four main-line slides) and Scale the factory (from one repo to many: a factory per repo,
 enterprise campaigns; two main-line slides). Slides marked `illustrative` are placeholders
@@ -585,17 +585,17 @@ techniques: unit-chart, stacked-bar, big-number
 composition: juxtaposed
 animation: playhead, progressive-reveal
 devices: direct-labels, pictograms, annotation, highlight
-continuity: answers the question #feedback-loops closes on (does every PR still need deep human review once the loop is trusted?) by costing the human's review, showing what the person's job becomes once a process is transformed; closes the Transform your process band and hands off to #steady-beats-sparks, which asks why not unleash a swarm of agents once the checks are trusted
+continuity: answers the question #feedback-loops closes on (does every PR still need deep human review once the loop is trusted?) by costing the human's review, showing what the person's job becomes once a process is transformed; closes the Transform your process band and hands off to #the-steady-factory, which asks why not unleash a swarm of agents once the checks are trusted
 
-### Steady beats sparks {#steady-beats-sparks}
+### The Steady Factory {#the-steady-factory}
 
 #### Summary
 
-Band header (Steady beats sparks): from bursts to subscriptions; a factory pays off by being reliable, predictable and manageable, so slow, steady agents beat an uncontrolled swarm.
+Band header (The Steady Factory): from bursts to subscriptions; a factory pays off by being reliable, predictable and manageable, so slow, steady agents beat an uncontrolled swarm.
 
 #### Keywords
 
-steady beats sparks, how the factory works, mindset shift, from bursts to subscriptions, reliability, predictability, manageability, steady agents, agent swarms, tortoise and hare, freight train, subscriptions to goodness, Daily Improvers
+the steady factory, how the factory works, mindset shift, from bursts to subscriptions, reliability, predictability, manageability, steady agents, agent swarms, tortoise and hare, freight train, subscriptions to goodness, Daily Improvers
 
 #### Captions
 
@@ -718,7 +718,7 @@ techniques: flow-diagram, bar-chart, calendar-heatmap, big-number
 composition: juxtaposed
 animation: progressive-reveal
 devices: direct-labels, annotation, highlight, evidence-drill
-continuity: the worked example of #subscriptions-to-goodness, a slow, steady and manageable way to maintain software: a daily cleanup loop pays down the slop fast merging lets through, with measured receipts; closes the Steady beats sparks band and hands off to #scale-the-factory and #factory-of-factories by asking whether a workflow can build the next factory
+continuity: the worked example of #subscriptions-to-goodness, a slow, steady and manageable way to maintain software: a daily cleanup loop pays down the slop fast merging lets through, with measured receipts; closes the The Steady Factory band and hands off to #scale-the-factory and #factory-of-factories by asking whether a workflow can build the next factory
 
 ### Scale the factory {#scale-the-factory}
 

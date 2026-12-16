@@ -237,9 +237,9 @@
       icon: "check",
     },
     steady: {
-      title: "Steady beats sparks",
+      title: "The Steady Factory",
       subtitle: "Stop chasing bursts. Run slow, steady agents you can predict and manage.",
-      id: "steady-beats-sparks",
+      id: "the-steady-factory",
       kicker: "Bursts to subscriptions",
       question: "Why do steady, manageable agents beat an uncontrolled swarm?",
       icon: "calendar",
@@ -271,7 +271,7 @@
     },
     full: {
       title: "Full talk",
-      summary: "Every slide: title, the reconstruction quote, automation today, the factory mindset, how the factory works in four mindset shifts (design the line, transform your process, steady beats sparks, scale the factory), the gh-aw evidence band and the finale",
+      summary: "Every slide: title, the reconstruction quote, automation today, the factory mindset, how the factory works in four mindset shifts (design the line, transform your process, the steady factory, scale the factory), the gh-aw evidence band and the finale",
       bands: ["intro", "quote", "mindset", "thesis", "process", "review", "steady", "scale", "evidence", "finale"],
     },
   };
