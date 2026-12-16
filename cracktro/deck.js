@@ -181,6 +181,7 @@
     scale: processTheme,
     "evidence": { ...flat, accent: ["#583af7", "#ae85ff", "#583af7", "#ece6ff"], music: "evidence", prog: [0, 2, 4, 5, 7] },
     finale: { ...green, music: "finale" },
+    metaphor: { ...green, music: "finale" },
   };
   // Starter look, kept as the neutral fallback for projectors and print (second in the T cycle).
   const starter = {
@@ -273,18 +274,18 @@
       icon: "github",
     },
   };
-  const SOLO = { intro: "Title", quote: "Augmentation, automation, reconstruction", thesis: "The factory mindset", definition: "Factory definition", finale: "Finale" };
+  const SOLO = { intro: "Title", quote: "Augmentation, automation, reconstruction", thesis: "The factory mindset", definition: "Factory definition", finale: "Finale", metaphor: "The factory mindset" };
   // name -> { title, summary, bands?, slides? }; open with #<id>&tour=<name>. Short tours list content ids only.
   const TOURS = {
     short: {
       title: "Five-minute tour",
-      summary: "The idea, how a workflow runs safely and gets reviewed, how agent pull requests land, whether they are adopted, and the close",
-      slides: ["title", "factory-mindset", "safety-and-control", "factory-definition", "ready-for-review", "how-prs-land", "delivered-is-not-adopted", "finale"],
+      summary: "The idea, how a workflow runs safely and gets reviewed, how agent pull requests land, whether they are adopted, the close and the factory metaphor",
+      slides: ["title", "factory-mindset", "safety-and-control", "factory-definition", "ready-for-review", "how-prs-land", "delivered-is-not-adopted", "finale", "factory-metaphor"],
     },
     full: {
       title: "Full talk",
-      summary: "Every slide: title, the reconstruction quote, the factory mindset, four mindset shifts (the first opens with CI/CD automation today), a separate factory-definition band, the gh-aw evidence band and the finale",
-      bands: ["intro", "quote", "thesis", "process", "definition", "review", "steady", "scale", "evidence", "finale"],
+      summary: "Every slide: title, the reconstruction quote, the factory mindset, four mindset shifts (the first opens with CI/CD automation today), a separate factory-definition band, the gh-aw evidence band, the finale and the closing factory metaphor",
+      bands: ["intro", "quote", "thesis", "process", "definition", "review", "steady", "scale", "evidence", "finale", "metaphor"],
     },
   };
   const EYEBROW = "The factory mindset";
@@ -299,7 +300,7 @@
     bands: BANDS,
     solo: SOLO,
     tours: TOURS,
-    last: "finale",
+    last: "metaphor",
     tokens: UNIVERSE,
     loader: { tokens: SKINS.universe.loader },
     skins: SKINS,

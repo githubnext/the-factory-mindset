@@ -9,7 +9,8 @@ Deliberate deviation from the default deck: this is a focused remake of a mainst
 deck. It has no product band and no workflow inventory. The talk states one idea (the factory mindset) with an outside
 quote, states what a factory is in its own band, shows how it works in four bands, each a mindset shift from coding
 to creating processes, tests it against gh-aw's own measured factory in an evidence band, and closes. The title, the
-quote, the automation slide, the factory-mindset thesis and the finale are header-less solo rows. After the thesis,
+quote, the automation slide, the factory-mindset thesis, the finale and the closing factory metaphor are header-less
+solo rows. After the thesis,
 four process bands show how it works: Agents are Power Tools (from coding to designing: a prompt becomes a workflow,
 agent choice, safety, the sandbox; four main-line slides), a separate factory-definition band, Transform your process
 (from replacing to weaving: start from where you are and weave agents into review as the worked example: agent review,
@@ -1277,3 +1278,43 @@ finale, factory mindset, power tools, machine tools, production lines, factories
 
 - Agents are power tools. Agentic workflows are machine tools.
 - Connected workflows are production lines. Production lines create factories.
+
+#### Visualization
+
+slide-type: closing
+composition: single
+continuity: closes the talk after #delivered-is-not-adopted with the four-line metaphor and the docs link, then hands off to #factory-metaphor, which turns the metaphor into three pictures
+
+### The factory mindset {#factory-metaphor}
+
+#### Summary
+
+The last slide, titled The factory mindset: the metaphor in three pictures that grow in scale from left to right.
+A cordless drill with a Copilot badge buzzes over "Agents are power tools." Three Copilot machine tools (triage,
+code, review) stamp pull requests that ripen along a moving belt over "Agentic workflows are processes using machine
+tools." A sawtooth-roofed factory with smoking chimneys, whose rows of windows light up left to right like production
+lines, sits over "Processes make factories." Dashed arrows link the three. Motion stops under motion-off and reduced
+motion.
+
+#### Keywords
+
+factory mindset, metaphor, agents, power tools, agentic workflows, processes, machine tools, factories, triage, code,
+review, pull requests, closing
+
+#### Captions
+
+- Agents are power tools. Agentic workflows are processes using machine tools.
+- And processes make factories. That is the factory mindset.
+
+#### Reading
+
+[{"type":"text","text":"Agents are power tools."},{"type":"text","text":"Agentic workflows are processes using machine tools."},{"type":"text","text":"Processes make factories."}]
+
+#### Visualization
+
+slide-type: concept
+narrative-pattern: progression
+composition: triptych
+animation: staged-transition, ambient-loop
+devices: icon, direct-labels
+continuity: follows #finale and ends the deck by restating its metaphor as three growing pictures, from one agent to many processes
