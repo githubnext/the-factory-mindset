@@ -11,8 +11,8 @@ quote, states what a factory is in its own band, shows how it works in four band
 to creating processes, tests it against gh-aw's own measured factory in an evidence band, and closes. The title, the
 quote, the automation slide, the factory-mindset thesis and the closing factory metaphor are header-less
 solo rows. After the thesis,
-four process bands show how it works: Agents are Power Tools (from coding to designing: a prompt becomes a workflow,
-agent choice, safety, the sandbox; four main-line slides), a separate factory-definition band, Transform your process
+four process bands show how it works: Agents are Power Tools (from coding to designing: CI/CD, agent choice, safety,
+the sandbox, a prompt becomes a workflow, learning from traces; six main-line slides), a separate factory-definition band, Transform your process
 (from replacing to weaving: start from where you are and weave agents into review as the worked example: agent review,
 feedback loops, checks; three main-line slides), The Steady Factory (from bursts to subscriptions: steady throughput, the tortoise and
 the hare, freight trains not race cars, subscriptions to goodness, eating the maintenance toil as worked examples; five
@@ -337,7 +337,7 @@ techniques: custom:boundary-map, flow-diagram
 composition: nested
 animation: progressive-reveal, staged-transition
 devices: annotation, highlight, direct-labels
-continuity: picks up #controlled-explosions (cylinder wall becomes the sandbox, valves become safe outputs) and shows how gh-aw builds it; closes the Agents are Power Tools band and hands off to #starts-with-a-prompt, which shows how the process becomes repeatable
+continuity: picks up #controlled-explosions (cylinder wall becomes the sandbox, valves become safe outputs) and shows how gh-aw builds it; hands off to #starts-with-a-prompt, which shows how the process becomes repeatable
 
 ### Every factory starts with a prompt. {#starts-with-a-prompt}
 
@@ -365,7 +365,7 @@ schedule, trigger, safe outputs, pull request, review, cracktro, how a factory i
 - But a chat is gone once you close it. How does that become repeatable?
 - You capture what worked as a skill: a folder of instructions, scripts and references an agent loads when needed. Now anyone, or any agent, can rerun it.
 - And the factory part? Somebody still has to type the prompt.
-- Not anymore. An agentic workflow declares that same skill, runs it weekly and ends in a pull request you review. So what do you call a process that brings people and agents together to build software?
+- Not anymore. An agentic workflow declares that same skill, runs it weekly and ends in a pull request you review. Let's see how that first run goes.
 
 #### Steps
 
@@ -387,7 +387,7 @@ techniques: flow-diagram, code-listing
 composition: sequential
 animation: progressive-reveal
 devices: direct-labels
-continuity: closes the Agents are Power Tools band by showing how a prompt becomes a reusable, automated process; hands off to #factory-definition, which defines the factory
+continuity: turns a prompt into a reusable, automated process; #workflow-spark follows the weekly deck refresh through its first two runs
 
 #### Rank
 
@@ -398,6 +398,51 @@ rubric: 1
 ranked: 2026-12-15
 why: Action title builds across steps and is true at each one: 'Every factory starts with a prompt.' then 'Reuse it. Then automate it.' The three-stage flow (one-off → reusable → automated) has a meaningful order. The peak is the highlighted skills: line, which ties the workflow back to the skill. It ends on 'Pull request → you review'. The single blue accent marks only the new idea at each step. Using the slide's own real prompt and the skill that built the deck is a strong self-referential moment, and the illustrative workflow is labelled. Captions add the questions that drive the reveal and hand off to #factory-definition. Step 02 adds a lot at once (title line, an 8-line YAML listing, footer), and the code text is small for a mainstage. The workflow/YAML visual may also echo #agents-on-actions and #factory-of-factories.
 fix: Keep this flow-diagram plus code-listing build. In step 02, reduce the workflow card to the three frontmatter keys (schedule, skills, create-pull-request) at larger size so the highlighted skills: line is the only thing the eye lands on. Lift the bottom pill row off the chrome dot grid. Title stays as is.
+
+### Version one is a spark. {#workflow-spark}
+
+#### Notes
+
+illustrative
+
+#### Summary
+
+The first version of an agentic workflow is an idea to try. It may fail or waste work. Read the traces of past
+runs, change one thing and measure again. In this synthetic weekly deck refresh, three charts share one fetch
+of the same pull requests. Safety is never experimental: the agent stays read-only and a person reviews the pull request.
+
+#### Keywords
+
+agentic workflows, first spark, iteration, traces, measurement, optimization, safety, weekly deck refresh, human review
+
+#### Captions
+
+- The weekly refresh just ran. Should we expect it to work perfectly?
+- No. Version one is a spark. It might break or waste work. That's OK. Safety is the one thing we never experiment with.
+- Suppose all three charts look right. How would we even notice wasted work?
+- Read the traces, the records of what happened on past runs. In this example, each chart fetched the exact same pull requests.
+- How do we know the next version is better?
+- Fetch once and share the result. Check that the charts still match, then count the fetches: one instead of three. Keep doing that after each change.
+
+#### Steps
+
+- The first run highlights three identical fetches of the same pull requests, one for each chart.
+- The next run fetches the pull requests once and reuses them for the other two charts. The safety rule stays fixed.
+
+#### Reading
+
+[{"type":"text","text":"Version one is a spark. It may break. That's OK. Read the trace. Spot the waste. Iterate. Measure. Optimize."},{"type":"table","caption":"Weekly deck refresh: synthetic run traces","columns":["Workflow","PR volume","PR size","Merge time","Total"],"rows":[["First run","Fetch PRs","Fetch PRs","Fetch PRs","3 fetches"],["Next run","Fetch PRs","Reuse PRs","Reuse PRs","1 fetch"]]},{"type":"text","text":"Safety is never an experiment. Read-only agent. You review the pull request."}]
+
+#### Visualization
+
+slide-type: diagram
+analytical-intent: comparison
+narrative-pattern: reveal, contrast
+techniques: table
+composition: juxtaposed
+animation: progressive-reveal
+devices: direct-labels, highlight
+continuity: compares two runs of the weekly refresh from #starts-with-a-prompt; the unchanged human review leads into #factory-definition
 
 ### A software factory is made of human agent processes. {#factory-definition}
 
@@ -411,6 +456,7 @@ software factory, definition, human agent processes, factory mindset
 
 #### Captions
 
+- So what do you call a process that brings people and agents together to build software?
 - A software factory is made of human agent processes.
 
 #### Reading
@@ -1262,8 +1308,9 @@ review, pull requests, closing
 #### Visualization
 
 slide-type: concept
-narrative-pattern: progression
-composition: triptych
-animation: staged-transition, ambient-loop
-devices: icon, direct-labels
+narrative-pattern: journey
+techniques: illustration
+composition: sequential
+animation: staged-transition, ambient
+devices: pictograms, direct-labels
 continuity: follows #delivered-is-not-adopted and ends the deck with the metaphor as three growing pictures, from one agent to many processes
