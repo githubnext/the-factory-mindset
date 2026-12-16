@@ -3,15 +3,16 @@
 Ordered slides of the factory mindset talk, linked by stable Id (`#<id>`), never by position. Format: one `###`
 section `<Heading> {#<id>}` per slide, then `####` fields Notes (optional: `illustrative`), Summary, Keywords and
 Captions. Update these sections together with `deck.js` (`scheme: "light"`, Universe skin). The runtime generates the
-process band headers (design, review, steady, scale) and the evidence band header from `BANDS`; they are listed here too. A docs build refreshes captions.js after changes to this list.
+process (design, review, steady, scale) and evidence band headers from `BANDS`; they are listed here too. A docs build
+refreshes captions.js after changes to this list.
 
 Deliberate deviation from the default deck: this is a focused remake of a mainstage talk, not a repository's default
-deck. It has no product band and no workflow inventory. The talk states one idea (the factory mindset) with an outside
-quote, states what a factory is in its own band, shows how it works in four bands, each a mindset shift from coding
-to creating processes, tests it against gh-aw's own measured factory in an evidence band, and closes. The title, the
-quote, the automation slide, the factory-mindset thesis and the closing factory metaphor are header-less
-solo rows. After the thesis,
-four process bands show how it works: Agents are Power Tools (from coding to designing: CI/CD, agent choice, safety,
+deck. It has no product band and no workflow inventory. The talk opens with a phone-first agent-work slide, then uses
+an outside quote to frame how agents join the production line and weave into existing processes. It returns to the
+factory-mindset thesis before showing steady throughput and scale, tests the idea against gh-aw's own measured
+factory in an evidence band, and closes. The title, phone-first story, quote, factory-mindset thesis and closing
+factory metaphor are header-less solo rows. Four process bands show how it works: Agents are Power Tools (from coding
+to designing: CI/CD, agent choice, safety,
 the sandbox, a prompt becomes a workflow, learning from traces; six main-line slides), a separate factory-definition band, Transform your process
 (from replacing to weaving: start from where you are and weave agents into review as the worked example: agent review,
 feedback loops, checks; three main-line slides), The Steady Factory (from bursts to subscriptions: steady throughput, the tortoise and
@@ -37,6 +38,54 @@ title, factory mindset, GitHub Agentic Workflows, gh-aw, GitHub Universe, openin
 
 - Everyone here ships through pull requests and Actions. So what actually changes when agents join the line?
 - We stop typing every change by hand and start building the process that turns intent into reviewed work.
+
+### My laptop died. The work kept moving. {#phone-agent-session}
+
+#### Summary
+
+Traveling without a development machine, a person starts a coding task on a phone, switches to another task while a
+cloud agent works, then reviews and comments on the pull request. The interface is an illustrative mockup, not a
+claim about a specific product screen or completion time.
+
+#### Keywords
+
+phone, cloud agent session, asynchronous work, pull request, review changes, comment, travel, no development machine,
+Copilot, background agent, human review
+
+#### Captions
+
+- On the road, I lost my only machine. For a moment, I thought the workday was over.
+- I didn't watch a progress bar. I gave my attention to the next task instead.
+- The agent couldn't decide it was done. I reviewed the change, left direction, and chose what shipped.
+
+#### Steps
+
+- Step 1: the laptop fades; the lit phone sends a task to the cloud agent, and the person switches to something else.
+- Step 2: a pull request returns for review; feedback goes back to the agent, while the person decides what ships.
+
+#### Reading
+
+[{"type":"text","text":"Summer 2025: traveling without a development machine, a person starts a coding task on a phone. The cloud agent keeps working while they switch to another task. When the pull request comes back, they review and comment; the agent can respond, but the person decides what ships. The interface is illustrative and makes no completion-time claim."}]
+
+#### Visualization
+
+slide-type: diagram
+narrative-pattern: journey
+techniques: flow-diagram, illustration, custom:human-in-the-loop
+composition: sequential
+animation: progressive-reveal, staged-transition, ambient
+devices: direct-labels, highlight
+continuity: opens with a phone-first example of asynchronous agent work; hands off to #augmentation-automation-reconstruction, which asks whether agents merely speed up old workflows or rebuild them
+
+#### Rank
+
+total: 90.9
+scores: thesis 3, arc 3, focus 2, encoding 3, evidence 2, voice 3, memorability 3
+fingerprint: a44843142a04
+rubric: 1
+ranked: 2026-12-16
+why: The blackout-to-review arc is memorable, but the mock interface and status colors add some visual density.
+fix: Use the flow-diagram recipe and reserve color for the task path; action title: My laptop died. The work kept moving.
 
 ### Don’t speed up the old line. Rebuild it. {#augmentation-automation-reconstruction}
 
@@ -78,49 +127,7 @@ techniques: custom:pull-quote, custom:stage-spine
 composition: single
 animation: progressive-reveal
 devices: highlight, annotation
-continuity: opens the talk right after the title with an outside three-stage lens; hands off to #factory-mindset, the thesis
-
-### Stop manually translating intent into code. {#factory-mindset}
-
-#### Notes
-
-illustrative
-
-#### Summary
-
-Engineer processes that create trusted features: the same code tiles, placed one at a time by hand, snap into a
-factory grid that takes intent in and ships pull requests through your review.
-
-#### Keywords
-
-factory mindset, intent, process, trusted features, reviewed pull requests, agentic workflows, thesis, mosaic
-
-#### Captions
-
-- Before we make anything safe, look at what we're building. Loose parts everywhere, and you place each one by hand. Every tile is a line of code someone typed. Is that really the job?
-- It's how most of us still work: read the request, translate it, place one piece, then the next. Slow, and a bit crooked.
-- So what changes when the same pieces become a process instead?
-- Intent goes in at the top and the line rebuilds the code, row by row. You move to the gate at the end: most pull requests get your check, some go back. We design the line; now let's make it safe to leave running.
-
-#### Steps
-
-- "Engineer processes that create trusted features." The same tiles snap into an ordered factory grid. Intent goes in
-  at the top and the scan rebuilds the code row by row; each change comes out as a pull request at your review gate,
-  where most get a check and some are sent back.
-
-#### Reading
-
-[{"type":"text","text":"Illustrative. Two statements: \"Stop manually translating intent into code.\" and \"Engineer processes that create trusted features.\" Beside them, a pixel mosaic of coloured tiles, some holding code glyphs. First only the first statement shows; loose, faded tiles lie around the mosaic frame and a person places them into it by hand, one at a time and slightly crooked. On the next step the second statement appears and the same tiles snap into an ordered grid that works as a factory: an intent card drops in at the top, a scan line passes through the grid lighting each row it rebuilds, and each change comes out as a pull request at a \"you review\" gate, where most get a check and some are sent back, again and again."}]
-
-#### Visualization
-
-slide-type: concept
-narrative-pattern: transformation
-techniques: illustration, custom:pixel-mosaic
-composition: juxtaposed
-animation: morph, outcome-loop
-devices: direct-labels
-continuity: follows the quote and echoes the title slide's pixel pieces; hands off to the Agents are Power Tools band (#process)
+continuity: follows the phone-first example with an outside three-stage lens; hands off to #process, which turns reconstruction into an agentic workflow
 
 ### Agents are Power Tools {#process}
 
@@ -655,7 +662,49 @@ techniques: unit-chart, stacked-bar, big-number
 composition: juxtaposed
 animation: playhead, progressive-reveal
 devices: direct-labels, pictograms, annotation, highlight
-continuity: answers the question #feedback-loops closes on (does every PR still need deep human review once the loop is trusted?) by costing the human's review, showing what the person's job becomes once a process is transformed; closes the Transform your process band and hands off to #the-steady-factory and #steady-throughput, which contrast a steady intake with a flood
+continuity: answers the question #feedback-loops closes on (does every PR still need deep human review once the loop is trusted?) by costing the human's review, showing what the person's job becomes once a process is transformed; closes the Transform your process band
+
+### Stop manually translating intent into code. {#factory-mindset}
+
+#### Notes
+
+illustrative
+
+#### Summary
+
+Engineer processes that create trusted features: the same code tiles, placed one at a time by hand, snap into a
+factory grid that takes intent in and ships pull requests through your review.
+
+#### Keywords
+
+factory mindset, intent, process, trusted features, reviewed pull requests, agentic workflows, thesis, mosaic
+
+#### Captions
+
+- We've made the process safe and woven agents into review. But what are we actually building? Loose parts everywhere, and you place each one by hand. Every tile is a line of code someone typed. Is that really the job?
+- It's how most of us still work: read the request, translate it, place one piece, then the next. Slow, and a bit crooked.
+- So what changes when the same pieces become a process instead?
+- Intent goes in at the top and the line rebuilds the code, row by row. You move to the gate at the end: most pull requests get your check, some go back. Now let's keep the line moving steadily.
+
+#### Steps
+
+- "Engineer processes that create trusted features." The same tiles snap into an ordered factory grid. Intent goes in
+  at the top and the scan rebuilds the code row by row; each change comes out as a pull request at your review gate,
+  where most get a check and some are sent back.
+
+#### Reading
+
+[{"type": "text", "text": "Illustrative. Two statements: \"Stop manually translating intent into code.\" and \"Engineer processes that create trusted features.\" Beside them, a pixel mosaic of coloured tiles, some holding code glyphs. First only the first statement shows; loose, faded tiles lie around the mosaic frame and a person places them into it by hand, one at a time and slightly crooked. On the next step the second statement appears and the same tiles snap into an ordered grid that works as a factory: an intent card drops in at the top, a scan line passes through the grid lighting each row it rebuilds, and each change comes out as a pull request at a \"you review\" gate, where most get a check and some are sent back, again and again."}]
+
+#### Visualization
+
+slide-type: concept
+narrative-pattern: transformation
+techniques: illustration, custom:pixel-mosaic
+composition: juxtaposed
+animation: morph, outcome-loop
+devices: direct-labels
+continuity: reprises the factory-mindset image after the Transform your process band; hands off to #the-steady-factory and #steady-throughput, which show how to keep that line moving predictably
 
 ### The Steady Factory {#the-steady-factory}
 
