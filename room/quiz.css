@@ -1,0 +1,77 @@
+/* Keep the opening poll and closing quiz out of each band's topic list. */
+.slide.bh .bh-row li:is(:first-child, :last-child) { display: none; }
+
+.slide.cq {
+  display: grid;
+  grid-template-columns: 46% 1fr;
+  grid-template-rows: auto 1fr 72px;
+  grid-template-areas: "meta meta" "prompt options" "hint clock";
+  gap: 44px 100px;
+  padding: 104px 96px 116px;
+  color: var(--u-ink);
+  background: var(--u-canvas);
+}
+.slide.cq .cq-top {
+  grid-area: meta;
+  padding-bottom: 28px;
+  border-bottom: 2px solid var(--u-ink);
+  font-weight: 400;
+  letter-spacing: .12em;
+  color: var(--u-ink);
+}
+.slide.cq .cq-live, .slide.cq .cq-live b { color: var(--u-ink-2); }
+.slide.cq .cq-q {
+  grid-area: prompt;
+  align-self: center;
+  font: 400 78px/1.08 var(--display);
+  letter-spacing: -.03em;
+}
+.slide.cq .cq-grid {
+  grid-area: options;
+  grid-template-columns: 1fr;
+  grid-template-rows: repeat(3, 1fr);
+  gap: 0;
+}
+.slide.cq .cq-a {
+  grid-template-columns: 72px 1fr;
+  grid-template-rows: auto auto;
+  align-content: center;
+  align-items: baseline;
+  gap: 14px 16px;
+  padding: 20px 0;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+}
+.slide.cq .cq-a + .cq-a { border-top: 2px solid var(--u-muted); }
+.slide.cq .cq-shape { display: none; }
+.slide.cq .cq-name { color: var(--u-ink-3); font: 400 30px/1 var(--mono); }
+.slide.cq .cq-text { grid-column: 2; font: 400 44px/1.16 var(--sans); letter-spacing: -.02em; }
+.slide.cq .cq-a .cq-count, .slide.cq[data-show~="correct"] .cq-a.right .cq-count {
+  grid-area: 2 / 2;
+  justify-self: end;
+  margin: 0;
+  font-weight: 400;
+}
+.slide.cq .cq-bar { height: 5px; background: var(--u-ink-3); }
+.slide.cq[data-show~="correct"] .cq-a:not(.right) { opacity: 1; color: var(--u-ink-2); transform: none; }
+.slide.cq[data-show~="correct"] .cq-a.right { color: var(--u-green-ink); box-shadow: none; }
+.slide.cq[data-show~="correct"]:not(.calm) .cq-a.right { animation: none; }
+.slide.cq .cq-a.right .cq-name { color: inherit; }
+.slide.cq .cq-a.right .cq-bar { background: currentColor; }
+.slide.cq .cq-a.right::after {
+  position: static;
+  grid-area: 2 / 2;
+  justify-self: start;
+  padding: 0;
+  color: inherit;
+  background: transparent;
+  font: 600 26px/1 var(--mono);
+}
+.slide.cq .cq-foot { grid-area: hint; align-self: center; color: var(--u-ink-2); }
+.slide.cq .cq-clock { grid-area: clock; }
+.slide.cq .cq-track { height: 4px; background: var(--u-rule); }
+.slide.cq .cq-fill { background: var(--u-ink); }
+.slide.cq .cq-num { font-size: 36px; font-weight: 400; }
+.slide.cq .cq-num::after { content: "s"; }
+.slide.cq .cq-board { color: white; }

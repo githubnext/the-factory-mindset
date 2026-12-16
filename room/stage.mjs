@@ -1,0 +1,47 @@
+import { copyFileSync, cpSync, readFileSync, writeFileSync } from "node:fs";
+import { polls, questions } from "./questions.mjs";
+
+const out = ".cracktro-work/room";
+let html = readFileSync("cracktro/index.html", "utf8");
+const firstTopics = {
+  process: "automation-ci-cd",
+  review: "ready-for-review",
+  steady: "steady-throughput",
+  scale: "factory-of-factories",
+  evidence: "how-prs-land",
+};
+
+function insertBefore(file, tags) {
+  const script = `<script defer src="./${file}"></script>`;
+  if (!html.includes(script)) throw new Error(`Missing Cracktro script: ${file}`);
+  html = html.replace(script, `${tags}\n    ${script}`);
+}
+
+cpSync("cracktro", out, { recursive: true });
+for (const file of ["room.js", "quiz.js"]) {
+  copyFileSync(`.agents/skills/cracktro/engine/${file}`, `${out}/${file}`);
+}
+copyFileSync("room/quiz.css", `${out}/quiz.css`);
+insertBefore("deck/title.js", `<link rel="stylesheet" href="./quiz.css">
+    <script defer src="./room.js"></script>
+    <script defer src="./quiz.js"></script>`);
+
+// Cracktro adds the band header before the first registration in each group.
+const checks = Object.entries(firstTopics).map(([group, first], index) => {
+  if (!polls[group] || !questions[group]) throw new Error(`Missing poll or quiz for ${group}`);
+  const number = String(index + 1).padStart(2, "0");
+  const shared = {
+    group,
+    identities: ["A", "B", "C"].map(name => ({ name, color: "#c9d1d9", shape: "circle" })),
+    seconds: 15, slow: false, music: false,
+  };
+  const poll = { ...shared, ...polls[group], id: `room-poll-${group}`, kicker: `Room poll / ${number}` };
+  writeFileSync(`${out}/${poll.id}.js`, `window.CracktroQuiz.vote(${JSON.stringify(poll)});\n`);
+  insertBefore(`deck/${first}.js`, `<script defer src="./${poll.id}.js"></script>`);
+
+  const quiz = { ...shared, ...questions[group], id: `quality-check-${group}`, kicker: `Quality check / ${number}` };
+  return `window.CracktroQuiz.slide(${JSON.stringify(quiz)});`;
+});
+writeFileSync(`${out}/checks.js`, checks.join("\n") + "\n");
+insertBefore("deck.js", '<script defer src="./checks.js"></script>');
+writeFileSync(`${out}/index.html`, html);
