@@ -3,7 +3,11 @@ window.CracktroDeck.slide({
   scope: true,
   css: `
     .s-aqa .u-h { position: absolute; left: var(--u-mx); top: 104px; font-size: 96px; }
-    .s-aqa .u-lede { position: absolute; left: var(--u-mx); top: 224px; margin: 0; max-width: none; }
+    .s-aqa .stack { position: absolute; left: var(--u-mx); right: var(--u-mx); top: 224px; margin: 0;
+      display: flex; align-items: center; gap: 22px; white-space: nowrap; font-size: 40px; }
+    .s-aqa .stack span { color: var(--u-blue-ink); }
+    .s-aqa .stack small { margin-left: auto; border-left: 2px solid var(--u-muted); padding-left: 32px;
+      color: var(--u-ink-2); font-size: 30px; }
     .s-aqa .loops { position: absolute; inset: 0; width: 100%; height: 100%; fill: var(--u-ink); }
     .s-aqa .outer { color: var(--u-blue); }
     .s-aqa .inner { color: var(--u-purple); }
@@ -34,14 +38,14 @@ window.CracktroDeck.slide({
       text(1067, 361, "Draft PR"), arrow(1430, 350),
       text(1604, 361, "Review & merge"), arrow(960, 874, true));
     const inner = s("g", { class: "inner" },
-      s("path", { class: "track", d: "M210 448 H208 Q166 448 166 490 V731 Q166 773 208 773 H770 M1150 773 H1712 Q1754 773 1754 731 V490 Q1754 448 1712 448 H1704 M366 448 H434 M666 448 H799 M1211 448 H1290 M1450 448 H1528" }),
+      s("path", { class: "track", d: "M210 448 H208 Q166 448 166 490 V731 Q166 773 208 773 H770 M1150 773 H1712 Q1754 773 1754 731 V490 Q1754 448 1712 448 H1704 M366 448 H414 M702 448 H799 M1211 448 H1290 M1450 448 H1528" }),
       text(288, 458, "Agent", "owner"),
-      text(550, 459, "Open Value"), arrow(789, 448),
+      text(558, 459, "Open Value tab"), arrow(789, 448),
       text(1005, 459, "Inspect OpenTelemetry"), arrow(1280, 448),
       text(1370, 459, "Fix SQL"), arrow(1518, 448),
       text(1616, 459, "Restart"),
       text(960, 784, "Replay the same tab"), arrow(761, 773, true));
-    const question = s("g", {}, text(1320, 592, "All four calls succeeded.", "prompt"), text(1320, 660, "Why the wait?", "prompt"));
+    const question = s("g", {}, text(1320, 592, "Four calls in parallel.", "prompt"), text(1320, 660, "No errors. Why the wait?", "prompt"));
     const diagnosis = s("g", {}, text(1320, 592, "PostgreSQL spent seconds", "prompt"), text(1320, 660, "planning the query.", "prompt"));
     const replay = s("g", { class: "replay" }, text(1320, 562, "Replay · per call", "owner"), text(1320, 686, "2.0–2.2 s", "result"));
     const svg = s("svg", { class: "loops", viewBox: "0 0 1920 1080", "aria-hidden": "true" },
@@ -80,10 +84,11 @@ window.CracktroDeck.slide({
     return {
       group: "review",
       notes:
-        "What: Measured in githubnext/gh-cao, 5 Dec 2026. GitHub schedules Aspire DevOps QA every 30 minutes unless a QA PR is open. Run 47544624442 started at 16:53 UTC. The agent used Playwright in Chromium as a virtual DevOps user against the real dashboard, Go server and collector, and PostgreSQL. Only the GitHub API supplied synthetic data. No failed requests or error spans, but four concurrent Value calls took 13.4–14.5 s each.\nWhy: OpenTelemetry child spans put 12.8–13.5 s in PostgreSQL. EXPLAIN isolated planning. Limiting SQL inlining to depth six cut planning for one captured statement from 8,028 to 659 ms. After restart, only Value was replayed: 2.0–2.2 s per call. One local run, not production. The agent opened draft PR #22229 at 17:34; it merged with a regression test at 18:01 UTC.\nWhen: After the control loop, ask what a passing request can hide. Reveal the diagnosis, then the replay. Now what does the reviewer still need to check?",
-      el: frame("u-process s-aqa", eyebrow("Aspire DevOps QA"),
+        "What: Test the whole client/server app. A virtual DevOps user drives the dashboard in Chromium with Playwright. The browser client calls the Go API server, which queries PostgreSQL. The collector reads synthetic GitHub data. Azure is one possible host, but this run used local Aspire, not Azure or production.\nWhy: GitHub schedules QA every 30 minutes unless a QA PR is open. In githubnext/gh-cao run 47544624442 on 5 Dec 2026, four concurrent Value calls took 13.4–14.5 s each with no errors. OpenTelemetry child spans put 12.8–13.5 s in PostgreSQL. EXPLAIN isolated planning. Limiting SQL inlining to depth six cut planning for one captured statement from 8,028 to 659 ms. After restart, only Value was replayed: 2.0–2.2 s per call.\nWhen: Trace the click from browser to database. Reveal the diagnosis, then the replay. The run started at 16:53 UTC, opened draft PR #22229 at 17:34 and the fix merged with a regression test at 18:01. What does the reviewer still need to check?",
+      el: frame("u-process s-aqa", eyebrow("Aspire DevOps QA · Testing a client/server app"),
         h("h2", { class: "u-h" }, "Close the loop ", h("span", { class: "u-em" }, "inside the agent.")),
-        h("p", { class: "u-lede" }, "A virtual user opens the Value tab. Four parallel API calls hit the Go server and PostgreSQL."),
+        h("p", { class: "stack" }, "Virtual user", h("span", {}, "→"), "Browser client", h("span", {}, "→"),
+          "Go API server", h("span", {}, "→"), "PostgreSQL", h("small", {}, "Tested locally. Azure is one possible host.")),
         svg, h("div", { class: "source" }, "Measured · githubnext/gh-cao#22229 · 5 Dec 2026 · One local Aspire run with synthetic data", evidence)),
       ...stepper(2, {
         onStep(k, n, { direction, instant }) {

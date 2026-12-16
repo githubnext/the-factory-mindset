@@ -31,6 +31,7 @@ Check the PR footer for `aspire-devops-qa` and the run link. At the run's `head_
 [browser, telemetry and restart instructions](https://github.com/githubnext/gh-cao/blob/313aa847e0ee852643f41f9860ed96d703dba7f7/.github/workflows/aspire-devops-qa.md#L169-L279)
 and [local stack](https://github.com/githubnext/gh-cao/blob/313aa847e0ee852643f41f9860ed96d703dba7f7/docs/aspire.md#L6-L29).
 The dashboard, Go server, collector and PostgreSQL are real; the GitHub API supplies synthetic data.
+Azure is an example of where a client/server app could be hosted, not the environment of this run.
 Four iterations is a workflow **limit**, not a count of attempts.
 
 ## Read the measurement
@@ -94,7 +95,7 @@ diagnosis and replay and that the source clears the navigation controls.
     "techniques": ["callback","specificity","juxtaposition"],
     "limits": ["One local synthetic workload, not production.", "The PR reports ranges, not paired raw samples for every attempt."],
     "beats": [
-      {"assertion":"A virtual user found a delay without a failed call.","evidence":["loop","replay"],"visual":"Two nested loops surround the first range and a question."},
+      {"assertion":"A virtual user found a delay without a failed call.","evidence":["loop","replay"],"visual":"Follow the virtual user through the browser client, Go API server and PostgreSQL. Two nested loops surround the first range and a question."},
       {"assertion":"Traces pointed to PostgreSQL and query planning.","evidence":["trace"],"visual":"The diagnosis replaces the question."},
       {"assertion":"The agent replayed Value before opening the draft.","evidence":["run","replay"],"visual":"The replay range appears beside the unchanged first range."}
     ]
