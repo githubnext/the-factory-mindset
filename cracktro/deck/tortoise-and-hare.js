@@ -1,12 +1,13 @@
 window.CracktroDeck.slide({
   id: "tortoise-and-hare",
   scope: true,
-  build: ({ h, s, stepper, how, eyebrow, frame }) => {
+  build: ({ h, s, eyebrow, frame }) => {
     const P = "s-tnh";
-    const LAST = 4;
-    // one shared race clock (ms) split across the three race steps; step 3 is the close
+    // one self-running clock (ms): burst, stall, finish, then the close lands
     const SEG = [[0, 2500], [2500, 7500], [7500, 11500]];
-    const T_END = SEG[2][1];
+    const T_END = SEG[2][1], CLOSE_AT = T_END + 600, END = CLOSE_AT + 800;
+    // labels are authored per beat (data-k, data-at within that beat); beat 3 is the close
+    const beatAt = k => (k >= 3 ? CLOSE_AT : SEG[k][0]);
     const CSS = `
       .${P}-h { position: absolute; left: var(--u-mx); top: 104px; white-space: nowrap; }
       .${P}-lede { position: absolute; left: var(--u-mx); top: 212px; margin: 0; font-size: 40px; line-height: 1.3;
@@ -157,15 +158,15 @@ window.CracktroDeck.slide({
       [...swRow, ...stRow].map(r => r.slot),
       swRow.map(r => [r.m, r.r]), stRow.map(r => r.m),
       pileCards, sparks,
-      // step 0: the burst
+      // beat 0: the burst
       s("g", { class: `${P}-rv`, "data-k": 0, "data-at": 700, "data-until": 0 }, tx(1100, 336, `${P}-lab ${P}-pk`, "Fast start", "end")),
-      // step 1: the stall
+      // beat 1: the stall
       swl(1, 1400, tx(1300, 320, `${P}-m ${P}-pk`, "Reviews pile up")),
       s("g", { class: `${P}-rv`, "data-k": 1, "data-at": 1700, "data-until": 1 }, tx(1080, 494, `${P}-m ${P}-pk`, "Conflicts", "middle")),
       swl(1, 2400, tx(722, 352, `${P}-m ${P}-pk`, "Reverted", "middle")),
       swl(1, 3600, icon("person", 1222, 488, 22, `${P}-icp`), tx(1242, 494, `${P}-m ${P}-pk`, "Needs rescue")),
       rv(1, T_GATE - SEG[1][0], icon("check", GATE, 590, 22, `${P}-icg`), tx(GATE + 18, 724, `${P}-m ${P}-gr`, "Small PR, quick skim", "middle")),
-      // step 2: steady finishes, swarm still stuck
+      // beat 2: steady finishes, swarm still stuck
       rv(2, FIN_AT, tx(XF, 724, `${P}-lab ${P}-gr`, "Finished first", "middle")),
       rv(2, FIN_AT, tx(1080, 500, `${P}-lab ${P}-pk`, "Still stuck", "middle")),
       hare, tortoise,
@@ -189,17 +190,16 @@ window.CracktroDeck.slide({
     const lede2 = root.querySelector(`.${P}-l2`);
     const rvEls = [...root.querySelectorAll(`.${P}-rv`)];
 
-    let step = 0, now = 0, t0 = 0, settled = true;
+    let now = 0, t0 = 0, settled = true;
     const draw = () => {
       const el = settled ? Infinity : now - t0;
       const live = !settled && !window.CracktroDeck.reducedMotion();
       rvEls.forEach(gEl => {
-        const k = +gEl.dataset.k;
-        const until = gEl.dataset.until == null ? Infinity : +gEl.dataset.until;
-        gEl.classList.toggle("on", step <= until && (k < step || (k === step && el >= +gEl.dataset.at)));
+        const at = beatAt(+gEl.dataset.k) + +gEl.dataset.at;
+        const until = gEl.dataset.until == null ? Infinity : beatAt(+gEl.dataset.until + 1);
+        gEl.classList.toggle("on", el >= at && (until === Infinity || el < until));
       });
-      const seg = SEG[Math.min(step, 2)];
-      const g = step >= 3 ? T_END : Math.min(seg[1], seg[0] + el);
+      const g = Math.min(T_END, el);
       SW.forEach((_, i) => {
         const [x, y] = swarmPos(i, g, live);
         swarmEls[i].setAttribute("transform", `translate(${x.toFixed(1)} ${y.toFixed(1)})`);
@@ -216,40 +216,40 @@ window.CracktroDeck.slide({
       const sx = stX(g);
       steady.setAttribute("transform", `translate(${sx.toFixed(1)} ${ST_Y})`);
       trail.setAttribute("width", Math.max(0, sx - X0).toFixed(1));
-      race.classList.toggle("dim", step >= 3);
-      lede2.classList.toggle("on", step >= 1);
-      const fin = step > 2 || (step === 2 && el >= FIN_AT);
+      race.classList.toggle("dim", el >= CLOSE_AT);
+      lede2.classList.toggle("on", el >= SEG[1][0]);
+      const fin = el >= SEG[2][0] + FIN_AT;
       root.querySelectorAll(`.${P}-swl`).forEach(gEl => gEl.classList.toggle("mute", fin));
     };
-    const show = (k, still, snap) => {
-      step = k;
-      t0 = now = window.CracktroDeck.now();
-      settled = !!still;
-      const inst = settled || !!snap;
-      slideEl.classList.toggle(`${P}-inst`, inst);
+    const finish = () => {
+      settled = true;
+      slideEl.classList.add(`${P}-inst`);
       draw();
-      if (inst) { void slideEl.offsetWidth; slideEl.classList.remove(`${P}-inst`); }
+      void slideEl.offsetWidth;
+      slideEl.classList.remove(`${P}-inst`);
     };
-    const SAY = [
-      "The burst. On the top lane a swarm of twelve pink agents launches at once and races far ahead, merging a quick handful of pull requests. On the bottom lane one blue steady agent sets off at a constant pace.",
-      "The stall. The swarm jams at the review gate: pull requests pile up waiting for review, conflict marks flash between agents, two agents are pushed back and two of their merges turn into reverts, and one needs a human rescue. The steady agent keeps the same pace, merges on a regular beat and passes review with a small pull request and a quick skim.",
-      "The finish. The steady agent crosses the finish line first, with a row of evenly spaced merges, while the swarm is still stuck at the gate and only one agent squeezes through. A small sleeping hare peeks out by the jam and a small tortoise at the finish, with La Fontaine's line: Rien ne sert de courir; il faut partir à point. There's no use running; you have to set off on time.",
-      "The close: A factory pays off by being reliable, predictable, manageable.",
-    ];
-    const st = stepper(LAST, {
-      onStep: (k, n, o) => show(k, o.direction < 0 || o.instant || window.CracktroDeck.reducedMotion(), how(k, n, o) === "enter"),
-      describe: k => SAY[k],
-    });
-    const STEP_END = [SEG[0][1] - SEG[0][0] + 400, SEG[1][1] - SEG[1][0] + 400, SEG[2][1] - SEG[2][0] + 600, 400];
     return {
       id: "tortoise-and-hare",
       group: "steady",
       notes:
-        "What: A conceptual race, not a measurement. A swarm of agents bursts ahead, then stalls at review: pull requests pile up, agents conflict, merges get reverted and someone has to rescue it. One steady agent keeps a constant pace, merges on a beat and finishes first. The hare and tortoise peek in with La Fontaine: Rien ne sert de courir; il faut partir à point.\nWhy: Trusted checks make a skim possible, not a swarm safe. Throughput is what lands and stays merged, and a factory pays off by being reliable, predictable and manageable, not by bursts you must babysit.\nWhen: After Trust your process, opening The Steady Factory band. Ask who has cleaned up after a burst of agent PRs, press through burst, stall and finish, land the close, then ask: if steady wins, why does setting it up feel so slow? Advance to the freight train.",
+        "What: A conceptual race, not a measurement. A swarm of agents bursts ahead, then stalls at review: pull requests pile up, agents conflict, merges get reverted and someone has to rescue it. One steady agent keeps a constant pace, merges on a beat and finishes first. The hare and tortoise peek in with La Fontaine: Rien ne sert de courir; il faut partir à point.\nWhy: Trusted checks make a skim possible, not a swarm safe. Throughput is what lands and stays merged, and a factory pays off by being reliable, predictable and manageable, not by bursts you must babysit.\nWhen: After Trust your process, opening The Steady Factory band. Ask who has cleaned up after a burst of agent PRs, let the race run by itself (about twelve seconds: burst, stall, finish, close), then ask: if steady wins, why does setting it up feel so slow? Advance to the freight train.",
       el: root,
-      ...st,
-      remaining() { return settled ? 0 : Math.max(0, STEP_END[step] - (now - t0)); },
-      tick(t) { now = t; if (!settled) draw(); },
+      enter() {
+        if (window.CracktroDeck.reducedMotion()) return finish();
+        t0 = now = window.CracktroDeck.now();
+        settled = false;
+        slideEl.classList.add(`${P}-inst`);
+        draw();
+        void slideEl.offsetWidth;
+        slideEl.classList.remove(`${P}-inst`);
+      },
+      tick(t) {
+        now = t;
+        if (settled) return;
+        if (now - t0 >= END) finish(); else draw();
+      },
+      remaining() { return settled ? 0 : Math.max(0, END - (now - t0)); },
+      still() { finish(); },
     };
   },
 });
