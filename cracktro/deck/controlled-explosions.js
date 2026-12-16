@@ -235,7 +235,7 @@ window.CracktroDeck.slide({
     return {
       group: "process",
       notes:
-        "What: You drive to work sitting just behind thousands of small explosions a minute, and nobody flinches: the cylinder contains each blast, the spark fires only on time, sensors report to the driver.\nWhy: Safety is engineering, not courage; agents become routine with the same three layers: a sandbox, declared permissions and safe outputs, and review and checks. An illustrative analogy, not a guarantee: agents are less predictable than physics.\nWhen: Second in the Design the line band; press through the three layers, land on the agent in the engine, then show how gh-aw builds the sandbox.",
+        "What: You drive to work sitting just behind thousands of small explosions a minute, and nobody flinches: the cylinder contains each blast, the spark fires only on time, sensors report to the driver.\nWhy: Safety is engineering, not courage; agents become routine with the same three layers: a sandbox, declared permissions and safe outputs, and review and checks. An illustrative analogy, not a guarantee: agents are less predictable than physics.\nWhen: In the Agents are Power Tools band, press through the three layers, land on the agent in the engine, then show how gh-aw builds the sandbox.",
       el: root,
       ...st,
       tick(t) {

@@ -137,7 +137,7 @@ window.CracktroDeck.slide({
     const svg = s("svg", { class: `${P}-svg`, viewBox: "0 0 1920 1080", "aria-hidden": "true", focusable: "false" },
       chart, close, tag);
     const root = frame(`u-process ${P}`, eyebrow("The Steady Factory"),
-      h("h2", { class: `u-h u-h-s ${P}-h` }, "Automation is a freight train, ", h("span", { class: "u-em" }, "not a race car.")),
+      h("h2", { class: `u-h u-h-s ${P}-h` }, "Automation is an investment, ", h("span", { class: "u-em" }, "it's not free.")),
       h("p", { class: `${P}-lede` }, "Setup feels slow. ", h("span", { class: `${P}-l2` }, "Then the train pulls away.")),
       svg);
     const slideEl = root.firstChild;
