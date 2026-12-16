@@ -805,6 +805,16 @@ animation: progressive-reveal
 devices: direct-labels, annotation, highlight, evidence-drill
 continuity: answers #subscriptions-to-goodness (what does a subscription to goodness look like when it's measured?) with its worked example, a slow, steady and manageable way to maintain software: a daily cleanup loop pays down the slop fast merging lets through, with measured receipts; closes The Steady Factory band and hands off to #scale-the-factory and #factory-of-factories by asking whether a workflow can build the next factory
 
+#### Rank
+
+total: 80.3
+scores: thesis 2, arc 3, focus 2, encoding 2, evidence 3, voice 3, memorability 2
+fingerprint: 1f3a81b3470d
+rubric: 1
+ranked: 2026-12-16
+why: Each step lights one part of the cycle and adds its measured receipt in order, building to a strong peak ('deleted 10,000 more lines than they wrote') with source, n, period and limits on stage. The heading is a slogan rather than the finding, the FIND card's 'Duplicate code' contradicts the 4-of-427 receipt, and the last step is dense.
+fix: Use the slide-patterns.md 'process + receipts' archetype: relabel FIND 'Bloat and dead code' and fold the peak into the title, e.g. 'Daily Improvers deleted 10,000 more lines than they wrote, one small PR a day.' Trim step 04 below 170 words.
+
 ### Scale the factory {#scale-the-factory}
 
 #### Summary
