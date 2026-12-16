@@ -875,12 +875,12 @@ clothoid, acceleration lane, simulation, Web Worker, WebGL, intake, backpressure
 
 #### Visualization
 
-slide-type: simulation
+slide-type: data
 analytical-intent: comparison, temporal
 narrative-pattern: contrast
 techniques: custom:traffic-simulation, big-number
 composition: juxtaposed
-animation: continuous, custom:webgl-particles
+animation: custom:continuous, custom:webgl-particles
 devices: direct-labels, highlight, evidence-drill
 continuity: follows #merge-fast-unslop-daily (the factory keeps itself clean) by asking how fast to feed it, with a flow lesson from traffic engineering; hands off to #factory-of-factories, which multiplies the factory across repositories
 
