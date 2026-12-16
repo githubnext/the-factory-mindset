@@ -26,12 +26,12 @@ until their producers replace them.
 
 The title in the GitHub Universe bold-face style under a GITHUB AGENTIC WORKFLOWS kicker: a giant black wordmark,
 THE FACTORY MINDSET with one green full stop, assembles letter by letter like the UNIVERSE'26 logo (a green bar
-flashes, then each letter scales in), above the event's tessellated Mona hero. The tiles stream in from the left and
-Mona glides in behind them, replayed with the site's timing.
+flashes, then each letter scales in), above the event's ducky and Mona tessellation, drawn in SVG across the full hero
+band. The tiles stream in from the left at staggered speeds, replayed with the site's timing.
 
 #### Keywords
 
-title, factory mindset, GitHub Agentic Workflows, gh-aw, GitHub Universe, opening, wordmark, Mona, tessellation
+title, factory mindset, GitHub Agentic Workflows, gh-aw, GitHub Universe, opening, wordmark, tessellation
 
 #### Captions
 
@@ -448,11 +448,12 @@ continuity: compares two runs of the weekly refresh from #starts-with-a-prompt; 
 
 #### Summary
 
-A software factory is made of human agent processes.
+A software factory is made of human agent processes: a looping belt of four stations where people state intent and
+review, and agents draft and check in between, while a green token of work keeps going round.
 
 #### Keywords
 
-software factory, definition, human agent processes, factory mindset
+software factory, definition, human agent processes, factory mindset, loop, intent, draft, check, review
 
 #### Captions
 
@@ -461,12 +462,16 @@ software factory, definition, human agent processes, factory mindset
 
 #### Reading
 
-[{"type":"text","text":"A software factory is made of human agent processes."}]
+[{"type":"text","text":"A software factory is made of human agent processes. Below the statement, a dashed belt loops clockwise through four stations: Intent (a person), Draft (an agent), Check (an agent) and Review (a person), then back to Intent. A key marks human stations in purple and agent stations in blue, and a green token of work travels round the loop."}]
 
 #### Visualization
 
 slide-type: concept
+narrative-pattern: journey
+techniques: flow-diagram
 composition: single
+animation: outcome-loop
+devices: direct-labels
 continuity: defines the factory after the Agents are Power Tools band (#process) and before #review-the-process shows how to transform an existing process
 
 ### Transform your process {#review-the-process}
