@@ -113,9 +113,9 @@ window.CracktroDeck.slide({
       h("div", { class: `${P}-scene` }, chat, reuse, skill, automate, flow));
     const stages = [[reuse, skill], [automate, flow]];
     return {
-      group: "review",
+      group: "steady",
       notes:
-        "What: Every factory starts with a prompt. Solve the task once in chat with an agent; capture what worked as a skill, a folder of instructions, scripts and references (SKILL.md) that an agent loads on demand; then an agentic workflow declares that skill in its skills: frontmatter, which gh-aw installs before the agent runs, and runs it on a trigger, ending in a pull request you review. The prompt shown is the real request that produced this slide, and the skill is the cracktro skill that builds this deck. The workflow file is illustrative.\nWhy: Factories are not a platform project up front. They grow from one-off chat to reusable skill to automated workflow, so each stage reuses the last one's work.\nWhen: Open the Transform your process band here: start from where you are. Show the chat, reveal the skill (reuse), then the workflow and its pull request (automate). Ask what happens to review when those pull requests keep coming and advance to ready for review.",
+        "What: Every factory starts with a prompt. Solve the task once in chat with an agent; capture what worked as a skill, a folder of instructions, scripts and references (SKILL.md) that an agent loads on demand; then an agentic workflow declares that skill in its skills: frontmatter, which gh-aw installs before the agent runs, and runs it on a trigger, ending in a pull request you review. The prompt shown is the real request that produced this slide, and the skill is the cracktro skill that builds this deck. The workflow file is illustrative.\nWhy: Factories are not a platform project up front. They grow from one-off chat to reusable skill to automated workflow, so each stage reuses the last one's work.\nWhen: Open The Steady Factory band here: turn one prompt into a reusable process. Show the chat, reveal the skill (reuse), then the workflow and its pull request (automate). Ask whether that repeatable process stays reliable when agents burst ahead and advance to the tortoise and hare.",
       el: root,
       ...stepper(2, {
         onStep(k, n, opts) {

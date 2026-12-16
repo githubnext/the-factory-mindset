@@ -11,10 +11,10 @@ quote, shows how the factory works in four bands, each a mindset shift from codi
 against gh-aw's own measured factory in an evidence band, and closes. The title, the quote, the automation slide, the
 factory-mindset thesis and the finale are header-less solo rows. The thesis precedes the four process bands: Design
 the line (from coding to designing: agent choice, safety, the sandbox; three main-line slides), Transform your process
-(from replacing to weaving: start from where you are, a prompt you already use reused and automated, then weave agents
-into review as the worked example: agent review, feedback loops, checks; four main-line slides), The Steady Factory
-(from bursts to subscriptions: the tortoise and the hare, freight trains not race cars, subscriptions to goodness, daily
-improvers as the worked example; four main-line slides) and Scale the factory (from one repo to many: a factory per repo,
+(from replacing to weaving: start from where you are and weave agents into review as the worked example: agent review,
+feedback loops, checks; three main-line slides), The Steady Factory (from bursts to subscriptions: reuse and automate
+a prompt, then show the tortoise and the hare, freight trains not race cars, subscriptions to goodness and daily
+improvers as worked examples; five main-line slides) and Scale the factory (from one repo to many: a factory per repo,
 enterprise campaigns; two main-line slides). Slides marked `illustrative` are placeholders
 until their producers replace them.
 
@@ -335,16 +335,15 @@ techniques: custom:boundary-map, flow-diagram
 composition: nested
 animation: progressive-reveal, staged-transition
 devices: annotation, highlight, direct-labels
-continuity: picks up #controlled-explosions (cylinder wall becomes the sandbox, valves become safe outputs) and shows how gh-aw builds it; closes the Design the line band, and the pull request it lands hands off to the Transform your process band (#review-the-process) and #starts-with-a-prompt
+continuity: picks up #controlled-explosions (cylinder wall becomes the sandbox, valves become safe outputs) and shows how gh-aw builds it; closes the Design the line band, and the pull request it lands hands off to the Transform your process band (#review-the-process)
 
 ### Transform your process {#review-the-process}
 
 #### Summary
 
 Band header (Transform your process): from replacing to weaving; start from where you are and weave agents
-into your existing process. It opens with the prompt you already type in chat, reused as a skill and automated as a
-workflow; review is the worked example because every team runs it; the same weave transforms triage, docs, releases and
-any other process you already run.
+into your existing process. Review is the worked example because every team runs it; the same weave transforms
+triage, docs, releases and any other process you already run.
 
 #### Keywords
 
@@ -356,67 +355,6 @@ docs, releases, prompt, chat, skill, pull requests
 
 - The line is safe to run. But we already have processes: chat prompts, review, triage, docs, releases. Do we throw them away and start over for agents?
 - No. Start from where you are: the prompt you already type in chat. Reuse it, automate it, then weave agents into review, the process every team runs. The same weave works for the rest.
-
-### Every factory starts with a prompt. {#starts-with-a-prompt}
-
-#### Notes
-
-illustrative
-
-#### Summary
-
-A factory is built by reuse, then automation: solve a task once in chat with an agent, capture what worked as a
-skill (a folder of instructions, scripts and references an agent loads on demand), then let an agentic workflow
-declare that same skill and run it on a trigger, ending in a pull request you review. The chat prompt is the real
-request behind this slide and the skill is the cracktro skill that builds this deck; the workflow file is
-illustrative.
-
-#### Keywords
-
-prompt, chat, Copilot, agent skills, SKILL.md, reuse, automate, GitHub Agentic Workflows, skills frontmatter,
-schedule, trigger, safe outputs, pull request, review, cracktro, how a factory is built, transform your process,
-start from where you are
-
-#### Captions
-
-- Weaving agents in sounds like a big platform project. Where does a factory actually start?
-- Where you already are: a prompt. You solve one task in chat with an agent. This slide started that way: "Add a slide on how the factory is built."
-- But a chat is gone once you close it. How does that become repeatable?
-- You capture what worked as a skill: a folder of instructions, scripts and references an agent loads when needed. Now anyone, or any agent, can rerun it.
-- And the factory part? Somebody still has to type the prompt.
-- Not anymore. An agentic workflow declares that same skill, runs it weekly and ends in a pull request you review. So what happens to review when those pull requests keep coming?
-
-#### Steps
-
-- "Reuse it." joins the heading. A Reuse arrow runs from the chat prompt to a skill card: the githubnext/cracktro
-  skill folder with SKILL.md instructions, scripts, checks and reference guides. Its lane reads Reusable: anyone, any
-  agent.
-- "Then automate it." completes the heading. An Automate arrow runs from SKILL.md to the highlighted skills: lines
-  of an illustrative agentic workflow file that runs weekly and may create a pull request. Its lane reads Automated:
-  pull request, you review.
-
-#### Reading
-
-[{"type":"text","text":"Every factory starts with a prompt. Reuse it. Then automate it. The second sentence builds clause by clause with the steps. Three stations run left to right. 01 Chat: this slide's real prompt, \"Add a slide on how the factory is built\", typed by a person, with the agent's replies: slide drafted, checks run, preview ready. Its lane reads One-off: you, every time. A Reuse arrow leads to 02 Skill: the githubnext/cracktro skill folder with SKILL.md for instructions, scaffold.mjs for scripts, verify/ for checks and guides such as voice.md for references. Its lane reads Reusable: anyone, any agent. An Automate arrow runs from SKILL.md to 03 Agentic workflow, an illustrative file .github/workflows/refresh-deck.md whose frontmatter runs on a weekly schedule, lists the same skill, githubnext/cracktro/skills/cracktro@v0.5.4, under highlighted skills: lines, and allows a create-pull-request safe output, with the prompt \"Refresh the deck's evidence slides.\" Its lane reads Automated: pull request, you review."}]
-
-#### Visualization
-
-slide-type: diagram
-techniques: flow-diagram, code-listing
-composition: sequential
-animation: progressive-reveal
-devices: direct-labels
-continuity: opens the Transform your process band by starting from where you are, the chat prompt you already use; the pull request you review echoes the review gate on #factory-mindset and runs on the safe line from #safety-and-control; hands off to #ready-for-review, which weaves agents into the review that pull request reaches; #factory-of-factories later turns building the factory itself into a prompt
-
-#### Rank
-
-total: 92.4
-scores: thesis 3, arc 3, focus 2, encoding 3, evidence 3, voice 3, memorability 2
-fingerprint: 1bcbcad6532d
-rubric: 1
-ranked: 2026-12-15
-why: Action title builds across steps and is true at each one: 'Every factory starts with a prompt.' then 'Reuse it. Then automate it.' The three-stage flow (one-off → reusable → automated) has a meaningful order. The peak is the highlighted skills: line, which ties the workflow back to the skill. It ends on 'Pull request → you review'. The single blue accent marks only the new idea at each step. Using the slide's own real prompt and the skill that built the deck is a strong self-referential moment, and the illustrative workflow is labelled. Captions add the questions that drive the reveal and hand off to #agents-on-actions. Step 02 adds a lot at once (title line, an 8-line YAML listing, footer), and the code text is small for a mainstage. The workflow/YAML visual may also echo #agents-on-actions and #factory-of-factories.
-fix: Keep this flow-diagram plus code-listing build. In step 02, reduce the workflow card to the three frontmatter keys (schedule, skills, create-pull-request) at larger size so the highlighted skills: line is the only thing the eye lands on. Lift the bottom pill row off the chrome dot grid. Title stays as is.
 
 ### Agents review first. Humans meet a clean pull request. {#ready-for-review}
 
@@ -474,7 +412,7 @@ techniques: flow-diagram, big-number
 composition: sequential
 animation: progressive-reveal
 devices: annotation, highlight, direct-labels, evidence-drill
-continuity: brings the Transform your process band to its worked example, the review process teams already run with agents woven in; picks up the pull request the #starts-with-a-prompt workflow opens, flips it from draft to ready and follows it through the PR Sous Chef review loop to a person; hands off to #feedback-loops, which lifts that loop out of review into a pattern for any process
+continuity: brings the Transform your process band to its worked example, the review process teams already run with agents woven in; follows the pull request through the PR Sous Chef review loop to a person; hands off to #feedback-loops, which lifts that loop out of review into a pattern for any process
 
 ### Open loop, agents drift. Close the loop and they converge. {#feedback-loops}
 
@@ -585,7 +523,7 @@ techniques: unit-chart, stacked-bar, big-number
 composition: juxtaposed
 animation: playhead, progressive-reveal
 devices: direct-labels, pictograms, annotation, highlight
-continuity: answers the question #feedback-loops closes on (does every PR still need deep human review once the loop is trusted?) by costing the human's review, showing what the person's job becomes once a process is transformed; closes the Transform your process band and hands off to #the-steady-factory, which asks why not unleash a swarm of agents once the checks are trusted
+continuity: answers the question #feedback-loops closes on (does every PR still need deep human review once the loop is trusted?) by costing the human's review, showing what the person's job becomes once a process is transformed; closes the Transform your process band and hands off to #the-steady-factory and #starts-with-a-prompt, which show how repeatable work becomes the steady factory rather than a swarm
 
 ### The Steady Factory {#the-steady-factory}
 
@@ -601,6 +539,67 @@ the steady factory, how the factory works, mindset shift, from bursts to subscri
 
 - The checks are trusted and the skim is fast. So why not unleash a hundred agents at once?
 - Because a factory pays off by being boring: reliable, predictable, manageable. Steady agents you can manage beat a swarm you can't.
+
+### Every factory starts with a prompt. {#starts-with-a-prompt}
+
+#### Notes
+
+illustrative
+
+#### Summary
+
+A factory is built by reuse, then automation: solve a task once in chat with an agent, capture what worked as a
+skill (a folder of instructions, scripts and references an agent loads on demand), then let an agentic workflow
+declare that same skill and run it on a trigger, ending in a pull request you review. The chat prompt is the real
+request behind this slide and the skill is the cracktro skill that builds this deck; the workflow file is
+illustrative.
+
+#### Keywords
+
+prompt, chat, Copilot, agent skills, SKILL.md, reuse, automate, GitHub Agentic Workflows, skills frontmatter,
+schedule, trigger, safe outputs, pull request, review, cracktro, how a factory is built, the steady factory,
+reliable, predictable, manageable
+
+#### Captions
+
+- Weaving agents in sounds like a big platform project. Where does a factory actually start?
+- Where you already are: a prompt. You solve one task in chat with an agent. This slide started that way: "Add a slide on how the factory is built."
+- But a chat is gone once you close it. How does that become repeatable?
+- You capture what worked as a skill: a folder of instructions, scripts and references an agent loads when needed. Now anyone, or any agent, can rerun it.
+- And the factory part? Somebody still has to type the prompt.
+- Not anymore. An agentic workflow declares that same skill, runs it weekly and ends in a pull request you review. So what happens to review when those pull requests keep coming?
+
+#### Steps
+
+- "Reuse it." joins the heading. A Reuse arrow runs from the chat prompt to a skill card: the githubnext/cracktro
+  skill folder with SKILL.md instructions, scripts, checks and reference guides. Its lane reads Reusable: anyone, any
+  agent.
+- "Then automate it." completes the heading. An Automate arrow runs from SKILL.md to the highlighted skills: lines
+  of an illustrative agentic workflow file that runs weekly and may create a pull request. Its lane reads Automated:
+  pull request, you review.
+
+#### Reading
+
+[{"type":"text","text":"Every factory starts with a prompt. Reuse it. Then automate it. The second sentence builds clause by clause with the steps. Three stations run left to right. 01 Chat: this slide's real prompt, \"Add a slide on how the factory is built\", typed by a person, with the agent's replies: slide drafted, checks run, preview ready. Its lane reads One-off: you, every time. A Reuse arrow leads to 02 Skill: the githubnext/cracktro skill folder with SKILL.md for instructions, scaffold.mjs for scripts, verify/ for checks and guides such as voice.md for references. Its lane reads Reusable: anyone, any agent. An Automate arrow runs from SKILL.md to 03 Agentic workflow, an illustrative file .github/workflows/refresh-deck.md whose frontmatter runs on a weekly schedule, lists the same skill, githubnext/cracktro/skills/cracktro@v0.5.4, under highlighted skills: lines, and allows a create-pull-request safe output, with the prompt \"Refresh the deck's evidence slides.\" Its lane reads Automated: pull request, you review."}]
+
+#### Visualization
+
+slide-type: diagram
+techniques: flow-diagram, code-listing
+composition: sequential
+animation: progressive-reveal
+devices: direct-labels
+continuity: opens The Steady Factory band by turning one prompt and one agent run into a reusable, predictable process; the pull request you review echoes the review gate on #factory-mindset and runs on the safe line from #safety-and-control; hands off to #tortoise-and-hare, which asks whether that repeatable process stays reliable when agents burst ahead
+
+#### Rank
+
+total: 92.4
+scores: thesis 3, arc 3, focus 2, encoding 3, evidence 3, voice 3, memorability 2
+fingerprint: 1bcbcad6532d
+rubric: 1
+ranked: 2026-12-15
+why: Action title builds across steps and is true at each one: 'Every factory starts with a prompt.' then 'Reuse it. Then automate it.' The three-stage flow (one-off → reusable → automated) has a meaningful order. The peak is the highlighted skills: line, which ties the workflow back to the skill. It ends on 'Pull request → you review'. The single blue accent marks only the new idea at each step. Using the slide's own real prompt and the skill that built the deck is a strong self-referential moment, and the illustrative workflow is labelled. Captions add the questions that drive the reveal and hand off to #tortoise-and-hare. Step 02 adds a lot at once (title line, an 8-line YAML listing, footer), and the code text is small for a mainstage. The workflow/YAML visual may also echo #agents-on-actions and #factory-of-factories.
+fix: Keep this flow-diagram plus code-listing build. In step 02, reduce the workflow card to the three frontmatter keys (schedule, skills, create-pull-request) at larger size so the highlighted skills: line is the only thing the eye lands on. Lift the bottom pill row off the chrome dot grid. Title stays as is.
 
 ### Slow and steady wins the race. {#tortoise-and-hare}
 
