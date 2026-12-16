@@ -690,6 +690,16 @@ animation: playhead, progressive-reveal
 devices: direct-labels, annotation, pictograms, highlight
 continuity: answers the question #tortoise-and-hare hands off (if steady wins, why does setting up a factory feel slow at first?) by racing a race car against a freight train on one cumulative-work chart, where the slow stretch is rail-laying and the train then passes the car; releases into #subscriptions-to-goodness, which asks what to ship once the train runs on a timetable (a small piece of goodness every day)
 
+#### Rank
+
+total: 87.7
+scores: thesis 2, arc 3, focus 2, encoding 3, evidence -, voice 3, memorability 3
+fingerprint: 2104e48fb1c8
+rubric: 1
+ranked: 2026-12-16
+why: [object Object]
+fix: Use the action-title recipe: “Lay the rails once; ship more on every trip.”
+
 ### Don't buy one-offs. Subscribe to goodness. {#subscriptions-to-goodness}
 
 #### Notes
