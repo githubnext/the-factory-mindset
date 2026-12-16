@@ -1262,8 +1262,9 @@ review, pull requests, closing
 #### Visualization
 
 slide-type: concept
-narrative-pattern: progression
-composition: triptych
-animation: staged-transition, ambient-loop
-devices: icon, direct-labels
+narrative-pattern: journey
+techniques: illustration
+composition: sequential
+animation: staged-transition, ambient
+devices: pictograms, direct-labels
 continuity: follows #delivered-is-not-adopted and ends the deck with the metaphor as three growing pictures, from one agent to many processes
