@@ -21,7 +21,9 @@ window.CracktroDeck.slide({
     .s-fm-item rect { stroke: var(--u-ink); stroke-width: 3; fill: var(--u-canvas); }
     .s-fm-item g { fill: var(--u-ink-3); }
 
-    .s-fm-h { position: absolute; left: var(--u-mx); top: 112px; font-size: 104px; white-space: nowrap; }
+    .s-fm-head { position: absolute; left: var(--u-mx); top: 96px; }
+    .s-fm-head .u-h { font-size: 92px; }
+    .s-fm-head .u-lede { margin-top: 6px; }
     .s-fm-col { position: absolute; top: 742px; width: 520px; margin: 0; }
     .s-fm-n { margin: 0 0 18px; font: 400 22px/1 var(--mono); letter-spacing: .14em; text-transform: uppercase;
       color: var(--u-ink-3); }
@@ -135,7 +137,9 @@ window.CracktroDeck.slide({
       group: "metaphor",
       notes: "What: The factory metaphor in three growing pictures: agents are power tools; agentic workflows are processes using machine tools; processes make factories.\nWhy: Leave the audience with one image that scales from a single agent to a whole factory.\nWhen: The very last slide, right after the evidence band; let the pictures play while you take questions.",
       el: frame("s-fm", eyebrow("The metaphor"),
-        h("h2", { class: "u-h s-fm-h" }, "The factory ", h("span", { class: "u-em" }, "mindset")),
+        h("div", { class: "s-fm-head" },
+          h("h2", { class: "u-h" }, "The factory ", h("span", { class: "u-em" }, "mindset")),
+          h("p", { class: "u-lede" }, "can I automate a part of this?")),
         s("svg", { class: "s-fm-svg", viewBox: "0 0 1920 1080", "aria-hidden": "true" },
           drill, line, factory,
           stage(0.5, arrow(612)), stage(1.5, arrow(1240))),
