@@ -240,7 +240,7 @@ window.CracktroDeck.slide({
     return {
       group: "review",
       notes:
-        "What: Control-systems basics on one loop: intent is the setpoint, the agent is the plant, CI, tests, agent reviewers and evals are the sensor, and a controller turns the error (intent minus measured output) into the next fix. PID, mostly P: correct in proportion to the error; a little I clears lingering drift, a little D damps overshoot. Too much gain thrashes, too little never converges. Traces are illustrative, not measured.\nWhy: Agents left open loop drift; stability is something you engineer by closing the loop, not by writing a longer prompt.\nWhen: After ready for review's review loop; press once per stage, say the quote on the last step, then ask whether every PR still needs deep human review.",
+        "What: Control-systems basics on one loop: intent is the setpoint, the agent is the plant, CI, tests, agent reviewers and evals are the sensor, and a controller turns the error (intent minus measured output) into the next fix. PID, mostly P: correct in proportion to the error; a little I clears lingering drift, a little D damps overshoot. Too much gain thrashes, too little never converges. Traces are illustrative, not measured.\nWhy: Agents left open loop drift; stability is something you engineer by closing the loop, not by writing a longer prompt.\nWhen: After ready for review's review loop; press once per stage, say the quote on the last step, then ask whether the agent can close a loop before it even opens a PR.",
       el: root,
       ...st,
       remaining() { return settled ? 0 : Math.max(0, STEP_END[step] - (now - t0)); },
