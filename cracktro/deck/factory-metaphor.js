@@ -133,7 +133,7 @@ window.CracktroDeck.slide({
 
     return {
       group: "metaphor",
-      notes: "What: The factory metaphor in three growing pictures: agents are power tools; agentic workflows are processes using machine tools; processes make factories.\nWhy: Leave the audience with one image that scales from a single agent to a whole factory.\nWhen: The very last slide, after the finale; let the pictures play while you take questions.",
+      notes: "What: The factory metaphor in three growing pictures: agents are power tools; agentic workflows are processes using machine tools; processes make factories.\nWhy: Leave the audience with one image that scales from a single agent to a whole factory.\nWhen: The very last slide, right after the evidence band; let the pictures play while you take questions.",
       el: frame("s-fm", eyebrow("The metaphor"),
         h("h2", { class: "u-h s-fm-h" }, "The factory ", h("span", { class: "u-em" }, "mindset")),
         s("svg", { class: "s-fm-svg", viewBox: "0 0 1920 1080", "aria-hidden": "true" },

@@ -9,7 +9,7 @@ Deliberate deviation from the default deck: this is a focused remake of a mainst
 deck. It has no product band and no workflow inventory. The talk states one idea (the factory mindset) with an outside
 quote, states what a factory is in its own band, shows how it works in four bands, each a mindset shift from coding
 to creating processes, tests it against gh-aw's own measured factory in an evidence band, and closes. The title, the
-quote, the automation slide, the factory-mindset thesis, the finale and the closing factory metaphor are header-less
+quote, the automation slide, the factory-mindset thesis and the closing factory metaphor are header-less
 solo rows. After the thesis,
 four process bands show how it works: Agents are Power Tools (from coding to designing: a prompt becomes a workflow,
 agent choice, safety, the sandbox; four main-line slides), a separate factory-definition band, Transform your process
@@ -1258,32 +1258,7 @@ techniques: sankey, big-number
 composition: single
 animation: progressive-reveal, staged-transition
 devices: highlight, direct-labels, annotation, evidence-drill
-continuity: answers the question #workflows-evolve hands off (does anyone use what it delivers?) with gh-aw's measured adoption ledger; closes the evidence band and hands off to #finale by naming the one number worth measuring
-
-### Agents are power tools. {#finale}
-
-#### Summary
-
-The close: agents are power tools, agentic workflows are machine tools, connected workflows are production
-lines, and production lines create factories. Start with GitHub Agentic Workflows. Behind the words, a
-dimmed, decorative RepoTown (https://githubnext.github.io/repotown/) runs one synthetic town of 64 NPCs
-delegating a backlog to Copilot, coding and reviewing feature pull requests. The town is set up entirely by
-RepoTown's `?configz=` URL flag, loads when the slide is shown and unloads when it is left.
-
-#### Keywords
-
-finale, factory mindset, power tools, machine tools, production lines, factories, GitHub Agentic Workflows, gh-aw, docs, RepoTown, simulation
-
-#### Captions
-
-- Agents are power tools. Agentic workflows are machine tools.
-- Connected workflows are production lines. Production lines create factories.
-
-#### Visualization
-
-slide-type: closing
-composition: single
-continuity: closes the talk after #delivered-is-not-adopted with the four-line metaphor and the docs link, then hands off to #factory-metaphor, which turns the metaphor into three pictures
+continuity: answers the question #workflows-evolve hands off (does anyone use what it delivers?) with gh-aw's measured adoption ledger; closes the evidence band and hands off to #factory-metaphor by naming the one number worth measuring
 
 ### The factory mindset {#factory-metaphor}
 
@@ -1317,4 +1292,4 @@ narrative-pattern: progression
 composition: triptych
 animation: staged-transition, ambient-loop
 devices: icon, direct-labels
-continuity: follows #finale and ends the deck by restating its metaphor as three growing pictures, from one agent to many processes
+continuity: follows #delivered-is-not-adopted and ends the deck with the metaphor as three growing pictures, from one agent to many processes

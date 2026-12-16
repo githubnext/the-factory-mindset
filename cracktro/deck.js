@@ -1,4 +1,4 @@
-// The factory mindset: deck shell (title, mindset interlude, evidence band, finale). Edit this file and the matching
+// The factory mindset: deck shell (title, mindset interlude, evidence band, closing metaphor). Edit this file and the matching
 // sections of slides.md together; slide producers replace one stub at a time between its `---------- slide:` markers.
 // Rerunning scaffold.mjs updates engine files but preserves this talk, even without --scheme light.
 // The scheme is the author's choice: `scheme: "light"` keeps every band light for every viewer (the runtime never
@@ -90,7 +90,7 @@
     .u-px { --u-px: 32px; position: absolute; display: grid; grid-auto-rows: var(--u-px); grid-auto-columns: var(--u-px); }
     .u-px > i { display: block; width: var(--u-px); height: var(--u-px); background: var(--u-c, var(--u-ink)); }
   `;
-  // ---------- shell CSS: producer helpers, title and finale ----------
+  // ---------- shell CSS: producer helpers and title ----------
   // Content slides render `section.slide > div.u-slide` (the runtime positions .slide; .u-slide is the kit's padded
   // frame). Shared helper classes use the sh- prefix; slide-local classes use s-<slide-id>-.
   const css = `${themeCss}
@@ -122,24 +122,10 @@
     @keyframes s-title-up { from { opacity: 0; transform: translateY(16px); } 75% { opacity: .5; transform: none; } to { opacity: 1; transform: none; } }
     @keyframes s-title-blink { from { opacity: 0; } to { opacity: 1; } }
 
-    /* finale: the factory metaphor and a pointer to the docs */
-    .s-finale { position: absolute; inset: 0; color: var(--u-ink); }
-    .s-finale-k { position: absolute; left: 96px; top: 136px; margin: 0; font: 400 44px/1.1 var(--display);
-      font-variation-settings: "wght" 400, "wdth" 100; letter-spacing: -0.02em; color: var(--u-ink); }
-    .s-finale-h { position: absolute; left: 92px; top: 268px; margin: 0; font: 400 76px/1.35 var(--display);
-      font-variation-settings: "wght" 400, "wdth" 100; letter-spacing: -0.035em; color: var(--u-ink); }
-    .s-finale-h > span { display: block; white-space: nowrap; }
-    .s-finale-link { position: absolute; left: 96px; top: 744px; text-decoration: none; }
-    .s-finale-link:hover { background: var(--u-green); border-color: var(--u-green); color: var(--u-canvas); }
-    .s-finale-link:focus-visible { outline: 3px solid var(--u-green); outline-offset: 4px; }
-    .s-finale .u-px { --u-px: 32px; right: 128px; top: 136px; }
-    .s-finale .u-px > i { grid-column: var(--c); grid-row: var(--r); }
-    .active .s-finale-h > span { animation: rise .8s cubic-bezier(.2,.9,.2,1) both calc(var(--n) * 180ms + .15s); }
-    .active .s-finale-link { animation: rise .8s cubic-bezier(.2,.9,.2,1) both .8s; }
   `;
   // Band themes over the light default: flat #F1F5F2 canvas, no glows or pattern (the brand forbids gradients, glows
   // and persistent grids). accent = [band hue, bright, text-safe ink (>= 4.5:1), pale]. Green carries the GitHub
-  // brand on the title, the mindset interlude and the finale; evidence is purple because every measurement is of
+  // brand on the title, the mindset interlude and the closing metaphor; evidence is purple because every measurement is of
   // agents' own work (purple = agent processing/review), leaving green for "merged"/success and blue for tasks.
   // The process bands are blue: they show how tasks move through the factory; its small text uses #004fa4.
   const flat = { base: [241, 245, 242], pal: ["#dcf5e3", "#e6efff", "#ece6ff", "#ffe2f3"], grid: [0, 0, 0, 0, 0], pattern: "none", glow: 0, drift: 0, cell: 48, ang: 0, prog: [0] };
@@ -180,7 +166,6 @@
     steady: processTheme,
     scale: processTheme,
     "evidence": { ...flat, accent: ["#583af7", "#ae85ff", "#583af7", "#ece6ff"], music: "evidence", prog: [0, 2, 4, 5, 7] },
-    finale: { ...green, music: "finale" },
     metaphor: { ...green, music: "finale" },
   };
   // Starter look, kept as the neutral fallback for projectors and print (second in the T cycle).
@@ -274,18 +259,18 @@
       icon: "github",
     },
   };
-  const SOLO = { intro: "Title", quote: "Augmentation, automation, reconstruction", thesis: "The factory mindset", definition: "Factory definition", finale: "Finale", metaphor: "The factory mindset" };
+  const SOLO = { intro: "Title", quote: "Augmentation, automation, reconstruction", thesis: "The factory mindset", definition: "Factory definition", metaphor: "The factory mindset" };
   // name -> { title, summary, bands?, slides? }; open with #<id>&tour=<name>. Short tours list content ids only.
   const TOURS = {
     short: {
       title: "Five-minute tour",
-      summary: "The idea, how a workflow runs safely and gets reviewed, how agent pull requests land, whether they are adopted, the close and the factory metaphor",
-      slides: ["title", "factory-mindset", "safety-and-control", "factory-definition", "ready-for-review", "how-prs-land", "delivered-is-not-adopted", "finale", "factory-metaphor"],
+      summary: "The idea, how a workflow runs safely and gets reviewed, how agent pull requests land, whether they are adopted and the closing factory metaphor",
+      slides: ["title", "factory-mindset", "safety-and-control", "factory-definition", "ready-for-review", "how-prs-land", "delivered-is-not-adopted", "factory-metaphor"],
     },
     full: {
       title: "Full talk",
-      summary: "Every slide: title, the reconstruction quote, the factory mindset, four mindset shifts (the first opens with CI/CD automation today), a separate factory-definition band, the gh-aw evidence band, the finale and the closing factory metaphor",
-      bands: ["intro", "quote", "thesis", "process", "definition", "review", "steady", "scale", "evidence", "finale", "metaphor"],
+      summary: "Every slide: title, the reconstruction quote, the factory mindset, four mindset shifts (the first opens with CI/CD automation today), a separate factory-definition band, the gh-aw evidence band and the closing factory metaphor",
+      bands: ["intro", "quote", "thesis", "process", "definition", "review", "steady", "scale", "evidence", "metaphor"],
     },
   };
   const EYEBROW = "The factory mindset";

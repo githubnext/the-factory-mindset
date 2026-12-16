@@ -23,7 +23,7 @@ Every other gh-aw workflow that delivers safe outputs is counted, not mined indi
 ## 1. Slide
 
 - Marker: `// ---------- slide: delivered-is-not-adopted ----------` (`grep -n "slide: delivered-is-not-adopted" cracktro/deck.js`).
-- CSS prefix `s-dna-`; group `evidence`; root `frame("u-evidence s-dna", ...)`; last slide of the evidence band, before `#finale`.
+- CSS prefix `s-dna-`; group `evidence`; root `frame("u-evidence s-dna", ...)`; last slide of the evidence band, before `#factory-metaphor`.
 - Measured data lives in that block only (grep each):
   1. `DELIVERED` and `PR` (`[merged by a person, pull requests delivered]`).
   2. `ROWS`: `[key, count, kind, step, label, note]` for human, bot (automation + legacy lifecycle), delivery
@@ -332,7 +332,7 @@ Dossier for `#delivered-is-not-adopted` (`.cracktro-work/` is gitignored, so it 
  "interaction": "Show evidence opens delivery-adoption.md L85–L94 (only explicit_human adoption counts toward value) at the pinned commit; steps advance with Next",
  "band": {
   "id": "evidence",
-  "role": "Closing evidence slide: the honesty beat; delivered output is not value until a person adopts it, so measure that ribbon before the finale."
+  "role": "Closing evidence slide: the honesty beat; delivered output is not value until a person adopts it, so measure that ribbon before the closing factory metaphor."
  },
  "visualization": {
   "takeaway": "Of 5,250 delivered outputs, only 3 in 100 were adopted by a person.",

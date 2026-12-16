@@ -18,5 +18,4 @@ window.CracktroVoice = {"version":1,"config":"306b19ecd382","slides":{"title":["
   "how-prs-land":["38ae7568",40.757],
   "week-of-daily-runs":["7a324d53",38.218],
   "workflows-evolve":["9544b0ca",40.21],
-  "delivered-is-not-adopted":["b80b11e8",33.091],
-  "finale":["8bea4c0d",12.288]}};
+  "delivered-is-not-adopted":["b80b11e8",33.091]}};
