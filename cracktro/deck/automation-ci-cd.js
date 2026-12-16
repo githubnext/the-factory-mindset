@@ -66,7 +66,7 @@ window.CracktroDeck.slide({
     const title = h("h2", { class: `u-h ${P}-t` },
       h("span", {}, "CI/CD already runs the script."), " ", h("span", { class: "u-em" }, "It stops where judgment starts."));
     const WORK = ["Triage issues", "Fix docs drift", "Chase flaky tests"];
-    const root = frame(P, eyebrow("Automation today · CI/CD"), title, art,
+    const root = frame(`u-process ${P}`, eyebrow("Automation today · CI/CD"), title, art,
       h("p", { class: `${P}-lab`, style: { left: "64px", top: "444px" } }, "Trigger"),
       h("span", { class: `u-pill u-blue ${P}-trig` }, "push to main"),
       STOPS.map(([name, x]) => h("p", { class: `${P}-st ${P}-main`, style: { left: `${x}px` } }, name)),
@@ -123,9 +123,9 @@ window.CracktroDeck.slide({
       describe: k => SAY[k],
     });
     return {
-      group: "mindset",
+      group: "process",
       notes:
-        "What: CI/CD on GitHub Actions is the automation this room already runs: a push to main triggers build, test and deploy, the same scripted steps every run. Illustrative and qualitative; no measured claims.\nWhy: It grounds the quote's automation stage in something familiar, then shows its limit: work that needs judgment (triage, docs drift, flaky tests, cleanup, review prep) is still done by hand.\nWhen: After the quote, before the factory mindset thesis; let the pulse ship, press → for the leftover work, press → for the empty rail, and leave what runs on it to the thesis slide.",
+        "What: CI/CD on GitHub Actions is the automation this room already runs: a push to main triggers build, test and deploy, the same scripted steps every run. Illustrative and qualitative; no measured claims.\nWhy: It grounds the quote's automation stage in something familiar, then shows its limit: work that needs judgment (triage, docs drift, flaky tests, cleanup, review prep) is still done by hand.\nWhen: First in the Agents are Power Tools band, after its header; let the pulse ship, press → for the leftover work, press → for the empty rail, and leave what runs on it to the thesis slide.",
       el: root,
       ...st,
       tick(t) {

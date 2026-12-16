@@ -1,4 +1,4 @@
-// The factory mindset: deck shell (title, mindset interlude, evidence band, finale). Edit this file and the matching
+// The factory mindset: deck shell (title, mindset interlude, evidence band, closing metaphor). Edit this file and the matching
 // sections of slides.md together; slide producers replace one stub at a time between its `---------- slide:` markers.
 // Rerunning scaffold.mjs updates engine files but preserves this talk, even without --scheme light.
 // The scheme is the author's choice: `scheme: "light"` keeps every band light for every viewer (the runtime never
@@ -90,7 +90,7 @@
     .u-px { --u-px: 32px; position: absolute; display: grid; grid-auto-rows: var(--u-px); grid-auto-columns: var(--u-px); }
     .u-px > i { display: block; width: var(--u-px); height: var(--u-px); background: var(--u-c, var(--u-ink)); }
   `;
-  // ---------- shell CSS: producer helpers, title and finale ----------
+  // ---------- shell CSS: producer helpers and title ----------
   // Content slides render `section.slide > div.u-slide` (the runtime positions .slide; .u-slide is the kit's padded
   // frame). Shared helper classes use the sh- prefix; slide-local classes use s-<slide-id>-.
   const css = `${themeCss}
@@ -122,39 +122,36 @@
     @keyframes s-title-up { from { opacity: 0; transform: translateY(16px); } 75% { opacity: .5; transform: none; } to { opacity: 1; transform: none; } }
     @keyframes s-title-blink { from { opacity: 0; } to { opacity: 1; } }
 
-    /* finale: three large lines and a pointer to the docs */
-    .s-finale { position: absolute; inset: 0; color: var(--u-ink); }
-    .s-finale-k { position: absolute; left: 96px; top: 136px; margin: 0; font: 400 44px/1.1 var(--display);
-      font-variation-settings: "wght" 400, "wdth" 100; letter-spacing: -0.02em; color: var(--u-ink); }
-    .s-finale-h { position: absolute; left: 92px; top: 268px; margin: 0; font: 400 120px/1.1 var(--display);
-      font-variation-settings: "wght" 400, "wdth" 100; letter-spacing: -0.035em; color: var(--u-ink); }
-    .s-finale-h > span { display: block; white-space: nowrap; }
-    .s-finale-link { position: absolute; left: 96px; top: 744px; text-decoration: none; }
-    .s-finale-link:hover { background: var(--u-green); border-color: var(--u-green); color: var(--u-canvas); }
-    .s-finale-link:focus-visible { outline: 3px solid var(--u-green); outline-offset: 4px; }
-    .s-finale .u-px { --u-px: 32px; right: 128px; top: 136px; }
-    .s-finale .u-px > i { grid-column: var(--c); grid-row: var(--r); }
-    .active .s-finale-h > span { animation: rise .8s cubic-bezier(.2,.9,.2,1) both calc(var(--n) * 180ms + .15s); }
-    .active .s-finale-link { animation: rise .8s cubic-bezier(.2,.9,.2,1) both .8s; }
   `;
   // Band themes over the light default: flat #F1F5F2 canvas, no glows or pattern (the brand forbids gradients, glows
   // and persistent grids). accent = [band hue, bright, text-safe ink (>= 4.5:1), pale]. Green carries the GitHub
-  // brand on the title, the mindset interlude and the finale; evidence is purple because every measurement is of
+  // brand on the title, the mindset interlude and the closing metaphor; evidence is purple because every measurement is of
   // agents' own work (purple = agent processing/review), leaving green for "merged"/success and blue for tasks.
   // The process bands are blue: they show how tasks move through the factory; its small text uses #004fa4.
   const flat = { base: [241, 245, 242], pal: ["#dcf5e3", "#e6efff", "#ece6ff", "#ffe2f3"], grid: [0, 0, 0, 0, 0], pattern: "none", glow: 0, drift: 0, cell: 48, ang: 0, prog: [0] };
   const green = { ...flat, accent: ["#08872b", "#0fbf3e", "#087f2a", "#dcf5e3"] };
-  // Runtime synth (M toggles; starts muted). Band music is a list of voice events; fields: runtime.d.ts SynthDef.
-  const arp = (note, vol = 0.06) => [{ voice: "bell", note, every: 0.09, vol }];
+  // A shared, syncopated motif gives each band its own harmonic color without competing with the speaker.
+  const phrase = (melody, chord, bass) => [
+    { voice: "pad", note: chord, dur: 3.5, vol: 0.012, cutoff: 1100 },
+    ...melody.map((note, i) => ({
+      voice: "tone", note, at: [0.12, 0.4, 0.68, 1.1, 1.38, 1.66, 2.08, 2.5][i],
+      dur: i === 7 ? 0.85 : 0.38, vol: i === 7 ? 0.035 : 0.026, cutoff: 2000, detune: 3,
+      pan: i % 2 ? 0.18 : -0.18,
+    })),
+    ...bass.map((note, i) => ({
+      voice: "tone", note, at: [0.12, 1.1, 2.08][i], dur: 0.6, vol: 0.025, cutoff: 700, detune: 2,
+    })),
+    ...[0.4, 1.38, 2.5].map(at => ({ voice: "click", at, hz: 1800, vol: 0.008, q: 3 })),
+  ];
   const sound = window.CracktroDeck.synth({
     muted: true,
     music: {
-      intro: [...arp([60, 64, 67, 72]), { voice: "pad", note: [48, 55, 64], dur: 2.4, vol: 0.03 }],
-      quote: [...arp([57, 64, 69, 72], 0.04), { voice: "pad", note: [45, 52, 57, 64], dur: 2.6, vol: 0.025 }],
-      mindset: [...arp([60, 67, 72, 76], 0.045), { voice: "pad", note: [48, 55, 60, 67], dur: 2.2, vol: 0.025 }],
-      process: arp([62, 65, 69, 74]),
-      "evidence": arp([59, 62, 66, 71]),
-      finale: [...arp([60, 64, 67, 76], 0.07), { voice: "pad", note: [48, 55, 64, 72], dur: 3, vol: 0.035 }],
+      intro: phrase([72, 76, 79, 81, 79, 76, 74, 79], [60, 64, 67, 71], [48, 55, 48]),
+      quote: phrase([69, 72, 76, 79, 76, 72, 71, 76], [57, 60, 64, 67], [45, 52, 45]),
+      mindset: phrase([72, 76, 79, 81, 79, 76, 74, 72], [60, 64, 67, 69], [48, 55, 48]),
+      process: phrase([74, 77, 81, 84, 81, 77, 76, 81], [62, 65, 69, 72], [50, 57, 50]),
+      evidence: phrase([71, 74, 78, 81, 78, 74, 73, 78], [59, 62, 66, 69], [47, 54, 47]),
+      finale: phrase([72, 76, 79, 83, 81, 79, 76, 72], [60, 64, 67, 71], [48, 55, 48]),
     },
   });
   const processTheme = { ...flat, accent: ["#168ffb", "#56adff", "#004fa4", "#e6efff"], music: "process", prog: [0, 2, 5, 7] };
@@ -164,11 +161,12 @@
     mindset: { ...green, music: "mindset", prog: [0, 2, 4, 7] },
     thesis: processTheme,
     process: processTheme,
+    definition: processTheme,
     review: processTheme,
     steady: processTheme,
     scale: processTheme,
     "evidence": { ...flat, accent: ["#583af7", "#ae85ff", "#583af7", "#ece6ff"], music: "evidence", prog: [0, 2, 4, 5, 7] },
-    finale: { ...green, music: "finale" },
+    metaphor: { ...green, music: "finale" },
   };
   // Starter look, kept as the neutral fallback for projectors and print (second in the T cycle).
   const starter = {
@@ -199,6 +197,7 @@
       bands: {
         thesis: paperProcess,
         process: paperProcess,
+        definition: paperProcess,
         review: paperProcess,
         steady: paperProcess,
         scale: paperProcess,
@@ -217,15 +216,14 @@
   // ---------- bands, solo rows and tours ----------
   // group -> header. Solo groups have no BANDS entry, so no header slide; SOLO labels their rows.
   const BANDS = {
-    // How the factory works, split into four mindset shifts: each band names what you stop doing by hand and the
-    // process you build instead. The first keeps the `process` id so existing #process links still open it; the
-    // second keeps `review-the-process` for the same reason, though its story is transforming any existing process.
+    // How the factory works: four mindset shifts, plus a separate band that defines the factory after the first shift.
+    // The first shift keeps the `process` id so existing #process links still open it; the second keeps
+    // `review-the-process` for the same reason, though its story is transforming any existing process.
     process: {
-      title: "Design the line",
-      subtitle: "Stop writing each change. Declare where agents run and what they may touch.",
+      title: "Agents are Power Tools",
       id: "process",
       kicker: "Coding to designing",
-      question: "Where do agents run, and what are they allowed to do?",
+      question: "How do agents become part of a production line?",
       icon: "shieldCheck",
     },
     review: {
@@ -261,18 +259,18 @@
       icon: "github",
     },
   };
-  const SOLO = { intro: "Title", quote: "Augmentation, automation, reconstruction", mindset: "Automation today", thesis: "The factory mindset", finale: "Finale" };
+  const SOLO = { intro: "Title", quote: "Augmentation, automation, reconstruction", thesis: "The factory mindset", definition: "Factory definition", metaphor: "The factory mindset" };
   // name -> { title, summary, bands?, slides? }; open with #<id>&tour=<name>. Short tours list content ids only.
   const TOURS = {
     short: {
       title: "Five-minute tour",
-      summary: "The idea, how a workflow runs safely and gets reviewed, how agent pull requests land, whether they are adopted, and the close",
-      slides: ["title", "factory-mindset", "safety-and-control", "ready-for-review", "how-prs-land", "delivered-is-not-adopted", "finale"],
+      summary: "The idea, how a workflow runs safely and gets reviewed, how agent pull requests land, whether they are adopted and the closing factory metaphor",
+      slides: ["title", "factory-mindset", "safety-and-control", "factory-definition", "ready-for-review", "how-prs-land", "delivered-is-not-adopted", "factory-metaphor"],
     },
     full: {
       title: "Full talk",
-      summary: "Every slide: title, the reconstruction quote, automation today, the factory mindset, how the factory works in four mindset shifts (design the line, transform your process, the steady factory, scale the factory), the gh-aw evidence band and the finale",
-      bands: ["intro", "quote", "mindset", "thesis", "process", "review", "steady", "scale", "evidence", "finale"],
+      summary: "Every slide: title, the reconstruction quote, the factory mindset, four mindset shifts (the first opens with CI/CD automation today), a separate factory-definition band, the gh-aw evidence band and the closing factory metaphor",
+      bands: ["intro", "quote", "thesis", "process", "definition", "review", "steady", "scale", "evidence", "metaphor"],
     },
   };
   const EYEBROW = "The factory mindset";
@@ -287,7 +285,7 @@
     bands: BANDS,
     solo: SOLO,
     tours: TOURS,
-    last: "finale",
+    last: "metaphor",
     tokens: UNIVERSE,
     loader: { tokens: SKINS.universe.loader },
     skins: SKINS,

@@ -11,12 +11,10 @@ window.CracktroVoice = {"version":1,"config":"306b19ecd382","slides":{"title":["
   "ready-for-review":["261557c1",38.772],
   "feedback-loops":["400393c7",42.123],
   "trust-your-process":["76163b97",41.447],
-  "merge-fast-unslop-daily":["a079ac74",48.959],
   "factory-of-factories":["ce5ab2bf",45.678],
   "enterprise-campaigns":["0940f733",42.825],
   "evidence":["d6a3032e",13.397],
   "how-prs-land":["38ae7568",40.757],
   "week-of-daily-runs":["7a324d53",38.218],
   "workflows-evolve":["9544b0ca",40.21],
-  "delivered-is-not-adopted":["b80b11e8",33.091],
-  "finale":["8bea4c0d",12.288]}};
+  "delivered-is-not-adopted":["b80b11e8",33.091]}};
