@@ -15,7 +15,7 @@ four process bands show how it works: Agents are Power Tools (from coding to des
 agent choice, safety, the sandbox; four main-line slides), a separate factory-definition band, Transform your process
 (from replacing to weaving: start from where you are and weave agents into review as the worked example: agent review,
 feedback loops, checks; three main-line slides), The Steady Factory (from bursts to subscriptions: steady throughput, the tortoise and
-the hare, freight trains not race cars, subscriptions to goodness and daily improvers as worked examples; five
+the hare, freight trains not race cars, subscriptions to goodness as worked examples; four
 main-line slides) and Scale the factory (from one repo to many: a factory per repo,
 enterprise campaigns; two main-line slides). Slides marked `illustrative` are placeholders
 until their producers replace them.
@@ -619,7 +619,7 @@ Band header (The Steady Factory): from bursts to subscriptions; a factory pays o
 
 #### Keywords
 
-the steady factory, how the factory works, mindset shift, from bursts to subscriptions, steady throughput, ramp metering, reliability, predictability, manageability, steady agents, agent swarms, tortoise and hare, freight train, subscriptions to goodness, Daily Improvers
+the steady factory, how the factory works, mindset shift, from bursts to subscriptions, steady throughput, ramp metering, reliability, predictability, manageability, steady agents, agent swarms, tortoise and hare, freight train, subscriptions to goodness
 
 #### Captions
 
@@ -802,7 +802,7 @@ continuous improvement, calendar, gh-aw, many daily workflows, measured, show ev
 - So what fills the timetable instead?
 - Subscriptions. Each workflow owns one chore, docs, tests, dependencies, dead code, triage, and drops a small pull request every day. Every tile stays.
 - Is anyone actually running that many?
-- gh-aw already runs many daily workflows, and each one is a subscription. The month is illustrative. Harvest goodness constantly. So what does one look like up close?
+- gh-aw already runs many daily workflows, and each one is a subscription. The month is illustrative. Harvest goodness constantly.
 
 #### Reading
 
@@ -815,7 +815,7 @@ techniques: unit-chart, bar-chart, illustration
 composition: juxtaposed
 animation: playhead, progressive-reveal
 devices: direct-labels, annotation, pictograms, evidence-drill, highlight
-continuity: answers the question #freight-not-race-cars hands off (once the rails run on a timetable, what do you ship on them?) with a calendar month where a one-off spike decays while five daily subscriptions add a small tile every day, noting that gh-aw already runs many daily workflows; releases into #merge-fast-unslop-daily, which shows one subscription up close, Daily Improvers, as the measured worked example
+continuity: answers the question #freight-not-race-cars hands off (once the rails run on a timetable, what do you ship on them?) with a calendar month where a one-off spike decays while five daily subscriptions add a small tile every day, noting that gh-aw already runs many daily workflows; closes The Steady Factory band and hands off to #scale-the-factory and #factory-of-factories
 
 #### Rank
 
@@ -826,73 +826,6 @@ rubric: 1
 ranked: 2026-12-16
 why: An action title that is true from frame one. A playhead-driven month builds Establisher (spike), then build (decay with drift, rot and age), then Peak (measured 144), then Release ('Harvest goodness constantly'). The captions are question-led and hand off cleanly. Points are lost for three accent hues, lanes in different units, a cryptic source tail, and dark-theme captures that render light.
 fix: Apply the visual-language.md 'one accent' technique with a juxtaposed small-multiples layout on a shared value axis: two lanes measured the same way, muted heading. Fix the dark tokens and trim the source line. New title: 'One-offs decay. Subscriptions compound.'
-
-### Slop happens. Embrace Daily Improvers. {#merge-fast-unslop-daily}
-
-#### Summary
-
-A subscription to goodness, measured: merging fast lets some slop through, so make cleanup a slow, steady, manageable daily
-workflow. Daily Improvers are agents that find slop, refactor and test it, and open a small pull request a human is happy to
-merge, every day. The cycle is illustrative; its receipts are
-measured on gh-aw in cycle order: six Daily Improver workflows got 427 cleanup pull requests merged (mostly bloated JavaScript
-and dead Go code; duplicate code was only 4 of them), at a median 85 lines changed, half a typical gh-aw pull request's 169;
-one landed on 25 of 30 days; and together they removed 10,009 more lines than they added, 0.4% of gh-aw's 2.57M
-non-generated lines. Fewer lines is what was measured, not a quality score or a causal effect. It closes The Steady Factory
-and asks whether a workflow could build the next factory.
-
-#### Keywords
-
-Daily Improvers, subscription to goodness, steady, unslop, slop, merge fast, cleanup, improver workflows, daily workflows, refactor, dead code, duplicate code,
-bloated JavaScript, small pull requests, median pull request size, lines added, lines removed, net lines, repo size, gh-aw,
-measured, show evidence, illustrative cycle
-
-#### Captions
-
-- Subscriptions sound nice. What does one actually look like when you measure it on a busy repo?
-- A cleanup shift that never stops. Fast merging lets slop through, so agents find it and fix it, and a human merges one small pull request a day.
-- Steady is good, but is it real, and is that small pull request really duplicate code?
-- Real on gh-aw: hundreds of cleanup pull requests, mostly bloated JavaScript and dead Go code, half the size of a typical pull request at the median, landing most days.
-- So does that slow drip shrink the code, or just churn it?
-- It shrinks it. Daily Improvers deleted ten thousand more lines than they wrote, a trim, not a rewrite. Lines, not a quality score. So could a workflow build the next factory?
-
-#### Steps
-
-- Measured on gh-aw, the FIND and FIX cards light up: six Daily Improver workflows got 427 cleanup pull requests merged, all
-  time 26 Sep 2025 – 12 Nov 2026, by title prefix. Mostly bloated JavaScript and dead Go code; duplicate code: 4 of
-  the 427. The per-workflow ranking is in notes and Show evidence.
-- The MERGE card lights up: half the size of a typical gh-aw PR. Two bars, lines changed per pull request (median, 15 Oct –
-  13 Nov 2026): Daily Improver 85 lines (32 PRs, green) against other PRs 169 lines (1,249 PRs, grey).
-- The REPEAT card lights up: a 30-day strip (15 Oct – 13 Nov 2026) fills one square per day with a Daily Improver pull request
-  merged, 25 of 30 days.
-- All four cards light up and the right column fades back. Under the cycle, on one scale, the 427 pull requests added
-  34,691 lines (grey) and removed 44,700 (green); a bracket marks net −10,009. Scale: 0.4% of gh-aw's 2.57M
-  non-generated lines, a trim, not a rewrite. Peak: Daily Improvers deleted 10,000 more lines than they wrote, one small PR a day. Release:
-  Lines, not a quality score. Snapshot 14 Nov 2026.
-
-#### Reading
-
-[{"type": "text", "text": "Heading: Slop happens. Embrace Daily Improvers. Lede: Agents find and fix the slop fast merging leaves; a human merges each fix. Illustrative cycle: FIND duplicate code (agent), FIX refactor and test (agent), MERGE small delightful PR (human), REPEAT daily."}, {"type": "text", "text": "FIND + FIX, measured on gh-aw: six Daily Improver workflows got 427 cleanup pull requests merged, all time 26 Sep 2025 to 12 Nov 2026, by title prefix. Mostly bloated JavaScript and dead Go code. Duplicate code: 4 of the 427."}, {"type": "table", "caption": "Merged cleanup pull requests per Daily Improver workflow (in notes and Show evidence, not drawn), snapshot 14 Nov 2026", "columns": ["Daily Improver workflow", "What it finds", "Merged PRs"], "rows": [["jsweep", "bloated JavaScript (.cjs)", "144"], ["dead-code-remover", "unreachable Go functions", "117"], ["code-simplifier", "recently modified code to simplify", "89"], ["tidy", "formatting", "66"], ["daily-file-diet", "the largest Go file", "7"], ["duplicate-code-detector", "duplicated code", "4"], ["Total", "", "427"]]}, {"type": "table", "caption": "MERGE: lines changed per merged pull request, median, gh-aw, 15 Oct to 13 Nov 2026", "columns": ["Pull requests", "Median lines changed", "Merged PRs"], "rows": [["Daily Improver", "85", "32"], ["Other PRs", "169", "1,249"]]}, {"type": "text", "text": "REPEAT: a Daily Improver pull request was merged on 25 of the 30 days from 15 Oct to 13 Nov 2026."}, {"type": "table", "caption": "All four: lines changed by the 427 merged pull requests", "columns": ["Lines added", "Lines removed", "Net"], "rows": [["+34,691", "-44,700", "-10,009"]]}, {"type": "text", "text": "Scale: 0.4% of gh-aw's 2.57M non-generated lines (2,571,364 at commit c37e0fd): a trim, not a rewrite. Peak: Daily Improvers deleted 10,000 more lines than they wrote, one small PR a day. Lines, not a quality score."}]
-
-#### Visualization
-
-slide-type: data
-analytical-intent: comparison, temporal, part-to-whole
-narrative-pattern: reveal, accumulation
-techniques: flow-diagram, bar-chart, calendar-heatmap, big-number
-composition: juxtaposed
-animation: progressive-reveal
-devices: direct-labels, annotation, highlight, evidence-drill
-continuity: answers #subscriptions-to-goodness (what does a subscription to goodness look like when it's measured?) with its worked example, a slow, steady and manageable way to maintain software: a daily cleanup loop pays down the slop fast merging lets through, with measured receipts; closes The Steady Factory band and hands off to #scale-the-factory and #factory-of-factories by asking whether a workflow can build the next factory
-
-#### Rank
-
-total: 80.3
-scores: thesis 2, arc 3, focus 2, encoding 2, evidence 3, voice 3, memorability 2
-fingerprint: 1f3a81b3470d
-rubric: 1
-ranked: 2026-12-16
-why: Each step lights one part of the cycle and adds its measured receipt in order, building to a strong peak ('deleted 10,000 more lines than they wrote') with source, n, period and limits on stage. The heading is a slogan rather than the finding, the FIND card's 'Duplicate code' contradicts the 4-of-427 receipt, and the last step is dense.
-fix: Use the slide-patterns.md 'process + receipts' archetype: relabel FIND 'Bloat and dead code' and fold the peak into the title, e.g. 'Daily Improvers deleted 10,000 more lines than they wrote, one small PR a day.' Trim step 04 below 170 words.
 
 ### Scale the factory {#scale-the-factory}
 
@@ -963,7 +896,7 @@ techniques: small-multiples, flow-diagram
 composition: sequential, nested
 animation: progressive-reveal, morph, semantic-zoom, custom:budding
 devices: highlight, direct-labels, annotation
-continuity: opens the Scale the factory band by answering the question #merge-fast-unslop-daily closes on (can a workflow build the next factory?) with the speaker's prompt and its budding copies; hands off to #enterprise-campaigns, which coordinates work across many repositories' factories
+continuity: opens the Scale the factory band after #subscriptions-to-goodness closes The Steady Factory, answering the question #scale-the-factory asks (what happens with hundreds of repositories?) with the speaker's prompt and its budding copies; hands off to #enterprise-campaigns, which coordinates work across many repositories' factories
 
 ### Write a campaign once. Every enrolled repo runs it. {#enterprise-campaigns}
 

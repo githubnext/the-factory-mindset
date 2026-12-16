@@ -11,7 +11,6 @@ window.CracktroVoice = {"version":1,"config":"306b19ecd382","slides":{"title":["
   "ready-for-review":["261557c1",38.772],
   "feedback-loops":["400393c7",42.123],
   "trust-your-process":["76163b97",41.447],
-  "merge-fast-unslop-daily":["a079ac74",48.959],
   "factory-of-factories":["ce5ab2bf",45.678],
   "enterprise-campaigns":["0940f733",42.825],
   "evidence":["d6a3032e",13.397],
