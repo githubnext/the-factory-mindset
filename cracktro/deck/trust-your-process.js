@@ -1,7 +1,7 @@
 window.CracktroDeck.slide({
   id: "trust-your-process",
   scope: true,
-  build: ({ h, s, stepper, how, eyebrow, frame, face }) => {
+  build: ({ h, s, stepper, how, eyebrow, frame }) => {
     const P = "s-typ";
     const LAST = 4;
     const DEEP_MS = 4000, RACE_MS = 6000;

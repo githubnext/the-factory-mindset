@@ -1,7 +1,7 @@
 window.CracktroDeck.slide({
   id: "factory-of-factories",
   scope: true,
-  build: ({ h, s, stepper, how, eyebrow, frame, px, rule }) => {
+  build: ({ h, s, stepper, how, eyebrow, frame, px }) => {
     const P = "s-fof";
     const LAST = 5;
     const aw = window.CracktroDeck.aw;
