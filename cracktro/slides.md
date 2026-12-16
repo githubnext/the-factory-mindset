@@ -3,17 +3,19 @@
 Ordered slides of the factory mindset talk, linked by stable Id (`#<id>`), never by position. Format: one `###`
 section `<Heading> {#<id>}` per slide, then `####` fields Notes (optional: `illustrative`), Summary, Keywords and
 Captions. Update these sections together with `deck.js` (`scheme: "light"`, Universe skin). The runtime generates the
-process band headers (design, review, scale) and the evidence band header from `BANDS`; they are listed here too. A docs build refreshes captions.js after changes to this list.
+process band headers (design, review, steady, scale) and the evidence band header from `BANDS`; they are listed here too. A docs build refreshes captions.js after changes to this list.
 
 Deliberate deviation from the default deck: this is a focused remake of a mainstage talk, not a repository's default
 deck. It has no product band and no workflow inventory. The talk states one idea (the factory mindset) with an outside
-quote, shows how the factory works in three bands, each a mindset shift from coding to creating processes, tests it
+quote, shows how the factory works in four bands, each a mindset shift from coding to creating processes, tests it
 against gh-aw's own measured factory in an evidence band, and closes. The title, the quote, the automation slide, the
-factory-mindset thesis and the finale are header-less solo rows. The thesis precedes the three process bands: Design
+factory-mindset thesis and the finale are header-less solo rows. The thesis precedes the four process bands: Design
 the line (from coding to designing: agent choice, safety, the sandbox; three main-line slides), Transform your process
 (from replacing to weaving: start from where you are, a prompt you already use reused and automated, then weave agents
-into review as the worked example: agent review, feedback loops, checks; four main-line slides) and Scale the factory
-(from fixing to improving: daily improvers, a factory per repo, enterprise campaigns; three main-line slides). Slides marked `illustrative` are placeholders
+into review as the worked example: agent review, feedback loops, checks; four main-line slides), The Steady Factory
+(from bursts to subscriptions: the tortoise and the hare, freight trains not race cars, subscriptions to goodness, daily
+improvers as the worked example; four main-line slides) and Scale the factory (from one repo to many: a factory per repo,
+enterprise campaigns; two main-line slides). Slides marked `illustrative` are placeholders
 until their producers replace them.
 
 ### The factory mindset. {#title}
@@ -164,7 +166,7 @@ techniques: illustration, custom:pixel-mosaic
 composition: juxtaposed
 animation: morph, outcome-loop
 devices: direct-labels
-continuity: fills the empty rail from #automation-ci-cd and echoes the title slide's pixel pieces; hands off to the #process band, the first of three mindset shifts on how the factory works
+continuity: fills the empty rail from #automation-ci-cd and echoes the title slide's pixel pieces; hands off to the #process band, the first of four mindset shifts on how the factory works
 
 ### Design the line {#process}
 
@@ -583,53 +585,199 @@ techniques: unit-chart, stacked-bar, big-number
 composition: juxtaposed
 animation: playhead, progressive-reveal
 devices: direct-labels, pictograms, annotation, highlight
-continuity: answers the question #feedback-loops closes on (does every PR still need deep human review once the loop is trusted?) by costing the human's review, showing what the person's job becomes once a process is transformed; closes the Transform your process band and hands off to #scale-the-factory and #merge-fast-unslop-daily, which asks what happens to the slop that a fast merge lets through
+continuity: answers the question #feedback-loops closes on (does every PR still need deep human review once the loop is trusted?) by costing the human's review, showing what the person's job becomes once a process is transformed; closes the Transform your process band and hands off to #the-steady-factory, which asks why not unleash a swarm of agents once the checks are trusted
 
-### Scale the factory {#scale-the-factory}
+### The Steady Factory {#the-steady-factory}
 
 #### Summary
 
-Band header (Scale the factory): from fixing to improving; stop fixing each change and improve the line that makes all of them.
+Band header (The Steady Factory): from bursts to subscriptions; a factory pays off by being reliable, predictable and manageable, so slow, steady agents beat an uncontrolled swarm.
 
 #### Keywords
 
-scale the factory, how the factory works, mindset shift, from fixing to improving, slop, Daily Improvers, factory of factories, enterprise campaigns, many repositories, consistency
+the steady factory, how the factory works, mindset shift, from bursts to subscriptions, reliability, predictability, manageability, steady agents, agent swarms, tortoise and hare, freight train, subscriptions to goodness, Daily Improvers
 
 #### Captions
 
-- One repository's line works. What happens when slop creeps in, and when there are hundreds of repositories?
-- You stop fixing each change and improve the line instead: improvers clean up daily, every repo grows its own factory, and one campaign reaches them all.
+- The checks are trusted and the skim is fast. So why not unleash a hundred agents at once?
+- Because a factory pays off by being boring: reliable, predictable, manageable. Steady agents you can manage beat a swarm you can't.
+
+### Slow and steady wins the race. {#tortoise-and-hare}
+
+#### Summary
+
+A self-running conceptual race, not a measurement: an uncontrolled swarm of agents bursts ahead and merges a quick handful, then stalls
+at review as pull requests pile up, agents conflict, merges are reverted and a human has to rescue it; one steady agent keeps
+a constant pace, merges on a regular beat, passes review with a small pull request and finishes first. A small hare and
+tortoise peek in with La Fontaine's line from Le Lièvre et la Tortue. A factory pays off by being reliable, predictable and
+manageable.
+
+#### Keywords
+
+tortoise and hare, La Fontaine, Le Lièvre et la Tortue, Rien ne sert de courir, slow and steady, agent swarm, burst, stall,
+review queue, merge conflicts, reverts, steady agents, constant pace, reliability, predictability, manageability, conceptual
+
+#### Captions
+
+- The checks are trusted now. So why not unleash a swarm of agents and let them race?
+- Watch it run. For a few seconds the swarm looks great: twelve agents sprint off and merge a handful while the steady agent is barely a fifth of the way.
+- So where does the swarm lose the lead?
+- At review. Pull requests pile up, agents collide, merges get reverted and someone has to rescue it. All that speed turns into your cleanup.
+- And the single agent just keeps going?
+- Same pace, small pull requests, a quick skim each time, and it finishes first. La Fontaine knew: rien ne sert de courir, il faut partir à point.
+- Then what's the real lesson for a factory?
+- It pays off by being reliable, predictable and manageable. You can't schedule a burst, but you can plan around a steady beat.
+
+#### Reading
+
+[{"type": "text", "text": "Conceptual race, not a measurement, that plays by itself in about twelve seconds. Heading: Slow and steady wins the race. Lede: A swarm sprints. Then it hits review. (the second sentence arrives with the stall, about 2.5 seconds in)"}, {"type": "text", "text": "Self-running, about twelve seconds, no presses (reduced motion and stills show the final frame). 0–2.5 s, the burst: twelve swarm agents launch at once and race far ahead, merging a quick handful (Fast start); one steady agent sets off at a constant pace. 2.5–7.5 s, the stall (Then it hits review. joins the lede): the swarm jams at the Review gate; Reviews pile up, Conflicts flash, two agents fall back and two merges turn into reverts (Reverted), and it Needs rescue; the steady agent keeps its pace and passes review (Small PR, quick skim). 7.5–11.5 s, the finish: the steady agent crosses first (Finished first) with ten evenly spaced merges while the swarm is Still stuck and only one agent squeezes through; a sleeping hare and a tortoise peek in with La Fontaine. About 12 s, the close: the race dims and the closing line lands."}, {"type": "table", "caption": "Two lanes in the same race (conceptual)", "columns": ["Lane", "Start", "At review", "Merges", "Finish"], "rows": [["Swarm (pink): many agents at once", "Bursts far ahead", "Reviews pile up, conflicts, reverts, needs rescue", "A quick handful, then two reverted and one late", "Still stuck at the gate"], ["Steady agent (blue): one pace you manage", "Constant pace", "Small PR, quick skim", "Ten, evenly spaced", "Finished first"]]}, {"type": "text", "text": "Peekaboo: a sleeping hare and a tortoise, with La Fontaine, Le Lièvre et la Tortue: « Rien ne sert de courir ; il faut partir à point. » (There's no use running; you have to set off on time.) Close: A factory pays off by being reliable, predictable, manageable."}]
+
+#### Visualization
+
+slide-type: concept
+techniques: swimlane, unit-chart, illustration
+composition: juxtaposed
+animation: playhead, progressive-reveal
+devices: direct-labels, pictograms, annotation, highlight
+continuity: answers the question #trust-your-process hands off (once checks are trusted, why not unleash a swarm?) by racing a swarm against one steady agent through the same review gate, calling back that lane's quick skim; opens The Steady Factory band after #the-steady-factory and releases into #freight-not-race-cars, which asks why, if steady wins, setting it up feels slow at first
+
+#### Rank
+
+total: 84.2
+scores: thesis 2, arc 3, focus 2, encoding 3, evidence -, voice 3, memorability 2
+fingerprint: aa2643542dbd
+rubric: 1
+ranked: 2026-12-16
+why: [object Object]
+fix: Keep the steady lane and FINISHED FIRST at full strength in the final frame and mute only the swarm; consider the title 'A steady agent beats a swarm stuck at review'.
+
+### Automation is a freight train, not a race car. {#freight-not-race-cars}
+
+#### Summary
+
+A self-running conceptual chart, not a measurement: cumulative work delivered over time. A race car starts instantly and climbs
+at one steady slope, one driver and the same effort on every trip. A freight train delivers nothing while its rails are laid
+(workflows, checks, permissions, safe outputs and a timetable), then departs with PRs and fixes as cargo, climbs steeply,
+passes the car and pulls far ahead. Setting up a factory feels slow because the first stretch is rail-laying; invest in the
+rails, because the payoff is steady, massive efficiency.
+
+#### Keywords
+
+freight train, race car, rails, setup cost, crossover, cumulative work, payoff, efficiency, workflows, checks, permissions,
+safe outputs, timetable, cargo, pull requests, fixes, schedule, agentic automation, conceptual
+
+#### Captions
+
+- If steady wins, why does building a factory feel so slow at first?
+- Because you start by laying rails. Workflows, checks, permissions, safe outputs, a timetable. Meanwhile a quick prompt, the race car, is already delivering.
+- So the race car is ahead. When does that change?
+- When the train departs. Every trip it hauls a full load of PRs and fixes on schedule, while the car still needs its driver for each lap.
+- And that's the crossover on the chart?
+- Right, the train passes the car and pulls far ahead. The curves are conceptual, not measured, but the shape is the point.
+- So what's the takeaway for a team deciding where to spend time?
+- Invest in the rails. The setup is the slow part, and it's what makes every later trip cheap.
+
+#### Reading
+
+[{"type": "text", "text": "Conceptual chart, not a measurement, that plays by itself in about twelve seconds; no values on either axis. Heading: Automation is a freight train, not a race car. Lede: Setup feels slow. Then the train pulls away. (the second sentence arrives at the crossover, about 5.4 seconds in)"}, {"type": "text", "text": "Self-running, about twelve seconds, no presses (reduced motion and stills show the final frame). Time runs across, cumulative work delivered runs up. 0–3.9 s, laying the rails: the Race car starts at once (Instant start) and climbs at one steady slope; the freight train delivers nothing yet while its flat rails are laid tie by tie and a checklist fills in: Workflows, Checks, Permissions, Safe outputs, Timetable. About 3.9 s, departure: a locomotive with three wagons carrying a pull request, a check and a merge departs (Departs on the timetable); Cargo: PRs and fixes, shipped on schedule. About 5.4 s, the crossover: the steep train line meets the car's line, a ring marks it, Train passes the car, and the car now reads One driver, same effort every trip. 5.4–11 s: the train climbs far above the car (Hauls a full load every trip) and a bracket at the end reads Pulls far ahead, Same rails, more cargo. About 11.6 s, the close lands."}, {"type": "table", "caption": "Two vehicles on the same time axis (conceptual)", "columns": ["Vehicle", "Start", "Each trip", "After the crossover"], "rows": [["Race car (pink)", "Instant start, delivers from the first second", "One driver, the same effort every trip", "Same slope, falls behind"], ["Freight train (blue)", "Delivers nothing while rails are laid: workflows, checks, permissions, safe outputs, a timetable", "Hauls a full load of PRs and fixes on schedule", "Climbs steeply and pulls far ahead"]]}, {"type": "text", "text": "Close: Invest in the rails. The payoff is steady, massive efficiency."}]
+
+#### Visualization
+
+slide-type: concept
+techniques: line-chart, illustration
+composition: superposed
+animation: playhead, progressive-reveal
+devices: direct-labels, annotation, pictograms, highlight
+continuity: answers the question #tortoise-and-hare hands off (if steady wins, why does setting up a factory feel slow at first?) by racing a race car against a freight train on one cumulative-work chart, where the slow stretch is rail-laying and the train then passes the car; releases into #subscriptions-to-goodness, which asks what to ship once the train runs on a timetable (a small piece of goodness every day)
+
+#### Rank
+
+total: 87.7
+scores: thesis 2, arc 3, focus 2, encoding 3, evidence -, voice 3, memorability 3
+fingerprint: 2104e48fb1c8
+rubric: 1
+ranked: 2026-12-16
+why: [object Object]
+fix: Use the action-title recipe: “Lay the rails once; ship more on every trip.”
+
+### Don't buy one-offs. Subscribe to goodness. {#subscriptions-to-goodness}
+
+#### Summary
+
+A self-running illustrative month, plus one measured figure. A one-off, one giant agent pull request, lands on day one as a big
+spike, then the value it still pays off decays as docs drift, tests rot and dependencies age. Below it, five subscriptions
+(docs freshness, test coverage, dependency hygiene, dead-code cleanup, issue triage), each a scheduled agentic workflow, drop
+one small, reviewable pull request every day, and every tile stays. On gh-aw, many workflows already run on a daily schedule,
+and each one is a subscription. Harvest goodness constantly.
+
+#### Keywords
+
+subscriptions to goodness, one-off, burst, giant pull request, decay, subscription, scheduled workflows, daily workflows,
+docs freshness, test coverage, dependency hygiene, dead-code cleanup, issue triage, small pull requests, reviewable, harvest,
+continuous improvement, calendar, gh-aw, many daily workflows, measured, show evidence, illustrative month
+
+#### Captions
+
+- The train runs on a timetable now. So what do we ship on it? One huge agent pull request that fixes everything?
+- That's a one-off. Watch the top lane: a big spike on day one, then docs drift, tests rot and its value decays within weeks.
+- So what fills the timetable instead?
+- Subscriptions. Each workflow owns one chore, docs, tests, dependencies, dead code, triage, and drops a small pull request every day. Every tile stays.
+- Is anyone actually running that many?
+- gh-aw already runs many daily workflows, and each one is a subscription. The month is illustrative. Harvest goodness constantly. So what does one look like up close?
+
+#### Reading
+
+[{"type": "text", "text": "Illustrative month, not a measurement, that plays by itself in about twelve seconds, plus one measured figure. Heading: Don't buy one-offs. Subscribe to goodness. Lede: A one-off spikes once, then decays. (A subscription delivers every day. joins the lede on day eight, about 2.6 seconds in.) Tag: Illustrative month, one tile = one small PR."}, {"type": "text", "text": "Self-running, about twelve seconds, no presses (reduced motion and stills show the final frame). A playhead walks a 30-day calendar, one day every 0.3 seconds. 0.5 s, day one: the One-off lane (pink, One giant agent PR; bar: value still paying off) shows a tall spike, Big burst, done once; the five Subscriptions rows (green, scheduled agentic workflows, one small PR a day each) each get their first tile. Days 2–30, about 0.8–9.2 s: the one-off bars shrink day by day, labelled Docs drift (day 9), Tests rot (day 17) and Deps age (day 25), while every subscription row adds one tile a day and keeps them all. About 9.5 s, end of the month: the one-off lane reads Done once. Then it decays.; a bracket on the subscriptions reads Every day. Small, reviewable, and it all stays. About 10 s, the Peak: gh-aw already runs many daily workflows. Each one is a subscription. with a Show evidence button. About 11 s, the close lands."}, {"type": "table", "caption": "Two ways to spend the timetable (illustrative month)", "columns": ["Lane", "Day one", "Days 2–30", "End of the month"], "rows": [["One-off (pink): one giant agent PR", "A big spike, done once", "Value decays: docs drift, tests rot, deps age", "Done once. Then it decays."], ["Subscriptions (green): docs freshness, test coverage, dependency hygiene, dead-code cleanup, issue triage", "One small PR each", "One small, reviewable PR each, every day", "Thirty tiles per row, and they all stay"]]}, {"type": "text", "text": "Measured: gh-aw already runs many daily workflows (144 workflows in github/gh-aw .github/workflows with a daily schedule, snapshot 17 Nov 2026 (the point-in-time count shown on #week-of-daily-runs; recount with cracktro/refresh/week-of-daily-runs.md, whose 15 Dec 2026 re-measure found 146, not material); the stage says many. Show evidence quotes gh-aw's schedule syntax docs (fuzzy daily schedules). Close: Harvest goodness constantly. Every small win stays."}]
+
+#### Visualization
+
+slide-type: concept
+techniques: unit-chart, bar-chart, illustration
+composition: juxtaposed
+animation: playhead, progressive-reveal
+devices: direct-labels, annotation, pictograms, evidence-drill, highlight
+continuity: answers the question #freight-not-race-cars hands off (once the rails run on a timetable, what do you ship on them?) with a calendar month where a one-off spike decays while five daily subscriptions add a small tile every day, noting that gh-aw already runs many daily workflows; releases into #merge-fast-unslop-daily, which shows one subscription up close, Daily Improvers, as the measured worked example
+
+#### Rank
+
+total: 81.8
+scores: thesis 3, arc 3, focus 2, encoding 2, evidence 2, voice 3, memorability 2
+fingerprint: 6d3ec757af09
+rubric: 1
+ranked: 2026-12-16
+why: An action title that is true from frame one. A playhead-driven month builds Establisher (spike), then build (decay with drift, rot and age), then Peak (measured 144), then Release ('Harvest goodness constantly'). The captions are question-led and hand off cleanly. Points are lost for three accent hues, lanes in different units, a cryptic source tail, and dark-theme captures that render light.
+fix: Apply the visual-language.md 'one accent' technique with a juxtaposed small-multiples layout on a shared value axis: two lanes measured the same way, muted heading. Fix the dark tokens and trim the source line. New title: 'One-offs decay. Subscriptions compound.'
 
 ### Slop happens. Embrace Daily Improvers. {#merge-fast-unslop-daily}
 
 #### Summary
 
-Merging fast lets some slop through, so make cleanup a daily workflow: Daily Improvers are agents that find slop, refactor and
-test it, and open a small pull request a human is happy to merge, every day. The cycle is illustrative; its receipts are
+A subscription to goodness, measured: merging fast lets some slop through, so make cleanup a slow, steady, manageable daily
+workflow. Daily Improvers are agents that find slop, refactor and test it, and open a small pull request a human is happy to
+merge, every day. The cycle is illustrative; its receipts are
 measured on gh-aw in cycle order: six Daily Improver workflows got 427 cleanup pull requests merged (mostly bloated JavaScript
 and dead Go code; duplicate code was only 4 of them), at a median 85 lines changed, half a typical gh-aw pull request's 169;
 one landed on 25 of 30 days; and together they removed 10,009 more lines than they added, 0.4% of gh-aw's 2.57M
-non-generated lines. Fewer lines is what was measured, not a quality score or a causal effect.
+non-generated lines. Fewer lines is what was measured, not a quality score or a causal effect. It closes The Steady Factory
+and asks whether a workflow could build the next factory.
 
 #### Keywords
 
-Daily Improvers, unslop, slop, merge fast, cleanup, improver workflows, daily workflows, refactor, dead code, duplicate code,
+Daily Improvers, subscription to goodness, steady, unslop, slop, merge fast, cleanup, improver workflows, daily workflows, refactor, dead code, duplicate code,
 bloated JavaScript, small pull requests, median pull request size, lines added, lines removed, net lines, repo size, gh-aw,
 measured, show evidence, illustrative cycle
 
 #### Captions
 
-- We just merged at thirty-second-skim speed. Doesn't that leave a mess behind in the codebase?
-- It does. So don't fight slop at the merge button; schedule a cleanup shift. Agents find it and fix it, and a human merges one small pull request a day.
-- Nice loop. Is it real on a busy repo, or just a diagram, and is it really duplicate code?
+- Subscriptions sound nice. What does one actually look like when you measure it on a busy repo?
+- A cleanup shift that never stops. Fast merging lets slop through, so agents find it and fix it, and a human merges one small pull request a day.
+- Steady is good, but is it real, and is that small pull request really duplicate code?
 - Real on gh-aw: hundreds of cleanup pull requests, mostly bloated JavaScript and dead Go code, half the size of a typical pull request at the median, landing most days.
-- But does cleanup shrink the code, or just churn it?
+- So does that slow drip shrink the code, or just churn it?
 - It shrinks it. Daily Improvers deleted ten thousand more lines than they wrote, a trim, not a rewrite. Lines, not a quality score. So could a workflow build the next factory?
 
 #### Steps
 
-- Illustrative cycle from the talk: four cards appear clockwise with arrows between them. FIND, duplicate code, an agent
-  (purple); FIX, refactor and test, an agent (purple); MERGE, a small delightful PR, a human (green); REPEAT, daily (black).
 - Measured on gh-aw, the FIND and FIX cards light up: six Daily Improver workflows got 427 cleanup pull requests merged, all
   time 26 Sep 2025 – 12 Nov 2026, by title prefix. Mostly bloated JavaScript and dead Go code; duplicate code: 4 of
   the 427. The per-workflow ranking is in notes and Show evidence.
@@ -655,7 +803,32 @@ techniques: flow-diagram, bar-chart, calendar-heatmap, big-number
 composition: juxtaposed
 animation: progressive-reveal
 devices: direct-labels, annotation, highlight, evidence-drill
-continuity: answers the question #trust-your-process leaves open (if humans only skim, what happens to the slop that gets through?) with a daily cleanup loop and its measured receipts; hands off to #factory-of-factories by asking whether a workflow can build the next factory
+continuity: answers #subscriptions-to-goodness (what does a subscription to goodness look like when it's measured?) with its worked example, a slow, steady and manageable way to maintain software: a daily cleanup loop pays down the slop fast merging lets through, with measured receipts; closes The Steady Factory band and hands off to #scale-the-factory and #factory-of-factories by asking whether a workflow can build the next factory
+
+#### Rank
+
+total: 80.3
+scores: thesis 2, arc 3, focus 2, encoding 2, evidence 3, voice 3, memorability 2
+fingerprint: 1f3a81b3470d
+rubric: 1
+ranked: 2026-12-16
+why: Each step lights one part of the cycle and adds its measured receipt in order, building to a strong peak ('deleted 10,000 more lines than they wrote') with source, n, period and limits on stage. The heading is a slogan rather than the finding, the FIND card's 'Duplicate code' contradicts the 4-of-427 receipt, and the last step is dense.
+fix: Use the slide-patterns.md 'process + receipts' archetype: relabel FIND 'Bloat and dead code' and fold the peak into the title, e.g. 'Daily Improvers deleted 10,000 more lines than they wrote, one small PR a day.' Trim step 04 below 170 words.
+
+### Scale the factory {#scale-the-factory}
+
+#### Summary
+
+Band header (Scale the factory): from one repo to many; stop building each factory by hand, grow one into many and keep them consistent.
+
+#### Keywords
+
+scale the factory, how the factory works, mindset shift, from one repo to many, factory of factories, enterprise campaigns, many repositories, consistency
+
+#### Captions
+
+- One repository's factory runs steady. What happens when there are hundreds of repositories?
+- You stop building each factory by hand: one prompt grows a factory per repo, and one campaign reaches them all.
 
 ### Steady achieves throughput. {#steady-throughput}
 
@@ -766,7 +939,7 @@ techniques: small-multiples, flow-diagram
 composition: sequential, nested
 animation: progressive-reveal, morph, semantic-zoom, custom:budding
 devices: highlight, direct-labels, annotation
-continuity: answers the question #merge-fast-unslop-daily closes on (can a workflow build the next factory?) with the speaker's prompt and its budding copies; hands off to #enterprise-campaigns, which coordinates work across many repositories' factories
+continuity: opens the Scale the factory band by answering the question #merge-fast-unslop-daily closes on (can a workflow build the next factory?) with the speaker's prompt and its budding copies; hands off to #enterprise-campaigns, which coordinates work across many repositories' factories
 
 ### Write a campaign once. Every enrolled repo runs it. {#enterprise-campaigns}
 

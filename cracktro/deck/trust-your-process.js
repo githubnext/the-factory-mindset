@@ -1,7 +1,7 @@
 window.CracktroDeck.slide({
   id: "trust-your-process",
   scope: true,
-  build: ({ h, s, stepper, how, eyebrow, frame, face }) => {
+  build: ({ h, s, stepper, how, eyebrow, frame }) => {
     const P = "s-typ";
     const LAST = 4;
     const DEEP_MS = 4000, RACE_MS = 6000;
@@ -218,7 +218,7 @@ window.CracktroDeck.slide({
       id: "trust-your-process",
       group: "review",
       notes:
-        "What: An illustrative race over the same hour of your attention. Blue: you read every line of one pull request, an hour of deep review, and one merges. Green: CI, tests, two agent reviewers and safe outputs already did the deep work, so a thirty-second look at intent, summary and evidence is enough, and the same hour lands 120 (60 min / 30 s). The numbers are arithmetic on the premise, not a measurement.\nWhy: If every PR needs deep human review, you don't trust your process, and more reviewers don't scale. The skim is earned by checks, not by carelessness: the human still looks.\nWhen: After feedback loops; open with the provocation, press once per lane, let the grid fill, then close: improve your process, accelerate your factory. Ask which check would let you skim your next PR.",
+        "What: An illustrative race over the same hour of your attention. Blue: you read every line of one pull request, an hour of deep review, and one merges. Green: CI, tests, two agent reviewers and safe outputs already did the deep work, so a thirty-second look at intent, summary and evidence is enough, and the same hour lands 120 (60 min / 30 s). The numbers are arithmetic on the premise, not a measurement.\nWhy: If every PR needs deep human review, you don't trust your process, and more reviewers don't scale. The skim is earned by checks, not by carelessness: the human still looks.\nWhen: After feedback loops; open with the provocation, press once per lane, let the grid fill, then close: improve your process, accelerate your factory. Ask which check would let you skim your next PR, then advance to the The Steady Factory band.",
       el: root,
       ...st,
       remaining() { return settled ? 0 : Math.max(0, STEP_END[step] - (now - t0)); },

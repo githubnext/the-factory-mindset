@@ -1,7 +1,7 @@
 window.CracktroDeck.slide({
   id: "automation-ci-cd",
   scope: true,
-  build: ({ h, s, stepper, how, eyebrow, frame, art }) => {
+  build: ({ h, s, stepper, how, eyebrow, frame }) => {
     const P = "s-acd";
     const TX = 214, Y1 = 500, Y2 = 910;
     const STOPS = [["Build", 700], ["Test", 1000], ["Deploy", 1300]];

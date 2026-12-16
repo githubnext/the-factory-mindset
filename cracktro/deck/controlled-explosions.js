@@ -1,7 +1,7 @@
 window.CracktroDeck.slide({
   id: "controlled-explosions",
   scope: true,
-  build: ({ h, s, stepper, how, eyebrow, frame, px, rows }) => {
+  build: ({ h, s, stepper, how, eyebrow, frame, px }) => {
     const P = "s-ce";
     const aw = window.CracktroDeck.aw;
     // scene units (the SVG is 930 x 880 at slide x 930, y 150); one cylinder centred on CX

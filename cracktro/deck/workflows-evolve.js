@@ -1,7 +1,7 @@
 window.CracktroDeck.slide({
   id: "workflows-evolve",
   scope: true,
-  build: ({ h, s, stepper, how, eyebrow, frame, px, rows }) => {
+  build: ({ h, s, stepper, how, eyebrow, frame, px }) => {
     const P = "s-wfe";
     const LAST = 6;
     // measured on github/gh-aw: commit days (UTC) of the 42 commits touching .github/workflows/go-fan.md, snapshot 2 Dec 2026

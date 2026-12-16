@@ -1,7 +1,7 @@
 window.CracktroDeck.slide({
   id: "factory-of-factories",
   scope: true,
-  build: ({ h, s, stepper, how, eyebrow, frame, px, rule }) => {
+  build: ({ h, s, stepper, how, eyebrow, frame, px }) => {
     const P = "s-fof";
     const LAST = 5;
     const aw = window.CracktroDeck.aw;
@@ -295,7 +295,7 @@ window.CracktroDeck.slide({
       id: "factory-of-factories",
       group: "scale",
       notes:
-        `What: The speaker's prompt, "/agentic-workflows make me a factory for …", builds one repository's factory (improvers and intent → Copilot → pull request → agent reviewers → a person merges, with a fix loop). It then buds into 128 copies in a 16×8 grid sorted by gene (reviewers and improvers across, engine, triage and fix loop down), so no two are alike; one copy up close shows what it added and, faded, what it dropped; finally every merge dot lights. Illustrative: the copies are gene mixes, not measured repositories.\nWhy: Once building a factory is itself a prompt, factories multiply and adapt to each repository; the human merge is the design rule that never mutates.\nWhen: Say the prompt aloud as it types, let one factory assemble, let it bud, land the close-up, then light the merges and hand off to running many factories together.`,
+        `What: The speaker's prompt, "/agentic-workflows make me a factory for …", builds one repository's factory (improvers and intent → Copilot → pull request → agent reviewers → a person merges, with a fix loop). It then buds into 128 copies in a 16×8 grid sorted by gene (reviewers and improvers across, engine, triage and fix loop down), so no two are alike; one copy up close shows what it added and, faded, what it dropped; finally every merge dot lights. Illustrative: the copies are gene mixes, not measured repositories.\nWhy: Once building a factory is itself a prompt, factories multiply and adapt to each repository; the human merge is the design rule that never mutates.\nWhen: Open the Scale the factory band here. Say the prompt aloud as it types, let one factory assemble, let it bud, land the close-up, then light the merges and hand off to running many factories together.`,
       el: root,
       ...st,
       remaining() { return settled ? 0 : Math.max(0, STEP_END[step] - (now - t0)); },
