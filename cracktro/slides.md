@@ -641,6 +641,16 @@ animation: playhead, progressive-reveal
 devices: direct-labels, pictograms, annotation, highlight
 continuity: answers the question #trust-your-process hands off (once checks are trusted, why not unleash a swarm?) by racing a swarm against one steady agent through the same review gate, calling back that lane's quick skim; opens The Steady Factory band after #the-steady-factory and releases into #freight-not-race-cars, which asks why, if steady wins, setting it up feels slow at first
 
+#### Rank
+
+total: 84.2
+scores: thesis 2, arc 3, focus 2, encoding 3, evidence -, voice 3, memorability 2
+fingerprint: aa2643542dbd
+rubric: 1
+ranked: 2026-12-16
+why: [object Object]
+fix: Keep the steady lane and FINISHED FIRST at full strength in the final frame and mute only the swarm; consider the title 'A steady agent beats a swarm stuck at review'.
+
 ### Automation is a freight train, not a race car. {#freight-not-race-cars}
 
 #### Notes
