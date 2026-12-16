@@ -702,23 +702,41 @@ fix: Use the action-title recipe: “Lay the rails once; ship more on every trip
 
 ### Don't buy one-offs. Subscribe to goodness. {#subscriptions-to-goodness}
 
-#### Notes
-
-illustrative
-
 #### Summary
 
-Placeholder: a one-off prompt delivers once and stops; a scheduled agentic workflow is a subscription that keeps delivering
-small, reviewable improvements every day, so the factory harvests goodness constantly. Illustrative.
+A self-running illustrative month, plus one measured figure. A one-off, one giant agent pull request, lands on day one as a big
+spike, then the value it still pays off decays as docs drift, tests rot and dependencies age. Below it, five subscriptions
+(docs freshness, test coverage, dependency hygiene, dead-code cleanup, issue triage), each a scheduled agentic workflow, drop
+one small, reviewable pull request every day, and every tile stays. Measured on gh-aw: 144 workflows already run on a daily
+schedule (snapshot 17 Nov 2026, the count from #week-of-daily-runs). Harvest goodness constantly.
 
 #### Keywords
 
-subscriptions to goodness, one-off, subscription, scheduled workflows, daily workflows, harvest, continuous improvement, compounding, illustrative
+subscriptions to goodness, one-off, burst, giant pull request, decay, subscription, scheduled workflows, daily workflows,
+docs freshness, test coverage, dependency hygiene, dead-code cleanup, issue triage, small pull requests, reviewable, harvest,
+continuous improvement, calendar, gh-aw, 144 daily workflows, measured, show evidence, illustrative month
 
 #### Captions
 
-- Once the rails are down, what should run on them?
-- Subscriptions, not one-offs. Each workflow delivers a little goodness every day, and you just harvest it.
+- The train runs on a timetable now. So what do we ship on it? One huge agent pull request that fixes everything?
+- That's a one-off. Watch the top lane: a big spike on day one, then docs drift, tests rot and its value decays within weeks.
+- So what fills the timetable instead?
+- Subscriptions. Each workflow owns one chore, docs, tests, dependencies, dead code, triage, and drops a small pull request every day. Every tile stays.
+- Is anyone actually running that many?
+- gh-aw already runs a hundred and forty-four daily workflows. The month is illustrative; that count is measured. Harvest goodness constantly. So what does one look like up close?
+
+#### Reading
+
+[{"type": "text", "text": "Illustrative month, not a measurement, that plays by itself in about twelve seconds, plus one measured figure. Heading: Don't buy one-offs. Subscribe to goodness. Lede: A one-off spikes once, then decays. (A subscription delivers every day. joins the lede on day eight, about 2.6 seconds in.) Tag: Illustrative month, one tile = one small PR."}, {"type": "text", "text": "Self-running, about twelve seconds, no presses (reduced motion and stills show the final frame). A playhead walks a 30-day calendar, one day every 0.3 seconds. 0.5 s, day one: the One-off lane (pink, One giant agent PR; bar: value still paying off) shows a tall spike, Big burst, done once; the five Subscriptions rows (green, scheduled agentic workflows, one small PR a day each) each get their first tile. Days 2–30, about 0.8–9.2 s: the one-off bars shrink day by day, labelled Docs drift (day 9), Tests rot (day 17) and Deps age (day 25), while every subscription row adds one tile a day and keeps them all. About 9.5 s, end of the month: the one-off lane reads Done once. Then it decays.; a bracket on the subscriptions reads Every day. Small, reviewable, and it all stays. About 10 s, the Peak: gh-aw already runs 144 daily workflows. Each one is a subscription. with its source line and a Show evidence button. About 11 s, the close lands."}, {"type": "table", "caption": "Two ways to spend the timetable (illustrative month)", "columns": ["Lane", "Day one", "Days 2–30", "End of the month"], "rows": [["One-off (pink): one giant agent PR", "A big spike, done once", "Value decays: docs drift, tests rot, deps age", "Done once. Then it decays."], ["Subscriptions (green): docs freshness, test coverage, dependency hygiene, dead-code cleanup, issue triage", "One small PR each", "One small, reviewable PR each, every day", "Thirty tiles per row, and they all stay"]]}, {"type": "text", "text": "Measured: gh-aw already runs 144 daily workflows, workflows in github/gh-aw .github/workflows with a daily schedule, snapshot 17 Nov 2026 (the point-in-time count shown on #week-of-daily-runs; recount with cracktro/refresh/week-of-daily-runs.md, whose 15 Dec 2026 re-measure found 146, not material). Show evidence quotes gh-aw's schedule syntax docs (fuzzy daily schedules). Close: Harvest goodness constantly. Every small win stays."}]
+
+#### Visualization
+
+slide-type: concept
+techniques: unit-chart, bar-chart, illustration
+composition: juxtaposed
+animation: playhead, progressive-reveal
+devices: direct-labels, annotation, pictograms, evidence-drill, highlight
+continuity: answers the question #freight-not-race-cars hands off (once the rails run on a timetable, what do you ship on them?) with a calendar month where a one-off spike decays while five daily subscriptions add a small tile every day, citing the 144 daily workflows measured on #week-of-daily-runs; releases into #merge-fast-unslop-daily, which shows one subscription up close, Daily Improvers, as the measured worked example
 
 ### Slop happens. Embrace Daily Improvers. {#merge-fast-unslop-daily}
 
