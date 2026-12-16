@@ -738,6 +738,16 @@ animation: playhead, progressive-reveal
 devices: direct-labels, annotation, pictograms, evidence-drill, highlight
 continuity: answers the question #freight-not-race-cars hands off (once the rails run on a timetable, what do you ship on them?) with a calendar month where a one-off spike decays while five daily subscriptions add a small tile every day, citing the 144 daily workflows measured on #week-of-daily-runs; releases into #merge-fast-unslop-daily, which shows one subscription up close, Daily Improvers, as the measured worked example
 
+#### Rank
+
+total: 81.8
+scores: thesis 3, arc 3, focus 2, encoding 2, evidence 2, voice 3, memorability 2
+fingerprint: 6d3ec757af09
+rubric: 1
+ranked: 2026-12-16
+why: An action title that is true from frame one. A playhead-driven month builds Establisher (spike), then build (decay with drift, rot and age), then Peak (measured 144), then Release ('Harvest goodness constantly'). The captions are question-led and hand off cleanly. Points are lost for three accent hues, lanes in different units, a cryptic source tail, and dark-theme captures that render light.
+fix: Apply the visual-language.md 'one accent' technique with a juxtaposed small-multiples layout on a shared value axis: two lanes measured the same way, muted heading. Fix the dark tokens and trim the source line. New title: 'One-offs decay. Subscriptions compound.'
+
 ### Slop happens. Embrace Daily Improvers. {#merge-fast-unslop-daily}
 
 #### Summary
