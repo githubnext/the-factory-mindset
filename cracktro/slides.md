@@ -39,17 +39,17 @@ title, factory mindset, GitHub Agentic Workflows, gh-aw, GitHub Universe, openin
 - Everyone here ships through pull requests and Actions. So what actually changes when agents join the line?
 - We stop typing every change by hand and start building the process that turns intent into reviewed work.
 
-### My laptop died. The work kept moving. {#phone-agent-session}
+### My dead laptop forced me to go Agentic. {#phone-agent-session}
 
 #### Summary
 
-Traveling without a development machine, a person starts a coding task on a phone, switches to another task while a
-cloud agent works, then reviews and comments on the pull request. The interface is an illustrative mockup, not a
-claim about a specific product screen or completion time.
+When my laptop died on a trip, I assigned a coding task to a cloud agent from my phone. I switched tasks, then
+reviewed the pull request and left feedback. The interface is an illustrative mockup, not a claim about a specific
+product screen or completion time.
 
 #### Keywords
 
-phone, cloud agent session, asynchronous work, pull request, review changes, comment, travel, no development machine,
+dead laptop, phone, agentic coding, cloud agent session, asynchronous work, pull request, review changes, comment, travel,
 Copilot, background agent, human review
 
 #### Captions
@@ -79,13 +79,13 @@ continuity: opens with a phone-first example of asynchronous agent work; hands o
 
 #### Rank
 
-total: 90.9
-scores: thesis 3, arc 3, focus 2, encoding 3, evidence 2, voice 3, memorability 3
-fingerprint: a44843142a04
+total: 89.4
+scores: thesis 2, arc 3, focus 2, encoding 3, evidence 3, voice 3, memorability 3
+fingerprint: 6eeaad475dca
 rubric: 1
 ranked: 2026-12-16
-why: The blackout-to-review arc is memorable, but the mock interface and status colors add some visual density.
-fix: Use the flow-diagram recipe and reserve color for the task path; action title: My laptop died. The work kept moving.
+why: The first-person title hooks the story, but 'go Agentic' becomes concrete only as the phone, agent and review appear. Blue and green compete for attention.
+fix: Keep 'My dead laptop forced me to go Agentic.' Use the one-accent technique to emphasize the human decision and ask for a review change the diff does not already show.
 
 ### Don’t speed up the old line. Rebuild it. {#augmentation-automation-reconstruction}
 
