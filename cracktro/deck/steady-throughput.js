@@ -1,7 +1,7 @@
 // Steady achieves throughput: two simulated highways with the same road and the same demand. A second-order macroscopic
-// traffic model (Saint-Venant/Payne–Whitham form with Kerner–Konhäuser closure) runs in a Web Worker; the main thread only
-// draws its snapshots with WebGL. Interchanges are diamond on-ramps laid out with highway geometry: clothoid (Euler
-// spiral) transitions into circular arcs, a tangent, a parallel acceleration lane and a taper.
+// traffic model (Saint-Venant/Payne–Whitham form with Kerner–Konhäuser closure) runs in Cracktro's built-in PDE engine.
+// A slide worker advances the drawn cars from its snapshots; WebGL renders them. Interchanges are diamond on-ramps laid
+// out with highway geometry: clothoid (Euler spiral) transitions into circular arcs, a tangent, an acceleration lane and a taper.
 (() => {
   const WORKER_URL = new URL("./workers/steady-throughput.js", document.currentScript?.src || location.href).href;
   // ---------- slide ----------
@@ -17,7 +17,6 @@
       const YC = [404, 764];
       const RAMPS = [0.22, 0.5, 0.78], W_CELLS = 8, N = 300;
       const K = 475, GAP = 14 / LPX, GAP_PX = 14;
-      // one simulated time unit (a free-flow car crossing ~70% of the road) lasts 2 s on stage
       const MS_PER_UNIT = 2000, HOLD_T = 40;
       // veh/h at the exit: capacity of the equilibrium curve (q_max = 0.1394) is shown as 2,000 veh/h/lane x 3 lanes
       const VEH_H = 6000 / 0.1394, KMH = 120;
@@ -288,7 +287,7 @@
             math: "V_e(rho) = 1 / (1 + e^((rho - 0.25) / 0.06)) - 3.72 * 10^(-6)" },
           { text: "Ramp metering: an ALINEA-style integral controller sets each ramp's release rate `r` from the density measured just downstream of the merge, holding it below the critical density so the freeway keeps flowing at near capacity.",
             math: 'r(t + Delta t) = r(t) + K_R Delta t (rho_"target" - rho_"down")' },
-          { text: "Solved with a finite-volume Rusanov scheme on 300 cells in a Web Worker; both roads get identical platoons from the cross-street signals. Illustrative, not calibrated to a real freeway." },
+          { text: "Cracktro's built-in 1D PDE engine solves a finite-volume Rusanov scheme on 300 cells in a worker; both roads get identical platoons from the cross-street signals. Illustrative, not calibrated to a real freeway." },
         ],
       });
       const evSlot = h("div", { class: `${P}-ev` }, evBtn);
@@ -318,51 +317,6 @@
         draw(f);
       };
 
-      // ---------- worker lifecycle ----------
-      let worker = null, busy = false, owed = 0, last = null, frozen = false, simT = 0, latest = null, finalFrame = null;
-      const holdT = () => { const n = window.CracktroDeck.animationLoops(); return Number.isFinite(n) ? n * HOLD_T : Infinity; };
-      const stop = () => {
-        if (finalFrame) {
-          finalFrame.reject(new Error("Simulation worker stopped before its final frame"));
-          finalFrame = null;
-        }
-        if (worker) worker.terminate();
-        worker = null; busy = false;
-      };
-      const start = (seekTo) => {
-        stop();
-        worker = new Worker(WORKER_URL);
-        worker.onmessage = e => {
-          busy = false;
-          latest = e.data; simT = latest.t;
-          show(latest);
-          if (finalFrame && simT >= HOLD_T - 1e-6) {
-            const ready = finalFrame;
-            finalFrame = null;
-            ready.resolve();
-          }
-        };
-        worker.onerror = event => {
-          if (!finalFrame) return;
-          const ready = finalFrame;
-          finalFrame = null;
-          ready.reject(event.error instanceof Error ? event.error : new Error(event.message || "Simulation worker failed"));
-        };
-        busy = true;
-        worker.postMessage({ type: "init", K, LPX, gap: GAP, gapPx: GAP_PX,
-          ramps: GEOM[0].map(g => ({ len: g.len, stop: g.stop, gore: (g.gx - X0) / LPX })) });
-        if (seekTo) { worker.postMessage({ type: "seek", t: seekTo }); }
-        owed = 0; last = null;
-      };
-      const pump = () => {
-        if (!worker || busy || frozen || owed <= 0) return;
-        const dt = Math.min(owed, 0.06, holdT() - simT);
-        owed = 0;
-        if (dt <= 0) return;
-        busy = true;
-        worker.postMessage({ type: "advance", dt });
-      };
-
       const SAY = [
         "Illustrative simulation. Two highways, three lanes eastbound, with three diamond interchanges each. Identical demand: the cross-street signals release platoons onto each on-ramp. Top, unmetered: platoons merge at once, the merges break down and the jam spills back over the whole road; pink cars are stopped. Bottom, metered: a signal at each ramp releases one car at a time, blue cars wait at the meter, and the freeway stays green near capacity.",
         "The takeaway: same road, same demand, more cars out of the exit when the intake is steady. Factories work the same way: release agent work at the rate review can absorb.",
@@ -373,15 +327,108 @@
         describe: k => SAY[k],
       });
       const reduced = () => window.CracktroDeck.reducedMotion();
-      return {
+
+      // ---------- built-in PDE model and particle worker ----------
+      const traffic = { ramps: RAMPS };
+      const sims = {
+        free: { ...CracktroSim.pde1d({ cells: N, traffic }), seed: 20261215 },
+        metered: { ...CracktroSim.pde1d({ cells: N, traffic: { ...traffic, metered: true } }), seed: 20261215 },
+      };
+      let worker = null, clock = null, offFrame = () => {}, owed = 0, last = null;
+      let stepping = false, frozen = false, latestTime = null, finalFrame = null;
+      const holdT = () => { const n = window.CracktroDeck.animationLoops(); return Number.isFinite(n) ? n * HOLD_T : Infinity; };
+      const reportError = error => {
+        frozen = true;
+        if (finalFrame) {
+          finalFrame.reject(error);
+          finalFrame = null;
+        }
+        console.error("steady-throughput: simulation failed", error);
+      };
+      const stop = () => {
+        offFrame();
+        offFrame = () => {};
+        if (finalFrame) {
+          finalFrame.reject(new Error("Simulation stopped before its final frame"));
+          finalFrame = null;
+        }
+        if (worker) worker.terminate();
+        worker = null;
+        clock = null; stepping = false; owed = 0; last = null;
+      };
+      const startWorker = () => {
+        if (worker) worker.terminate();
+        worker = new Worker(WORKER_URL);
+        worker.onmessage = e => {
+          latestTime = e.data.t;
+          show(e.data);
+          if (finalFrame && Math.abs(latestTime - finalFrame.target) < 1e-6) {
+            const ready = finalFrame;
+            finalFrame = null;
+            ready.resolve();
+          }
+        };
+        worker.onerror = event => reportError(event.error instanceof Error ? event.error : new Error(event.message || "Particle worker failed"));
+        worker.postMessage({ type: "init", K, LPX, gap: GAP, gapPx: GAP_PX,
+          ramps: GEOM[0].map(g => ({ len: g.len, stop: g.stop, gore: (g.gx - X0) / LPX })) });
+      };
+      const pump = () => {
+        if (!clock || stepping || frozen || owed <= 0) return;
+        const activeClock = clock;
+        const remaining = holdT() - activeClock.position.time;
+        const count = Math.min(6, Math.floor(owed * activeClock.hz), Math.floor(remaining * activeClock.hz));
+        if (count <= 0) return;
+        owed -= count / activeClock.hz;
+        stepping = true;
+        activeClock.step(count).then(() => {
+          stepping = false;
+          if (clock !== activeClock) return;
+          if (activeClock.position.time >= holdT()) {
+            frozen = true;
+            owed = 0;
+            void activeClock.pause().catch(reportError);
+          } else pump();
+        }).catch(error => {
+          stepping = false;
+          if (clock === activeClock && !frozen) reportError(error);
+        });
+      };
+      const seekToHold = () => {
+        if (!clock || !worker) return;
+        const target = holdT();
+        if (!Number.isFinite(target)) return;
+        if (latestTime != null && Math.abs(latestTime - target) < 1e-6) return Promise.resolve();
+        if (finalFrame) return finalFrame.promise;
+        let resolve, reject;
+        const promise = new Promise((ok, no) => { resolve = ok; reject = no; });
+        finalFrame = { target, resolve, reject, promise };
+        frozen = true;
+        owed = 0;
+        const targetStep = Math.round(target * clock.hz);
+        const activeClock = clock;
+        const seek = async () => {
+          await activeClock.pause();
+          while (activeClock.position.step !== targetStep) {
+            if (clock !== activeClock) return;
+            const current = activeClock.position.step;
+            const step = current < targetStep
+              ? Math.min(targetStep, current + 500)
+              : Math.max(targetStep, current - 500);
+            await activeClock.seek(step);
+          }
+        };
+        void seek().catch(error => { if (clock === activeClock) reportError(error); });
+        return promise;
+      };
+      const slide = {
         group: "steady",
         notes:
-          "What: Two simulated highways, same road and same demand from three on-ramps fed in platoons by cross-street signals. A second-order macroscopic traffic model (Saint-Venant/Payne–Whitham form with a Kerner–Konhäuser equilibrium speed) runs in a Web Worker. Unmetered, platoons merge at once and the merges break down into stop-and-go waves that discharge below capacity. Metered (ALINEA-style feedback on downstream density), cars wait briefly at the ramp signal and the freeway holds near capacity, so more cars leave the exit. Interchanges are drawn with clothoid spiral–arc–spiral ramps, a parallel acceleration lane and a taper. Illustrative, not calibrated.\nWhy: Throughput comes from steady intake, not from pushing more work in at once. A factory that floods review with agent pull requests jams the same way.\nWhen: Opens The Steady Factory band, right after its header; let the top road jam end to end, then press for the takeaway before the tortoise and the hare.",
+          "What: Two simulated highways, same road and same demand from three on-ramps fed in platoons by cross-street signals. A second-order macroscopic traffic model (Saint-Venant/Payne–Whitham form with a Kerner–Konhäuser equilibrium speed) runs in Cracktro's built-in 1D PDE engine. Unmetered, platoons merge at once and the merges break down into stop-and-go waves that discharge below capacity. Metered (ALINEA-style feedback on downstream density), cars wait briefly at the ramp signal and the freeway holds near capacity, so more cars leave the exit. Interchanges are drawn with clothoid spiral–arc–spiral ramps, a parallel acceleration lane and a taper. Illustrative, not calibrated.\nWhy: Throughput comes from steady intake, not from pushing more work in at once. A factory that floods review with agent pull requests jams the same way.\nWhen: Opens The Steady Factory band, right after its header; let the top road jam end to end, then press for the takeaway before the tortoise and the hare.",
         reading: {
           summary: "Illustrative simulation: ramp metering keeps a freeway near capacity; unmetered platoons trigger stop-and-go waves and lower throughput.",
           blocks: [
             { type: "text", text: "Heading: Steady achieves throughput. Two simulated three-lane highways share the same road and demand: three diamond-interchange on-ramps fed in platoons by cross-street signals. Top, unmetered: platoons merge at once, the merges break down and the jam spills back over the whole road. Bottom, metered: ramp signals release one car at a time, holding density just downstream of each merge below critical, so the freeway flows near capacity." },
-            { type: "text", text: "Model: a second-order macroscopic traffic model in Saint-Venant form, rho_t + q_x = S and q_t + (q v + c0^2 rho)_x = nu q_xx + rho (Ve(rho) - v) / tau, with a Kerner–Konhäuser equilibrium speed, solved by a finite-volume Rusanov scheme on 300 cells in a Web Worker. In this setup the metered road leaves about half again as many vehicles per hour at the exit. Illustrative, not calibrated to a real freeway." },
+            { type: "text", text: "Model: Cracktro's built-in declarative 1D PDE engine solves a second-order macroscopic traffic model in Saint-Venant form, rho_t + q_x = S and q_t + (q v + c0^2 rho)_x = nu q_xx + rho (Ve(rho) - v) / tau. In this setup the metered road leaves about half again as many vehicles per hour at the exit. Illustrative, not calibrated to a real freeway." },
             { type: "text", text: "Takeaway: same road, same demand, more throughput when the intake is steady. Release agent work at the rate review can absorb." },
           ],
         },
@@ -390,24 +437,17 @@
         enter(dir) {
           st.enter(dir);
           frozen = reduced();
-          start(frozen ? HOLD_T : 0);
+          owed = 0; last = null; latestTime = null;
+          startWorker();
+          if (frozen && clock) void seekToHold();
         },
-        leave() { stop(); },
+        leave() {
+          frozen = true;
+          stop();
+        },
         still() {
           st.still();
-          frozen = true;
-          if (!worker || simT >= HOLD_T - 1e-6) return;
-          if (finalFrame) return finalFrame.promise;
-          let resolve, reject;
-          const promise = new Promise((ok, no) => { resolve = ok; reject = no; });
-          finalFrame = { promise, resolve, reject };
-          try {
-            worker.postMessage({ type: "seek", t: HOLD_T });
-          } catch (error) {
-            finalFrame = null;
-            reject(error);
-          }
-          return promise;
+          return seekToHold();
         },
         remaining() { return 0; },
         tick(t) {
@@ -416,6 +456,21 @@
           pump();
         },
       };
+      return CracktroSim.attach(slide, {
+        sims, sync: true, autostart: false,
+        onError: reportError,
+        ready(_, attachedSlide, groupClock) {
+          clock = groupClock;
+          offFrame = clock.onFrame((snapshots, position) => {
+            if (worker) worker.postMessage({
+              type: "frame", t: position.time,
+              roads: [snapshots.free.state, snapshots.metered.state],
+            });
+          });
+          if (frozen) void seekToHold()?.catch(() => {});
+          else pump();
+        },
+      });
     },
   });
 })();

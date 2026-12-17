@@ -790,8 +790,9 @@ Two simulated three-lane highways share the same road and the same demand: three
 platoons by cross-street signals. Unmetered, platoons merge at once, the merges break down, the jam spills back over the
 whole road and the exit discharges about 3,500 vehicles an hour. Metered, ramp signals release one car at a time, holding the density just
 downstream of each merge below critical, and the exit carries about 5,400, roughly half again as many from the same road. A
-second-order macroscopic traffic model in Saint-Venant form runs in a Web Worker; WebGL draws the cars. Illustrative, not
-calibrated. The lesson for a factory: release agent work at the rate review can absorb.
+second-order macroscopic traffic model in Saint-Venant form runs in Cracktro's built-in 1D PDE engine; a slide worker
+animates the cars and WebGL draws them. Illustrative, not calibrated. The lesson for a factory: release agent work at
+the rate review can absorb.
 
 #### Keywords
 
@@ -819,7 +820,7 @@ clothoid, acceleration lane, simulation, Web Worker, WebGL, intake, backpressure
 
 #### Reading
 
-[{"type": "text", "text": "Illustrative simulation. Heading: Steady achieves throughput. Two simulated three-lane highways share the same road and demand: three diamond-interchange on-ramps fed in platoons by cross-street signals. Top, unmetered on-ramps: platoons merge at once, the merges break down and the jam spills back over the whole road. Bottom, metered on-ramps: ramp signals release one car at a time, holding density just downstream of each merge below critical, so the freeway flows near capacity."}, {"type": "table", "caption": "Simulated steady state at the exit (illustrative, not calibrated)", "columns": ["Highway", "Throughput", "Mean speed"], "rows": [["Unmetered on-ramps", "about 3,500 veh/h", "about 15 km/h, stop-and-go"], ["Metered on-ramps", "about 5,400 veh/h", "about 90 km/h"]]}, {"type": "text", "text": "Model: rho_t + q_x = S and q_t + (q v + c0^2 rho)_x = nu q_xx + rho (Ve(rho) - v) / tau, a second-order Saint-Venant-form traffic model with a Kerner–Konhäuser equilibrium speed, solved by a finite-volume Rusanov scheme on 300 cells in a Web Worker. Meters use ALINEA-style integral feedback on downstream density. Takeaway: same road, same demand, about half again as much throughput when the intake is steady. Release agent work at the rate review can absorb."}]
+[{"type": "text", "text": "Illustrative simulation. Heading: Steady achieves throughput. Two simulated three-lane highways share the same road and demand: three diamond-interchange on-ramps fed in platoons by cross-street signals. Top, unmetered on-ramps: platoons merge at once, the merges break down and the jam spills back over the whole road. Bottom, metered on-ramps: ramp signals release one car at a time, holding density just downstream of each merge below critical, so the freeway flows near capacity."}, {"type": "table", "caption": "Simulated steady state at the exit (illustrative, not calibrated)", "columns": ["Highway", "Throughput", "Mean speed"], "rows": [["Unmetered on-ramps", "about 3,500 veh/h", "about 15 km/h, stop-and-go"], ["Metered on-ramps", "about 5,400 veh/h", "about 90 km/h"]]}, {"type": "text", "text": "Model: rho_t + q_x = S and q_t + (q v + c0^2 rho)_x = nu q_xx + rho (Ve(rho) - v) / tau, a second-order Saint-Venant-form traffic model with a Kerner–Konhäuser equilibrium speed, solved by Cracktro's built-in 1D PDE engine using a finite-volume Rusanov scheme on 300 cells in a Web Worker. Meters use ALINEA-style integral feedback on downstream density. Takeaway: same road, same demand, about half again as much throughput when the intake is steady. Release agent work at the rate review can absorb."}]
 
 #### Visualization
 
