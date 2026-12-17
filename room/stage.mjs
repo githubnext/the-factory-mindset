@@ -15,6 +15,11 @@ const firstTopics = {
   scale: "factory-of-factories",
   evidence: "how-prs-land",
 };
+const identities = [
+  { name: "A", color: "#79c0ff", shape: "circle" },
+  { name: "B", color: "#d2a8ff", shape: "circle" },
+  { name: "C", color: "#ffa657", shape: "circle" },
+];
 
 function insertBefore(file, tags) {
   const script = `<script defer src="./${file}"></script>`;
@@ -35,8 +40,7 @@ const checks = Object.entries(firstTopics).map(([group, first], index) => {
   if (!polls[group] || !questions[group]) throw new Error(`Missing poll or quiz for ${group}`);
   const number = String(index + 1).padStart(2, "0");
   const shared = {
-    group,
-    identities: ["A", "B", "C"].map(name => ({ name, color: "#c9d1d9", shape: "circle" })),
+    group, identities,
     seconds: 15, slow: false, music: false,
   };
   const poll = { ...shared, ...polls[group], id: `room-poll-${group}`, kicker: `Room poll / ${number}` };

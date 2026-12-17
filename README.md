@@ -3,7 +3,7 @@ A presentation about factories in software.
 
 [Watch the presentation](https://gh.io/the-factory-mindset/).
 
-Each of the five activity bands opens with a poll and closes with a quality check. You can read the poll choices and reveal the quality-check answers without joining a room. Live voting and scoring require a room.
+Each of the five activity bands opens with a poll and closes with a quality check. You can read the poll choices and reveal the quality-check answers without joining a room. Live voting and scoring require a room, where the A, B, and C labels use the same colors on the slides and on participants' phones.
 
 ## Host a live room
 

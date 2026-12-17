@@ -30,23 +30,32 @@
   grid-area: options;
   grid-template-columns: 1fr;
   grid-template-rows: repeat(3, 1fr);
-  gap: 0;
+  gap: 18px;
 }
 .slide.cq .cq-a {
-  grid-template-columns: 72px 1fr;
-  grid-template-rows: auto auto;
+  grid-template-columns: 72px minmax(0, 1fr);
+  grid-template-rows: auto 26px;
   align-content: center;
-  align-items: baseline;
-  gap: 14px 16px;
-  padding: 20px 0;
-  border: none;
-  border-radius: 0;
-  background: transparent;
+  align-items: center;
+  gap: 8px 20px;
+  padding: 18px 24px;
+  border: var(--u-stroke) solid var(--u-ink-3);
+  border-radius: var(--u-r);
+  background: #fff;
 }
-.slide.cq .cq-a + .cq-a { border-top: 2px solid var(--u-muted); }
 .slide.cq .cq-shape { display: none; }
-.slide.cq .cq-name { color: var(--u-ink-3); font: 400 30px/1 var(--mono); }
-.slide.cq .cq-text { grid-column: 2; font: 400 44px/1.16 var(--sans); letter-spacing: -.02em; }
+.slide.cq .cq-name {
+  grid-area: 1 / 1;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  border-radius: var(--u-r);
+  color: var(--u-ink);
+  background: var(--c);
+  font: 700 42px/1 var(--mono);
+  letter-spacing: 0;
+}
+.slide.cq .cq-text { grid-area: 1 / 2; font: 600 44px/1.16 var(--sans); letter-spacing: -.02em; }
 .slide.cq .cq-a .cq-count, .slide.cq[data-show~="correct"] .cq-a.right .cq-count {
   grid-area: 2 / 2;
   justify-self: end;
@@ -55,9 +64,13 @@
 }
 .slide.cq .cq-bar { height: 5px; background: var(--u-ink-3); }
 .slide.cq[data-show~="correct"] .cq-a:not(.right) { opacity: 1; color: var(--u-ink-2); transform: none; }
-.slide.cq[data-show~="correct"] .cq-a.right { color: var(--u-green-ink); box-shadow: none; }
+.slide.cq[data-show~="correct"] .cq-a.right {
+  color: var(--u-green-ink);
+  border-color: currentColor;
+  background: color-mix(in srgb, currentColor 10%, #fff);
+  box-shadow: none;
+}
 .slide.cq[data-show~="correct"]:not(.calm) .cq-a.right { animation: none; }
-.slide.cq .cq-a.right .cq-name { color: inherit; }
 .slide.cq .cq-a.right .cq-bar { background: currentColor; }
 .slide.cq .cq-a.right::after {
   position: static;
