@@ -159,6 +159,7 @@
     intro: { ...green, music: "intro" },
     quote: { ...flat, accent: ["#f73678", "#ff7ded", "#cb2c62", "#ffe2f3"], music: "quote", prog: [0, 3, 5, 7] },
     mindset: { ...green, music: "mindset", prog: [0, 2, 4, 7] },
+    phone: processTheme,
     thesis: processTheme,
     process: processTheme,
     definition: processTheme,
@@ -195,6 +196,7 @@
       summary: "Starter look: soft grey canvas, faint grid and green and blue glows",
       light: starter,
       bands: {
+        phone: paperProcess,
         thesis: paperProcess,
         process: paperProcess,
         definition: paperProcess,
@@ -259,18 +261,18 @@
       icon: "github",
     },
   };
-  const SOLO = { intro: "Title", quote: "Augmentation, automation, reconstruction", thesis: "The factory mindset", definition: "Factory definition", metaphor: "The factory mindset" };
+  const SOLO = { intro: "Title", phone: "Phone to pull request", quote: "Augmentation, automation, reconstruction", thesis: "The factory mindset", definition: "Factory definition", metaphor: "The factory mindset" };
   // name -> { title, summary, bands?, slides? }; open with #<id>&tour=<name>. Short tours list content ids only.
   const TOURS = {
     short: {
       title: "Five-minute tour",
-      summary: "The idea, how a workflow runs safely and gets reviewed, how agent pull requests land, whether they are adopted and the closing factory metaphor",
-      slides: ["title", "factory-mindset", "safety-and-control", "factory-definition", "ready-for-review", "how-prs-land", "delivered-is-not-adopted", "factory-metaphor"],
+      summary: "Phone-first agent work, how a workflow runs safely and gets reviewed, how agent pull requests land, whether they are adopted and the closing factory metaphor",
+      slides: ["title", "phone-agent-session", "factory-mindset", "safety-and-control", "factory-definition", "ready-for-review", "how-prs-land", "delivered-is-not-adopted", "factory-metaphor"],
     },
     full: {
       title: "Full talk",
-      summary: "Every slide: title, the reconstruction quote, the factory mindset, four mindset shifts (the first opens with CI/CD automation today), a separate factory-definition band, the gh-aw evidence band and the closing factory metaphor",
-      bands: ["intro", "quote", "thesis", "process", "definition", "review", "steady", "scale", "evidence", "metaphor"],
+      summary: "Every slide: title, a phone-first story, the reconstruction quote, four process bands with a separate factory-definition band, the factory-mindset thesis, the gh-aw evidence band and the closing metaphor",
+      bands: ["intro", "phone", "quote", "process", "definition", "review", "thesis", "steady", "scale", "evidence", "metaphor"],
     },
   };
   const EYEBROW = "The factory mindset";
