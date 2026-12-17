@@ -1,7 +1,7 @@
 // Title: the githubuniverse.com 2026 hero, replayed on the deck clock with the site's GSAP timings and easings.
 // Wordmark: each letter gets the UNIVERSE'26 logo entrance (a green bar flashes up at its left edge, then the letter
-// scales in from half size) and the full stop rises in like the logo's "26". Hero: the site's ducky/Mona tessellation,
-// extended to 18 tiles so it fills the band, streams in from the left at staggered speeds. Pure SVG, no images.
+// scales in from half size) and the full stop rises in like the logo's "26". Hero: the site's ducky/Mona tessellation
+// streams in from the left at staggered speeds while the official Mona profile glides in behind it.
 window.CracktroDeck.slide({
   id: "title",
   scope: true,
@@ -18,9 +18,10 @@ window.CracktroDeck.slide({
       return v;
     };
 
-    // ---------- hero: the site's PostDay1Hero tessellation (aspect 1552 / 421), 18 tiles of 3 characters ----------
+    // ---------- hero: the site's PostDay1Hero tessellation with Mona behind 11 tiles ----------
     const BAND = { x: 64, y: 528, w: 1792, h: 472 };
     const VW = BAND.w / 100;
+    const tileScaleX = BAND.w / (BAND.h * 3.2);
     const tileW = BAND.h * 310 / 451, gH = BAND.h * 1.03 / 3, gW = gH * 907 / 454;
     const SHAPE = {
       ducky: "M453.32 453.297H841.977C841.026 433.828 837.558 418.62 824.435 403.865C809.635 387.207 790.619 373.109 781.825 351.963C754.695 286.642 826.293 244.713 867.566 210.307C890.594 191.11 884.587 163.096 884.587 163.096C884.587 163.096 911.083 136.057 905.96 117.291C900.838 98.5242 883.771 108.769 883.771 108.769C883.771 108.769 833.433 151.424 792.908 151.424C792.908 151.424 732.778 0 606.49 0H453.32V453.297Z",
@@ -32,28 +33,33 @@ window.CracktroDeck.slide({
     const TILES = [
       [[D, D, D], "#c05200", -139], [[M, M, M], "#583af7", -101], [[D, M, D], "#5fed83", -63], [[M, M, M], "#bba00a", -25],
       [[D, D, D], "#180e27", 13], [[M, M, M], "#ae85ff", 51], [[D, D, D], "#f73678", 89], [[M, M, M], "#c05200", 127],
-      [[D, M, D], "#583af7", 165], [[M, M, M], "#5fed83", 203], [[D, D, D], "#bba00a", 241], [[M, M, M], "#180e27", 279],
-      [[D, M, D], "#ae85ff", 317], [[M, M, M], "#f73678", 355], [[D, D, D], "#c05200", 393], [[M, M, M], "#583af7", 431],
-      [[D, D, D], "#5fed83", 469], [[M, M, M], "#bba00a", 507],
+      [[D, M, D], "#583af7", 165], [[M, M, M], "#5fed83", 203], [[D, D, D], "#bba00a", 241],
     ];
     const SLOT = [[0, -1.98], [0.35, -0.99], [0.7, 0]];
     const tileEls = TILES.map(([chars, color]) => s("g", { fill: color },
       chars.map((c, k) => s("svg", {
         x: SLOT[k][0] * gW, y: BAND.h - gH + SLOT[k][1] * gH, width: gW, height: gH, viewBox: "0 0 907 454", overflow: "visible",
       }, s("rect", { width: 454, height: 453.297 }), s("path", { d: SHAPE[c] })))));
+    const monaSize = BAND.h * 1.8;
+    const mona = s("image", {
+      href: "./assets/universe-mona.webp", width: monaSize, height: monaSize,
+      x: BAND.w * 0.786 - monaSize / 2, y: (BAND.h - monaSize) / 2,
+    });
     const drawHero = t => {
       const common = track(t, -10, [[0, 3, 0]]);
       tileEls.forEach((el, i) => {
         const run = track(t, -20 * i - 20, [[0, 1.5 + 0.1 * i, 0]]);
-        el.setAttribute("transform", `translate(${TILES[i][2] * tileW / 100 + (run + common) * VW} 0)`);
+        el.setAttribute("transform", `translate(${TILES[i][2] * tileW / 100 + (run + common) * VW / tileScaleX} 0)`);
       });
+      mona.setAttribute("transform", `translate(${track(t, -100, [[0.6, 2.25, 0]]) * VW} 0)`);
     };
 
     const rule = (x1, y1, x2, y2) => s("line", { class: "s-title-rule", x1, y1, x2, y2 });
     const art = s("svg", { class: "s-title-art", viewBox: "0 0 1920 1080", "aria-hidden": "true", focusable: "false" },
       s("defs", {}, s("clipPath", { id: "s-title-clip" }, s("rect", { width: BAND.w, height: BAND.h }))),
       s("g", { transform: `translate(${BAND.x} ${BAND.y})`, "clip-path": "url(#s-title-clip)" },
-        s("rect", { class: "s-title-band", width: BAND.w, height: BAND.h }), s("g", {}, [...tileEls].reverse())),
+        s("rect", { class: "s-title-band", width: BAND.w, height: BAND.h }), mona,
+        s("g", { transform: `scale(${tileScaleX} 1)` }, [...tileEls].reverse())),
       rule(0, 72, 1920, 72), rule(0, BAND.y, 1920, BAND.y), rule(0, BAND.y + BAND.h, 1920, BAND.y + BAND.h),
       rule(BAND.x, 0, BAND.x, 1080), rule(BAND.x + BAND.w, 0, BAND.x + BAND.w, 1080),
       rule(960, 0, 960, 72), rule(960, BAND.y + BAND.h, 960, 1080));
@@ -97,7 +103,7 @@ window.CracktroDeck.slide({
     const finish = () => { done = true; draw(Infinity); };
     return {
       group: "intro",
-      notes: "What: The talk's title, The factory mindset, told through GitHub Agentic Workflows.\nWhy: Name the idea first; the GitHub Universe 2026 hero (its tessellation and its wordmark entrance, replayed with the site's timing) anchors the talk in the event.\nWhen: Let the letters assemble and the tiles stream in (about three seconds), then press → to start.\nSource: https://githubuniverse.com/",
+      notes: "What: The talk's title, The factory mindset, told through GitHub Agentic Workflows.\nWhy: Name the idea first; the GitHub Universe 2026 hero, with its tessellation, Mona profile and wordmark entrance, anchors the talk in the event.\nWhen: Let the letters assemble and Mona glide in behind the tiles (about three seconds), then press → to start.\nSource: https://githubuniverse.com/",
       el: titleEl,
       enter() {
         const still = window.CracktroDeck.reducedMotion();
