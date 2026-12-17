@@ -29,7 +29,7 @@
         .${P}-side .u-pill { font-size: 17px; }
         .${P}-big { display: inline-block; margin-top: 18px; font: 400 92px/1 var(--display); letter-spacing: -0.04em; font-variant-numeric: tabular-nums; }
         .${P}-unit { font: 400 20px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--u-ink-3); margin-left: 8px; }
-        .${P}-cap { margin: 10px 0 0; font: 400 17px/1.35 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--u-ink-3); }
+        .${P}-cap { margin: 16px 0 0; font: 400 17px/1.35 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--u-ink-3); }
         .${P}-cap b { font-weight: 400; color: var(--u-ink); }
         .${P}-bar { position: relative; margin-top: 16px; width: 280px; height: 10px; border: 2px solid var(--u-ink); border-radius: 6px; }
         .${P}-bar > i { position: absolute; left: 0; top: 0; bottom: 0; width: 0; background: var(--u-c); border-radius: 3px; }
@@ -250,14 +250,17 @@
       const side = (cls, y, pillCls, pill, note) => {
         const big = h("span", { class: `${P}-big` }, "—");
         const fill = h("i", {});
-        const cap = h("p", { class: `${P}-cap` }, "");
+        const speed = h("b", {}, "—");
+        const waiting = h("b", {}, "—");
+        const cap = h("p", { class: `${P}-cap` },
+          "Mean speed ", speed, " km/h", h("br", {}), "Waiting on ramps ", waiting);
         const el = h("div", { class: `${P}-side ${cls}`, style: `top:${y}px` },
           h("span", { class: `u-pill ${pillCls}` }, pill),
           h("div", {}, big, h("span", { class: `${P}-unit` }, "veh/h")),
           h("p", { class: `${P}-cap` }, note),
           h("div", { class: `${P}-bar ${pillCls}` }, fill),
           cap);
-        return { el, big, fill, cap };
+        return { el, big, fill, speed, waiting };
       };
       const A = side(`${P}-a`, YC[0] - 112, "u-pink", "Unmetered on-ramps", "Throughput at the exit");
       const B = side(`${P}-b`, YC[1] - 112, "u-green", "Metered on-ramps", "Throughput at the exit");
@@ -304,7 +307,8 @@
           S.big.textContent = rd.thr ? fmt(vh).toLocaleString("en-US") : "—";
           S.fill.style.width = `${Math.min(100, vh / 60).toFixed(1)}%`;
           const wait = rd.waiting.reduce((a, b) => a + b, 0);
-          S.cap.innerHTML = `Mean speed <b>${Math.round(rd.speed * KMH)} km/h</b><br>Waiting on ramps <b>${wait}</b>`;
+          S.speed.textContent = String(Math.round(rd.speed * KMH));
+          S.waiting.textContent = String(wait);
         });
         f.roads.forEach((rd, r) => rd.hidden.forEach((n, k) => { ovf[r][k].textContent = n > 0 ? `+${n} queued` : ""; }));
         if (ra.thr && rb.thr) {
@@ -315,9 +319,16 @@
       };
 
       // ---------- worker lifecycle ----------
-      let worker = null, busy = false, owed = 0, last = null, frozen = false, simT = 0, latest = null;
+      let worker = null, busy = false, owed = 0, last = null, frozen = false, simT = 0, latest = null, finalFrame = null;
       const holdT = () => { const n = window.CracktroDeck.animationLoops(); return Number.isFinite(n) ? n * HOLD_T : Infinity; };
-      const stop = () => { if (worker) worker.terminate(); worker = null; busy = false; };
+      const stop = () => {
+        if (finalFrame) {
+          finalFrame.reject(new Error("Simulation worker stopped before its final frame"));
+          finalFrame = null;
+        }
+        if (worker) worker.terminate();
+        worker = null; busy = false;
+      };
       const start = (seekTo) => {
         stop();
         worker = new Worker(WORKER_URL);
@@ -325,6 +336,17 @@
           busy = false;
           latest = e.data; simT = latest.t;
           show(latest);
+          if (finalFrame && simT >= HOLD_T - 1e-6) {
+            const ready = finalFrame;
+            finalFrame = null;
+            ready.resolve();
+          }
+        };
+        worker.onerror = event => {
+          if (!finalFrame) return;
+          const ready = finalFrame;
+          finalFrame = null;
+          ready.reject(event.error instanceof Error ? event.error : new Error(event.message || "Simulation worker failed"));
         };
         busy = true;
         worker.postMessage({ type: "init", K, LPX, gap: GAP, gapPx: GAP_PX,
@@ -374,7 +396,18 @@
         still() {
           st.still();
           frozen = true;
-          if (worker && simT < HOLD_T) worker.postMessage({ type: "seek", t: HOLD_T });
+          if (!worker || simT >= HOLD_T - 1e-6) return;
+          if (finalFrame) return finalFrame.promise;
+          let resolve, reject;
+          const promise = new Promise((ok, no) => { resolve = ok; reject = no; });
+          finalFrame = { promise, resolve, reject };
+          try {
+            worker.postMessage({ type: "seek", t: HOLD_T });
+          } catch (error) {
+            finalFrame = null;
+            reject(error);
+          }
+          return promise;
         },
         remaining() { return 0; },
         tick(t) {

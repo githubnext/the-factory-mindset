@@ -814,9 +814,8 @@ clothoid, acceleration lane, simulation, Web Worker, WebGL, intake, backpressure
   on-ramps curve in on spiral transitions to an acceleration lane under the cross-street overpass. Identical demand:
   cross-street signals release platoons onto each ramp. Top, unmetered: cars pour in, the merges jam and the
   queue spills back until the whole road is pink, stop-and-go; throughput at the exit about 3,500 veh/h. Bottom, metered: a signal at each ramp
-  releases one car at a time, blue cars wait at the meter, the freeway stays green; about 5,400 veh/h.
-- The takeaway appears under the roads with the live difference: Same road, same demand: +50% throughput when the
-  intake is steady.
+  releases one car at a time, blue cars wait at the meter, the freeway stays green; about 5,400 veh/h. The one in-slide step
+  reveals the takeaway under the roads: same road, same demand, +50% throughput when the intake is steady.
 
 #### Reading
 
@@ -1356,11 +1355,10 @@ show evidence
 
 #### Steps
 
-- Measured on gh-aw, snapshot 7 Dec 2026: a purple bar of 5,250 outputs delivered by gh-aw's own workflows over two weeks
-  splits into seven pale purple ribbons, one per adoption state; the title's second line waits in grey. Delivered means
-  applied; adopted means a person said yes.
-- 3,825 (72.9%) turn grey, accepted with no person asked: 2,972 at delivery (comments, reviews, labels), 842 not
-  applicable bookkeeping, 11 bot merges or legacy records.
+- First, a purple bar of 5,250 outputs delivered by gh-aw's own workflows over two weeks splits into seven pale purple
+  ribbons, one per adoption state; the title's second line waits in grey. Delivered means applied; adopted means a person
+  said yes. Then 3,825 (72.9%) turn grey, accepted with no person asked: 2,972 at delivery (comments, reviews, labels),
+  842 not applicable bookkeeping, 11 bot merges or legacy records.
 - 782 (14.9%) are hatched: 65 pending and 717 unknown with no evidence yet; unknown is not zero. 479 (9.1%) rejected:
   closed, unmerged or reversed.
 - Peak: everything else dims, the title's second line turns green and one thin green ribbon remains: 164 (3.1%) adopted
