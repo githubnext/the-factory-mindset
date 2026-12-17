@@ -3,7 +3,7 @@ window.CracktroDeck.slide({
   scope: true,
   build: ({ h, s, stepper, how, eyebrow, frame }) => {
     const P = "s-dna";
-    const LAST = 4;
+    const LAST = 3;
     // measured: github/gh-aw metrics/lifecycle.json totals, 5,250 retained deliveries, snapshot 7 Dec 2026
     const DELIVERED = 5250, PR = [103, 142];
     // [key, count, kind, step it appears, label, note]; top to bottom
