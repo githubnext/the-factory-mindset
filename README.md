@@ -3,20 +3,24 @@ A presentation about factories in software.
 
 [Watch the presentation](https://gh.io/the-factory-mindset/).
 
+Each of the five activity bands opens with a poll and closes with a quality check. You can read the poll choices and reveal the quality-check answers without joining a room. Live voting and scoring require a room.
+
 ## Host a live room
 
-The published deck is static. To let people join from their phones and follow the slides, run the Cracktro room server from the repository root. You'll need Node.js 22+ and the GitHub CLI.
+To let people join from their phones and follow the slides, run the Cracktro room server from the repository root. You'll need Node.js 22+ and the GitHub CLI.
 
 ```sh
 gh skill install githubnext/cracktro skills/cracktro@v0.5.6 --agent universal --scope project --force </dev/null
 ```
 
-Stage a local copy with two 15-second questions per band. Each of the five bands opens with an **unscored room poll** about how teams work today and closes with a **scored quality check**. The published deck stays unchanged. Run these commands again after editing the slides or questions:
+Stage a local copy of the deck. Run the staging command again after editing the slides or questions:
 
 ```sh
 node room/stage.mjs
 node .agents/skills/cracktro/serve.mjs --dir .cracktro-work/room --serve .cracktro-work/room --port 0 --room
 ```
+
+For a standalone preview, omit `--room`.
 
 Open the printed **`presenter:`** URL on the presenting computer. Keep it private: it contains the presenter token. Click **0 joined** in the top-right corner to show the QR code and six-character join code.
 

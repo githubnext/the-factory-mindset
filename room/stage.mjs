@@ -1,8 +1,13 @@
 import { copyFileSync, cpSync, readFileSync, writeFileSync } from "node:fs";
+import { parseArgs } from "node:util";
 import { polls, questions } from "./questions.mjs";
 
-const out = ".cracktro-work/room";
-let html = readFileSync("cracktro/index.html", "utf8");
+const { values: { "staged-deck": stagedDeck } } = parseArgs({
+  options: { "staged-deck": { type: "string" } },
+});
+const out = stagedDeck ?? ".cracktro-work/room";
+if (stagedDeck === undefined) cpSync("cracktro", out, { recursive: true });
+let html = readFileSync(`${out}/index.html`, "utf8");
 const firstTopics = {
   process: "automation-ci-cd",
   review: "ready-for-review",
@@ -14,10 +19,9 @@ const firstTopics = {
 function insertBefore(file, tags) {
   const script = `<script defer src="./${file}"></script>`;
   if (!html.includes(script)) throw new Error(`Missing Cracktro script: ${file}`);
-  html = html.replace(script, `${tags}\n    ${script}`);
+  if (!html.includes(tags)) html = html.replace(script, `${tags}\n    ${script}`);
 }
 
-cpSync("cracktro", out, { recursive: true });
 for (const file of ["room.js", "quiz.js"]) {
   copyFileSync(`.agents/skills/cracktro/engine/${file}`, `${out}/${file}`);
 }

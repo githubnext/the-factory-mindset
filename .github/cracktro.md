@@ -60,12 +60,20 @@ None. The deck is a standalone static folder `cracktro/` at the repository root.
 `.github/workflows/cracktro-pages.yml` uses Cracktro's `scaffold.mjs --stage` to build the deck directly
 at the artifact root and stages a second copy for existing `/cracktro/` links. The canonical Pages URL is
 https://githubnext.github.io/the-factory-mindset/; share https://gh.io/the-factory-mindset/, which
-redirects there and is advertised in the deck metadata. Deployment runs on pushes to `main` that touch
-the layout, workflow or deck. Pages source is set to **GitHub Actions** (enabled 15 Dec 2026).
+redirects there and is advertised in the deck metadata. Both copies include the polls and quality checks
+from `room/`, which are visible without a room connection. Deployment runs on pushes to `main` that touch
+the layout, workflow, deck or `room/`. Pages source is set to **GitHub Actions** (enabled 15 Dec 2026).
 
 ## Preview
 
-`node .agents/skills/cracktro/serve.mjs --port 0` and open the printed URL (deck at `/`).
+Stage the deck with its polls and quality checks, then open the printed URL:
+
+```sh
+node room/stage.mjs
+node .agents/skills/cracktro/serve.mjs --dir .cracktro-work/room --serve .cracktro-work/room --port 0
+```
+
+Add `--room` only when hosting live voting and scoring.
 
 ## Integrations
 
