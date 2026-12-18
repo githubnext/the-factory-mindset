@@ -1,6 +1,6 @@
 ---
 name: cracktro-refresh-how-prs-land
-description: Recompute the measured data on the cracktro "Workflow PRs merge in 55 minutes with a median of 34 lines." slide and update deck.js.
+description: Recompute the measured data on the cracktro "Workflow PRs merge in 55 minutes with a median of 34 lines." slide.
 ---
 
 # Refresh "Workflow PRs merge in 55 minutes with a median of 34 lines."
@@ -20,17 +20,16 @@ github/gh-aw@030f5fbce12609d01383913e50703ca804ef3b7c, which ships no refresh pl
 
 ## 1. Slide
 
-- Marker: `// ---------- slide: how-prs-land ----------` (`grep -n "slide: how-prs-land" cracktro/deck.js`).
+- Module: `cracktro/deck/how-prs-land.js`.
 - CSS prefix `s-hpl-`; group `evidence`; root `frame("u-evidence s-hpl", ...)`.
-- Measured data lives in that block only (grep each):
+- Stage and reading tables share `CHARTS` in the module:
   1. `const CHARTS = [...]`: per chart `data` (5 rows × bins, origin order: workflow PRs, Copilot ← AW issue, Copilot ←
-     human issue, Copilot no issue, other), `all` / `allTxt` (overall median), `wf` / `wfTxt` (workflow-PR median) and
-     `p90` text. `edges` place the median ticks; leave them unless the bins change.
-  2. `const TOTAL = 18137;` (sum of all cells in either chart). The legend counts derive from the data.
-  3. The title (`55 minutes`, `34 lines`), the `s-hpl-peak` text (`under a third of the median PR's size, merged within
-     the hour`) and the `s-hpl-src` source line (window and snapshot).
-  4. `SAY[...]` and `notes:` repeat medians, per-origin medians and dates.
-- Also in `cracktro/slides.md` section `{#how-prs-land}`: heading, Summary, captions 2 and 4, Steps and Reading tables.
+     human issue, Copilot no issue, other), `all` (overall median), `wf` (workflow-PR median) and `p90` text.
+     `edges` place the median ticks; leave them unless the bins change.
+  2. `TOTAL` and the legend counts derive from the data. `WINDOW` and `SNAPSHOT` label the source on stage and in reading view.
+  3. The `s-hpl-peak` text (`under a third of the median PR's size, merged within the hour`) and the per-origin medians in
+     `reading` and `notes` are written separately.
+- Also in `cracktro/slides.md` section `{#how-prs-land}`: heading, Summary, captions 2 and 4, and Steps. Leave Reading set to `deck`.
 - Also the Story block below (evidence `e2`–`e5`).
 
 ## 2. Window & snapshot
@@ -78,16 +77,16 @@ rules: workflow 1,995 PRs, 50m / 39 lines (slide 2,724, 55m / 34); AW issue 1.0h
 ## 5. Update steps
 
 1. Run the query; keep `$TMPDIR/hpl.json`.
-2. Paste `time.data` and `size.data` into `CHARTS[*].data`; update `TOTAL`, the medians (`all`, `wf` and their text) and
-   `p90`. If a bin tops 6,600 raise `YMAX` and the `TICKS`.
+2. Paste `time.data` and `size.data` into `CHARTS[*].data`; update the medians (`all`, `wf`), `p90`, `WINDOW` and
+   `SNAPSHOT`. If a bin tops 6,600 raise `YMAX` and the `TICKS`.
 3. If the workflow-PR size median is no longer under a third of the overall median, or its time median passes an hour,
    the Peak no longer holds: reopen the story (see `reconsider`) instead of editing the sentence.
-4. Rewrite the title, peak, source line, `SAY`, `notes`, the slides.md section and the Story block.
+4. Update any affected prose in the slide, the slides.md section and the Story block.
 
 ## 6. Validation
 
 ```bash
-node --check cracktro/deck.js
+node --check cracktro/deck/how-prs-land.js
 node .agents/skills/cracktro/scaffold.mjs --reading          # do not commit captions.js unless asked
 node .agents/skills/cracktro/story/check.mjs --deck cracktro --slides cracktro/slides.md --no-rank cracktro/refresh/how-prs-land.md
 node .agents/skills/cracktro/serve.mjs --port 0              # then, with the printed URL:

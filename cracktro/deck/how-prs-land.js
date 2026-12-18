@@ -1,14 +1,14 @@
 window.CracktroDeck.slide({
   id: "how-prs-land",
   scope: true,
-  build: ({ h, s, stepper, how, eyebrow, frame }) => {
+  build: ({ h, s, eyebrow, frame }) => {
     const P = "s-hpl";
-    const LAST = 4;
-    // measured on gh-aw (snapshot 13 Nov 2026): PRs opened 12 Aug 2025 – 28 Oct 2026 and merged by 13 Nov 2026.
+    const SNAPSHOT = "13 Nov 2026";
+    const WINDOW = `opened 12 Aug 2025 – 28 Oct 2026, merged by ${SNAPSHOT}`;
     // Rows: workflow PRs, Copilot ← AW-written issue, Copilot ← human issue, Copilot with no issue, other.
     const CHARTS = [
       {
-        key: "TIME TO MERGE",
+        label: "Time to merge",
         unit: "min",
         bins: ["<10m", "10–30m", "30m–1h", "1–6h", "6–24h", "1–7d", ">7d"],
         edges: [1, 10, 30, 60, 360, 1440, 10080, 40320], // minutes; the median tick sits inside its bin on a log scale
@@ -19,10 +19,10 @@ window.CracktroDeck.slide({
           [876, 1978, 1466, 2121, 425, 61, 2],
           [581, 353, 254, 553, 173, 49, 18],
         ],
-        all: 51, wf: 55, allTxt: "51 min", wfTxt: "55 min", p90: "90% within 6.1 h",
+        all: 51, wf: 55, p90: "90% within 6.1 h",
       },
       {
-        key: "LINES CHANGED PER PR",
+        label: "Lines changed per PR",
         unit: "lines",
         bins: ["<10", "10–49", "50–199", "200–999", "1k–5k", "5k+"],
         edges: [1, 10, 50, 200, 1000, 5000, 25000],
@@ -33,11 +33,13 @@ window.CracktroDeck.slide({
           [668, 1260, 1693, 2005, 1011, 292],
           [237, 373, 401, 541, 337, 92],
         ],
-        all: 120, wf: 34, allTxt: "120 lines", wfTxt: "34 lines", p90: "90% under 1,560",
+        all: 120, wf: 34, p90: "90% under 1,560",
       },
-    ];
-    const TOTAL = 18137;
-    const fmt = n => n.toLocaleString("en-US");
+    ].map(c => ({ ...c, totals: c.bins.map((_, i) => c.data.reduce((sum, row) => sum + row[i], 0)) }));
+    const { format } = window.CracktroMeasurements;
+    const fmt = value => format({ value });
+    const median = (chart, origin) => format({ value: chart[origin], unit: chart.unit });
+    const TOTAL = CHARTS[0].totals.reduce((a, b) => a + b, 0);
     const WF_N = CHARTS[0].data[0].reduce((a, b) => a + b, 0);
     const CSS = `
       .${P}-h { position: absolute; left: var(--u-mx); top: 104px; width: 1500px; }
@@ -61,154 +63,177 @@ window.CracktroDeck.slide({
       .${P}-wf { fill: var(--u-purple); }
       .${P}-tk { stroke: var(--u-ink-2); stroke-width: 2; stroke-dasharray: 6 5; }
       .${P}-tw { stroke: var(--u-purple); stroke-width: 4; }
-      /* progressive reveal: a group shows from step data-k, after data-at ms */
-      .${P}-rv { opacity: 0; transition: opacity .4s; }
-      .${P}-rv.on { opacity: 1; }
       /* the title's purple numbers wait for the workflow step so the accent arrives with its bars */
-      .${P} .${P}-h > .u-em { transition: color .5s ease; }
-      .${P}:not(.${P}-wf) .${P}-h > .u-em { color: var(--u-ink); }
-      .${P}-inst, .${P}-inst * { transition: none !important; animation: none !important; }
-      @media (prefers-reduced-motion: reduce) { .${P}, .${P} * { transition: none !important; animation: none !important; } }
+      .${P} .${P}-h > .u-em { color: color-mix(in srgb, var(--u-ink), var(--u-accent) var(--${P}-accent)); }
     `;
     if (!document.getElementById(`${P}-css`)) document.head.append(h("style", { id: `${P}-css` }, CSS));
 
     const tx = (x, y, cls, text, anchor) => s("text", { x, y, class: cls, "text-anchor": anchor || null }, text);
-    const rv = (k, at, ...kids) => s("g", { class: `${P}-rv`, "data-k": k, "data-at": at }, ...kids);
+    const reveals = [];
+    const reveal = (step, cue, ...kids) => {
+      const el = s("g", {}, ...kids);
+      reveals.push({ el, step, cue });
+      return el;
+    };
 
     // two panels; bars are counts of PRs per bin, workflow PRs stacked at the foot of each bar
     const PW = 840, PX = [64, 1016], TOP = 456, BASE = 728, YMAX = 6600, TICKS = [0, 2000, 4000, 6000];
-    const yv = v => BASE - ((BASE - TOP) * v) / YMAX;
+    const { linear } = window.CracktroPlot;
+    const y = linear([0, YMAX], [BASE, TOP]);
     const BAR_AT = 150, BAR_GAP = 90, BAR_DUR = 600, TICK_AT = 900;
     const panels = CHARTS.map((c, ci) => {
       const x0 = PX[ci] + 64, slot = (PW - 64) / c.bins.length, bw = slot * 0.64;
-      const tot = c.bins.map((_, i) => c.data.reduce((a, row) => a + row[i], 0));
+      const center = i => x0 + slot * (i + 0.5);
       // x of a value: its bin's bar, then log-interpolated across that bar's width
       const xOf = v => {
         const i = c.edges.findIndex((e, j) => v >= e && v < c.edges[j + 1]);
-        const f = Math.log(v / c.edges[i]) / Math.log(c.edges[i + 1] / c.edges[i]);
-        return x0 + slot * (i + 0.5) - bw / 2 + bw * f;
+        const bin = linear([Math.log(c.edges[i]), Math.log(c.edges[i + 1])], [center(i) - bw / 2, center(i) + bw / 2]);
+        return bin.position(Math.log(v));
       };
-      const grid = TICKS.map(v => s("g", {},
-        s("line", { x1: x0 - 8, x2: PX[ci] + PW, y1: yv(v), y2: yv(v), class: `${P}-grid` }),
-        tx(x0 - 14, yv(v) + 6, `${P}-ax`, v ? `${v / 1000}k` : "0", "end")));
-      const binLbl = c.bins.map((b, i) => tx(x0 + slot * (i + 0.5), BASE + 34, `${P}-ax`, b, "middle"));
+      const grid = TICKS.map(y.reference).map(({ value, position }) => s("g", {},
+        s("line", { x1: x0 - 8, x2: PX[ci] + PW, y1: position, y2: position, class: `${P}-grid` }),
+        tx(x0 - 14, position + 6, `${P}-ax`, value ? `${value / 1000}k` : "0", "end")));
+      const binLbl = c.bins.map((b, i) => tx(center(i), BASE + 34, `${P}-ax`, b, "middle"));
       const bars = c.bins.map((_, i) => {
-        const x = x0 + slot * (i + 0.5) - bw / 2;
+        const x = center(i) - bw / 2;
         return {
           all: s("rect", { x, y: BASE, width: bw, height: 0, class: `${P}-all` }),
           wf: s("rect", { x, y: BASE, width: bw, height: 0, class: `${P}-wf` }),
-          hAll: BASE - yv(tot[i]), hWf: BASE - yv(c.data[0][i]), at: BAR_AT + i * BAR_GAP,
         };
       });
       // median ticks: the lefter one labels leftwards, the other rightwards, so the two labels never meet
       const xa = xOf(c.all), xw = xOf(c.wf), wfLeft = xw < xa;
       const lbl = (x, left, cls, text) => tx(left ? x - 10 : x + 10, TOP - 14, cls, text, left ? "end" : "start");
-      const k = ci; // panel i grows on step i
+      const panelCue = ci === 0 ? null : "panel";
       const g = s("g", {},
-        rv(k, 0,
-          tx(PX[ci], 404, `${P}-k`, c.key),
+        reveal(ci, panelCue,
+          tx(PX[ci], 404, `${P}-k`, c.label.toUpperCase()),
           tx(PX[ci] + PW, 404, `${P}-p90`, c.p90, "end"),
           grid, binLbl),
         bars.map(b => s("g", {}, b.all, b.wf)),
-        rv(k, 0, s("line", { x1: PX[ci] + 56, x2: PX[ci] + PW, y1: BASE, y2: BASE, class: `${P}-base` })),
-        rv(k, TICK_AT,
+        reveal(ci, panelCue, s("line", { x1: PX[ci] + 56, x2: PX[ci] + PW, y1: BASE, y2: BASE, class: `${P}-base` })),
+        reveal(ci, "median",
           s("line", { x1: xa, x2: xa, y1: BASE, y2: TOP - 6, class: `${P}-tk` }),
-          lbl(xa, !wfLeft, `${P}-ml`, `median ${c.allTxt}`)),
-        rv(2, ci * 300 + 700,
+          lbl(xa, !wfLeft, `${P}-ml`, `median ${median(c, "all")}`)),
+        reveal(2, `median${ci}`,
           s("line", { x1: xw, x2: xw, y1: BASE, y2: TOP - 6, class: `${P}-tw` }),
-          lbl(xw, wfLeft, `${P}-ml ${P}-mw`, `workflow ${c.wfTxt}`)));
-      return { g, bars, k };
+          lbl(xw, wfLeft, `${P}-ml ${P}-mw`, `workflow ${median(c, "wf")}`)));
+      return { g, bars };
     });
 
-    const legend = rv(2, 0,
+    const legend = reveal(2, "legend",
       s("rect", { x: 64, y: 790, width: 20, height: 20, class: `${P}-wf` }),
       tx(96, 807, `${P}-lg`, `Workflow PRs · ${fmt(WF_N)}`),
       s("rect", { x: 440, y: 790, width: 20, height: 20, class: `${P}-all` }),
       tx(472, 807, `${P}-lg`, `Copilot coding agent and people · ${fmt(TOTAL - WF_N)}`));
-    const peak = rv(3, 0,
+    const peak = reveal(3, "peak",
       s("text", { x: 64, y: 878, class: `${P}-peak` },
         "Workflow PRs: ", s("tspan", { class: `${P}-pe` }, "under a third"), " of the median PR's size, merged within the hour."));
     const src = s("g", {},
-      tx(64, 926, `${P}-src`, `Measured · ${fmt(TOTAL)} gh-aw PRs opened 12 Aug 2025 – 28 Oct 2026, merged by 13 Nov 2026 · GitHub API · snapshot 13 Nov 2026`),
+      tx(64, 926, `${P}-src`, `Measured · ${fmt(TOTAL)} gh-aw PRs ${WINDOW} · GitHub API · snapshot ${SNAPSHOT}`),
       tx(64, 952, `${P}-src`, "Time = merged − opened · size = lines added + removed, lock files included · correlation, not causation: workflows scope their PRs"));
 
     const svg = s("svg", { class: `${P}-svg`, viewBox: "0 0 1920 1080", "aria-hidden": "true", focusable: "false" },
       panels.map(p => p.g), legend, peak, src);
 
-    const evBtn = window.CracktroDeck.evidence({
-      kind: "markdown",
-      title: "Every workflow PR carries a hidden marker",
-      file: "docs/src/content/docs/reference/footers.md",
-      lines: [
-        "### Searching for Workflow-Created Items",
-        "",
-        "Use the `gh-aw-workflow-id` marker (the workflow filename without `.md`) to find items in GitHub search:",
-        "",
-        "```",
-        'repo:owner/repo is:issue is:open "gh-aw-workflow-id: daily-team-status" in:body',
-        'repo:owner/repo "gh-aw-workflow-id: bot-responder" in:comments',
-        "```",
+    const report = window.CracktroMeasurements.create({
+      kind: "measured",
+      snapshot: SNAPSHOT,
+      window: WINDOW,
+      metrics: [
+        { label: "All merged PRs", value: TOTAL },
+        { label: "Workflow PRs", value: WF_N },
+        ...CHARTS.flatMap(c => [
+          { label: `${c.label}, median for all PRs`, value: c.all, unit: c.unit },
+          { label: `${c.label}, median for workflow PRs`, value: c.wf, unit: c.unit },
+        ]),
       ],
-      first: 61,
-      mark: [63],
-      note: "Pull requests a gh-aw workflow opens keep a <!-- gh-aw-workflow-id --> comment in their body; the slide counts a merged PR as a workflow PR when its body carries that marker (or the tracker or expiry marker).",
-      href: "https://github.com/github/gh-aw/blob/030f5fbce12609d01383913e50703ca804ef3b7c/docs/src/content/docs/reference/footers.md?plain=1#L61-L68",
+      evidence: {
+        kind: "markdown",
+        title: "Every workflow PR carries a hidden marker",
+        file: "docs/src/content/docs/reference/footers.md",
+        lines: [
+          "### Searching for Workflow-Created Items",
+          "",
+          "Use the `gh-aw-workflow-id` marker (the workflow filename without `.md`) to find items in GitHub search:",
+          "",
+          "```",
+          'repo:owner/repo is:issue is:open "gh-aw-workflow-id: daily-team-status" in:body',
+          'repo:owner/repo "gh-aw-workflow-id: bot-responder" in:comments',
+          "```",
+        ],
+        first: 61,
+        mark: [63],
+        note: "Pull requests a gh-aw workflow opens keep a <!-- gh-aw-workflow-id --> comment in their body; the slide counts a merged PR as a workflow PR when its body carries that marker (or the tracker or expiry marker).",
+        href: "https://github.com/github/gh-aw/blob/030f5fbce12609d01383913e50703ca804ef3b7c/docs/src/content/docs/reference/footers.md?plain=1#L61-L68",
+      },
     });
-    const evSlot = h("div", { class: `${P}-ev` }, evBtn);
+    const evSlot = h("div", { class: `${P}-ev` }, report.evidenceButton());
 
     const root = frame(`u-evidence ${P}`, eyebrow("Evidence · how PRs land"),
-      h("h2", { class: `u-h u-h-s ${P}-h` }, "Workflow PRs merge in ", h("span", { class: "u-em" }, "55 minutes"), h("br"), "with a median of ",
-        h("span", { class: "u-em" }, "34 lines"), "."),
+      h("h2", { class: `u-h u-h-s ${P}-h` }, "Workflow PRs merge in ", h("span", { class: "u-em" }, `${fmt(CHARTS[0].wf)} minutes`), h("br"), "with a median of ",
+        h("span", { class: "u-em" }, median(CHARTS[1], "wf")), "."),
       h("p", { class: `${P}-lede` }, `${fmt(TOTAL)} merged gh-aw pull requests: how long each took to land, and how big it was.`),
       svg, evSlot);
     const slideEl = root.firstChild;
-    const rvEls = [...root.querySelectorAll(`.${P}-rv`)];
 
-    const STEP_END = [TICK_AT + 500, TICK_AT + 500, 1500, 500];
-    const clamp = u => Math.max(0, Math.min(1, u));
+    const barCues = count => Object.fromEntries(Array.from({ length: count }, (_, i) =>
+      [`bar${i}`, { delay: BAR_AT + i * BAR_GAP, duration: BAR_DUR }]));
     const ease = u => 1 - Math.pow(1 - u, 3);
-    const grow = (k, at, dur, el) => (step > k ? 1 : step < k ? 0 : ease(clamp((el - at) / dur)));
-    let step = 0, now = 0, t0 = 0, settled = true;
-    const draw = () => {
-      const el = settled ? Infinity : now - t0;
-      rvEls.forEach(g => g.classList.toggle("on", +g.dataset.k < step || (+g.dataset.k === step && el >= +g.dataset.at)));
-      panels.forEach(p => p.bars.forEach(b => {
-        const ha = b.hAll * grow(p.k, b.at, BAR_DUR, el), hw = b.hWf * grow(2, b.at, BAR_DUR, el);
-        b.all.setAttribute("y", (BASE - ha).toFixed(1));
-        b.all.setAttribute("height", ha.toFixed(1));
-        b.wf.setAttribute("y", (BASE - hw).toFixed(1));
-        b.wf.setAttribute("height", hw.toFixed(1));
-      }));
-    };
-    const show = (k, still, snap) => {
-      step = k;
-      t0 = now = window.CracktroDeck.now();
-      settled = !!still;
-      const inst = settled || !!snap;
-      slideEl.classList.toggle(`${P}-inst`, inst);
-      slideEl.classList.toggle(`${P}-wf`, k >= 2);
-      draw();
-      if (inst) { void slideEl.offsetWidth; slideEl.classList.remove(`${P}-inst`); }
+    const drawBar = (el, count, progress) => {
+      const top = y.position(count * ease(progress));
+      el.setAttribute("y", top.toFixed(1));
+      el.setAttribute("height", (BASE - top).toFixed(1));
     };
     const SAY = [
-      `Measured on gh-aw: ${fmt(TOTAL)} pull requests opened between 12 August 2025 and the 28 October 2026 launch, merged by 13 November 2026. A grey histogram of time to merge grows, bins from under 10 minutes to over 7 days; most land between 10 minutes and 6 hours. A dashed tick marks the median, 51 minutes; 90 percent merged within 6.1 hours.`,
-      `A second grey histogram, lines changed per pull request, from under 10 to over 5,000; a dashed tick marks the median, 120 lines; 90 percent are under 1,560.`,
-      `The workflow pull requests, ${fmt(WF_N)} of them, light up purple at the foot of each bar; everything else stays grey. Purple ticks mark their medians: 55 minutes to merge, close to the overall 51, and 34 lines, far left of the overall 120.`,
-      `Peak: Workflow PRs are under a third of the median PR's size, merged within the hour. Correlation, not causation: workflows scope their own pull requests. Snapshot 13 November 2026.`,
+      `Measured on gh-aw: ${fmt(TOTAL)} pull requests ${WINDOW}. A grey histogram of time to merge grows, bins from under 10 minutes to over 7 days; most land between 10 minutes and 6 hours. A dashed tick marks the median, ${median(CHARTS[0], "all")}; ${CHARTS[0].p90}.`,
+      `A second grey histogram, lines changed per pull request, from under 10 to over 5,000; a dashed tick marks the median, ${median(CHARTS[1], "all")}; ${CHARTS[1].p90}.`,
+      `The workflow pull requests, ${fmt(WF_N)} of them, light up purple at the foot of each bar; everything else stays grey. Purple ticks mark their medians: ${median(CHARTS[0], "wf")} to merge, close to the overall median, and ${median(CHARTS[1], "wf")}, far below the overall median.`,
+      `Peak: Workflow PRs are under a third of the median PR's size, merged within the hour. Correlation, not causation: workflows scope their own pull requests. Snapshot ${SNAPSHOT}.`,
     ];
-    const st = stepper(LAST, {
-      onStep: (k, n, o) => show(k, o.direction < 0 || o.instant || window.CracktroDeck.reducedMotion(), how(k, n, o) === "enter"),
-      describe: k => SAY[k],
+    const fade = { duration: 400 };
+    const scene = window.CracktroScenes.create([
+      { ...barCues(CHARTS[0].bins.length), median: { ...fade, delay: TICK_AT } },
+      { ...barCues(CHARTS[1].bins.length), panel: fade, median: { ...fade, delay: TICK_AT } },
+      {
+        ...barCues(Math.max(...CHARTS.map(c => c.bins.length))),
+        median0: { ...fade, delay: 700 }, median1: { ...fade, delay: 1000 }, legend: fade, accent: { duration: 500 },
+      },
+      { peak: fade },
+    ], {
+      el: slideEl,
+      describe: step => SAY[step],
+      render(step, progress) {
+        const at = (target, cue) => step > target ? 1 : step < target ? 0 : cue ? progress[cue] : 1;
+        for (const { el, step: target, cue } of reveals) el.style.opacity = ease(at(target, cue));
+        slideEl.style.setProperty(`--${P}-accent`, `${ease(at(2, "accent")) * 100}%`);
+        panels.forEach(({ bars }, i) => bars.forEach(({ all, wf }, j) => {
+          const c = CHARTS[i], cue = `bar${j}`;
+          drawBar(all, c.totals[j], at(i, cue));
+          drawBar(wf, c.data[0][j], at(2, cue));
+        }));
+      },
     });
     return {
       id: "how-prs-land",
       group: "evidence",
       notes:
-        `What: Measured on gh-aw (GitHub API, snapshot 13 Nov 2026): ${fmt(TOTAL)} PRs opened 12 Aug 2025 – GA 28 Oct 2026 and merged by 13 Nov 2026. Median time to merge 51 min (90% within 6.1 h); median size 120 lines added + removed (90% under 1,560). The ${fmt(WF_N)} PRs opened by agentic workflows: median 55 min and 34 lines. Copilot PRs from workflow-written issues 58 min / 102 lines, from human-written issues 2.2 h / 257 lines.\nWhy: A factory has to ship: small, scoped agent work reaches main about as fast as everything else, at under a third of the size. Correlation, not causation; issues drafted in the Copilot app or CLI count as human-written; size includes lock files.\nWhen: First evidence slide, right after the band header; grow time, then size, light the workflow PRs, land the Peak, then hand to a week of daily runs.`,
+        `What: Measured on gh-aw (GitHub API, snapshot ${SNAPSHOT}): ${fmt(TOTAL)} PRs ${WINDOW}. Median time to merge ${median(CHARTS[0], "all")} (${CHARTS[0].p90}); median size ${median(CHARTS[1], "all")} added + removed (${CHARTS[1].p90}). The ${fmt(WF_N)} PRs opened by agentic workflows: median ${median(CHARTS[0], "wf")} and ${median(CHARTS[1], "wf")}. Copilot PRs from workflow-written issues 58 min / 102 lines, from human-written issues 2.2 h / 257 lines.\nWhy: A factory has to ship: small, scoped agent work reaches main about as fast as everything else, at under a third of the size. Correlation, not causation; issues drafted in the Copilot app or CLI count as human-written; size includes lock files.\nWhen: First evidence slide, right after the band header; grow time, then size, light the workflow PRs, land the Peak, then hand to a week of daily runs.`,
+      reading: {
+        blocks: [
+          { type: "text", text: "Source: GitHub API, gh-aw. Time to merge is merged minus opened; size is lines added plus removed, lock files included." },
+          ...report.reading.blocks,
+          ...CHARTS.map(c => ({
+            type: "table",
+            caption: `${c.label}, pull requests per bin: workflow PRs and all origins`,
+            columns: ["Bin", "Workflow PRs", "All PRs"],
+            rows: c.bins.map((bin, i) => [bin, fmt(c.data[0][i]), fmt(c.totals[i])]),
+          })),
+          { type: "text", text: `${CHARTS[0].p90} to merge; ${CHARTS[1].p90} lines changed. Other origins: Copilot coding agent from a workflow-written issue 58 min and 102 lines, from a human-written issue 2.2 h and 257 lines, with no linked issue 39 min and 176 lines; other authors 35 min and 187 lines. Workflow PRs are under a third of the median PR's size, merged within the hour. Correlation, not causation: workflows scope their own PRs; issues drafted in the Copilot app or CLI count as human-written.` },
+        ],
+      },
       el: root,
-      ...st,
-      remaining() { return settled ? 0 : Math.max(0, STEP_END[step] - (now - t0)); },
-      tick(t) { now = t; if (!settled) draw(); },
+      ...scene,
     };
   },
 });

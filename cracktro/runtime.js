@@ -6,7 +6,7 @@
   // this script's URL, readable only while it runs: lazily loaded engine files (pdf.js) sit beside it
   const RUNTIME_SRC = /** @type {HTMLScriptElement | null} */ (document.currentScript)?.src || "";
   // Release identity: the release bundle and the scaffold (from installer metadata) stamp this line; null is unversioned.
-  const RELEASE = /** @type {CracktroDeck.Release | null} */ ({"repo":"githubnext/cracktro","tag":"v0.5.13"}); // cracktro-release
+  const RELEASE = /** @type {CracktroDeck.Release | null} */ ({"repo":"githubnext/cracktro","tag":"v0.6.0"}); // cracktro-release
   // GitHub Pages serves every project site of an owner from one origin (owner.github.io/<repo>/), so saved viewer
   // preferences are keyed with the first path segment ("aw-skin@/repo/"); a deck at the site root keeps the bare name.
   // index.html's inline loader scripts (scaffold.mjs loaderBody, loaderAuto) apply the same rule.
@@ -416,7 +416,12 @@
   /** @param {HTMLElement} el @param {number} [n] @param {CracktroDeck.RevealOptions} [options] @returns {CracktroDeck.Reveal} */
   const reveal = (el, n = 0, options = {}) => {
     if (!Number.isInteger(n) || n < 0) throw new Error("CracktroDeck.reveal: step count must be a nonnegative integer");
-    const { onStep, describe, stillClass } = options ?? {};
+    const { onStep, describe, stillClass, figure } = options ?? {};
+    if (figure != null) {
+      if (typeof figure.el?.setAttribute !== "function") throw new Error("CracktroDeck.reveal: figure.el must be an element");
+      if (!Array.isArray(figure.labels) || figure.labels.length !== n + 1 || !Array.from(figure.labels).every(label => typeof label === "string" && label.trim()))
+        throw new Error(`CracktroDeck.reveal: figure.labels must contain a nonempty string for each step 0..${n}`);
+    }
     if (onStep != null && typeof onStep !== "function") throw new Error("CracktroDeck.reveal: onStep must be a function");
     if (describe != null && typeof describe !== "function" && (!Array.isArray(describe) || !describe.every(d => typeof d === "string")))
       throw new Error("CracktroDeck.reveal: describe must be an array of strings or a function");
@@ -446,6 +451,7 @@
       }
       for (const { node, at } of lit) node.classList.toggle("cr-reveal-lit", at.includes(i));
       if (el?.dataset) el.dataset.step = String(i);
+      if (figure) figure.el.setAttribute("aria-label", figure.labels[i]);
       onStep?.(i, n, { direction: dir, instant });
     };
     const reset = (dir = 1) => { i = dir < 0 ? n : 0; paint(dir < 0 ? -1 : 1, false); };
@@ -4760,6 +4766,86 @@
     return Object.assign(call, { pending: () => pending.size });
   }
 
+  // Only these built-in scripts can be loaded. UAS reads each preceding global at registration time.
+  /** @type {Record<CracktroDeck.LazyEngineId, [string, string][]>} */
+  const engineScripts = {
+    graph: [["graph.js", "CracktroGraph"]],
+    kinetic: [["kinetic.js", "CracktroKinetic"]],
+    repotown: [["repotown.js", "CracktroRepotown"]],
+    uas: [["sim.js", "CracktroSim"], ["uas.js", "CracktroUAS"], ["uas-explorer.js", "CracktroUASExplorer"], ["uas-modules.js", "CracktroUASModules"]],
+  };
+  /** @type {Map<string, Promise<void>>} */
+  const engineLoads = new Map();
+  /** @type {CracktroDeck.API["lazyEngine"]} */
+  function lazyEngine(id, options) {
+    if (typeof id !== "string" || !Object.hasOwn(engineScripts, id)) throw new Error("CracktroDeck.lazyEngine: unknown engine");
+    const { el, wait, prewarm } = options;
+    const base = new URL(".", RUNTIME_SRC || location.href).href;
+    const load = async () => {
+      for (const [file, name] of engineScripts[id]) {
+        const ready = () => Reflect.get(window, name);
+        if (ready()) continue;
+        let pending = engineLoads.get(file);
+        if (!pending) {
+          pending = new Promise((resolve, reject) => {
+            const script = document.createElement("script");
+            script.src = new URL(file, base).href;
+            script.onload = () => ready() ? resolve(undefined) : reject(new Error(`${file} did not register ${name}`));
+            script.onerror = () => reject(new Error(`could not load ${file}`));
+            document.head.appendChild(script);
+          }).finally(() => engineLoads.delete(file));
+          engineLoads.set(file, pending);
+        }
+        await pending;
+      }
+    };
+    /** @type {ReturnType<CracktroDeck.LazyEngineOptions["mount"]> | undefined} */
+    let inner;
+    let visit = 0;
+    const mount = () => {
+      inner ??= options.mount(base);
+      if (prewarm) window.removeEventListener("cracktro:slide", approach);
+      wait.hidden = true;
+      return inner;
+    };
+    async function approach(/** @type {Event} */ event) {
+      const index = Array.from(el.parentElement?.children || []).indexOf(el);
+      if (inner || index < 0 || Math.abs(index - /** @type {CustomEvent} */ (event).detail.index) !== 1) return;
+      try {
+        await load();
+        if (prewarm === "mount" && !inner) await mount().prefetch?.();
+        else window.removeEventListener("cracktro:slide", approach);
+      } catch (error) {
+        // Speculative failures must not interrupt the current slide. Entry retries and reports failures in place.
+        debugLog("cracktro:lazy")(id, error);
+      }
+    }
+    if (prewarm) window.addEventListener("cracktro:slide", approach);
+    return {
+      async enter(direction = 1) {
+        const current = ++visit;
+        try {
+          if (!inner) await load();
+          if (current === visit) await mount().enter?.(direction);
+        } catch (error) {
+          if (current !== visit) return;
+          wait.hidden = false;
+          wait.textContent = options.error(error instanceof Error ? error.message : String(error));
+        }
+      },
+      leave(direction) {
+        ++visit;
+        inner?.leave?.(direction);
+      },
+      steps: () => inner?.steps?.() ?? [0, options.steps],
+      onNext: () => inner?.onNext?.() ?? false,
+      onPrev: () => inner?.onPrev?.() ?? false,
+      describe: (step, total, direction) => inner?.describe?.(step, total, direction),
+      remaining: () => inner?.remaining?.() ?? 0,
+      still: () => inner?.still?.(),
+    };
+  }
+
   // ---------- slide modules ----------
   // A deck may keep each slide in its own file (deck/<id>.js) that calls CracktroDeck.slide({ id, css, build });
   // index.html loads those files before deck.js, and create() without `slides` builds them in load order.
@@ -5179,6 +5265,11 @@
   }
   function create(config = {}) {
     const h = chromeElement;
+    const savedPlacement = document.querySelector('meta[name="cracktro-slide-placement"]')?.getAttribute("content");
+    /** @type {{ bands?: string[], slides?: [string, {group: string, parent: string | null}][], chapters?: [string, number[]][] }} */
+    const placement = savedPlacement ? JSON.parse(decodeURIComponent(savedPlacement)) : {};
+    const placements = new Map(placement.slides);
+    const chapterPositions = new Map(placement.chapters);
     const { width: W = 1920, height: H = 1080, css = "", bands: BANDS_IN = {}, solo: SOLO = {}, prototypes: PROTO = {}, tours: TOURS = {}, last = null, scheme: SCHEME = "auto" } = config;
     const BANDS = bandSpecs(BANDS_IN);
     if (SCHEME !== "auto" && !Object.hasOwn(SCHEMES, SCHEME)) throw new Error(`CracktroDeck.create: scheme must be "dark", "light" or "auto", not ${JSON.stringify(SCHEME)}`);
@@ -5290,7 +5381,9 @@
         h("p", { class: "cr-lock-status", role: "status" }),
       ];
     }
-    const slides = authored.map(slide => {
+    const slides = authored.map(original => {
+      const position = placements.get(original.id);
+      const slide = position ? Object.assign(original, { group: position.group, under: undefined }) : original;
       if (slide.lock === undefined) return slide;
       const { id, group, key, under } = slide;
       const { tour, notBefore: day, afterSlides } = slide.lock ?? {};
@@ -5530,22 +5623,27 @@
     // config.last names the group that closes the deck (e.g. a finale), wherever its slides sit.
     const lastAt = last == null ? -1 : rows.findIndex(r => r.group === last);
     if (lastAt >= 0) rows.push(...rows.splice(lastAt, 1));
+    if (placement.bands) {
+      const order = new Map(placement.bands.map((group, i) => [group, i]));
+      rows.sort((a, b) => (order.get(a.group) ?? order.size) - (order.get(b.group) ?? order.size));
+    }
     // Columns (third level): a slide with `key` heads a vertical column of example slides that set `under: key`
     // (same group). Examples are numbered right after their parent; Up/Down walk the column, Left/Right the band.
     for (const r of rows) {
-      const kids = r.items.filter(s => s.under);
+      const parentId = s => placements.get(s.id)?.parent;
+      const isKid = s => !!(parentId(s) || s.under);
+      const kids = r.items.filter(isKid);
       if (!kids.length) continue;
       r.items = r.items.flatMap(s => {
-        if (s.under) return [];
-        if (!s.key) return [s];
-        const ks = kids.filter(k => k.under === s.key);
+        if (isKid(s)) return [];
+        const ks = kids.filter(k => parentId(k) ? parentId(k) === s.id : s.key && k.under === s.key);
         if (!ks.length) return [s];
         s.kids = ks;
         ks.forEach(k => (k.parent = s));
         return [s, ...ks];
       });
       const lost = kids.find(k => !k.parent);
-      if (lost) throw new Error(`slide under "${lost.under}" has no parent with that key in group "${r.group}"`);
+      if (lost) throw new Error(`slide #${lost.id} has no parent "${parentId(lost) || lost.under}" in group "${r.group}"`);
     }
     // the column a slide belongs to (its head), or null
     const colOf = s => s.parent || (s.kids?.length ? s : null);
@@ -5574,7 +5672,7 @@
       }
       for (const r of parts) {
         resetIndex();
-        const { title, subtitle: sub, kicker, question, icon, chapters } = BANDS[r.group],
+        const { title, subtitle: sub, kicker, question, icon, chapters: authoredChapters } = BANDS[r.group],
           part = parts.indexOf(r) + 1,
           c = THEME[r.group].accent,
           tops = r.items.filter(s => !s.parent);
@@ -5601,7 +5699,18 @@
             h("span", { class: "bh-t" }, heading)
           );
         };
-        const starts = chapters?.map(([id]) => tops.findIndex(s => s.id === id)) ?? [];
+        const positions = chapterPositions.get(r.group);
+        let chapters = positions && authoredChapters
+          ? tops.length < 2 ? undefined : authoredChapters.slice(0, Math.min(tops.length, positions.length))
+          : authoredChapters;
+        let starts = chapters?.map(([id], i) => positions
+          ? Math.min(positions[i], tops.length - chapters.length + i)
+          : tops.findIndex(s => s.id === id)) ?? [];
+        if (chapters) {
+          const ordered = chapters.map((chapter, i) => ({ chapter, start: starts[i] })).sort((a, b) => a.start - b.start);
+          chapters = ordered.map(({ chapter }) => chapter);
+          starts = ordered.map(({ start }) => start);
+        }
         if (chapters && (starts[0] !== 0 || starts.some((at, i) => i > 0 && at <= starts[i - 1])))
           throw new Error(`CracktroDeck.create: bands.${r.group}.chapters must start at the first main-line slide and follow slide order`);
         const cue = chapters ? h("p", { class: "bh-step-cue" }) : null;
@@ -9417,7 +9526,7 @@
     onRestyle = paintScheme;
     const smp = h(
       "dialog",
-      { class: "smp", "aria-labelledby": smpHead.id },
+      { class: "smp", "aria-labelledby": smpHead.id, "data-organize": "" },
       h(
         "div",
         { class: "smp-bar" },
@@ -11759,5 +11868,5 @@
     }
   }
 
-  window.CracktroDeck = { h: deckElement, s: svgElement, letters, resetIndex, kbd, keys, head, card, ansi, reveal, stepper, evidence, explain, math, phone, slide, registerWorker, registerToolbarButton, create, synth, uiSound, interactiveFrame, load, deck: () => DECK, font, reducedMotion, now, animationLoops, embed: EMBED, presenter: PRESENTER, aw, fuzzy: Object.freeze({ bounds: fuzzyBounds, score: fuzzyScore }), release: RELEASE && Object.freeze({ ...RELEASE }) };
+  window.CracktroDeck = { h: deckElement, s: svgElement, letters, resetIndex, kbd, keys, head, card, ansi, reveal, stepper, evidence, explain, math, phone, slide, lazyEngine, registerWorker, registerToolbarButton, create, synth, uiSound, interactiveFrame, load, deck: () => DECK, font, reducedMotion, now, animationLoops, embed: EMBED, presenter: PRESENTER, aw, fuzzy: Object.freeze({ bounds: fuzzyBounds, score: fuzzyScore }), release: RELEASE && Object.freeze({ ...RELEASE }) };
 })();
