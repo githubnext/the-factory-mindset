@@ -6,7 +6,7 @@
   // this script's URL, readable only while it runs: lazily loaded engine files (pdf.js) sit beside it
   const RUNTIME_SRC = /** @type {HTMLScriptElement | null} */ (document.currentScript)?.src || "";
   // Release identity: the release bundle and the scaffold (from installer metadata) stamp this line; null is unversioned.
-  const RELEASE = /** @type {CracktroDeck.Release | null} */ ({"repo":"githubnext/cracktro","tag":"v0.6.0"}); // cracktro-release
+  const RELEASE = /** @type {CracktroDeck.Release | null} */ ({"repo":"githubnext/cracktro","tag":"v0.8.0"}); // cracktro-release
   // GitHub Pages serves every project site of an owner from one origin (owner.github.io/<repo>/), so saved viewer
   // preferences are keyed with the first path segment ("aw-skin@/repo/"); a deck at the site root keeps the bare name.
   // index.html's inline loader scripts (scaffold.mjs loaderBody, loaderAuto) apply the same rule.
@@ -951,6 +951,71 @@
       ...(th.wash ? { wash: th.wash.map(hex) } : {}),
     };
   };
+  // Built-in skins (CracktroDeck.skins): data a deck lists in config.skins like its own, e.g.
+  // `skins: { github: CracktroDeck.skins.github }`. `github` is the GitHub Universe 2026 light look from the factory
+  // mindset deck (githubnext/the-factory-mindset), with a Primer dark counterpart. Both are flat, with regular-weight
+  // type, outlined band-header tiles and GitHub green. --gh-* hue tokens suit strokes, fills and large headings
+  // (>= 3:1 on the canvas); --gh-*-ink tokens are the same hues at >= 4.5:1 for small text; --gh-muted and --gh-rule
+  // are decorative greys, never text.
+  const GITHUB_SKIN = {
+    title: "GitHub",
+    summary: "GitHub Universe light and Primer dark: flat canvas, regular type and GitHub green",
+    dark: {
+      base: [13, 17, 23], pattern: "none", glow: 0, drift: 0,
+      accent: ["#3fb950", "#2ea043", "#56d364", "#163820"],
+    },
+    light: {
+      base: [241, 245, 242], pal: ["#dcf5e3", "#e6efff", "#ece6ff", "#ffe2f3"], grid: [0, 0, 0, 0, 0],
+      pattern: "none", glow: 0, drift: 0, accent: ["#08872b", "#0fbf3e", "#087f2a", "#dcf5e3"],
+    },
+    tokens: {
+      "--ui-accent": "#3fb950",
+      "--gh-canvas": "#0d1117", "--gh-ink": "#f0f6fc", "--gh-ink-2": "#c9d1d9", "--gh-ink-3": "#9198a1",
+      "--gh-muted": "#6e7681", "--gh-rule": "#3d444d",
+      "--gh-green": "#3fb950", "--gh-green-ink": "#56d364", "--gh-blue": "#58a6ff", "--gh-blue-ink": "#79c0ff",
+      "--gh-purple": "#a371f7", "--gh-purple-ink": "#d2a8ff", "--gh-pink": "#db61a2", "--gh-pink-ink": "#ff9bce",
+      "--gh-orange": "#f0883e", "--gh-orange-ink": "#ffa657", "--gh-mustard": "#d29922", "--gh-mustard-ink": "#e3b341",
+    },
+    lightTokens: {
+      "--ui-accent": "#08872b",
+      "--gh-canvas": "#f1f5f2", "--gh-ink": "#000000", "--gh-ink-2": "#424a53", "--gh-ink-3": "#59636e",
+      "--gh-muted": "#b0bac1", "--gh-rule": "#d9d9d9",
+      "--gh-green": "#08872b", "--gh-green-ink": "#087f2a", "--gh-blue": "#168ffb", "--gh-blue-ink": "#004fa4",
+      "--gh-purple": "#583af7", "--gh-purple-ink": "#583af7", "--gh-pink": "#f73678", "--gh-pink-ink": "#cb2c62",
+      "--gh-orange": "#e96e12", "--gh-orange-ink": "#b44d00", "--gh-mustard": "#bba00a", "--gh-mustard-ink": "#7f6d07",
+    },
+    type: {
+      sans: '"Mona Sans", -apple-system, "Segoe UI", sans-serif',
+      display: '"Mona Sans", -apple-system, "Segoe UI", sans-serif',
+      mono: '"Monaspace Neon", ui-monospace, Menlo, monospace',
+    },
+    css: `
+      html, body { background: var(--gh-canvas); }
+      html[data-scheme="light"] body.light, body:not(.light) { color: var(--gh-ink); }
+      .stage .ch { font-variation-settings: "wght" 400, "wdth" 100; }
+      html[data-scheme="light"] body.light .l-grad .ch { background-image: linear-gradient(var(--lg, var(--gh-ink)), var(--lg, var(--gh-ink))); }
+      html[data-scheme="light"] body.light .kicker { color: var(--gh-ink); font-weight: 400; letter-spacing: .14em; }
+      .bh-head h2 { font-size: 140px; line-height: 1.04; letter-spacing: -0.035em; }
+      html[data-scheme="light"] body.light .bh .l-grad .ch { background-image: linear-gradient(var(--gh-ink), var(--gh-ink)); }
+      html[data-scheme="light"] body.light .bh-head h2 > .l-grad:not(:first-child):last-child .ch { background-image: linear-gradient(var(--bh), var(--bh)); }
+      html[data-scheme="light"] body.light .bh-sub, body:not(.light) .bh-sub { color: var(--gh-ink-2); font-variation-settings: "wght" 400, "wdth" 100; }
+      body.light .bh-q { border-left-width: 2px; color: var(--bh2); font-variation-settings: "wght" 400, "wdth" 100; }
+      body.light .bh-mrow.on i:not(.hd) { box-shadow: none; }
+      body.light .bh-mrow i { border-radius: 0; }
+      html[data-scheme="light"] body.light .bh-row li, body:not(.light) .bh-row li { border: 2px solid var(--gh-ink); border-radius: 12px; background: transparent; }
+      html[data-scheme="light"] body.light .bh-row li:hover, body:not(.light) .bh-row li:hover { border-color: var(--bh); background: transparent; }
+      body.light .bh-t { font-variation-settings: "wght" 400, "wdth" 100; }
+      body.light .bh-n { color: var(--bh2); font-weight: 400; }
+    `,
+    sound: { wave: "sine", echo: 0.4 },
+  };
+  const deepFreeze = o => {
+    for (const v of Object.values(o)) if (v && typeof v === "object") deepFreeze(v);
+    return Object.freeze(o);
+  };
+  const BUILTIN_SKINS = deepFreeze({
+    github: { ...GITHUB_SKIN, slideTemplates: { mona: githubMona, floatingMona: githubFloatingMona } },
+  });
   const PATTERNS = ["grid", "dots", "cross", "lines", "none"];
   const SKIN_KEY = storeKey("aw-skin");
   // A skin is a data-only overlay on the band themes (see resolveTheme in create); a deck lists them in config.skins.
@@ -1692,13 +1757,86 @@
         if (vis && vis.reset) vis.reset();
         if (enter) enter.call(slide, dir);
       },
-      tick(t) {
+    };
+    if (vis?.tick || tick) {
+      slide.tick = t => {
         if (vis && vis.tick) vis.tick(t);
         if (tick) tick.call(slide, t);
-      },
-    };
+      };
+    }
     return slide;
   };
+
+  /** GitHub Universe title hero, adapted from the Factory Mindset deck.
+   * @param {CracktroDeck.GitHubMonaOptions} options @returns {CracktroDeck.Slide} */
+  function githubMona({ title, kicker, ...meta }) {
+    const width = 1792, height = 472;
+    const tileWidth = height * 310 / 451, rowHeight = height * 1.03 / 3, rowWidth = rowHeight * 907 / 454;
+    const scale = width / (height * 3.2);
+    const shapes = {
+      d: "M453.32 453.297H841.977C841.026 433.828 837.558 418.62 824.435 403.865C809.635 387.207 790.619 373.109 781.825 351.963C754.695 286.642 826.293 244.713 867.566 210.307C890.594 191.11 884.587 163.096 884.587 163.096C884.587 163.096 911.083 136.057 905.96 117.291C900.838 98.5242 883.771 108.769 883.771 108.769C883.771 108.769 833.433 151.424 792.908 151.424C792.908 151.424 732.778 0 606.49 0H453.32V453.297Z",
+      m: "M906.579 241.403C906.579 209.831 892.005 190.475 873.828 176.695C877.409 173.907 879.517 169.329 878.814 164.298C877.998 158.541 873.284 153.894 867.55 153.146C859.753 152.149 853.09 158.019 852.704 165.567C846.063 163.187 840.261 162.031 836.454 161.646C834.822 161.487 833.439 160.445 832.804 158.903C825.144 140.295 774.805 27.3792 680.565 27.3792C638.227 27.3792 619.845 30.9149 590.562 40.7968C589.407 41.1821 588.092 41.5674 587.027 41.0007L582.584 35.5158C565.518 14.4828 544.802 0 496.503 0H453.281V453.297C453.281 453.297 637.501 453.297 692.962 453.297C885.795 393.553 906.579 282.359 906.579 241.403Z",
+    };
+    const tiles = [
+      ["ddd", "#c05200"], ["mmm", "#583af7"], ["dmd", "#5fed83"], ["mmm", "#bba00a"],
+      ["ddd", "#180e27"], ["mmm", "#ae85ff"], ["ddd", "#f73678"], ["mmm", "#c05200"],
+      ["dmd", "#583af7"], ["mmm", "#5fed83"], ["ddd", "#bba00a"],
+    ].map(([chars, fill]) => svgElement("g", { fill }, [...chars].map((char, row) =>
+      svgElement("svg", { x: row * .35 * rowWidth, y: height - (2.98 - .99 * row) * rowHeight,
+        width: rowWidth, height: rowHeight, viewBox: "0 0 907 454", overflow: "visible" },
+      svgElement("rect", { width: 454, height: 453.297 }), svgElement("path", { d: shapes[char] })))));
+    const size = height * 1.8;
+    const mona = svgElement("image", {
+      href: new URL("assets/github-skin/universe-mona.webp", RUNTIME_SRC || location.href).href,
+      x: width * .786 - size / 2, y: (height - size) / 2, width: size, height: size,
+    });
+    const art = svgElement("svg", { class: "gh-mona-art", viewBox: "0 0 1920 1080", "aria-hidden": "true", focusable: "false" },
+      svgElement("svg", { x: 64, y: 528, width, height, overflow: "hidden" },
+        svgElement("rect", { class: "gh-mona-band", width, height }), mona,
+        svgElement("g", { transform: `scale(${scale} 1)` }, [...tiles].reverse())),
+      svgElement("path", { class: "gh-mona-rules",
+        d: "M0 72H1920 M0 528H1920 M0 1000H1920 M64 0V1080 M1856 0V1080 M960 0V72 M960 1000V1080" }));
+    const duration = 3000;
+    const offset = (ms, span) => ms >= span ? 0 : 2 ** (-10 * Math.max(0, ms) / span);
+    const draw = ms => {
+      const common = offset(ms, duration) * 10;
+      tiles.forEach((tile, i) => {
+        const stagger = offset(ms, 1500 + 100 * i) * (20 * i + 20);
+        tile.setAttribute("transform", `translate(${(38 * i - 139) * tileWidth / 100 - (common + stagger) * width / (100 * scale)} 0)`);
+      });
+      mona.setAttribute("transform", `translate(${-width * offset(ms - 600, 2250)} 0)`);
+    };
+    let start = 0, elapsed = duration;
+    const still = () => draw(elapsed = duration);
+    still();
+    return {
+      ...meta,
+      el: h("section", { class: "slide gh-mona" }, art,
+        kicker && h("p", { class: "gh-mona-kicker" }, kicker),
+        h("h1", { class: "gh-mona-title" }, title)),
+      enter() {
+        if (reducedMotion()) return still();
+        start = now();
+        draw(elapsed = 0);
+      },
+      tick(t) {
+        if (elapsed < duration) draw(elapsed = reducedMotion() ? duration : Math.min(duration, Math.max(0, t - start)));
+      },
+      remaining: () => duration - elapsed,
+      still,
+    };
+  }
+
+  /** @param {Omit<CracktroDeck.AwConceptOptions, "mascot">} options @returns {CracktroDeck.Slide} */
+  function githubFloatingMona({ cls, ...options }) {
+    return awConcept({
+      layout: "center",
+      ...options,
+      cls: cls ? `gh-floating-mona ${cls}` : "gh-floating-mona",
+      mascot: new URL("assets/github-skin/mona-full.png", RUNTIME_SRC || location.href).href,
+    });
+  }
+
   // Tiles: an n×n board of green swatches and code glyphs (text, or aw.icons names) where `flips` random tiles turn
   // over every `every` ms and land as a glyph with probability `mix`, the factory turning code into features.
   /** @param {CracktroDeck.AwTilesOptions} [o] @returns {CracktroDeck.AwVisual} */
@@ -4495,6 +4633,20 @@
   @keyframes cn-pop { from { transform: scale(0); } }
   @keyframes cn-bob { 50% { transform: translateY(-14px); } }
   @keyframes cn-tile { from { transform: scale(0) rotate(-20deg); } }
+  /* GitHub skin slide templates also keep their layout under other skins. */
+  .gh-mona { color: var(--gh-ink, light-dark(#1f2328, #f0f6fc)); background: var(--gh-canvas, light-dark(#f1f5f2, #0d1117)); }
+  .gh-mona-art { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+  .gh-mona-band { fill: light-dark(#e9edec, #161b22); }
+  .gh-mona-rules { fill: none; stroke: var(--gh-rule, light-dark(#d9d9d9, #3d444d)); stroke-width: 2; }
+  .gh-mona-kicker { position: absolute; left: 96px; right: 96px; top: 24px; margin: 0;
+    font: 400 24px/1.2 var(--mono); letter-spacing: .14em; text-transform: uppercase; }
+  .slide .gh-mona-title { position: absolute; left: 88px; right: 88px; top: 96px; margin: 0;
+    color: inherit; font: 800 152px/1.08 var(--display); font-variation-settings: "wght" 800, "wdth" 110;
+    letter-spacing: -.02em; text-transform: uppercase; text-wrap: balance; overflow-wrap: anywhere; }
+  .gh-floating-mona.cn-center .cn-copy { left: 360px; right: 100px; }
+  .gh-floating-mona.cn-split .cn-copy { left: 360px; width: 620px; }
+  .gh-floating-mona .cn-mascot { width: 360px; }
+  @media (prefers-reduced-motion: reduce) { .gh-floating-mona .cn-mascot svg { animation: none !important; } }
   /* aw.history: scrolling timeline (track translates, cards fade in as the playhead crosses them) */
   .hs { position: relative; overflow: hidden; font-family: var(--sans); color: #f0f6fc; --c: #4493f8;
     mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent); }
@@ -5535,7 +5687,9 @@
     // measured (band-header tiles fitted) with fallback metrics until the reload ends.
     const typeEl = Object.assign(document.createElement("style"), { id: "cracktro-type" });
     const typeVarsEl = document.createElement("style");
-    document.head.append(typeEl, typeVarsEl);
+    // The active skin's own CSS (skin.css), last so it wins over the deck CSS and derived light rules.
+    const skinCssEl = Object.assign(document.createElement("style"), { id: "cracktro-skin" });
+    document.head.append(typeEl, typeVarsEl, skinCssEl);
     let tokenKeys = [];
     // Tokens are authored for the deck's scheme (a light-mode skin's own for light); in light mode a dark deck's are
     // mirrored like its CSS, then config.lightTokens and the skin's lightTokens configure them explicitly.
@@ -5550,6 +5704,8 @@
       const tc = typeCss(type);
       if (typeEl.textContent !== tc.faces) typeEl.textContent = tc.faces;
       typeVarsEl.textContent = tc.rules;
+      const skinCss = typeof sk.css === "string" ? sk.css : "";
+      if (skinCssEl.textContent !== skinCss) skinCssEl.textContent = skinCss;
       const root = document.documentElement;
       for (const k of tokenKeys) root.style.removeProperty(k);
       const tokens = tokensFor(sk, MODE);
@@ -7437,8 +7593,7 @@
       // a consumed step is mirrored to a linked presenter or audience window (see ---------- presenter ----------)
       stepNext = held => stepSlide(1, held),
       stepPrev = held => stepSlide(-1, held);
-    // keyed: the press came from ←/→/Space/Enter (held when auto-repeating), so leaving the band is nudged first
-    function stepSlide(direction, held, keyed = held !== undefined) {
+    function stepSlide(direction, held, stayOnSlide = false) {
       if (parked() || redT) return false;
       settlement.invalidate();
       const before = stepCapture();
@@ -7449,6 +7604,9 @@
         post({ t: "step", d: direction, n: cur });
         return true;
       }
+      if (stayOnSlide) return false;
+      // Keyboard presses (held when auto-repeating) nudge before leaving the band.
+      const keyed = held !== undefined;
       const to = direction > 0 ? nextTop(cur) : prevTop(cur);
       if (keyed && to != null && slides[to].band !== slides[cur].band && nudge(direction > 0 ? nextBtn : prevBtn, direction > 0 ? "next" : "prev", held)) return false;
       (direction > 0 ? next : prev)();
@@ -7679,10 +7837,16 @@
           dy = t.clientY - ty;
         tx = ty = null;
         if (Math.abs(dx) < 10 && Math.abs(dy) < 10) {
-          const tile = e.target instanceof Element ? e.target.closest("[data-go]") : null;
+          const target = e.target;
+          if (!(target instanceof Element)) return;
+          const tile = target.closest("[data-go]");
           if (tile instanceof HTMLElement && stage.contains(tile)) {
             if (e.cancelable) e.preventDefault();
             go(+tile.dataset.go);
+          } else if (!e.defaultPrevented && !pageZoomed() && slides[cur]?.el.contains(target) &&
+            !target.closest("a, button, label, summary, audio, video, [role=button], [role=link], [tabindex='0']") &&
+            slides[cur].onNext && stepSlide(1, undefined, true)) {
+            if (e.cancelable) e.preventDefault();
           }
         } else if (Math.abs(dy) > Math.abs(dx)) Math.abs(dy) > 50 && vstep(dy < 0 ? 1 : -1);
         else if (Math.abs(dx) > 50) dx < 0 ? next() : prev();
@@ -9326,7 +9490,7 @@
       ["Swipe →", "Previous slide", "Previous", "ph-r", [[80, 98]], "M80 98H220"],
       ["Swipe ↑", "Down the column, else next band", "Down", "ph-u", [[214, 128]], "M214 128V40"],
       ["Swipe ↓", "Up the column, else previous band", "Up", "ph-d", [[214, 40]], "M214 40V128"],
-      ["Tap a tile", "Jump to its slide", "Jump", "ph-tap", [[126, 120]], ""],
+      ["Tap", "Next step, or jump on a tile", "Step / jump", "ph-tap", [[126, 120]], ""],
       ["Pinch in", "Zoom out to the slide map", "Slide map", "", [[66, 36]], "M66 36L100 58M234 124L200 102"],
     ];
     const smpGestures = (() => {
@@ -9344,7 +9508,7 @@
       });
       const svg = s(
         "svg",
-        { viewBox: "0 0 300 160", role: "img", "aria-label": "Phone showing the touch gestures: swipes step through slides and bands, a tap on a tile jumps, a pinch in opens the slide map" },
+        { viewBox: "0 0 300 160", role: "img", "aria-label": "Phone showing the touch gestures: swipes move through slides and bands, a tap reveals the next step or jumps on a tile, a pinch in opens the slide map" },
         s("rect", { class: "ph-body", x: 4, y: 10, width: 292, height: 140, rx: 24 }),
         s("rect", { class: "ph-scr", x: 16, y: 18, width: 268, height: 124, rx: 14 }),
         s("rect", { class: "ph-body", x: 22, y: 62, width: 8, height: 36, rx: 4 }),
@@ -11868,5 +12032,5 @@
     }
   }
 
-  window.CracktroDeck = { h: deckElement, s: svgElement, letters, resetIndex, kbd, keys, head, card, ansi, reveal, stepper, evidence, explain, math, phone, slide, lazyEngine, registerWorker, registerToolbarButton, create, synth, uiSound, interactiveFrame, load, deck: () => DECK, font, reducedMotion, now, animationLoops, embed: EMBED, presenter: PRESENTER, aw, fuzzy: Object.freeze({ bounds: fuzzyBounds, score: fuzzyScore }), release: RELEASE && Object.freeze({ ...RELEASE }) };
+  window.CracktroDeck = { h: deckElement, s: svgElement, skins: BUILTIN_SKINS, letters, resetIndex, kbd, keys, head, card, ansi, reveal, stepper, evidence, explain, math, phone, slide, lazyEngine, registerWorker, registerToolbarButton, create, synth, uiSound, interactiveFrame, load, deck: () => DECK, font, reducedMotion, now, animationLoops, embed: EMBED, presenter: PRESENTER, aw, fuzzy: Object.freeze({ bounds: fuzzyBounds, score: fuzzyScore }), release: RELEASE && Object.freeze({ ...RELEASE }) };
 })();

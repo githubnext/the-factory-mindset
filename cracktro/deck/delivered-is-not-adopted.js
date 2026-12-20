@@ -16,7 +16,7 @@ window.CracktroDeck.slide({
       ["unknown", 717, "wait", 2, "unknown", "no evidence yet: not a zero"],
       ["rejected", 479, "no", 2, "rejected", "closed, unmerged or reversed"],
     ];
-    const fmt = n => n.toLocaleString("en-US");
+    const fmt = value => window.CracktroMeasurements.format({ value, digits: 0 });
     const pct = n => ((n * 100) / DELIVERED).toFixed(1) + "%";
     const sum = (pred) => ROWS.filter(pred).reduce((a, r) => a + r[1], 0);
     const SYS = sum(r => r[2] === "sys"), WAIT = sum(r => r[2] === "wait"), NO = sum(r => r[2] === "no"), YES = ROWS[0][1];
