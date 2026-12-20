@@ -62,8 +62,38 @@ declare namespace CracktroDeck {
     demonstrate(competency: string): void;
     activities(competency?: string): { id: string; learning: Learning; missing: string[]; ready: boolean }[];
   }
+  /** One published use of a bundled CSL-JSON record. Step numbers start at one. */
+  interface Citation {
+    ref: string;
+    role: string;
+    note?: string;
+    locator?: string;
+    claim?: string;
+    step?: number;
+    element?: string;
+    evidence?: string;
+    measurement?: string;
+    display?: "inline" | "footer";
+    record: {
+      title: string;
+      author?: { literal?: string; given?: string; family?: string }[];
+      editor?: { literal?: string; given?: string; family?: string }[];
+      issued?: { "date-parts"?: (number | string)[][]; literal?: string; raw?: string };
+      accessed?: { "date-parts"?: number[][] };
+      DOI?: string;
+      URL?: string;
+      publisher?: string;
+      "container-title"?: string;
+      [field: string]: unknown;
+    };
+  }
   /** `steps[k - 1]` describes in-slide step k (slides.md `#### Steps`), announced when the step settles. */
-  type ReadingIndex = Record<string, ReadingSlide & { heading: string; needsDetail?: boolean; captions?: string[]; steps?: string[] }>;
+  type ReadingIndex = Record<string, ReadingSlide & {
+    heading: string; needsDetail?: boolean; captions?: string[]; steps?: string[];
+    bibliography?: Citation[];
+    /** Populate the slide's [data-bibliography-index] with the cited works and slide backlinks. */
+    bibliographyIndex?: boolean;
+  }>;
   interface StageVisibility { source: "cracktro"; visible: boolean }
   interface InteractiveFrameOptions { src: string; title: string; label?: string }
   type InteractiveFrameCommand = "next-step" | "previous-step";
@@ -822,6 +852,7 @@ declare namespace CracktroDeck {
   interface DiagnoseBridge {
     controller: Controller;
     stage: HTMLElement;
+    theme(): Theme;
     enabled: boolean;
     errors: DiagnosticError[];
     site(el: Element): string | null;
@@ -1567,7 +1598,7 @@ declare namespace CracktroDeck {
     animationLoops(): number;
     /** The current slide's clock in ms, `performance.now()` less the time it spent parked by a jump out of a tour (the clock `tick(t)` gets); slide code times its steps with it so a resumed tour continues from the exact step it left. */
     now(): number;
-    /** True when the page loaded as an embedded slide (`?slide=<id>&embed=1`): one slide, no chrome, input or sound. */
+    /** True when the page loaded as an embedded slide (`?slide=<id>&embed=1`): one inert, silent slide with optional references outside the stage. */
     readonly embed: boolean;
     /** True in the presenter window (`#<id>&presenter=<sid>`, <sid> pairing it with the audience window that opened it): live slide beside notes, next slide, timer and controls, synced with the audience window. */
     readonly presenter: boolean;
@@ -1689,10 +1720,10 @@ declare namespace CracktroDeck.BrandGrid {
     /** Minimum logo height in stage px (verified minimum, draft fallback, and the recognition floor). */
     minH: number;
     clear: { ratio: number; basis: "height" | "width" | "min-side" | "max-side"; minPx: number };
-    /** Transformations the guidelines permit; anything else is instant or static. */
+    /** Effective motion permissions; internal mode may assume unknown opacity is allowed. */
     allow: Record<Rule, boolean>;
     synthetic: boolean;
-    /** Shown with draft fallbacks (draft compliance only). */
+    /** Shown with unverified fallbacks (draft or internal compliance). */
     draft: boolean;
     issues: string[];
   }
@@ -1753,8 +1784,10 @@ declare namespace CracktroDeck.BrandGrid {
     maxLogoHeight?: number;
     maxLogoWidth?: number;
     optical?: number;
-    compliance?: "strict" | "draft";
-    fallback?: { minHeight: number; clear: number };
+    /** Public decks must use strict. Internal mode is not for public use. */
+    compliance?: "strict" | "draft" | "internal";
+    /** Preview assumptions; minWidth optionally scales unknown minimum heights by artwork aspect. */
+    fallback?: { minHeight?: number; minWidth?: number; clear?: number };
     mode?: ModeId | "auto";
     maxVisible?: number;
     /** Overlay area at the centre of the content rect (stage px), kept free of logos. Defaults to 480 x 240 when a counter is set. */
@@ -1832,6 +1865,10 @@ declare namespace CracktroDeck.BrandGrid {
 
   interface Report {
     ok: boolean;
+    /** Compliance mode used to plan the slide. */
+    compliance: "strict" | "draft" | "internal";
+    /** Preview modes are not for public use; false does not imply legal approval. */
+    notForPublicUse: boolean;
     /** Constraint violations in sampled frames (intermediate animation states included). */
     errors: Finding[];
     warnings: string[];
@@ -1869,6 +1906,8 @@ declare namespace CracktroDeck.BrandGrid {
     resolved: Resolved;
     /** Validation of sampled frames (computed on first read). */
     readonly report: Report;
+    /** `[0, 2]` before the final reveal, `[1, 2]` at it, and `[2, 2]` during departure. */
+    steps(): [number, number];
     /** Jump to a timeline time in seconds (previews, recordings, tests). */
     seek(t: number): void;
   }
