@@ -3,6 +3,19 @@ A presentation about factories in software.
 
 [Watch the presentation](https://gh.io/the-factory-mindset/).
 
+## Presentation screenshots
+
+<table>
+  <tr>
+    <td><img src="docs/screenshots/title.png" alt="The Factory Mindset presentation title"></td>
+    <td><img src="docs/screenshots/phone-agent-session.png" alt="Phone-first agent session slide"></td>
+  </tr>
+  <tr>
+    <td><img src="docs/screenshots/factory-mindset.png" alt="The factory mindset slide"></td>
+    <td><img src="docs/screenshots/evidence.png" alt="Evidence for the factory mindset slide"></td>
+  </tr>
+</table>
+
 Each of the five activity bands opens with a poll and closes with a quality check. You can read the poll choices and reveal the quality-check answers without joining a room. Live voting and scoring require a room, where the A, B, and C labels use the same colors on the slides and on participants' phones.
 
 ## Host a live room
