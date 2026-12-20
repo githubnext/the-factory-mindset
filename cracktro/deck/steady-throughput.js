@@ -298,12 +298,13 @@
         canvas, A.el, B.el, ...tags, legend, take, evSlot, ...(nogl ? [nogl] : []));
       const slideEl = root.firstChild;
 
-      const fmt = n => Math.round(n / 10) * 10;
       const show = f => {
         const ra = f.roads[0], rb = f.roads[1];
         [[A, ra], [B, rb]].forEach(([S, rd]) => {
           const vh = rd.thr * VEH_H;
-          S.big.textContent = rd.thr ? fmt(vh).toLocaleString("en-US") : "—";
+          S.big.textContent = rd.thr && Number.isFinite(vh)
+            ? window.CracktroMeasurements.format({ value: Math.round(vh / 10) * 10, digits: 0 })
+            : "—";
           S.fill.style.width = `${Math.min(100, vh / 60).toFixed(1)}%`;
           const wait = rd.waiting.reduce((a, b) => a + b, 0);
           S.speed.textContent = String(Math.round(rd.speed * KMH));
