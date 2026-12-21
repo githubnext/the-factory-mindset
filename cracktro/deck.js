@@ -99,8 +99,7 @@
     /* band header: keep the dramatic question on one line, clear of the slide row */
     .slide.bh .bh-q { width: max-content; max-width: 1640px; }
 
-    /* title: Universe bold-face opening with the event's Mona hero, framed by thin grid rules. title.js drives the
-       wordmark entrance and conveyor on the deck clock; CSS only fades in the kicker and blinks the cue. */
+    /* title: Universe bold-face opening with the event's Mona hero, framed by thin grid rules. */
     .s-title { position: absolute; inset: 0; color: var(--u-ink); background: var(--u-canvas); }
     .s-title-art { position: absolute; inset: 0; width: 1920px; height: 1080px; pointer-events: none; overflow: hidden; }
     .s-title-rule { stroke: var(--u-rule); stroke-width: 2; fill: none; shape-rendering: crispEdges; }
@@ -116,12 +115,6 @@
     .slide.s-title .s-title-h .s-title-dot { overflow: hidden; vertical-align: bottom; color: var(--u-green); }
     .s-title-g { display: inline-block; }
     .s-title-bar { position: absolute; left: 0; top: 14%; width: .14em; height: 72%; background: #01b000; visibility: hidden; }
-    .active .s-title-kicker { animation: s-title-up .7s cubic-bezier(.2,.9,.2,1) both .8s; }
-    .active .s-title-cue { animation: s-title-blink 1.2s steps(2, jump-none) 2s 6 both; }
-    .s-title.s-title-still * { animation: none !important; }
-    @keyframes s-title-up { from { opacity: 0; transform: translateY(16px); } 75% { opacity: .5; transform: none; } to { opacity: 1; transform: none; } }
-    @keyframes s-title-blink { from { opacity: 0; } to { opacity: 1; } }
-
   `;
   // Band themes over the light default: flat #F1F5F2 canvas, no glows or pattern (the brand forbids gradients, glows
   // and persistent grids). accent = [band hue, bright, text-safe ink (>= 4.5:1), pale]. Green carries the GitHub

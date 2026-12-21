@@ -8,6 +8,11 @@ are replaced on every scaffold run; edit `deck.js` and `deck/<id>.js` for
 rendering, `slides/<id>.md` for slide notes and captions, and `slides.md` for
 slide order.
 
+The opening slide uses worker-backed cues to synchronize the title and conveyor.
+The “Agents are power tools” slide uses a `StepRise` graph to reveal its station
+callouts on the second presenter step. Preview over HTTP to run the graphs;
+the slides retain readable stills with reduced motion or when opened from disk.
+
 ## Update Cracktro
 
 The Cracktro skill is local tooling and is not committed. To update this deck,

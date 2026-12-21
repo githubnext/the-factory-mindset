@@ -2,8 +2,7 @@
 // hand, wobbling, sparks flying) and is bolted into a station on a conveyor of pull requests. Step 0 shows the empty
 // station and asks the band's question; step 1 swings the drill into the clamp and starts the belt (raw PRs leave the
 // station green); step 2 pins the band's six slides onto the parts of the station. Conceptual picture, no data.
-// The drill tween and belt run on the deck clock (`tick`); ambient motion is capped by animationLoops and dropped under
-// reduced motion and stills, the steps remain.
+// The drill and belt retain their procedural motion; the second presenter step scores the six map pins together.
 window.CracktroDeck.slide({
   id: "process",
   scope: true,
@@ -40,16 +39,20 @@ window.CracktroDeck.slide({
     .s-pr-lead { fill: none; stroke: var(--u-blue); stroke-width: 3; }
     .s-pr-dot { fill: var(--u-blue); }
     .s-pr-tag { transition: opacity .4s ease; }
-    .s-pr-map { opacity: 0; transition: opacity .45s ease; transition-delay: calc(var(--i) * 90ms); }
-    .s-pr-mapon .s-pr-map { opacity: 1; }
+    .s-pr-map { visibility: hidden; }
+    .s-pr-mapon .s-pr-map {
+      visibility: visible;
+      opacity: clamp(0, calc(2 * var(--reveal-2, 1) - var(--i) / 5), 1);
+    }
+    .s-pr-instant .s-pr-map { opacity: 1; }
     .s-pr-on .s-pr-free { opacity: 0; }
     .active .s-pr-spark { animation: s-pr-blink .3s steps(2) var(--s-pr-n, infinite); }
     .active .s-pr-belt.s-pr-run { animation: s-pr-belt 1s linear var(--s-pr-nb, infinite); }
-    .still .s-pr-l2 > span, .still .s-pr-ghost, .still .s-pr-clamp, .still .s-pr-tag, .still .s-pr-map,
-    .motion-off .s-pr-l2 > span, .motion-off .s-pr-ghost, .motion-off .s-pr-clamp, .motion-off .s-pr-tag, .motion-off .s-pr-map { transition: none !important; }
+    .still .s-pr-l2 > span, .still .s-pr-ghost, .still .s-pr-clamp, .still .s-pr-tag,
+    .motion-off .s-pr-l2 > span, .motion-off .s-pr-ghost, .motion-off .s-pr-clamp, .motion-off .s-pr-tag { transition: none !important; }
     .still .s-pr-svg *, .motion-off .s-pr-svg * { animation: none !important; }
     @media (prefers-reduced-motion: reduce) {
-      .s-pr-l2 > span, .s-pr-ghost, .s-pr-clamp, .s-pr-tag, .s-pr-map { transition: none !important; }
+      .s-pr-l2 > span, .s-pr-ghost, .s-pr-clamp, .s-pr-tag { transition: none !important; }
       .active .s-pr-spark, .active .s-pr-belt.s-pr-run { animation: none; }
     }
     @keyframes s-pr-blink { 50% { opacity: 0; } }
@@ -194,6 +197,7 @@ window.CracktroDeck.slide({
       settled = instant || from === to;
       root.classList.toggle("s-pr-on", k > 0);
       root.classList.toggle("s-pr-mapon", k > 1);
+      root.classList.toggle("s-pr-instant", instant);
       belt.classList.toggle("s-pr-run", k > 0 && !instant);
       draw();
     };
@@ -213,6 +217,14 @@ window.CracktroDeck.slide({
       notes: "What: Agents are power tools; agentic workflows bolt them into a station on the production line you already run. The drill starts loose, gets clamped in, and the belt of pull requests starts moving. Last step pins the band's six slides onto the station: rails, clamp, shield, exit gate, work order, v1. Conceptual picture, no data.\nWhy: Answer the band's question with one image the room can sketch: stop holding the tool, mount it, guard it, and decide what may leave the station.\nWhen: Opens the Agents are Power Tools band, before CI/CD already runs the script. Press Next twice: clamp the drill, then map the band.",
       el: root,
       ...st,
+      ...(window.location.protocol !== "file:" ? { graph: {
+        operators: { pins: { op: "StepRise", params: { count: 2 } } },
+        tracks: { version: 1, bpm: 60, rowsPerBeat: 1000, tracks: {
+          reveal: [{ row: 0, value: 0, interp: "linear" }, { row: 900, value: 1 }],
+        } },
+        stepMs: 900,
+        stillMs: 0,
+      } } : {}),
       remaining() { return settled ? 0 : Math.max(0, DUR - (now - t0)); },
       tick(t) { now = t; draw(); },
     };

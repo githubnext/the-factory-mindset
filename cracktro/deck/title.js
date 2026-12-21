@@ -1,7 +1,7 @@
 // Title: the githubuniverse.com 2026 hero rebuilt as a factory line. The wordmark keeps the UNIVERSE'26 logo entrance
 // (a green bar flashes up at each letter's left edge, then the letter scales in) and an action line states the point.
 // Hero: Mona watches intent cards ride into a pull-request review gate. A static wall of Universe tiles represents
-// the merged output. The belt and lamps run on the deck clock; reduced motion and stills show the held final frame.
+// the merged output. Graph cues synchronize the entrances, belt and lamps; stills show the held final frame.
 window.CracktroDeck.slide({
   id: "title",
   scope: true,
@@ -13,10 +13,12 @@ window.CracktroDeck.slide({
     .s-title-act { position: absolute; left: 88px; top: 252px; margin: 0; font: 400 58px/1.1 var(--display);
       font-variation-settings: "wght" 500, "wdth" 100; letter-spacing: -.01em; color: var(--u-ink); white-space: nowrap; }
     .s-title-act b { font-weight: inherit; font-variation-settings: "wght" 700, "wdth" 100; color: var(--u-green-ink); }
-    .active .s-title-act { animation: s-title-act-in .8s cubic-bezier(.2,.9,.2,1) both 1.5s; }
-    .s-title.s-title-still .s-title-act { animation: none; }
-    .active .s-title-cue.s-title-cue-in { animation: s-title-act-in .8s cubic-bezier(.2,.9,.2,1) both 2.4s; }
-    @keyframes s-title-act-in { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+    .s-title-kicker { --s-title-in: var(--title-kicker, var(--s-title-cue-start, 1)); }
+    .s-title-act { --s-title-in: var(--title-action, var(--s-title-cue-start, 1)); }
+    .s-title-cue { --s-title-in: var(--title-cue, var(--s-title-cue-start, 1)); }
+    .s-title-kicker, .s-title-act, .s-title-cue {
+      opacity: var(--s-title-in); transform: translateY(calc(18px * (1 - var(--s-title-in))));
+    }
     .s-title-lbl { font: 400 20px/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; fill: var(--u-ink-2); }
     .s-title-belt { fill: var(--u-ink); }
     .s-title-tread { stroke: var(--u-canvas); stroke-width: 4; stroke-dasharray: 16 20; fill: none; }
@@ -217,31 +219,36 @@ window.CracktroDeck.slide({
         "GitHub Universe ’26"),
       heading,
       h("p", { class: "s-title-act" }, "Stop hand-typing changes. ", h("b", {}, "Build the factory that ships them.")),
-      h("p", { class: "s-title-cue s-title-cue-in" }, "Press → to start"));
+      h("p", { class: "s-title-cue" }, "Press → to start"));
 
-    let t0 = 0, now = 0, done = true;
-    const draw = sec => { drawWord(sec); drawHero(sec); };
-    const finish = () => { done = true; draw(Infinity); };
+    const worker = window.location.protocol !== "file:";
+    const bezier = [.2, .9, .2, 1];
+    let scene;
+    const draw = sec => {
+      if (scene === sec) return;
+      scene = sec;
+      drawWord(sec);
+      drawHero(sec);
+    };
+    draw(END);
     return {
       group: "intro",
       notes: "What: The talk's title, The factory mindset, and its point: stop hand-typing changes and build the factory that ships them.\nWhy: Mona watches intent cards ride a belt through a pull-request gate (checks, review, merge). The wall of GitHub Universe silhouettes represents merged features; the scene holds with the next card past checks and review, waiting on merge.\nWhen: Let the letters assemble and a few cards pass the gate (about five seconds), then press → to start.\nSource: https://githubuniverse.com/",
       el: titleEl,
-      enter() {
-        const still = window.CracktroDeck.reducedMotion();
-        titleEl.classList.toggle("s-title-still", still);
-        if (still) return finish();
-        t0 = now = window.CracktroDeck.now();
-        done = false;
-        draw(0);
-      },
-      tick(t) {
-        now = t;
-        if (done) return;
-        const sec = (now - t0) / 1000;
-        if (sec >= END) finish(); else draw(sec);
-      },
-      remaining() { return done ? 0 : Math.max(0, END * 1000 - (now - t0)); },
-      still() { titleEl.classList.add("s-title-still"); finish(); },
+      ...(worker ? {
+        loop: { cues: {
+          "title-kicker": { delay: 800, duration: 700, bezier },
+          "title-action": { delay: 1500, duration: 800, bezier },
+          "title-cue": { delay: 2400, duration: 800, bezier },
+          "title-scene": { duration: Math.round(END * 1000) },
+        } },
+        enter() {
+          const still = window.CracktroDeck.reducedMotion();
+          titleEl.style.setProperty("--s-title-cue-start", still ? "1" : "0");
+          draw(still ? END : 0);
+        },
+        tick(_, frame) { draw(frame.values["--title-scene"] * END); },
+      } : {}),
     };
   },
 });
