@@ -3,11 +3,11 @@
 #### Summary
 
 The talk's title, THE FACTORY MINDSET with one green full stop, assembles letter by letter like the UNIVERSE'26 logo
-under a GITHUB AGENTIC WORKFLOWS kicker, and the action line follows: stop hand-typing changes, build the factory that
-ships them. Below, the GitHub Universe hero becomes a factory line: plain intent cards ride a conveyor into a dark
-pull-request gate with three chambers, checks, review and merge, whose lamps light in turn; each card comes out as a
-ducky or Mona tile that stacks into the event's tessellation of merged features, with Mona's profile behind. The scene
-holds with two cards waiting and one inside, checks and review passed and merge still open, while the newest tile wears
+under the GITHUB AGENTIC WORKFLOWS and GITHUB UNIVERSE ’26 labels, and the action line follows: stop hand-typing changes,
+build the factory that ships them. Below, the GitHub Universe hero becomes a factory line: plain intent cards ride a
+conveyor into a light, purple-outlined pull-request gate. Its checks, review and merge lamps light in turn; each card
+comes out as a ducky or Mona tile that stacks into a wall of interlocking silhouettes, with Mona's profile behind.
+The scene holds with two cards waiting and one inside, checks and review passed and merge still open, while the newest tile wears
 a MERGED tag with the intent it came from, "Add missing tests". Mona's whole head watches from the end of the line. The
 intents are examples.
 
