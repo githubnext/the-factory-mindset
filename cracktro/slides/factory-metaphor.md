@@ -1,36 +1,50 @@
-### The factory mindset {#factory-metaphor}
+### Stop hand-holding power tools. Build the factory that ships reviewed PRs. {#factory-metaphor}
 
 #### Summary
 
-The last slide asks "can I automate a part of this?" under the title The factory mindset.
-Three pictures show the metaphor growing in scale from left to right.
-A cordless drill with a Copilot badge buzzes over "Agents are power tools." Three Copilot machine tools (triage,
-code, review) stamp pull requests that ripen along a moving belt over "Agentic workflows are processes using machine
-tools." A sawtooth-roofed factory with smoking chimneys, whose rows of windows light up left to right like production
-lines, sits over "Processes make factories." Dashed arrows link the three. Motion stops under motion-off and reduced
-motion.
+The closing slide pulls the camera back twice, Powers-of-Ten style, under the title "Stop hand-holding power tools.
+Build the factory that ships reviewed PRs." First a round lens holds one Copilot power drill boring into a single pull
+request: one agent, a power tool. Next the drill shrinks into a small lens whose green zoom cone points at the Code
+station of a larger lens, where triage, code and review machine tools ripen pull requests on a belt: one agentic
+workflow, a line of machine tools. Last that belt lens shrinks too, its cone pointing into one highlighted window of a
+large factory whose 28 windows light like production lines while reviewed pull requests roll out of the door onto a
+stack: many workflows, a factory. The picture is conceptual, not data. Ambient motion stops under motion-off and
+reduced motion; the zoom steps remain.
 
 #### Keywords
 
-factory mindset, metaphor, agents, power tools, agentic workflows, processes, machine tools, factories, triage, code,
-review, pull requests, closing
+factory mindset, metaphor, zoom, powers of ten, agents, power tools, agentic workflows, machine tools, factory,
+triage, code, review, reviewed pull requests, closing
 
 #### Captions
 
-- Agents are power tools. Agentic workflows are processes using machine tools.
-- And processes make factories. That is the factory mindset.
-- Ask yourself: can I automate a part of this?
+- We started with one agent in one person's hand. Where does that end up if we keep going?
+- Pull the camera back. The agent becomes one station on a line, next to triage and review, and nobody holds it anymore.
+- And back once more?
+- That line is one window. Light up many and you have a factory, shipping reviewed pull requests to a person who still merges.
+- So where does someone start on Monday?
+- With one chore they repeat, and one question: can I automate a part of this? That's the first window.
 
 #### Reading
 
-[{"type":"text","text":"can I automate a part of this?"},{"type":"text","text":"Agents are power tools."},{"type":"text","text":"Agentic workflows are processes using machine tools."},{"type":"text","text":"Processes make factories."}]
+[{"type":"text","text":"Concept picture, not data. The camera pulls back twice."},{"type":"table","caption":"Three zoom levels","columns":["Zoom","What the lens shows","Meaning"],"rows":[["1","One Copilot power drill boring into a single pull request","One agent is a power tool"],["2","A belt where triage, code and review machine tools ripen pull requests","One agentic workflow is a line of machine tools"],["3","A factory of 28 lit windows; reviewed pull requests roll out of the door onto a stack","Many workflows make a factory"]]},{"type":"text","text":"Close: stop hand-holding power tools. Build the factory that ships reviewed PRs."}]
 
 #### Visualization
 
 slide-type: concept
 narrative-pattern: journey
-techniques: illustration
-composition: sequential
-animation: staged-transition, ambient
-devices: pictograms, direct-labels
-continuity: follows #delivered-is-not-adopted and ends the deck with the metaphor as three growing pictures, from one agent to many processes
+techniques: illustration, custom:zoom-lens
+composition: nested
+animation: semantic-zoom, ambient
+devices: pictograms, direct-labels, highlight
+continuity: follows #delivered-is-not-adopted and ends the deck by zooming out from one agent to a factory, echoing the power-tool band and the factory definition
+
+#### Rank
+
+total: 56.1
+scores: thesis 1, arc 2, focus 2, encoding 2, evidence -, voice 1, memorability 2
+fingerprint: 496eb276ed63
+rubric: 3
+ranked: 2026-12-21
+why: Heading is a topic label; captions repeat panel text; three equal panels split focus.
+fix: Journey/zoom: camera pulls back drill→belt→factory. Title: 'Stop hand-holding power tools: build the factory that ships reviewed PRs.'

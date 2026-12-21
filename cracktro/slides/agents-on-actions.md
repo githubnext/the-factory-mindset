@@ -1,33 +1,35 @@
-### Pick the agent. Keep Actions. {#agents-on-actions}
+### Swap Copilot for Claude in one line. The firewall, token and gate stay bolted on. {#agents-on-actions}
 
 #### Summary
 
-GitHub Agentic Workflows run on GitHub Actions with a choice of coding-agent engine. Copilot is the default;
-Claude Code, OpenAI Codex and Pi are other examples. Model
-availability depends on the engine, account access and policy. The workflow has layered guardrails. Actions
-minutes cover runner compute. Copilot inference can be billed centrally as AI Credits when configured;
-providers bill directly when the workflow uses their API keys.
+GitHub Agentic Workflows run on the same GitHub Actions you use for CI/CD, and the coding-agent engine is one
+frontmatter line: Copilot is the default (`engine: copilot`); `engine: claude` swaps in Claude Code, and Codex and Pi
+work the same way. The guardrails belong to the workflow, not the engine: a firewalled agent run, read-only repository
+access by default and safe outputs applied by a separate job, so the new engine's work still leaves only as a pull
+request. Credentials, models and network allow-list entries can change with the engine; billing is in the notes.
 
 #### Keywords
 
-GitHub Agentic Workflows, GitHub Actions, Copilot, Claude Code, Codex, Pi, GPT, Claude Opus, inference,
-safe outputs, read-only permissions, firewall, Actions minutes, AI Credits, integrated billing, provider billing
+GitHub Agentic Workflows, GitHub Actions, Copilot, Claude Code, Codex, Pi, engine swap, engine field, frontmatter,
+firewall, read-only token, safe outputs, separate job, pull request, engine hoist, show evidence
 
 #### Captions
 
-- Agents join the line. Do we need a different platform every time we want to use a different agent?
-- No. This example uses Copilot, the default. You can switch to Claude Code, Codex or Pi; models like GPT, Opus or Gemini depend on your access.
-- If I switch engines, am I also rebuilding the security around the run?
-- The workflow still runs on Actions. The agent gets a firewalled environment and read-only access by default. A separate job applies declared, checked writes.
-- Same place to run it. Does that also mean one bill?
-- Actions minutes cover compute. When configured, Copilot bills the organization for inference. Direct providers bill separately. So what makes this safe to leave running?
+- Those empty stations need an agent. If we want to try a different agent, do we need a new platform?
+- No. The engine is one line in the workflow file. Change it and the same Actions run hoists in a different agent; its credentials and models come with it.
+- And the security around it? Do we rebuild that every time?
+- No. Those parts belong to the workflow, so every engine gets the same ones. At most you add the new provider to the firewall's allow-list.
+- So what comes out when the new engine runs?
+- Same as before: nothing leaves on its own; the work comes out as a pull request you review. So what is actually going on inside that engine?
 
 #### Steps
 
-- The Actions workflow reveals its guardrails: a firewalled agent run, read-only access by default and safe
-  outputs for declared, checked writes.
-- Two costs appear side by side: Actions minutes for runner compute and model inference with integrated
-  billing through Copilot.
+- The frontmatter line flips from `engine: copilot` to `engine: claude`; the hoist on the GitHub Actions rail lifts
+  Copilot out of the bay and rolls it away, and Claude Code rolls in and drops into the same bay. The firewall bulkhead,
+  the read-only repo line and the safe-outputs gate never move; their bolts clunk tight and they glow under one label, "Bolted to the workflow", with leader lines to
+  each part. Copilot stays parked on the rail as a dashed ghost.
+- Claude Code fires; its output runs down the exhaust, the safe-outputs gate checks it, and the waiting pull request
+  lights up as the only way out.
 
 #### Reading
 
@@ -37,17 +39,19 @@ safe outputs, read-only permissions, firewall, Actions minutes, AI Credits, inte
 
 slide-type: diagram
 narrative-pattern: reveal, contrast
-techniques: flow-diagram, table
+techniques: illustration
 composition: single
-animation: progressive-reveal
-devices: direct-labels, highlight, annotation
-continuity: follows #starts-with-a-prompt by showing the platform that runs the workflow; hands off to #controlled-explosions to explain why guardrails make the workflow safe to run routinely
+animation: staged-transition, progressive-reveal
+devices: direct-labels, highlight, evidence-drill
+continuity: follows #automation-ci-cd, whose empty stations on the same Actions rails need an agent; one frontmatter line drives an engine hoist that lifts Copilot out of the bay and drops Claude Code in while the bolted-on firewall, token and gate stay put, then #controlled-explosions cuts into that engine to explain why containment makes the run safe
 
 #### Rank
 
-total: 89.4
-scores: thesis 3, arc 3, focus 3, encoding 3, evidence 2, voice 2, memorability 2
-fingerprint: b5ff3e7cd556
-rubric: 1
-ranked: 2026-12-15
-why: The action title makes a concrete case for keeping Actions while choosing an agent. The sequence moves from engine choices to shared guardrails to separate billing; the converging paths and distinct cards support those points. Availability is caveated and examples are labeled illustrative, but sourcing is not visible on the stage. Captures do not fully confirm whether the captions name the Peak or add perspective. The idea is clear, if not especially distinctive.
+total: 57.6
+scores: thesis 2, arc 2, focus 2, encoding 1, evidence 2, voice 2, memorability 1
+fingerprint: 01acd053848d
+rubric: 3
+ranked: 2026-12-21
+why: Stacked boxes and card grid do not encode 'swap the engine, the frame stays' (boringness 2).
+fix: Swap/morph: one Actions chassis with a hot-swappable engine bay inside a fixed guardrail cage. Title: 'Swap the engine. The Actions chassis and its guardrails stay put.'
+

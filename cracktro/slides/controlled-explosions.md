@@ -45,3 +45,14 @@ composition: juxtaposed
 animation: morph, progressive-reveal, ambient
 devices: highlight, direct-labels, annotation
 continuity: picks up the reconstruction quote's auditable constraints and continuous monitoring as engineering an audience already trusts; hands off to #safety-and-control, which shows how gh-aw builds the sandbox
+
+#### Rank
+
+total: 94.7
+scores: thesis 3, arc 3, focus 2, encoding 3, evidence -, voice 3, memorability 3
+fingerprint: 0688a9fa6580
+rubric: 3
+ranked: 2026-12-21
+why: Left mapping table duplicates the cylinder labels.
+fix: Morph cylinder labels from engine to agent terms in place. Title: 'Engineering made explosions ordinary. The same three layers make agents ordinary.'
+

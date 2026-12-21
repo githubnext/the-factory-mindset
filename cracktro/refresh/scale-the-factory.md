@@ -1,0 +1,120 @@
+---
+name: cracktro-refresh-scale-the-factory
+description: Story dossier for the "Copy a working factory. Don't hand-build the next hundred." band opener; conceptual, no measured data to refresh.
+---
+
+# Refresh "Copy a working factory. Don't hand-build the next hundred."
+
+Conceptual band opener. It shows no data values, so there is nothing to recompute. The doubling generations and the
+32 copies are drawing choices, not counts. Recheck only that the band still argues copying a working factory instead of
+hand-building each one (`factory-of-factories`, `enterprise-campaigns`).
+
+## Story
+
+```json story
+{
+  "id": "scale-the-factory",
+  "workflows": ["agentic-workflows"],
+  "status": "illustrative",
+  "intent": {
+    "source": "prompt",
+    "provenance": ["Band header 'Scale the factory' (kicker 'One repo to many', subtitle 'Stop building each factory by hand. Grow one into many and keep them consistent.', question 'How does one factory become many and stay consistent?')", "cracktro/slides/factory-of-factories.md", "cracktro/slides/enterprise-campaigns.md"],
+    "problem": "After one repository's factory works, the obvious next move is to hand-build the next one, and the next, and viewers do not see what keeps many factories consistent.",
+    "outcome": "Viewers hold one image for the band: a person still laying bricks on a second factory beside one working factory budding into a fan of copies.",
+    "mechanism": "A working factory (agentic workflows, a coding agent, agent reviewers, a person who merges) seeds each new repository, which adapts it locally; the human merge is kept in every copy.",
+    "beneficiaries": "Developers and engineering leaders who own many repositories.",
+    "success": ["A viewer can sketch one factory fanning into many copies beside a half-built one", "A viewer can say the move: copy the working factory, then tune it locally"],
+    "questions": ["How does one factory become many without building each by hand?"],
+    "evolution": [
+      { "when": "2026-12-21", "change": "Runtime band header with a two-card grid remade as an authored budding-fan illustration" },
+      { "when": "2026-12-21", "change": "Refocused on establishing copy-not-hand-build: added a hand-builder, engine tints per copy, and a handoff to #factory-of-factories for how copies differ" }
+    ]
+  },
+  "evidence": [
+    { "id": "ev-fof", "level": "mechanism", "claim": "Building a factory is itself a prompt; copies adapt per repository, and the human merge never mutates.", "source": "cracktro/slides/factory-of-factories.md:1" },
+    { "id": "ev-camp", "level": "context", "claim": "One campaign written once runs in every enrolled repository's factory.", "source": "cracktro/slides/enterprise-campaigns.md:1" }
+  ],
+  "narrative": {
+    "patterns": ["accumulation"],
+    "thesis": "Once one factory works, copy it: copies double each generation while hand-building is still on the second factory; each copy is then tuned locally.",
+    "structure": "parallel",
+    "techniques": ["extended-metaphor", "foreshadowing"],
+    "limits": ["Conceptual picture, not data: 32 copies and doubling generations are drawing choices", "Copies vary only by an engine tint; real per-repo differences are shown on #factory-of-factories", "The hand-builder pace is a picture, not a measured build time"],
+    "beats": [
+      { "assertion": "Hand-building gives one factory at a time.", "visual": "A person on scaffolding lays bricks on a dashed outline of a second factory, beside one blue working factory under an empty arc of the next hundred repos.", "evidence": ["ev-fof"] },
+      { "assertion": "Copy the working factory instead.", "visual": "Branches double generation by generation into a fan of 32 identical copies with the same green door; the hand-builder is still on the second one.", "evidence": ["ev-fof", "ev-camp"] },
+      { "assertion": "Each copy is tuned locally; the next slide shows how.", "visual": "Copies take an engine tint (blue, orange, purple) while every door stays green; a legend hands off to how the copies differ.", "evidence": ["ev-fof"] }
+    ]
+  },
+  "concepts": [
+    {
+      "stars": 5, "name": "Two-card agenda", "metaphor": "none",
+      "mechanics": "Title, question and cards for the band's two slides",
+      "scores": { "intent": 2, "mapping": 1, "evidence": 2, "surprise": 1, "comprehension": 3, "originality": 1, "feasibility": 3 },
+      "visual": { "techniques": ["custom:card-grid"], "composition": "panels", "animation": "staged-transition",
+        "scores": { "perception": 2, "accuracy": 2, "memorability": 1, "accessibility": 3, "originality": 1, "performance": 3 } }
+    },
+    {
+      "stars": 7, "name": "Stamping press", "metaphor": "a craftsman versus a stamping press",
+      "mechanics": "A press stamps a row of identical factories",
+      "scores": { "intent": 3, "mapping": 2, "evidence": 2, "surprise": 2, "comprehension": 3, "originality": 2, "feasibility": 3 },
+      "visual": { "techniques": ["illustration"], "composition": "juxtaposed", "animation": "progressive-reveal",
+        "scores": { "perception": 3, "accuracy": 1, "memorability": 2, "accessibility": 2, "originality": 2, "performance": 3 } }
+    },
+    {
+      "stars": 9, "selected": true, "name": "Hand-built versus budding fan", "metaphor": "one factory budding into generations of copies",
+      "mechanics": "A person lays bricks on one factory while a working factory branches, doubling each generation into an arc of copies; then copies take local engine tints under the same green door",
+      "rationale": "Beats the stamping press because stamping implies identical, rigid copies, while budding says each copy grows from a working parent and can adapt; the hand-builder beside the fan makes the contrast sketchable, and the fan differs from the grid of #factory-of-factories, which owns how copies differ.",
+      "scores": { "intent": 3, "mapping": 3, "evidence": 2, "surprise": 2, "comprehension": 3, "originality": 3, "feasibility": 3 },
+      "visual": { "techniques": ["illustration", "tree-diagram"], "composition": "custom:radial-fan", "animation": "progressive-reveal",
+        "scores": { "perception": 3, "accuracy": 3, "memorability": 3, "accessibility": 2, "originality": 3, "performance": 3 } }
+    },
+    {
+      "stars": 11, "name": "Factory skyline", "metaphor": "a skyline of factories growing to the horizon",
+      "mechanics": "The camera pulls back from one factory to a city of factories stretching to the horizon, each with a lit gate",
+      "scores": { "intent": 2, "mapping": 2, "evidence": 2, "surprise": 3, "comprehension": 2, "originality": 3, "feasibility": 1 },
+      "visual": { "techniques": ["illustration"], "composition": "superposed", "animation": "morph",
+        "scores": { "perception": 2, "accuracy": 2, "memorability": 3, "accessibility": 2, "originality": 3, "performance": 1 } }
+    }
+  ],
+  "metaphor": {
+    "world": "one factory budding into generations of copies",
+    "mapping": [
+      { "source": "the original lit factory", "target": "one repository's working agentic factory" },
+      { "source": "a branch to a new factory", "target": "seeding a new repository from a working factory" },
+      { "source": "doubling generations", "target": "growth without building each factory by hand" },
+      { "source": "a person laying bricks", "target": "hand-building each repository's factory from scratch" },
+      { "source": "a copy's tint", "target": "the engine each repository picks when tuning its copy" }
+    ],
+    "mechanics": [
+      "animation: branches and copies appear generation by generation",
+      "transition: copies take local tints while doors stay green",
+      "composition: a radial fan rooted in one factory"
+    ]
+  },
+  "layout": "custom: radial fan from one root",
+  "interaction": "None beyond Next and Back, which grow the fan and then tint the copies.",
+  "band": { "id": "scale", "role": "opens the Scale the factory band by establishing copy, not hand-build; hands how copies differ to #factory-of-factories" },
+  "reconsider": ["Reopen if #factory-of-factories changes from a grid to a tree or stops owning how copies differ."],
+  "visualization": {
+    "takeaway": "Copy a working factory instead of hand-building each one.",
+    "audience": "Universe mainstage developers and leaders who know PRs and Actions but not gh-aw internals.",
+    "data": "None: conceptual illustration.",
+    "intent": ["hierarchy"],
+    "patterns": ["accumulation"],
+    "inventory": "Neighbours: #factory-of-factories is a grid of differing factories, #enterprise-campaigns a control repo dispatching to enrolled repos. This opener is the only branching fan."
+  },
+  "review": {
+    "stage": "plan",
+    "reviewer": "self",
+    "scores": { "intent": 3, "mechanism": 2, "grounding": 2, "significance": 3, "metaphor": 3, "delight": 2, "visual": 3, "originality": 3, "honesty": 3, "coherence": 3 },
+    "tests": {
+      "removal": "PASS: without the root, the fan is just many factories; the budding is the claim.",
+      "substitution": "PASS: the hand-builder beside the fan ties the image to copy-not-hand-build, not generic growth.",
+      "causality": "PASS: no numeric claim; counts are generations in a picture.",
+      "diversity": "PASS: only radial fan in the deck; the grid stays with #factory-of-factories.",
+      "encoding": "PASS: no data encoded; tints mark the engine and green the merge door, both in a legend with labels."
+    }
+  }
+}
+```

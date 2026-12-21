@@ -1,9 +1,9 @@
 ---
 name: cracktro-refresh-how-prs-land
-description: Recompute the measured data on the cracktro "Workflow PRs merge in 55 minutes with a median of 34 lines." slide.
+description: Recompute the measured data on the cracktro "Workflow PRs are under a third the size and still merge within the hour." slide.
 ---
 
-# Refresh "Workflow PRs merge in 55 minutes with a median of 34 lines."
+# Refresh "Workflow PRs are under a third the size and still merge within the hour."
 
 Host plan for slide `#how-prs-land` in `cracktro/`. It uses the read-only helper `cracktro/refresh/how-prs-land.mjs`
 (next to this file). The figures were remade from the gh-aw cracktro slide `#how-prs-land` at
@@ -26,9 +26,10 @@ github/gh-aw@030f5fbce12609d01383913e50703ca804ef3b7c, which ships no refresh pl
   1. `const CHARTS = [...]`: per chart `data` (5 rows × bins, origin order: workflow PRs, Copilot ← AW issue, Copilot ←
      human issue, Copilot no issue, other), `all` (overall median), `wf` (workflow-PR median) and `p90` text.
      `edges` place the median ticks; leave them unless the bins change.
-  2. `TOTAL` and the legend counts derive from the data. `WINDOW` and `SNAPSHOT` label the source on stage and in reading view.
-  3. The `s-hpl-peak` text (`under a third of the median PR's size, merged within the hour`) and the per-origin medians in
-     `reading` and `notes` are written separately.
+  2. `TOTAL`, the lede counts and the tiles derive from the data: each group (workflow PRs; all PRs) is scaled to 100
+     tiles by largest remainder, so a bin under 0.5% of its group shows no tile. `WINDOW` and `SNAPSHOT` label the source.
+  3. The heading, the two callouts (`same hour`, `under a third the size`) and the per-origin medians in `reading` and
+     `notes` are written separately.
 - Also in `cracktro/slides.md` section `{#how-prs-land}`: heading, Summary, captions 2 and 4, and Steps. Leave Reading set to `deck`.
 - Also the Story block below (evidence `e2`–`e5`).
 
@@ -78,7 +79,7 @@ rules: workflow 1,995 PRs, 50m / 39 lines (slide 2,724, 55m / 34); AW issue 1.0h
 
 1. Run the query; keep `$TMPDIR/hpl.json`.
 2. Paste `time.data` and `size.data` into `CHARTS[*].data`; update the medians (`all`, `wf`), `p90`, `WINDOW` and
-   `SNAPSHOT`. If a bin tops 6,600 raise `YMAX` and the `TICKS`.
+   `SNAPSHOT`. If a group puts more than 45% in one bin, its pile passes 9 rows: check the median labels still clear it.
 3. If the workflow-PR size median is no longer under a third of the overall median, or its time median passes an hour,
    the Peak no longer holds: reopen the story (see `reconsider`) instead of editing the sentence.
 4. Update any affected prose in the slide, the slides.md section and the Story block.
@@ -94,7 +95,7 @@ node .agents/skills/cracktro/verify/overflow.mjs <url> how-prs-land
 node .agents/skills/cracktro/verify/shoot.mjs <url> how-prs-land --theme light --out "$TMPDIR/hpl"
 ```
 
-- Every step: median labels, legend, peak and the two source lines clear each other and the deck chrome.
+- Every step: median labels, callouts, group labels and the two source lines clear the tiles and the deck chrome.
 - Stop the preview server afterwards.
 
 ## 7. Pitfalls
@@ -193,7 +194,7 @@ Dossier for `#how-prs-land` (`.cracktro-work/` is gitignored, so it lives here).
    "discovery",
    "irony"
   ],
-  "thesis": "The pull requests agents open on their own are the smallest on gh-aw, under a third of the median size, and still merge within the hour.",
+  "thesis": "The pull requests agents open on their own are under a third of the median size on gh-aw, and still merge within the hour.",
   "structure": "reversal",
   "techniques": [
    "specificity",
@@ -201,33 +202,27 @@ Dossier for `#how-prs-land` (`.cracktro-work/` is gitignored, so it lives here).
   ],
   "beats": [
    {
-    "assertion": "Most gh-aw pull requests land within hours; the median in 51 minutes.",
+    "assertion": "All gh-aw pull requests, scaled to 100 tiles: the median merges in 51 minutes and changes 120 lines.",
     "evidence": [
-     "e2"
-    ],
-    "visual": "grey time-to-merge histogram with a dashed median tick"
-   },
-   {
-    "assertion": "The median pull request changes 120 lines.",
-    "evidence": [
+     "e2",
      "e3"
     ],
-    "visual": "grey lines-changed histogram with a dashed median tick"
+    "visual": "grey tile piles hanging below the time and size spines, dashed median lines"
    },
    {
-    "assertion": "Workflow pull requests merge just as fast at a fraction of the size.",
+    "assertion": "Workflow pull requests merge in the same hour: their time pile nearly mirrors everyone's.",
     "evidence": [
      "e1",
      "e4"
     ],
-    "visual": "purple foot of each bar plus purple median ticks at 55 min and 34 lines"
+    "visual": "purple tiles rise above the time spine, within-the-hour band, purple median 55 min beside grey 51"
    },
    {
-    "assertion": "Under a third of the size, within the hour.",
+    "assertion": "But they are under a third the size: their size pile leans hard left.",
     "evidence": [
      "e4"
     ],
-    "visual": "one-line takeaway under the charts"
+    "visual": "purple size pile tallest at 10–49 lines against a grey pile to the right, medians 34 vs 120"
    }
   ],
   "limits": [
@@ -239,15 +234,49 @@ Dossier for `#how-prs-land` (`.cracktro-work/` is gitignored, so it lives here).
  },
  "concepts": [
   {
-   "stars": 5,
-   "name": "Stacked histograms, one accent",
+   "stars": 11,
+   "name": "Lopsided butterfly of PR tiles",
    "metaphor": "none",
-   "mechanics": "two juxtaposed count histograms; every origin grey except workflow PRs in purple at the foot; median ticks for all and for workflow PRs",
+   "mechanics": "per metric, a mirrored unit histogram: 100 purple tiles (1% of workflow PRs each) stack up from a spine of bins, 100 grey tiles (1% of all PRs) hang below; time mirrors, size shears left",
    "scores": {
     "intent": 3,
     "mapping": 3,
     "evidence": 3,
-    "surprise": 2,
+    "surprise": 3,
+    "comprehension": 3,
+    "originality": 3,
+    "feasibility": 3
+   },
+   "visual": {
+    "techniques": [
+     "unit-chart",
+     "histogram",
+     "small-multiples"
+    ],
+    "composition": "juxtaposed",
+    "animation": "staged-transition",
+    "scores": {
+     "perception": 3,
+     "accuracy": 3,
+     "memorability": 3,
+     "accessibility": 2,
+     "originality": 3,
+     "performance": 3
+    }
+   },
+   "selected": true,
+   "rationale": "Normalising both groups to 100 tiles (reviewer fix) shows shape, not raw counts: the time butterfly is symmetric and the size butterfly is visibly sheared, a sketchable image that is the finding. GitHub-like contribution tiles read as PRs; bins and medians stay exact. Beats the stacked histograms, where 2,724 workflow PRs were a thin foot under 18,137 grey bars."
+  },
+  {
+   "stars": 5,
+   "name": "Stacked histograms, one accent",
+   "metaphor": "none",
+   "mechanics": "two juxtaposed count histograms with workflow PRs as a purple foot on each bar; median ticks",
+   "scores": {
+    "intent": 3,
+    "mapping": 2,
+    "evidence": 3,
+    "surprise": 1,
     "comprehension": 3,
     "originality": 1,
     "feasibility": 3
@@ -260,26 +289,24 @@ Dossier for `#how-prs-land` (`.cracktro-work/` is gitignored, so it lives here).
     "composition": "juxtaposed",
     "animation": "progressive-reveal",
     "scores": {
-     "perception": 3,
+     "perception": 2,
      "accuracy": 3,
-     "memorability": 2,
+     "memorability": 1,
      "accessibility": 3,
      "originality": 1,
      "performance": 3
     }
-   },
-   "selected": true,
-   "rationale": "Keeps the source bins and median ticks exactly (reviewer fix), reads in seconds on a mainstage, and the single purple accent makes the workflow-PR contrast the only thing to look at."
+   }
   },
   {
    "stars": 7,
    "name": "Merge-queue strip",
-   "metaphor": "conveyor belt",
-   "mechanics": "a quantile dot strip per origin on a log time axis, dots rolling onto a belt to main",
+   "metaphor": "none",
+   "mechanics": "a quantile dot strip per origin on a log time axis",
    "scores": {
     "intent": 3,
     "mapping": 2,
-    "evidence": 3,
+    "evidence": 2,
     "surprise": 2,
     "comprehension": 2,
     "originality": 2,
@@ -294,7 +321,7 @@ Dossier for `#how-prs-land` (`.cracktro-work/` is gitignored, so it lives here).
     "animation": "staged-transition",
     "scores": {
      "perception": 2,
-     "accuracy": 3,
+     "accuracy": 2,
      "memorability": 2,
      "accessibility": 2,
      "originality": 2,
@@ -310,7 +337,7 @@ Dossier for `#how-prs-land` (`.cracktro-work/` is gitignored, so it lives here).
    "scores": {
     "intent": 2,
     "mapping": 2,
-    "evidence": 2,
+    "evidence": 1,
     "surprise": 3,
     "comprehension": 1,
     "originality": 2,
@@ -340,9 +367,9 @@ Dossier for `#how-prs-land` (`.cracktro-work/` is gitignored, so it lives here).
   "role": "First evidence slide: does the factory ship?"
  },
  "visualization": {
-  "takeaway": "Workflow PRs: under a third of the median PR's size, merged within the hour.",
+  "takeaway": "Workflow PRs are under a third the size and still merge within the hour.",
   "audience": "Universe mainstage developers and engineering leaders who know pull requests, not gh-aw internals.",
-  "data": "18,137 merged PRs binned by time to merge (7 bins) and lines changed (6 bins), split into 5 origins; per-origin medians.",
+  "data": "18,137 merged PRs binned by time to merge (7 bins) and lines changed (6 bins); workflow PRs (2,724) and all PRs each scaled to 100 tiles; medians per group.",
   "intent": [
    "distribution",
    "comparison"
@@ -351,7 +378,7 @@ Dossier for `#how-prs-land` (`.cracktro-work/` is gitignored, so it lives here).
    "reveal",
    "contrast"
   ],
-  "inventory": "No other histogram in this deck; the process band uses bar charts and flow diagrams."
+  "inventory": "No other unit histogram in this deck; the evidence opener uses gauges on a loop belt, workflows-evolve a lineage tree."
  },
  "review": {
   "stage": "slide",
@@ -362,26 +389,26 @@ Dossier for `#how-prs-land` (`.cracktro-work/` is gitignored, so it lives here).
    "grounding": 3,
    "significance": 3,
    "metaphor": 1,
-   "delight": 2,
+   "delight": 3,
    "visual": 3,
-   "originality": 2,
+   "originality": 3,
    "honesty": 3,
    "coherence": 3
   },
   "notes": "Measured; numbers reuse the gh-aw source CHARTS at the 13 Nov 2026 snapshot. The re-measure helper approximates origin rules, so small drift is expected.",
   "tests": {
-   "removal": "Without the purple accent the slide still reads as two distributions with medians.",
+   "removal": "Without purple the slide still reads as the overall distribution with medians.",
    "substitution": "No metaphor; the chart is the argument.",
    "causality": "No causal claim: the caveat says workflows scope their own PRs.",
-   "diversity": "Concepts differ in technique (stacked histogram, quantile dot strip, scatter) and composition.",
-   "encoding": "Bar height is PR count per bin on a shared 0–6.6k scale; median ticks sit inside their bin on a log scale."
+   "diversity": "Concepts differ in technique (normalised unit butterfly, stacked count histogram, quantile dot strip, scatter) and composition.",
+   "encoding": "Tile count per bin is the share of its group (1 tile = 1%, largest-remainder rounding), stacked 5 wide so pile height compares within and across groups; medians sit inside their bin on a log scale."
   }
  },
  "metaphor": {
   "world": "none",
   "mapping": [],
   "mechanics": [
-   "visualization: one purple accent on grey histograms isolates the workflow PRs",
+   "visualization: two groups normalised to 100 tiles mirror across a spine, so equal shapes mean equal behaviour",
    "evidence: Show evidence opens the gh-aw-workflow-id marker docs at the pinned commit"
   ]
  },

@@ -1,16 +1,18 @@
-### Don’t speed up the old line. Rebuild it. {#augmentation-automation-reconstruction}
+### Faster arms on an old line are still the old line. Rebuild the line. {#augmentation-automation-reconstruction}
 
 #### Summary
 
-An outside, three-stage lens on AI at work: augmentation and automation accelerate the pre-AI workflow, while the most
-consequential disruption is reconstruction, workflows rebuilt around delegation, machine-to-machine interaction,
-continuous monitoring and auditable constraints. Quote, verbatim from the abstract: Rothschild et al., "From
-Augmentation to Reconstruction: Guiding the AI Disruption to the Good Place", arXiv:2605.29207v2.
+An outside, three-stage lens on AI at work, drawn as a split frame. Left: augmentation and automation bolt a faster arm
+onto the old, tangled line, and work still piles up at the same review handoff. Right: reconstruction rebuilds the line
+as a loop around delegation, machine-to-machine interaction, continuous monitoring and auditable constraints. Conceptual
+picture, no data. Quote, verbatim from the abstract: Rothschild et al., "From Augmentation to Reconstruction: Guiding
+the AI Disruption to the Good Place", arXiv:2605.29207v2.
 
 #### Keywords
 
-augmentation, automation, reconstruction, Rothschild, AI disruption, three-stage lens, delegation, machine-to-machine
-interaction, continuous monitoring, auditable constraints, workflow redesign, quote, arXiv
+augmentation, automation, reconstruction, Rothschild, AI disruption, three-stage lens, faster arm, old line, rebuilt
+loop, delegation, machine-to-machine interaction, continuous monitoring, auditable constraints, workflow redesign,
+split frame, quote, arXiv
 
 #### Captions
 
@@ -21,21 +23,33 @@ interaction, continuous monitoring, auditable constraints, workflow redesign, qu
 
 #### Steps
 
-- Augmentation and Automation fade; Reconstruction turns pink, "Rebuild it." completes the title and a "Rebuild it"
-  bracket appears under stage 3.
-- The verbatim quote rises in below the three stages, "the third stage" in pink and its four phrases already marked:
-  delegation, machine-to-machine interaction, continuous monitoring and auditable constraints.
+- The right half draws in: a pink loop labelled Reconstruction, Rebuild the line, with tiles circulating evenly and
+  four tags: machine-to-machine (agents passing work), delegation (a person handing intent in), continuous monitoring
+  (an eye and pulse) and auditable constraints (a guardrail and log). The old line dims; the title ends "Rebuild the line."
+- The verbatim quote rises along the bottom with its four phrases highlighted, and the matching four tags on the loop
+  highlight with them.
 
 #### Reading
 
-[{"type":"text","text":"Title: Don’t speed up the old line. Below it, three large words in a row, numbered 01 to 03: Augmentation. Automation. Reconstruction. A bracket under the first two reads \"Accelerate the pre-AI workflow\". Then the first two words fade, Reconstruction turns pink, the title gains \"Rebuild it.\" in pink and a bracket under the third reads \"Rebuild it\". Last, a quote appears below: \"…the most consequential disruption resides in the third stage where workflows and markets are rebuilt around delegation, machine-to-machine interaction, continuous monitoring, and auditable constraints.\" Rothschild et al., 2026, arXiv:2605.29207v2, abstract, From Augmentation to Reconstruction: Guiding the AI Disruption to the Good Place. In it, \"the third stage\" is pink and the four phrases delegation, machine-to-machine interaction, continuous monitoring and auditable constraints are marked."}]
+[{"type":"text","text":"Title: Faster arms on an old line are still the old line. Left half, Augmentation · Automation, Speed up the old line: a grey line tangles through four stations, Ticket, Code, Review and Deploy. An orange robot arm marked faster arm twitches on Code; work tiles zip through Code, then stall in a pile above Review marked waits for a person. Footer: Same stations, same waits, quicker steps. Then the right half draws in, Reconstruction, Rebuild the line: a clean pink loop where tiles circulate evenly, with three agents passing work along the top (machine-to-machine), a person handing intent in (delegation), an eye and a pulse inside (continuous monitoring) and a guardrail with a ruled log underneath (auditable constraints). The old line dims and the title ends in pink: Rebuild the line. Last, a quote appears along the bottom: \"…the most consequential disruption resides in the third stage where workflows and markets are rebuilt around delegation, machine-to-machine interaction, continuous monitoring, and auditable constraints.\" Rothschild et al., 2026, arXiv:2605.29207v2, abstract, From Augmentation to Reconstruction: Guiding the AI Disruption to the Good Place. The four phrases and the four matching tags on the loop are highlighted."}]
 
 #### Visualization
 
 slide-type: concept
 narrative-pattern: contrast
-techniques: custom:pull-quote, custom:stage-spine
-composition: single
-animation: progressive-reveal
+techniques: illustration, custom:split-frame-metaphor, custom:pull-quote
+composition: juxtaposed
+animation: progressive-reveal, custom:motion-path-flow
 devices: highlight, annotation
 continuity: follows the phone-first example with an outside three-stage lens; hands off to #process, which turns reconstruction into an agentic workflow
+
+#### Rank
+
+total: 72.7
+scores: thesis 3, arc 2, focus 2, encoding 2, evidence 2, voice 3, memorability 1
+fingerprint: 1a9c5f55315f
+rubric: 3
+ranked: 2026-12-21
+why: Boringness 2: three typeset words, bracket and pull quote; nothing to sketch without the text.
+fix: Split-frame concrete metaphor: faster arm on a tangled line vs a rebuilt straight loop. Title: 'Faster arms on an old line are still the old line; rebuild the line.'
+

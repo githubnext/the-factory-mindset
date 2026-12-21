@@ -49,3 +49,14 @@ composition: nested
 animation: progressive-reveal, staged-transition
 devices: annotation, highlight, direct-labels
 continuity: picks up #controlled-explosions (cylinder wall becomes the sandbox, valves become safe outputs) and shows how gh-aw builds it; hands off to #starts-with-a-prompt, which shows how the process becomes repeatable
+
+#### Rank
+
+total: 82.5
+scores: thesis 3, arc 3, focus 1, encoding 3, evidence -, voice 2, memorability 2
+fingerprint: 19bf2e1bba01
+rubric: 3
+ranked: 2026-12-21
+why: Final frame has 15+ labels, code, legend and notes; the injected comment's path gets lost.
+fix: Journey archetype: dim all but the injected comment as it hits each boundary; YAML to Show evidence. Title: 'Assume the agent is hijacked: every write is still blocked.'
+

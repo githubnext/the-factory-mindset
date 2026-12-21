@@ -1,117 +1,121 @@
 window.CracktroDeck.slide({
   id: "week-of-daily-runs",
   scope: true,
-  build: ({ h, s, stepper, how, eyebrow, frame }) => {
+  build: ({ h, s, stepper, eyebrow, frame }) => {
     const P = "s-wodr";
-    const LAST = 4;
+    const LAST = 3;
     // measured on gh-aw (snapshot 17 Nov 2026): daily workflows per compiled UTC hour (first cron of each lock file)
     const WD = [0, 0, 8, 13, 8, 17, 4, 7, 9, 7, 7, 11, 6, 5, 11, 6, 0, 3, 5, 3, 6, 1, 3, 4];
     const WE = [0, 0, 7, 11, 8, 15, 4, 5, 7, 6, 4, 7, 4, 2, 4, 4, 0, 3, 5, 3, 6, 1, 1, 4];
-    const DAYS = ["MON", "TUE", "WED", "THU", "FRI", "SAT", "SUN"];
-    const ROWS = DAYS.map((_, d) => (d < 5 ? WD : WE));
     const sum = a => a.reduce((x, y) => x + y, 0);
-    const W = sum(WD), WKND = sum(WE), WKD = W - WKND, MAX = Math.max(...WD, ...WE);
+    const W = sum(WD), WKND = sum(WE), WKD = W - WKND, MAX = Math.max(...WD);
+    const PEAK_H = WD.indexOf(MAX);
     const PCT = Math.floor((1000 * MAX) / W) / 10; // 11.8
-    const X0 = 150, CW = 58, Y0 = 430, RH = 46, GX1 = X0 + 24 * CW, GY1 = Y0 + 7 * RH;
-    const TX = 1590, TW = 140;
+    const pad = n => String(n).padStart(2, "0");
+    // one block per workflow on a shared scale: the hypothetical tower and the measured skyline use the same pitch
+    const X0 = 190, CW = 62, BW = 50, BASE = 890, PITCH = 3.6, BH = 2.6;
+    const colX = i => X0 + CW * i + (CW - BW) / 2;
+    const TOWER_TOP = BASE - W * PITCH;
+    // tower order, bottom to top: early hours at the bottom, so the top of the tower flies farthest first
+    const blocks = [];
+    WD.forEach((v, hr) => { for (let j = 0; j < v; j++) blocks.push({ hr }); });
+    blocks.forEach((b, i) => { b.ty = BASE - (i + 1) * PITCH; });
+    // departure order: top of the tower leaves first; each landing column fills bottom up in departure order
+    const fill = WD.map(() => 0);
+    const DROP_GAP = 7, DROP = 520, FLY_GAP = 10, FLY = 760;
+    for (let i = W - 1, k = 0; i >= 0; i--, k++) {
+      const b = blocks[i];
+      b.k = k;
+      b.ly = BASE - (++fill[b.hr]) * PITCH;
+    }
+    const DROP_END = 150 + (W - 1) * DROP_GAP + DROP;
+    const FLY_END = 150 + (W - 1) * FLY_GAP + FLY;
+    const STEP_END = [DROP_END + 100, FLY_END + 900, 1100, 700];
+
     const CSS = `
-      .${P}-h { position: absolute; left: var(--u-mx); top: 104px; width: 1600px; }
-      .${P}-lede { position: absolute; left: var(--u-mx); top: 300px; margin: 0; font-size: 32px; line-height: 1.3;
+      .${P}-h { position: absolute; left: var(--u-mx); top: 104px; width: 1700px; }
+      .${P}-lede { position: absolute; left: var(--u-mx); top: 300px; margin: 0; font-size: 30px; line-height: 1.3;
         color: var(--u-ink-2); white-space: nowrap; }
       .${P}-ev { position: absolute; right: var(--u-mx); top: 296px; z-index: 5; }
       .${P}-svg { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; overflow: visible; }
       .${P}-svg text { font-family: var(--sans); fill: var(--u-ink); }
-      .${P} .${P}-day { font: 400 20px/1 var(--mono); letter-spacing: .08em; fill: var(--u-ink-2); }
-      .${P} .${P}-ax { font: 400 18px/1 var(--mono); letter-spacing: .02em; fill: var(--u-ink-3); font-variant-numeric: tabular-nums; }
-      .${P} .${P}-k { font: 400 18px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; fill: var(--u-ink-2); }
-      .${P} .${P}-kp { fill: var(--u-purple-ink); }
-      .${P} .${P}-v { font: 400 18px/1 var(--mono); font-variant-numeric: tabular-nums; }
-      .${P} .${P}-vd { fill: var(--u-ink); }
-      .${P} .${P}-vl { fill: #ffffff; }
-      .${P} .${P}-tot { font: 400 24px/1 var(--display); font-variant-numeric: tabular-nums; fill: var(--u-ink); }
-      .${P} .${P}-ann { font: 400 28px/1 var(--sans); fill: var(--u-ink-2); }
-      .${P} .${P}-ae { fill: var(--u-purple-ink); }
-      .${P} .${P}-peak { font: 400 46px/1 var(--display); letter-spacing: -0.025em; fill: var(--u-ink); }
-      .${P} .${P}-pe { fill: var(--u-purple); }
-      .${P} .${P}-src { font: 400 16px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; fill: var(--u-ink-3); }
-      .${P}-c { fill: var(--u-purple); }
-      .${P}-z { fill: none; stroke: var(--u-rule); stroke-width: 1.5; }
-      .${P}-bar { fill: var(--u-purple); }
-      .${P}-bar-we { fill: var(--u-purple-lt); }
-      .${P}-ph { stroke: var(--u-ink); stroke-width: 3; }
+      .${P}-svg .${P}-ax { font: 400 18px/1 var(--mono); fill: var(--u-ink-3); font-variant-numeric: tabular-nums; }
+      .${P}-svg .${P}-n { font: 400 20px/1 var(--mono); fill: var(--u-purple-ink); font-variant-numeric: tabular-nums; }
+      .${P}-svg .${P}-k { font: 400 20px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; fill: var(--u-ink-2); }
+      .${P}-svg .${P}-kp, .${P}-svg .${P}-tag.${P}-kp { fill: var(--u-purple-ink); }
+      .${P}-svg .${P}-tag { font: 600 18px/1 var(--mono); letter-spacing: .14em; fill: var(--u-ink-2); }
+      .${P}-svg .${P}-tower { font: 400 30px/1.2 var(--sans); fill: var(--u-ink-2); }
+      .${P}-svg .${P}-tower tspan.${P}-code { font-family: var(--mono); font-size: 26px; fill: var(--u-ink); }
+      .${P}-svg .${P}-big { font: 400 180px/1 var(--display); letter-spacing: -0.04em; fill: var(--u-ink-3);
+        font-variant-numeric: tabular-nums; transition: fill .4s; }
+      .${P}-svg .${P}-big.m { fill: var(--u-purple); }
+      .${P}-svg .${P}-sub { font: 400 28px/1.2 var(--sans); fill: var(--u-ink-2); }
+      .${P}-svg .${P}-peak { font: 400 46px/1 var(--display); letter-spacing: -0.025em; fill: var(--u-ink); }
+      .${P}-svg .${P}-pe { fill: var(--u-purple); }
+      .${P}-svg .${P}-src { font: 400 16px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; fill: var(--u-ink-3); }
+      .${P}-svg .${P}-n, .${P}-svg .${P}-k { paint-order: stroke; stroke: var(--u-canvas); stroke-width: 6px; stroke-linejoin: round; }
+      .${P}-axis { stroke: var(--u-ink-3); stroke-width: 2; }
+      .${P}-b { fill: var(--u-ink-3); transform-box: view-box;
+        transition: transform var(--d, .5s) cubic-bezier(.3,.7,.3,1) var(--w, 0s), opacity .3s var(--w, 0s), fill .3s var(--w, 0s); }
+      .${P}-b.m { fill: var(--u-purple); }
+      .${P}-ghost { fill: none; stroke: var(--u-ink-3); stroke-width: 2; stroke-dasharray: 8 6; }
       .${P}-never { fill: none; stroke: var(--u-ink-3); stroke-width: 2; stroke-dasharray: 8 6; }
-      .${P}-hot { fill: none; stroke: var(--u-purple); stroke-width: 4; }
+      .${P}-hot { fill: none; stroke: var(--u-purple); stroke-width: 3; }
       .${P}-max { fill: none; stroke: var(--u-ink); stroke-width: 3; }
-      .${P}-wk { fill: none; stroke: var(--u-ink-2); stroke-width: 2; stroke-dasharray: 8 6; }
-      /* progressive reveal: a group shows from step data-k, after data-at ms */
-      .${P}-rv { opacity: 0; transition: opacity .4s; }
+      .${P}-rv { opacity: 0; transition: opacity .45s var(--w, 0s); }
       .${P}-rv.on { opacity: 1; }
-      .${P}-inst, .${P}-inst * { transition: none !important; animation: none !important; }
-      @media (prefers-reduced-motion: reduce) { .${P}, .${P} * { transition: none !important; animation: none !important; } }
+      .${P}-svg.${P}-inst *, .${P}-svg.${P}-inst { transition: none !important; animation: none !important; }
+      @media (prefers-reduced-motion: reduce) { .${P}-svg, .${P}-svg * { transition: none !important; animation: none !important; } }
     `;
     if (!document.getElementById(`${P}-css`)) document.head.append(h("style", { id: `${P}-css` }, CSS));
 
     const tx = (x, y, cls, text, anchor) => s("text", { x, y, class: cls, "text-anchor": anchor || null }, text);
-    const rv = (k, at, ...kids) => s("g", { class: `${P}-rv`, "data-k": k, "data-at": at }, ...kids);
-    const pad = n => String(n).padStart(2, "0");
-    // a cell's purple strength, and the label colour (black or white) with the higher contrast on that blend
-    const alpha = v => 0.14 + (0.86 * v) / MAX;
-    const lum = rgb => {
-      const c = rgb.map(u => (u /= 255) <= 0.03928 ? u / 12.92 : Math.pow((u + 0.055) / 1.055, 2.4));
-      return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
-    };
-    const darkText = v => {
-      const a = alpha(v), L = lum([0x58, 0x3a, 0xf7].map((p, i) => p * a + [0xf1, 0xf5, 0xf2][i] * (1 - a)));
-      return (L + 0.05) / 0.05 >= 1.05 / (L + 0.05);
-    };
+    const rv = (show, delay, ...kids) => s("g", { class: `${P}-rv`, "data-show": show.join(","), style: `--w:${delay}ms` }, ...kids);
 
-    const hourLbl = Array.from({ length: 24 }, (_, i) => tx(X0 + CW * (i + 0.5), GY1 + 30, `${P}-ax`, pad(i), "middle"));
-    const dayLbl = DAYS.map((d, i) => tx(64, Y0 + RH * (i + 0.5) + 7, `${P}-day`, d));
-    // cells: hidden until the playhead passes their hour
-    const cells = ROWS.map((row, d) => row.map((v, i) => {
-      const x = X0 + CW * i + 2, y = Y0 + RH * d + 2, w = CW - 4, hh = RH - 4;
-      const g = v
-        ? s("g", {}, s("rect", { x, y, width: w, height: hh, rx: 4, class: `${P}-c`, "fill-opacity": alpha(v).toFixed(3) }),
-          tx(x + w / 2, y + hh / 2 + 6, `${P}-v ${darkText(v) ? `${P}-vd` : `${P}-vl`}`, String(v), "middle"))
-        : s("rect", { x, y, width: w, height: hh, rx: 4, class: `${P}-z` });
-      return { g, h: i };
-    }));
-    // runs a day: a bar and a number per weekday, counting up as the playhead sweeps
-    const totals = ROWS.map((row, d) => {
-      const y = Y0 + RH * d;
-      const bar = s("rect", { x: TX, y: y + 12, width: 0, height: RH - 24, class: d < 5 ? `${P}-bar` : `${P}-bar-we` });
-      const num = tx(TX + TW + 14, y + RH / 2 + 9, `${P}-tot`, "0");
-      return { g: s("g", {}, bar, num), bar, num, row, cum: row.reduce((a, v) => (a.push((a.at(-1) || 0) + v), a), []) };
+    const axis = s("g", {},
+      s("line", { x1: X0 - 6, x2: X0 + 24 * CW + 6, y1: BASE + 1, y2: BASE + 1, class: `${P}-axis` }),
+      Array.from({ length: 24 }, (_, i) => tx(X0 + CW * (i + 0.5), BASE + 30, `${P}-ax`, pad(i), "middle")),
+      tx(X0 + 24 * CW + 18, BASE + 30, `${P}-ax`, "UTC"));
+    const rects = blocks.map(b => {
+      const r = s("rect", { x: 0, y: 0, width: BW, height: BH, rx: 1, class: `${P}-b`, "data-cr-chart-mark": "" });
+      b.el = r;
+      return r;
     });
-    const ph = s("g", {}, s("line", { x1: 0, x2: 0, y1: Y0 - 10, y2: GY1 + 6, class: `${P}-ph` }));
-
-    // step 1: the scheduler's bands, the busiest cell
-    const bands = rv(1, 0,
-      s("rect", { x: X0, y: Y0 - 4, width: 2 * CW, height: 7 * RH + 8, rx: 6, class: `${P}-never` }),
-      tx(X0, Y0 - 16, `${P}-k`, "Never"),
-      s("rect", { x: X0 + 2 * CW, y: Y0 - 4, width: 4 * CW, height: 7 * RH + 8, rx: 6, class: `${P}-hot` }),
-      tx(X0 + 2 * CW + 4, Y0 - 16, `${P}-k ${P}-kp`, "Preferred ×3"));
-    const busiest = rv(1, 500,
-      s("rect", { x: X0 + 5 * CW + 1, y: Y0 + 1, width: CW - 2, height: 5 * RH - 2, rx: 5, class: `${P}-max` }),
-      tx(X0 + 6 * CW + 10, Y0 - 16, `${P}-k`, `Busiest: ${MAX} at 05 UTC`));
-    // step 2: the weekend rows
-    const weekend = rv(2, 0,
-      s("rect", { x: 56, y: Y0 + 5 * RH - 4, width: TX + TW + 76 - 56, height: 2 * RH + 8, rx: 8, class: `${P}-wk` }),
-      s("text", { x: 64, y: 824, class: `${P}-ann` },
-        "Weekends run lighter: ", s("tspan", { class: `${P}-ae` }, `${WKND} runs a day, not ${W}`),
-        ` · ${WKD} workflows run on weekdays only.`));
-    const peak = rv(3, 0,
-      s("text", { x: 64, y: 882, class: `${P}-peak` },
-        "The busiest hour holds ", s("tspan", { class: `${P}-pe` }, `under ${Math.ceil(PCT)}%`), " of the fleet. Midnight holds none."));
+    // hypothetical tower: label and, once the blocks scatter, a dashed ghost of where it would stand
+    const ghost = rv([1, 2, 3], 0, s("rect", { x: colX(0) - 3, y: TOWER_TOP - 3, width: BW + 6, height: BASE - TOWER_TOP + 3, rx: 4, class: `${P}-ghost` }));
+    const towerLbl = rv([0, 1, 2, 3], 0,
+      tx(colX(0) + BW + 26, TOWER_TOP + 18, `${P}-tag`, "ILLUSTRATIVE · HYPOTHETICAL"),
+      s("text", { x: colX(0) + BW + 26, y: TOWER_TOP + 58, class: `${P}-tower` },
+        "If all ", String(W), " shared one fixed ", s("tspan", { class: `${P}-code` }, "0 0 * * *"), ":"),
+      tx(colX(0) + BW + 26, TOWER_TOP + 96, `${P}-tower`, "one midnight tower."));
+    // measured count over each column
+    const counts = rv([1, 2, 3], FLY_END - 200, WD.map((v, i) => i < 2 ? null : tx(X0 + CW * (i + 0.5), BASE - v * PITCH - 16, `${P}-n`, String(v), "middle")));
+    const measured = rv([1, 2, 3], FLY_END - 200,
+      tx(X0 + 2 * CW + 12, BASE - 176, `${P}-tag ${P}-kp`, "MEASURED · MON–FRI · 1 BLOCK = 1 WORKFLOW"));
+    // the scheduler's bands
+    const bands = rv([2, 3], 0,
+      s("path", { d: `M${X0 + 3} ${BASE - 110}v-16h${2 * CW - 6}v16`, class: `${P}-never` }),
+      tx(X0 + CW + 4, BASE - 138, `${P}-k`, "Never"),
+      s("path", { d: `M${X0 + 2 * CW + 3} ${BASE - 110}v-16h${4 * CW - 6}v16`, class: `${P}-hot` }),
+      tx(X0 + 4 * CW, BASE - 138, `${P}-k ${P}-kp`, "Preferred ×3", "middle"));
+    const busiest = rv([2, 3], 450,
+      s("rect", { x: X0 + PEAK_H * CW + 3, y: BASE - MAX * PITCH - 6, width: CW - 6, height: MAX * PITCH + 12, rx: 6, class: `${P}-max` }));
+    // readout: the tallest stack on the stage
+    const RX = 1000;
+    const big = tx(RX, 580, `${P}-big`, String(W));
+    const sub = tx(RX, 672, `${P}-sub`, "");
+    const readout = s("g", {}, tx(RX, 362, `${P}-k`, "Busiest hour"), big, sub);
+    const peak = rv([3], 0,
+      s("text", { x: RX, y: 742, class: `${P}-peak` },
+        "The busiest hour holds ", s("tspan", { class: `${P}-pe` }, `under ${Math.ceil(PCT)}%`)),
+      tx(RX, 796, `${P}-peak`, "of the fleet. Midnight holds none."));
     const src = s("g", {},
-      tx(64, 926, `${P}-src`, `Measured · gh-aw .github/workflows · ${W} workflows with a daily schedule · snapshot 17 Nov 2026`),
-      tx(64, 950, `${P}-src`, "Hour = first compiled cron in each lock file, UTC · weekday-only schedules count Mon–Fri"));
-    const keys = s("g", {},
-      tx(64, GY1 + 30, `${P}-ax`, "UTC"),
-      tx(TX, Y0 - 16, `${P}-k`, "Runs a day"));
+      tx(64, 958, `${P}-src`, `Measured · gh-aw .github/workflows · ${W} daily workflows · first compiled cron, UTC · snapshot 17 Nov 2026`),
+      tx(64, 982, `${P}-src`, `1 block = 1 workflow · Mon–Fri shown; weekends run ${WKND} a day (${WKD} weekday-only) · midnight tower hypothetical`));
 
+    const chart = s("g", { "data-cr-chart": "" }, axis, bands, ghost, rects, counts, busiest);
     const svg = s("svg", { class: `${P}-svg`, viewBox: "0 0 1920 1080", "aria-hidden": "true", focusable: "false" },
-      dayLbl, hourLbl, keys, cells.flat().map(c => c.g), totals.map(t => t.g), bands, busiest, weekend, ph, peak, src);
+      chart, towerLbl, measured, readout, peak, src);
 
     const evBtn = window.CracktroDeck.evidence({
       kind: "markdown",
@@ -124,64 +128,76 @@ window.CracktroDeck.slide({
         "- **Fixed schedules** run at specific times. Many workflows that share a fixed time create server load.",
       ],
       first: 12,
-      mark: [14],
-      note: "A workflow that says `schedule: daily` compiles to a scattered cron, for example `11 5 * * *` in daily-cracktro-maintainer.lock.yml; the slide counts the hour of each daily workflow's first compiled cron.",
+      mark: [14, 15],
+      note: "A workflow that says `schedule: daily` compiles to a scattered cron, for example `11 5 * * *` in daily-cracktro-maintainer.lock.yml; the slide counts the hour of each daily workflow's first compiled cron. The midnight tower is a hypothetical fixed schedule, not a measurement.",
       href: "https://github.com/github/gh-aw/blob/030f5fbce12609d01383913e50703ca804ef3b7c/docs/src/content/docs/reference/schedule-syntax.md?plain=1#L12-L15",
     });
     const evSlot = h("div", { class: `${P}-ev` }, evBtn);
 
     const root = frame(`u-evidence ${P}`, eyebrow("Evidence · a week of daily runs"),
-      h("h2", { class: `u-h u-h-s ${P}-h` }, "No midnight, no stampede:", h("br"),
-        h("span", { class: "u-em" }, `${W} daily workflows, at most ${MAX} an hour.`)),
-      h("p", { class: `${P}-lede` }, `gh-aw's ${W} daily workflows, by weekday and the UTC hour each one fires.`),
+      h("h2", { class: `u-h u-h-s ${P}-h` }, "Fuzzy schedules flatten a would-be", h("br"),
+        h("span", { class: "u-em" }, `${W}-run midnight spike to at most ${MAX} an hour.`)),
+      h("p", { class: `${P}-lede` }, `One block per gh-aw daily workflow, stacked on the UTC hour it fires.`),
       svg, evSlot);
-    const slideEl = root.firstChild;
-    const rvEls = [...root.querySelectorAll(`.${P}-rv`)];
-    const cellList = cells.flat();
+    const rvEls = [...svg.querySelectorAll(`.${P}-rv`)];
 
-    const SWEEP_AT = 200, SWEEP = 2400;
-    const STEP_END = [SWEEP_AT + SWEEP + 400, 1000, 500, 500];
-    const clamp = u => Math.max(0, Math.min(1, u));
-    let step = 0, now = 0, t0 = 0, settled = true;
-    const draw = () => {
-      const el = settled ? Infinity : now - t0;
-      rvEls.forEach(g => g.classList.toggle("on", +g.dataset.k < step || (+g.dataset.k === step && el >= +g.dataset.at)));
-      // hours swept so far (0–24) on step 0; everything painted after it
-      const u = step > 0 ? 1 : clamp((el - SWEEP_AT) / SWEEP), hrs = u * 24;
-      cellList.forEach(c => c.g.setAttribute("opacity", hrs > c.h ? "1" : "0"));
-      totals.forEach(t => {
-        const v = hrs <= 0 ? 0 : t.cum[Math.min(24, Math.ceil(hrs)) - 1];
-        t.bar.setAttribute("width", ((TW * v) / W).toFixed(1));
-        t.num.textContent = String(v);
-      });
-      const sweeping = u > 0 && u < 1;
-      ph.setAttribute("opacity", sweeping ? "1" : "0");
-      ph.setAttribute("transform", `translate(${(X0 + u * 24 * CW).toFixed(1)} 0)`);
+    const place = (b, x, y, dur, wait, op, m) => {
+      const st = b.el.style;
+      st.setProperty("--d", `${dur}ms`);
+      st.setProperty("--w", `${wait}ms`);
+      st.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px)`;
+      st.opacity = op;
+      b.el.classList.toggle("m", m);
     };
-    const show = (k, still, snap) => {
+    let step = 0, t0 = 0, now = 0, settled = true;
+    const tallest = () => {
+      if (step === 0) return settled ? W : blocks.filter((b, i) => now - t0 >= 150 + i * DROP_GAP + DROP / 2).length;
+      if (step > 1 || settled) return MAX;
+      const el = now - t0;
+      const left = blocks.filter(b => el < 150 + b.k * FLY_GAP).length;
+      return Math.max(left, MAX);
+    };
+    const draw = () => {
+      const v = tallest();
+      big.textContent = String(v);
+      big.classList.toggle("m", step > 0 && v === MAX);
+      sub.textContent = step === 0 ? "hypothetical: all at 00 UTC" : v > MAX ? "hypothetical tower emptying…" : `measured: ${pad(PEAK_H)} UTC, weekdays`;
+    };
+    const show = (k, instant) => {
       step = k;
       t0 = now = window.CracktroDeck.now();
-      settled = !!still;
-      const inst = settled || !!snap;
-      slideEl.classList.toggle(`${P}-inst`, inst);
+      settled = instant;
+      svg.classList.toggle(`${P}-inst`, instant);
+      if (k === 0 && !instant) {
+        // start above the stage, then drop into the tower
+        svg.classList.add(`${P}-inst`);
+        blocks.forEach(b => place(b, colX(0), b.ty - 36, 0, 0, 0, false));
+        void svg.getBoundingClientRect();
+        svg.classList.remove(`${P}-inst`);
+      }
+      blocks.forEach((b, i) => {
+        if (k === 0) place(b, colX(0), b.ty, DROP, instant ? 0 : 150 + i * DROP_GAP, 1, false);
+        else place(b, colX(b.hr), b.ly, FLY, instant || k > 1 ? 0 : 150 + b.k * FLY_GAP, 1, true);
+      });
+      rvEls.forEach(g => g.classList.toggle("on", g.dataset.show.split(",").includes(String(k))));
       draw();
-      if (inst) { void slideEl.offsetWidth; slideEl.classList.remove(`${P}-inst`); }
+      if (instant) { void svg.getBoundingClientRect(); svg.classList.remove(`${P}-inst`); }
     };
     const SAY = [
-      `Measured on gh-aw, snapshot 17 November 2026: ${W} workflows with a daily schedule. A grid of seven weekdays by 24 UTC hours fills as a playhead sweeps the day; each cell counts the workflows that fire in that hour, deeper purple for more. Runs a day count up on the right: ${W} on weekdays, ${WKND} on weekends.`,
-      `The scheduler's bands: a dashed outline marks 00 and 01 UTC, never chosen and empty. A purple outline marks 02 to 05 UTC, weighted three times, the busiest stretch. The busiest cell is outlined: ${MAX} workflows at 05 UTC on weekdays.`,
-      `Saturday and Sunday are outlined: weekends run lighter, ${WKND} runs a day instead of ${W}, because ${WKD} workflows run on weekdays only.`,
-      `Peak: the busiest hour holds under ${Math.ceil(PCT)} percent of the fleet, ${MAX} of ${W}; midnight holds none. Fuzzy schedules spread the fleet instead of stacking it.`,
+      `Illustrative, hypothetical: if all ${W} of gh-aw's daily workflows shared one fixed midnight cron, 0 0 * * *, their blocks would drop into a single tower of ${W} runs at 00 UTC. One block is one workflow.`,
+      `Measured on gh-aw, snapshot 17 November 2026: the blocks fly from the tower to the UTC hour each workflow's compiled fuzzy cron actually fires, on weekdays. The tallest stack falls from ${W} to ${MAX}; a dashed outline keeps the hypothetical tower's height. Counts label each hour.`,
+      `The scheduler's bands: a dashed outline marks 00 and 01 UTC, never chosen and empty. A purple band marks 02 to 05 UTC, weighted three times. The busiest column is outlined: ${MAX} workflows at ${pad(PEAK_H)} UTC.`,
+      `Peak: the busiest hour holds under ${Math.ceil(PCT)} percent of the fleet, ${MAX} of ${W}; midnight holds none. Weekends run ${WKND} a day because ${WKD} workflows are weekday-only.`,
     ];
     const st = stepper(LAST, {
-      onStep: (k, n, o) => show(k, o.direction < 0 || o.instant || window.CracktroDeck.reducedMotion(), how(k, n, o) === "enter"),
+      onStep: (k, n, o) => show(k, o.direction < 0 || o.instant || window.CracktroDeck.reducedMotion()),
       describe: k => SAY[k],
     });
     return {
       id: "week-of-daily-runs",
       group: "evidence",
       notes:
-        `What: Measured on gh-aw (snapshot 17 Nov 2026): ${W} workflows with a daily schedule, placed by the hour of their first compiled cron (UTC). Weekdays ${W} runs a day, weekends ${WKND} (${WKD} are weekday-only); 00–01 UTC empty; busiest cell ${MAX} at 05 UTC on weekdays (${PCT}% of the fleet). Bands from the fuzzy scheduler: 00–01 never chosen, 02–05 weighted ×3, 06–23 weight 1.\nWhy: A factory runs on a schedule at fleet scale without stampeding shared infrastructure: fuzzy schedules scatter each workflow's time, so no hour carries the fleet.\nWhen: After how PRs land answers "does it ship"; this answers "does it keep running all week". Sweep the grid, show the bands, the weekends, land the Peak, then hand to how workflows evolve.`,
+        `What: Illustrative first: if all ${W} daily workflows shared a fixed 0 0 * * * cron, one midnight tower of ${W}. Then measured on gh-aw (snapshot 17 Nov 2026): the same ${W} blocks land on the UTC hour of each one's compiled fuzzy cron; tallest stack ${MAX} at ${pad(PEAK_H)} UTC on weekdays (${PCT}% of the fleet), none at 00–01. Bands: 00–01 never chosen, 02–05 weighted ×3. Weekends ${WKND} a day (${WKD} weekday-only).\nWhy: A factory runs unattended at fleet scale without stampeding shared runners and rate limits: writing "daily" lets the compiler scatter each workflow, so no hour carries the fleet.\nWhen: After how PRs land answers "does it ship"; this answers "does it keep running without a stampede". Say the tower is hypothetical, scatter it, show the bands, land the Peak, then hand to how workflows evolve.`,
       el: root,
       ...st,
       remaining() { return settled ? 0 : Math.max(0, STEP_END[step] - (now - t0)); },

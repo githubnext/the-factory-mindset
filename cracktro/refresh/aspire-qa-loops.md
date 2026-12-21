@@ -3,7 +3,7 @@ name: cracktro-refresh-aspire-qa-loops
 description: Verify the Value tab replay in one Aspire DevOps QA run against the generated pull request and run-pinned workflow.
 ---
 
-# Refresh "Close the loop inside the agent."
+# Refresh "Before review, the agent found 7.9 s spent deciding how to run a query that took 8 ms, and fixed it."
 
 This is a fixed case, not a rolling benchmark. Snapshot: 16 Dec 2026. Keep the run, pull request,
 workflow revision and measurements together. Do not substitute the latest run or rerun the workload.
@@ -69,77 +69,347 @@ diagnosis and replay and that the source clears the navigation controls.
 ```json story
 {
   "id": "aspire-qa-loops",
-  "workflows": ["aspire-devops-qa"],
+  "workflows": [
+    "aspire-devops-qa"
+  ],
   "status": "measured",
   "intent": {
     "source": "frontmatter",
-    "provenance": ["githubnext/gh-cao@313aa847 .github/workflows/aspire-devops-qa.md:2-12,169-279"],
+    "provenance": [
+      "githubnext/gh-cao@313aa847 .github/workflows/aspire-devops-qa.md:2-12,169-279"
+    ],
     "problem": "An API call can succeed while the user waits fourteen seconds.",
     "outcome": "A reviewer gets a fix with a matched replay and a regression test.",
     "mechanism": "Inside GitHub's scheduled run, use a browser as a virtual user, trace the delay, fix it, restart and repeat the task.",
     "beneficiaries": "Dashboard users and maintainers reviewing a proposed fix.",
-    "success": ["The same Value calls finish sooner on replay."],
-    "questions": ["What did the virtual user encounter?", "How did the agent check its fix before review?"],
+    "success": [
+      "The same Value calls finish sooner on replay."
+    ],
+    "questions": [
+      "What did the virtual user encounter?",
+      "How did the agent check its fix before review?"
+    ],
     "evolution": []
   },
   "evidence": [
-    {"id":"loop","level":"mechanism","claim":"GitHub schedules QA unless another QA PR is open. The agent checks telemetry and repeats the task after restart.","source":"githubnext/gh-cao@313aa847 .github/workflows/aspire-devops-qa.md:5-12,169-279 and docs/aspire.md:6-29"},
-    {"id":"run","level":"activity","claim":"Scheduled QA produced a draft that merged with a regression test.","source":"githubnext/gh-cao Actions run 47544624442 and PR #22229","value":"16:53 start, 17:34 open, 18:01 merge UTC","window":"5 Dec 2026","snapshot":"16 Dec 2026"},
-    {"id":"trace","level":"outcome","claim":"PostgreSQL child spans led to a planning bottleneck despite successful requests.","source":"githubnext/gh-cao#22229 Located by and Telemetry","value":"12.8–13.5 s child spans; planning 8,028 to 659 ms for one captured statement","window":"5 Dec 2026","snapshot":"16 Dec 2026"},
-    {"id":"replay","level":"outcome","claim":"The same four concurrent calls finished sooner after restart.","source":"githubnext/gh-cao#22229 Before, After and Validation","value":"13.4–14.5 s to about 2.0–2.2 s per call","window":"5 Dec 2026","snapshot":"16 Dec 2026","uncertainty":"One local run with synthetic data. Only Value was replayed."}
+    {
+      "id": "loop",
+      "level": "mechanism",
+      "claim": "GitHub schedules QA unless another QA PR is open. The agent checks telemetry and repeats the task after restart.",
+      "source": "githubnext/gh-cao@313aa847 .github/workflows/aspire-devops-qa.md:5-12,169-279 and docs/aspire.md:6-29"
+    },
+    {
+      "id": "run",
+      "level": "activity",
+      "claim": "Scheduled QA produced a draft that merged with a regression test.",
+      "source": "githubnext/gh-cao Actions run 47544624442 and PR #22229",
+      "value": "16:53 start, 17:34 open, 18:01 merge UTC",
+      "window": "5 Dec 2026",
+      "snapshot": "16 Dec 2026"
+    },
+    {
+      "id": "trace",
+      "level": "outcome",
+      "claim": "PostgreSQL child spans led to a planning bottleneck despite successful requests.",
+      "source": "githubnext/gh-cao#22229 Located by and Telemetry",
+      "value": "12.8–13.5 s child spans; planning 8,028 to 659 ms for one captured statement",
+      "window": "5 Dec 2026",
+      "snapshot": "16 Dec 2026"
+    },
+    {
+      "id": "replay",
+      "level": "outcome",
+      "claim": "The same four concurrent calls finished sooner after restart.",
+      "source": "githubnext/gh-cao#22229 Before, After and Validation",
+      "value": "13.4–14.5 s to about 2.0–2.2 s per call",
+      "window": "5 Dec 2026",
+      "snapshot": "16 Dec 2026",
+      "uncertainty": "One local run with synthetic data. Only Value was replayed."
+    }
   ],
   "narrative": {
-    "patterns": ["discovery","transformation"],
-    "thesis": "Close a loop inside the agent: one Aspire QA run turned a slow but successful request into a fix checked against the same user task before review.",
+    "patterns": [
+      "discovery",
+      "transformation"
+    ],
+    "thesis": "Inside one QA run the trace showed the database spent 7.9 s deciding how to run a query that took 8 ms; the agent fixed it and replayed the same calls before review.",
     "structure": "recognition",
-    "techniques": ["callback","specificity","juxtaposition"],
-    "limits": ["One local synthetic workload, not production.", "The PR reports ranges, not paired raw samples for every attempt."],
+    "techniques": [
+      "juxtaposition",
+      "specificity",
+      "callback"
+    ],
+    "limits": [
+      "One local synthetic workload, not production.",
+      "The PR reports ranges, not paired raw samples for every attempt."
+    ],
     "beats": [
-      {"assertion":"A virtual user found a delay without a failed call.","evidence":["loop","replay"],"visual":"Follow the virtual user through the browser client, Go API server and PostgreSQL. Two nested loops surround the first range and a question."},
-      {"assertion":"Traces pointed to PostgreSQL and query planning.","evidence":["trace"],"visual":"The diagnosis replaces the question."},
-      {"assertion":"The agent replayed Value before opening the draft.","evidence":["run","replay"],"visual":"The replay range appears beside the unchanged first range."}
+      {
+        "assertion": "A virtual user found a 14-second wait without a failed call.",
+        "evidence": [
+          "loop",
+          "replay"
+        ],
+        "visual": "One orange bar for a Value-tab call runs 13.4 s solid with a faint end to 14.5 s on a seconds axis, labelled all succeeded."
+      },
+      {
+        "assertion": "The trace put the time in deciding how to run a query (planning), not in running it.",
+        "evidence": [
+          "trace"
+        ],
+        "visual": "A stage-filling 7.9 s orange bar ends in an invisible 8 ms hairline; a giant loupe magnifies it 250 times into a black 8 ms block."
+      },
+      {
+        "assertion": "The agent's fix, replayed on the same tab, cut each call from 14 s to 2 s before the draft went to review.",
+        "evidence": [
+          "run",
+          "replay",
+          "trace"
+        ],
+        "visual": "The loupe vanishes and both bars collapse in one staged move to green stubs inside dashed outlines of the first try; a 14 s → 2 s stamp lands."
+      }
     ]
   },
   "concepts": [
     {
-      "stars":5,"name":"Timing table","metaphor":"none","mechanics":"Two rows compare API and planning times by attempt.",
-      "scores":{"intent":2,"mapping":1,"evidence":3,"surprise":1,"comprehension":2,"originality":1,"feasibility":3},
-      "visual":{"techniques":["table"],"composition":"single","animation":"none","scores":{"perception":2,"accuracy":3,"memorability":1,"accessibility":3,"originality":1,"performance":3}}
+      "stars": 5,
+      "name": "Timing table",
+      "metaphor": "none",
+      "mechanics": "Two rows compare API and planning times by attempt.",
+      "scores": {
+        "intent": 2,
+        "mapping": 1,
+        "evidence": 3,
+        "surprise": 1,
+        "comprehension": 2,
+        "originality": 1,
+        "feasibility": 3
+      },
+      "visual": {
+        "techniques": [
+          "table"
+        ],
+        "composition": "single",
+        "animation": "none",
+        "scores": {
+          "perception": 2,
+          "accuracy": 3,
+          "memorability": 1,
+          "accessibility": 3,
+          "originality": 1,
+          "performance": 3
+        }
+      }
     },
     {
-      "stars":7,"name":"Nested feedback loops","metaphor":"none","mechanics":"The Value comparison sits inside the agent loop, itself inside GitHub's loop.",
-      "selected":true,"rationale":"Unlike the timeline, nesting shows the replay happens inside one run. Unlike the table, it keeps only the comparable API timings on stage.",
-      "scores":{"intent":3,"mapping":3,"evidence":3,"surprise":2,"comprehension":3,"originality":2,"feasibility":3},
-      "visual":{"techniques":["flow-diagram","big-number"],"composition":"nested","animation":"progressive-reveal","scores":{"perception":3,"accuracy":3,"memorability":2,"accessibility":3,"originality":2,"performance":3}}
+      "stars": 7,
+      "name": "Nested feedback loops",
+      "metaphor": "none",
+      "mechanics": "The Value comparison sits inside the agent loop, itself inside GitHub's loop, as two big numerals.",
+      "scores": {
+        "intent": 3,
+        "mapping": 3,
+        "evidence": 3,
+        "surprise": 2,
+        "comprehension": 3,
+        "originality": 2,
+        "feasibility": 3
+      },
+      "visual": {
+        "techniques": [
+          "flow-diagram",
+          "big-number"
+        ],
+        "composition": "nested",
+        "animation": "progressive-reveal",
+        "scores": {
+          "perception": 2,
+          "accuracy": 3,
+          "memorability": 1,
+          "accessibility": 3,
+          "originality": 2,
+          "performance": 3
+        }
+      }
     },
     {
-      "stars":9,"name":"Zoom into the run","metaphor":"none","mechanics":"A start-to-merge timeline opens an interval plot of call durations.",
-      "scores":{"intent":2,"mapping":2,"evidence":3,"surprise":3,"comprehension":1,"originality":2,"feasibility":2},
-      "visual":{"techniques":["timeline","interval-plot"],"composition":"sequential","animation":"semantic-zoom","scores":{"perception":2,"accuracy":2,"memorability":3,"accessibility":2,"originality":2,"performance":2}}
+      "stars": 11,
+      "name": "Shrinking bars inside the loop",
+      "metaphor": "none",
+      "mechanics": "Four to-scale duration bars for the same calls sit inside the agent loop; after the fix they shrink to green stubs and leave dashed ghosts of the first try.",
+      "scores": {
+        "intent": 3,
+        "mapping": 3,
+        "evidence": 3,
+        "surprise": 3,
+        "comprehension": 3,
+        "originality": 2,
+        "feasibility": 3
+      },
+      "visual": {
+        "techniques": [
+          "bar-chart",
+          "big-number",
+          "flow-diagram"
+        ],
+        "composition": "nested",
+        "animation": "staged-transition",
+        "scores": {
+          "perception": 3,
+          "accuracy": 3,
+          "memorability": 3,
+          "accessibility": 3,
+          "originality": 2,
+          "performance": 3
+        }
+      }
+    },
+    {
+      "stars": 9,
+      "name": "Zoom into the run",
+      "metaphor": "none",
+      "mechanics": "A start-to-merge timeline opens an interval plot of call durations.",
+      "scores": {
+        "intent": 2,
+        "mapping": 2,
+        "evidence": 3,
+        "surprise": 3,
+        "comprehension": 1,
+        "originality": 2,
+        "feasibility": 2
+      },
+      "visual": {
+        "techniques": [
+          "timeline",
+          "interval-plot"
+        ],
+        "composition": "sequential",
+        "animation": "semantic-zoom",
+        "scores": {
+          "perception": 2,
+          "accuracy": 2,
+          "memorability": 3,
+          "accessibility": 2,
+          "originality": 2,
+          "performance": 2
+        }
+      }
+    },
+    {
+      "stars": 11,
+      "name": "Trace waterfall with a magnifier",
+      "metaphor": "none",
+      "mechanics": "An OpenTelemetry-style span waterfall: the call span opens into a PostgreSQL child span and an EXPLAIN lane where a 7.9 s planning bar dwarfs an 8 ms running sliver under a magnifying lens; the replay collapses the call to 2 s and planning to 659 ms, leaving dashed ghosts.",
+      "scores": {
+        "intent": 3,
+        "mapping": 3,
+        "evidence": 3,
+        "surprise": 3,
+        "comprehension": 3,
+        "originality": 3,
+        "feasibility": 3
+      },
+      "visual": {
+        "techniques": [
+          "custom:trace-waterfall",
+          "bar-chart",
+          "big-number"
+        ],
+        "composition": "superposed",
+        "animation": "staged-transition",
+        "scores": {
+          "perception": 3,
+          "accuracy": 3,
+          "memorability": 3,
+          "accessibility": 3,
+          "originality": 3,
+          "performance": 3
+        }
+      }
+    },
+    {
+      "stars": 11,
+      "name": "Loupe on a hairline",
+      "metaphor": "none",
+      "mechanics": "A stage-filling 7.9 s planning bar ends in an 8 ms hairline under one seconds scale; a giant loupe magnifies the hairline 250 times. Then the loupe vanishes and the call and planning bars collapse together to green stubs inside dashed ghosts, with a 14 s → 2 s stamp.",
+      "selected": true,
+      "rationale": "The waterfall spread the eye across four lanes and labels; only its magnifier was remembered. Making the 1000-fold disproportion physical, then collapsing everything in one move, gives one sketchable image per step with fewer bars and plain words.",
+      "scores": {
+        "intent": 3,
+        "mapping": 3,
+        "evidence": 3,
+        "surprise": 3,
+        "comprehension": 3,
+        "originality": 3,
+        "feasibility": 3
+      },
+      "visual": {
+        "techniques": [
+          "bar-chart",
+          "custom:magnifier-loupe",
+          "big-number"
+        ],
+        "composition": "superposed",
+        "animation": "staged-transition",
+        "scores": {
+          "perception": 3,
+          "accuracy": 3,
+          "memorability": 3,
+          "accessibility": 3,
+          "originality": 3,
+          "performance": 3
+        }
+      }
     }
   ],
-  "metaphor":{"world":"none"},
-  "layout":"custom: nested feedback loops",
-  "interaction":"Show evidence opens the generated PR and the pinned restart instruction.",
-  "band":{"id":"review","role":"Apply the control loop from #feedback-loops before asking how a reviewer can trust the evidence."},
-  "visualization":{
-    "takeaway":"Have the agent repeat the same user task before asking for review.",
-    "audience":"Universe developers and engineering leaders familiar with GitHub and PRs.",
-    "data":"Two reported duration ranges for four concurrent API calls in one local QA run.",
-    "intent":["comparison","flow"],"patterns":["reveal","contrast"],
-    "inventory":"#feedback-loops pairs a control diagram and illustrative traces. #trust-your-process races two lanes. This example nests the measured comparison."
+  "metaphor": {
+    "world": "none"
   },
-  "review":{
-    "stage":"slide","reviewer":"self",
-    "scores":{"intent":3,"mechanism":3,"grounding":3,"significance":2,"metaphor":2,"delight":2,"visual":3,"originality":2,"honesty":3,"coherence":3},
-    "tests":{
-      "removal":"The paired labels and source still support the comparison without color.",
-      "substitution":"A flat pipeline would hide that the agent can repeat a task before opening the draft.",
-      "causality":"The comparison is confined to the reported workload; no production impact inferred.",
-      "diversity":"Table, nested loops and zooming timeline each organize the same facts differently.",
-      "encoding":"Loop order is categorical, not elapsed time. Both ranges are in seconds per call."
+  "layout": "Measured chart that animates into evidence",
+  "interaction": "Show evidence opens the generated PR and the pinned restart instruction.",
+  "band": {
+    "id": "review",
+    "role": "Apply the control loop from #feedback-loops before asking how a reviewer can trust the evidence."
+  },
+  "visualization": {
+    "takeaway": "Have the agent repeat the same user task before asking for review.",
+    "audience": "Universe developers and engineering leaders familiar with GitHub and PRs.",
+    "data": "Two reported duration ranges for four concurrent API calls in one local QA run.",
+    "intent": [
+      "comparison"
+    ],
+    "patterns": [
+      "anomaly",
+      "transformation"
+    ],
+    "inventory": "#feedback-loops pairs a control diagram and illustrative traces. #trust-your-process races two lanes. This example magnifies one measured hairline under a loupe and collapses it on replay."
+  },
+  "review": {
+    "stage": "slide",
+    "reviewer": "self",
+    "scores": {
+      "intent": 3,
+      "mechanism": 3,
+      "grounding": 3,
+      "significance": 2,
+      "metaphor": 2,
+      "delight": 2,
+      "visual": 3,
+      "originality": 2,
+      "honesty": 3,
+      "coherence": 3
+    },
+    "tests": {
+      "removal": "The paired labels and source still support the comparison without color.",
+      "substitution": "A flat pipeline would hide that the agent can repeat a task before opening the draft.",
+      "causality": "The comparison is confined to the reported workload; no production impact inferred.",
+      "diversity": "Table, numeral loops, zooming timeline, shrinking bars, a trace waterfall and a loupe on a hairline each organize the same facts differently.",
+      "encoding": "Bar length is seconds on one zero-based axis; spans start at zero because offsets were not reported. The faint call end is the reported range, not samples. The 8 ms hairline is drawn to scale and shown ×250 inside the labelled loupe. The 659 ms stub is planning telemetry, labelled with its 8,028 ms baseline; the EXPLAIN 7.9 s bar stays as a dashed ghost."
     }
   },
-  "reconsider":["The PR no longer supports a matched before and after comparison.", "Another case replaces this run."]
+  "reconsider": [
+    "The PR no longer supports a matched before and after comparison.",
+    "Another case replaces this run."
+  ]
 }
 ```

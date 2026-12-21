@@ -40,9 +40,10 @@ continuity: answers the question #tortoise-and-hare hands off (if steady wins, w
 #### Rank
 
 total: 87.7
-scores: thesis 2, arc 3, focus 2, encoding 3, evidence -, voice 3, memorability 3
-fingerprint: 2104e48fb1c8
-rubric: 1
-ranked: 2026-12-16
-why: [object Object]
-fix: Use the action-title recipe: “Lay the rails once; ship more on every trip.”
+scores: thesis 3, arc 3, focus 2, encoding 3, evidence -, voice 2, memorability 2
+fingerprint: c48bb6368e28
+rubric: 3
+ranked: 2026-12-21
+why: Payoff after the crossover is not shaded.
+fix: Shade the wedge after the crossing. Title: 'Lay the rails first. The freight train overtakes every quick prompt.'
+

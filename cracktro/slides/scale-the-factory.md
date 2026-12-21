@@ -1,14 +1,47 @@
-### Scale the factory {#scale-the-factory}
+### Copy a working factory. Don't hand-build the next hundred. {#scale-the-factory}
 
 #### Summary
 
-Band header (Scale the factory): from one repo to many; stop building each factory by hand, grow one into many and keep them consistent.
+Opens the Scale the factory band with its move: once one repository's factory works, copy it to the next repositories
+instead of hand-building each one. Hand-building finishes one factory at a time; copying a working factory doubles
+each generation, and every copy carries the same merge door. Copies are then tuned locally, for example the engine each
+repository picks; #factory-of-factories shows how they differ. Conceptual picture, no data; the 32 copies are a
+picture, not a count.
 
 #### Keywords
 
-scale the factory, how the factory works, mindset shift, from one repo to many, factory of factories, enterprise campaigns, many repositories, consistency
+scale the factory, one repo to many, copy a working factory, hand-built, factory of factories, budding, branching, doubling, many repositories, copies, local tuning, engine, merge door, not hand-built
 
 #### Captions
 
-- One repository's factory runs steady. What happens when there are hundreds of repositories?
-- You stop building each factory by hand: one prompt grows a factory per repo, and one campaign reaches them all.
+- One repository's factory now runs steadily. What about the next hundred repositories: does each team build its own from scratch?
+- That's the slow path, brick by brick. Copy the factory that already works instead; each repo then tunes its copy, and the next slide shows how much they differ.
+
+#### Steps
+
+- The working factory buds, doubling each generation into 32 identical copies with green merge doors; the hand-builder is still on the second one.
+- Each copy takes a local tint (the engine its repo picks) while every door stays green; a legend hands off to how the copies differ.
+
+#### Reading
+
+[{"type":"text","text":"Concept picture, not data; the 32 copies are a picture, not a count. On the left a person hand-builds a second factory brick by brick: one factory at a time. At centre one blue working factory buds into copies, doubling each generation into a fan of 32, each with the same green merge door; the hand-builder is still on the second one. Then each copy takes a local tint for the engine its repo picks while every door stays green, and a legend hands off to how the copies differ."}]
+
+#### Visualization
+
+slide-type: concept
+techniques: illustration, tree-diagram
+composition: custom:radial-fan
+animation: progressive-reveal, staged-transition
+devices: direct-labels, pictograms, annotation
+continuity: opens the band after #eat-the-toil with a hand-built factory beside one working factory budding into a fan of copies, each tinted by its local engine under the same green merge door; hands "how copies differ" to #factory-of-factories, then #enterprise-campaigns rolls one campaign across them
+
+#### Rank
+
+total: 52.6
+scores: thesis 2, arc 2, focus 2, encoding 1, evidence -, voice 2, memorability 0
+fingerprint: ef07778a0147
+rubric: 3
+ranked: 2026-12-21
+why: Boringness 3: generic header with a two-card grid.
+fix: Budding / small multiples: one factory glyph splits into a 128-cell grid. Title: 'One factory becomes hundreds; the merge stays human.'
+

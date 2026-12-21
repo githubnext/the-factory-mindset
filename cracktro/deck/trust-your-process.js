@@ -3,47 +3,48 @@ window.CracktroDeck.slide({
   scope: true,
   build: ({ h, s, stepper, how, eyebrow, frame }) => {
     const P = "s-typ";
-    const LAST = 4;
-    const DEEP_MS = 4000, RACE_MS = 6000;
+    const LAST = 3;
+    const DEEP_MS = 4200, RACE_MS = 6000;
+    // one hour of attention as 120 thirty-second squares (12 x 10)
+    const N = 120, COLS = 12, CELL = 34, PITCH = 40, GW = COLS * PITCH - 6, GH = (N / COLS) * PITCH - 6;
+    const LX = 64, RX = 1382, GY = 530;
     const CSS = `
-      .${P}-h { position: absolute; left: var(--u-mx); top: 104px; white-space: nowrap; }
+      .${P}-h { position: absolute; left: var(--u-mx); top: 104px; max-width: 1480px; }
       .${P} .${P}-h .u-em { color: var(--u-green); }
-      .${P}-lede { position: absolute; left: var(--u-mx); top: 212px; margin: 0; font-size: 40px; line-height: 1.3;
-        color: var(--u-ink-2); white-space: nowrap; }
+      .${P}-tag { position: absolute; right: var(--u-mx); top: calc(var(--u-my) - 10px); background: var(--u-canvas); --u-c: var(--u-ink-2); color: var(--u-ink-2); }
+      .${P}-tag::before { content: ""; width: 12px; height: 12px; border: 2px dashed var(--u-ink-2); border-radius: 3px; }
       .${P}-svg { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; overflow: visible; }
       .${P}-svg text { font-family: var(--sans); fill: var(--u-ink); }
-      .${P} .${P}-t { font-size: 28px; }
-      .${P} .${P}-t4 { font-size: 23px; }
-      .${P} .${P}-m { font: 400 16px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; fill: var(--u-ink-3); }
-      .${P} .${P}-m2 { font: 400 20px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; fill: var(--u-ink-2); }
+      .${P} .${P}-t { font-size: 26px; }
+      .${P} .${P}-m { font: 400 17px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; fill: var(--u-ink-3); }
       .${P} .${P}-mb { fill: var(--u-blue-ink); } .${P} .${P}-mg { fill: var(--u-green-ink); }
       .${P} .${P}-pt { font: 400 22px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; }
       .${P}-pill { fill: var(--u-canvas); stroke: var(--u-c); stroke-width: 2; }
       .${P}-card { fill: var(--u-canvas); stroke: var(--u-c, var(--u-ink)); stroke-width: 2; }
-      .${P}-ring { fill: none; stroke: var(--u-c); stroke-width: 3; }
-      .${P}-icb { fill: var(--u-blue-ink); } .${P}-icg { fill: var(--u-green-ink); }
-      .${P}-icp { fill: var(--u-purple-ink); } .${P}-ick { fill: var(--u-ink); }
-      .${P}-line { fill: var(--u-muted); transition: fill .2s; }
-      .${P}-line.on { fill: var(--u-blue); }
-      .${P}-sk { fill: var(--u-green); }
-      .${P}-frame { fill: none; stroke: var(--u-muted); stroke-width: 2; }
-      .${P}-fillb { fill: var(--u-blue); }
-      .${P}-sl { fill: var(--u-green); opacity: 0; }
-      .${P}-sl.on { opacity: 1; }
-      .${P}-slot { fill: var(--u-muted); }
-      .${P}-mrg { opacity: 0; transform-box: fill-box; transform-origin: center; }
-      .${P}-mrg.on { opacity: 1; animation: ${P}-pop .3s cubic-bezier(.2,.9,.2,1) both; }
-      .${P}-inst .${P}-mrg.on { animation: none; }
-      .${P} .${P}-num { font: 400 120px/1 var(--display); letter-spacing: -0.04em; font-variant-numeric: tabular-nums; }
+      .${P}-dot { fill: var(--u-c); }
+      .${P}-icg { fill: var(--u-green-ink); } .${P}-icp { fill: var(--u-purple-ink); } .${P}-ick { fill: var(--u-ink); }
+      .${P}-icw { fill: var(--u-canvas); }
+      .${P}-slot { fill: none; stroke: var(--u-muted); stroke-width: 2; }
+      .${P}-cb { fill: var(--u-blue); } .${P}-cg { fill: var(--u-green); }
+      .${P}-mk { opacity: 0; transform-box: fill-box; transform-origin: center; }
+      .${P}-mk.on { opacity: 1; animation: ${P}-pop .35s cubic-bezier(.2,.9,.2,1) both; }
+      .${P}-block { visibility: hidden; }
+      .${P}-fused { visibility: hidden; }
+      .${P}-block.on { visibility: visible; }
+      .${P}-block.on .${P}-fuse { transform-box: fill-box; transform-origin: center; animation: ${P}-grow .5s cubic-bezier(.2,.9,.2,1) both; }
+      .${P} .${P}-num { font: 400 104px/1 var(--display); letter-spacing: -0.04em; font-variant-numeric: tabular-nums; }
       .${P} .${P}-nb { fill: var(--u-blue); } .${P} .${P}-ng { fill: var(--u-green); }
-      .${P} .${P}-clk { font: 400 22px/1 var(--mono); letter-spacing: .04em; font-variant-numeric: tabular-nums; fill: var(--u-ink); }
-      .${P} .${P}-q { font: 400 60px/1 var(--display); letter-spacing: -0.025em; fill: var(--u-ink); }
+      .${P} .${P}-nl { font: 400 30px/1 var(--sans); letter-spacing: 0; fill: var(--u-ink-2); }
+      .${P} .${P}-clk { font: 400 20px/1 var(--mono); letter-spacing: .06em; font-variant-numeric: tabular-nums; fill: var(--u-ink); }
+      .${P} .${P}-big { font: 400 44px/1 var(--display); letter-spacing: -0.02em; fill: var(--u-canvas); stroke: var(--u-blue); stroke-width: 6px; paint-order: stroke; stroke-linejoin: round; }
+      .${P} .${P}-q { font: 400 50px/1 var(--display); letter-spacing: -0.025em; fill: var(--u-ink); }
       .${P} .${P}-q .${P}-qe { fill: var(--u-green); }
-      /* progressive reveal: a group shows from step data-k (after data-at ms) and, with data-until, hides after it */
+      /* progressive reveal: a group shows from step data-k (after data-at ms) */
       .${P}-rv { opacity: 0; transition: opacity .4s; }
       .${P}-rv.on { opacity: 1; }
-      .${P}-inst, .${P}-inst * { transition: none !important; }
-      @keyframes ${P}-pop { from { opacity: 0; transform: scale(.3); } to { opacity: 1; transform: none; } }
+      .${P}-inst, .${P}-inst * { transition: none !important; animation: none !important; }
+      @keyframes ${P}-grow { from { transform: scale(.4); } to { transform: none; } }
+      @keyframes ${P}-pop { from { opacity: 0; transform: scale(.2); } to { opacity: 1; transform: none; } }
       @media (prefers-reduced-motion: reduce) { .${P}, .${P} * { transition: none !important; animation: none !important; } }
     `;
     if (!document.getElementById(`${P}-css`)) document.head.append(h("style", { id: `${P}-css` }, CSS));
@@ -52,56 +53,55 @@ window.CracktroDeck.slide({
     const tx = (x, y, cls, text, anchor) => s("text", { x, y, class: cls, "text-anchor": anchor || null }, text);
     const rect = (x, y, width, height, cls, rx = 12) => s("rect", { x, y, width, height, rx, class: cls });
     const icon = (name, x, y, size, cls) => s("g", { class: cls }, aw.icon(name, x, y, size, null));
-    const rv = (k, at, until, ...kids) => s("g", { class: `${P}-rv`, "data-k": k, "data-at": at, "data-until": until ?? "" }, ...kids);
-    const clipId = `${P}-clip`;
-    const face = (cx, cy, hue) => s("g", { class: hue },
-      s("circle", { cx, cy, r: 40, class: `${P}-ring` }),
-      s("image", { href: aw.avatars.mona, x: cx - 36, y: cy - 36, width: 72, height: 72, "clip-path": `url(#${clipId})`, "aria-hidden": "true" }));
+    const rv = (k, at, ...kids) => s("g", { class: `${P}-rv`, "data-k": k, "data-at": at }, ...kids);
     const pill = (x, hue, ink, text, w) => s("g", { class: hue },
-      rect(x, 276, w, 48, `${P}-pill`, 24),
-      s("circle", { cx: x + 28, cy: 300, r: 7, class: hue === "u-blue" ? `${P}-fillb` : `${P}-sk` }),
-      tx(x + 48, 308, `${P}-pt ${ink}`, text));
+      rect(x, 300, w, 48, `${P}-pill`, 24),
+      s("circle", { cx: x + 28, cy: 324, r: 7, class: `${P}-dot` }),
+      tx(x + 48, 332, `${P}-pt ${ink}`, text));
+    const cellXY = (x0, i) => [x0 + (i % COLS) * PITCH, GY + Math.floor(i / COLS) * PITCH];
 
-    const L = 64, R = 1016, W = 840, BAR_Y = 628, BAR_H = 32;
-    const N = 120, COLS = 20, GX = 266, GY = 740, GS = 28, GR = 24;
-    const slotXY = (x0, i) => [x0 + GX + (i % COLS) * GS, GY + Math.floor(i / COLS) * GR];
-    const grid = (x0, cls, count) => {
-      const slots = [], marks = [];
-      for (let i = 0; i < N; i++) {
-        const [cx, cy] = slotXY(x0, i);
-        slots.push(s("circle", { cx, cy, r: 3, class: `${P}-slot` }));
-        if (i < count) marks.push(s("g", { class: `${P}-mrg` }, icon("merge", cx, cy, 20, cls)));
-      }
-      return { el: s("g", {}, slots, marks), marks };
-    };
-
-    // ----- blue lane: one pull request, read line by line for an hour -----
-    const WIDTHS = [0.86, 0.62, 0.74, 0.48, 0.9, 0.56, 0.7, 0.8, 0.42];
-    const lines = WIDTHS.map((w, i) => rect(96, 438 + i * 15, Math.round(380 * w), 7, `${P}-line`, 2));
-    const leftFill = rect(L, BAR_Y, 0, BAR_H, `${P}-fillb`, 0);
-    const leftGrid = grid(L, `${P}-icb`, 1);
-    const leftNum = tx(L, 844, `${P}-num ${P}-nb`, "0");
+    // ----- left: deep review. One pull request swallows all 120 squares of the hour -----
+    const leftMarks = Array.from({ length: N }, (_, i) => {
+      const [x, y] = cellXY(LX, i);
+      return rect(x, y, CELL, CELL, `${P}-cb ${P}-mk`, 4);
+    });
+    const leftChart = s("g", { "data-cr-chart": "" },
+      Array.from({ length: N }, (_, i) => { const [x, y] = cellXY(LX, i); return rect(x, y, CELL, CELL, `${P}-slot`, 4); }),
+      leftMarks.map(m => (m.setAttribute("data-cr-chart-mark", ""), m)));
+    const block = s("g", { class: `${P}-block` },
+      rect(LX, GY, GW, GH, `${P}-cb`, 10),
+      s("g", { class: `${P}-fuse` },
+        icon("merge", LX + GW / 2, GY + GH / 2 - 34, 76, `${P}-icw`),
+        tx(LX + GW / 2, GY + GH / 2 + 60, `${P}-big`, "1 pull request", "middle")));
+    const leftNum = s("tspan", { class: `${P}-nb` }, "0");
+    const leftClock = tx(LX + GW, 512, `${P}-clk`, "0 min", "end");
     const left = s("g", {},
-      pill(L, "u-blue", `${P}-mb`, "1h review", 222),
-      s("g", { class: "u-blue" }, rect(L, 378, 440, 204, `${P}-card`)),
-      icon("pr", 96, 408, 26, `${P}-icb`),
-      tx(122, 417, `${P}-t`, "One pull request"),
-      lines,
-      face(588, 426, "u-blue"),
-      tx(548, 512, `${P}-t`, "You read every line"),
-      tx(548, 544, `${P}-m ${P}-mb`, "Deep review"),
-      tx(548, 572, `${P}-m`, "The checks aren't trusted"),
-      tx(L, 616, `${P}-m`, "Your attention"),
-      rect(L, BAR_Y, W, BAR_H, `${P}-frame`, 0),
-      leftFill,
-      tx(L, 686, `${P}-m`, "0"),
-      tx(L + W, 686, `${P}-m`, "60 min", "end"),
-      tx(L, 712, `${P}-m`, "Merged this hour"),
-      leftNum,
-      leftGrid.el,
-      rv(0, DEEP_MS, null, tx(L + W / 2, 686, `${P}-m ${P}-mb`, "1 × 60 min", "middle")));
+      pill(LX, "u-blue", `${P}-mb`, "1h deep review", 300),
+      tx(LX, 512, `${P}-m`, "Your hour · ■ = 30 s"),
+      leftClock,
+      leftChart, block,
+      s("text", { x: LX, y: 456, class: `${P}-num` }, leftNum, s("tspan", { dx: 18, class: `${P}-nl` }, "merged · you read every line")));
 
-    // ----- green lane: named checks earn the skim; you still look -----
+    // ----- right: 30-second skim. Each square is its own pull request -----
+    const rightMarks = Array.from({ length: N }, (_, i) => {
+      const [x, y] = cellXY(RX, i);
+      return s("g", { class: `${P}-mk`, "data-cr-chart-mark": "" },
+        rect(x, y, CELL, CELL, `${P}-cg`, 4),
+        icon("merge", x + CELL / 2, y + CELL / 2, 20, `${P}-icw`));
+    });
+    const rightChart = s("g", { "data-cr-chart": "" },
+      Array.from({ length: N }, (_, i) => { const [x, y] = cellXY(RX, i); return rect(x, y, CELL, CELL, `${P}-slot`, 4); }),
+      rightMarks);
+    const rightNum = s("tspan", { class: `${P}-ng` }, "0");
+    const rightClock = tx(RX + GW, 512, `${P}-clk`, "0 min", "end");
+    const right = s("g", {},
+      pill(RX, "u-green", `${P}-mg`, "30 s skim", 218),
+      tx(RX, 512, `${P}-m`, "Your hour · ■ = 1 PR"),
+      rightClock,
+      rightChart,
+      s("text", { x: RX, y: 456, class: `${P}-num` }, rightNum, s("tspan", { dx: 18, class: `${P}-nl` }, "merged")));
+
+    // ----- centre: the checks that earn the skim -----
     const CHECKS = [
       ["check", `${P}-ick`, "u-black", "CI build"],
       ["tasklist", `${P}-ick`, "u-black", "Tests"],
@@ -109,90 +109,59 @@ window.CracktroDeck.slide({
       ["shieldCheck", `${P}-icp`, "u-purple", "Agent security review"],
       ["lock", `${P}-ick`, "u-black", "Safe outputs"],
     ];
-    const CHECK_AT = 250, CHECK_GAP = 380, TICK = 240, SKIM_AT = CHECK_AT + CHECKS.length * CHECK_GAP;
-    const checkRows = CHECKS.map(([ic, icCls, hue, name], i) => {
-      const y = 378 + i * 42, at = CHECK_AT + i * CHECK_GAP;
-      return rv(1, at, null,
-        s("g", { class: hue }, rect(R, y, 380, 36, `${P}-card`, 8)),
-        icon(ic, R + 24, y + 18, 20, icCls),
-        tx(R + 46, y + 26, `${P}-t4`, name),
-        rv(1, at + TICK, null, icon("check", R + 356, y + 18, 22, `${P}-icg`)));
-    });
-    const slivers = Array.from({ length: N }, (_, i) => rect(R + i * (W / N) + 0.5, BAR_Y, W / N - 1, BAR_H, `${P}-sl`, 0));
-    const rightGrid = grid(R, `${P}-icg`, N);
-    const rightNum = tx(R, 844, `${P}-num ${P}-ng`, "0");
-    const right = s("g", {},
-      pill(R, "u-green", `${P}-mg`, "30sec skim", 248),
-      rv(1, 0, null,
-        tx(R, 364, `${P}-m`, "Already checked"),
-        checkRows,
-        rv(1, SKIM_AT, null,
-          s("g", { class: "u-green" }, rect(1440, 378, 220, 120, `${P}-card`)),
-          icon("pr", 1466, 406, 22, `${P}-icg`),
-          tx(1488, 414, `${P}-t4`, "Each PR"),
-          ["Intent", "Summary", "Evidence"].map((t, i) => s("g", {},
-            rect(1462, 430 + i * 22, 8, 8, `${P}-sk`, 1),
-            tx(1480, 439 + i * 22, `${P}-m ${P}-mg`, t))),
-          face(1752, 426, "u-green"),
-          tx(1440, 544, `${P}-t`, "You still look"),
-          tx(1440, 572, `${P}-m ${P}-mg`, "Earned by the checks"))),
-      rv(2, 0, null,
-        tx(R, 616, `${P}-m`, "Your attention"),
-        rect(R, BAR_Y, W, BAR_H, `${P}-frame`, 0),
-        slivers,
-        tx(R, 686, `${P}-m`, "0"),
-        tx(R + W, 686, `${P}-m`, "60 min", "end"),
-        tx(R, 712, `${P}-m`, "Merged this hour"),
-        rightNum,
-        rightGrid.el),
-      rv(2, RACE_MS, null,
-        tx(R + W / 2, 686, `${P}-m ${P}-mg`, "60 min ÷ 30 s = 120 skims", "middle"),
-        tx(R + W, 712, `${P}-m`, "Assumes small PRs, no context switches", "end")));
-
-    // shared clock between the lanes
-    const clock = tx(960, 660, `${P}-clk`, "0 min", "middle");
-    const mid = s("g", {},
-      tx(960, 308, `${P}-pt`, "vs", "middle"),
-      rv(2, 0, null, icon("stopwatch", 960, 616, 26, `${P}-ick`), clock));
-
-    // ----- step 3: the close, from the talk -----
-    const close = rv(3, 0, null,
-      s("text", { x: L, y: 938, class: `${P}-q` }, "Improve your process. ", s("tspan", { class: `${P}-qe` }, "Accelerate your factory.")));
+    const CX = 960, CW = 420, CL = CX - CW / 2;
+    const CHECK_AT = 200, CHECK_GAP = 360, TICK = 220, LOOK_AT = CHECK_AT + CHECKS.length * CHECK_GAP;
+    const centre = s("g", {},
+      rv(1, 0, tx(CL, 512, `${P}-m`, "Already checked")),
+      CHECKS.map(([ic, icCls, hue, name], i) => {
+        const y = 530 + i * 50, at = CHECK_AT + i * CHECK_GAP;
+        return rv(1, at,
+          s("g", { class: hue }, rect(CL, y, CW, 42, `${P}-card`, 8)),
+          icon(ic, CL + 26, y + 21, 22, icCls),
+          tx(CL + 52, y + 30, `${P}-t`, name),
+          rv(1, at + TICK, icon("check", CL + CW - 26, y + 21, 24, `${P}-icg`)));
+      }),
+      rv(1, LOOK_AT,
+        tx(CX, 806, `${P}-t`, "You still look at every PR", "middle"),
+        tx(CX, 838, `${P}-m ${P}-mg`, "intent · summary · evidence", "middle")),
+      rv(2, RACE_MS,
+        tx(CX, 888, `${P}-m`, "60 min ÷ 30 s = 120 · small PRs", "middle")),
+      rv(3, 0,
+        tx(CX, 948, `${P}-q`, "Improve your process.", "middle"),
+        s("text", { x: CX, y: 1002, class: `${P}-q`, "text-anchor": "middle" }, s("tspan", { class: `${P}-qe` }, "Accelerate your factory."))));
 
     const svg = s("svg", { class: `${P}-svg`, viewBox: "0 0 1920 1080", "aria-hidden": "true", focusable: "false" },
-      s("defs", {}, s("clipPath", { id: clipId, clipPathUnits: "objectBoundingBox" }, s("circle", { cx: ".5", cy: ".5", r: ".5" }))),
-      left, right, mid, close);
+      left, right, centre);
 
     const root = frame(`u-process ${P}`, eyebrow("Review and trust"),
-      h("h2", { class: `u-h u-h-s ${P}-h` }, "Add checks until ", h("span", { class: "u-em" }, "a 30-second skim is enough.")),
-      h("p", { class: `${P}-lede` }, "If every PR needs deep human review, you don’t trust your process."),
+      h("h2", { class: `u-h u-h-s ${P}-h` }, "Trusted checks turn one hour of review into ", h("span", { class: "u-em" }, "120 merged PRs.")),
+      h("span", { class: `u-pill ${P}-tag` }, "Illustrative arithmetic · not measured"),
       svg);
     const slideEl = root.firstChild;
     const rvEls = [...root.querySelectorAll(`.${P}-rv`)];
 
-    const STEP_END = [DEEP_MS + 400, SKIM_AT + 400, RACE_MS + 400, 400];
+    const STEP_END = [DEEP_MS + 900, LOOK_AT + 400, RACE_MS + 400, 400];
     const clamp = u => Math.max(0, Math.min(1, u));
     let step = 0, now = 0, t0 = 0, settled = true;
     const draw = () => {
       const el = settled ? Infinity : now - t0;
       rvEls.forEach(g => {
-        const k = +g.dataset.k, until = g.dataset.until === "" ? Infinity : +g.dataset.until;
-        g.classList.toggle("on", step <= until && (k < step || (k === step && el >= +g.dataset.at)));
+        const k = +g.dataset.k;
+        g.classList.toggle("on", k < step || (k === step && el >= +g.dataset.at));
       });
-      // the blue lane runs at step 0 and replays beside the green lane in the race at step 2
-      const lu = step === 0 ? clamp(el / DEEP_MS) : step === 2 ? clamp(el / RACE_MS) : 1;
+      const lu = step === 0 ? clamp(el / DEEP_MS) : 1;
       const ru = step < 2 ? 0 : step === 2 ? clamp(el / RACE_MS) : 1;
-      leftFill.setAttribute("width", (W * lu).toFixed(1));
-      const read = Math.round(lu * lines.length);
-      lines.forEach((ln, i) => ln.classList.toggle("on", i < read));
-      const lm = lu >= 1 ? 1 : 0;
-      leftGrid.marks[0].classList.toggle("on", lm === 1);
-      leftNum.textContent = String(lm);
+      const ln = Math.floor(lu * N + 1e-9);
+      leftMarks.forEach((m, i) => m.classList.toggle("on", i < ln));
+      const merged = step > 0 || el >= DEEP_MS + 300;
+      block.classList.toggle("on", merged);
+      leftChart.classList.toggle(`${P}-fused`, merged);
+      leftNum.textContent = merged ? "1" : "0";
+      leftClock.textContent = `${Math.round(60 * lu)} min`;
       const rn = Math.floor(ru * N + 1e-9);
-      slivers.forEach((sl, i) => sl.classList.toggle("on", i < rn));
-      rightGrid.marks.forEach((m, i) => m.classList.toggle("on", i < rn));
+      rightMarks.forEach((m, i) => m.classList.toggle("on", i < rn));
       rightNum.textContent = String(rn);
-      clock.textContent = `${Math.round(60 * (step === 1 || step === 3 ? 1 : step === 0 ? lu : ru))} min`;
+      rightClock.textContent = `${Math.round(60 * ru)} min`;
     };
     // snap: paint without transitions so a fresh entry keeps no state from a previous visit
     const show = (k, still, snap) => {
@@ -205,20 +174,19 @@ window.CracktroDeck.slide({
       if (inst) { void slideEl.offsetWidth; slideEl.classList.remove(`${P}-inst`); }
     };
     const SAY = [
-      "Illustrative. The blue lane, one-hour review: you read every line of one pull request because the checks aren't trusted. Over a 60-minute bar of your attention the lines turn blue one by one, and at the end of the hour one pull request is merged.",
-      "The green lane, thirty-second skim, earns its speed first. Named checks stack up and tick green: CI build, tests, an agent code review and an agent security review in purple, and safe outputs. You still look at each pull request: its intent, summary and evidence.",
-      "The race over the same hour of attention. A shared clock runs from 0 to 60 minutes. The blue lane reads one pull request and merges 1. The green bar fills in 120 thirty-second slivers and 120 merge icons fill the grid: 60 minutes divided by 30 seconds is 120 skims, assuming small pull requests and no context switches.",
-      "The close: Improve your process. Accelerate your factory.",
+      "Illustrative arithmetic. Left, the one-hour deep review has filled its 120 thirty-second squares and fused into one block: 1 merged. In the middle, the checks that earn a skim stack up and tick green: CI build, tests, an agent code review and an agent security review in purple, and safe outputs. You still look at every pull request: intent, summary and evidence.",
+      "Right, thirty-second skim: the same hour, but every square is its own pull request. 120 green merge squares fill the grid and the count runs from 0 to 120: 60 minutes divided by 30 seconds, assuming small pull requests.",
+      "The close, under the checks: Improve your process. Accelerate your factory.",
     ];
     const st = stepper(LAST, {
       onStep: (k, n, o) => show(k, o.direction < 0 || o.instant || window.CracktroDeck.reducedMotion(), how(k, n, o) === "enter"),
-      describe: k => SAY[k],
+      describe: k => SAY[k - 1],
     });
     return {
       id: "trust-your-process",
       group: "review",
       notes:
-        "What: An illustrative race over the same hour of your attention. Blue: you read every line of one pull request, an hour of deep review, and one merges. Green: CI, tests, two agent reviewers and safe outputs already did the deep work, so a thirty-second look at intent, summary and evidence is enough, and the same hour lands 120 (60 min / 30 s). The numbers are arithmetic on the premise, not a measurement.\nWhy: If every PR needs deep human review, you don't trust your process, and more reviewers don't scale. The skim is earned by checks, not by carelessness: the human still looks.\nWhen: After Aspire QA's replay; open with the provocation, press once per lane, let the grid fill, then close: improve your process, accelerate your factory. Ask which check would let you skim your next PR, then return to the factory mindset: what are we building instead of translating intent into code by hand?",
+        "What: Illustrative arithmetic, labelled on stage, not a measurement. One hour of your attention is 120 thirty-second squares. Deep review: you read every line of one pull request and the whole hour fuses into one block, 1 merged. Trusted checks (CI, tests, an agent code reviewer, an agent security reviewer, safe outputs) already did the deep work, so a thirty-second look at intent, summary and evidence is enough: the same hour, 120 squares, 120 merged (60 min / 30 s, assuming small PRs).\nWhy: If every PR needs deep human review, you don't trust your process, and more reviewers don't scale. The skim is earned by the checks, not by carelessness: the human still looks.\nWhen: After Aspire QA's replay; let the blue hour fuse into one block, press for the checks, press again and let the green grid fill, then close: improve your process, accelerate your factory. Ask which check would let you skim your next PR, then hand off to the factory mindset.",
       el: root,
       ...st,
       remaining() { return settled ? 0 : Math.max(0, STEP_END[step] - (now - t0)); },

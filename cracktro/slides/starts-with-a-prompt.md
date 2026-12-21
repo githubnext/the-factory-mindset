@@ -1,4 +1,4 @@
-### Every factory starts with a prompt. {#starts-with-a-prompt}
+### Every factory starts as a prompt you stop retyping. {#starts-with-a-prompt}
 
 #### Notes
 
@@ -6,34 +6,36 @@ illustrative
 
 #### Summary
 
-A factory is built by reuse, then automation: solve a task once in chat with an agent, capture what worked as a
-skill (a folder of instructions, scripts and references an agent loads on demand), then let an agentic workflow
-declare that same skill and run it on a trigger, ending in a pull request you review. The chat prompt is the real
-request behind this slide and the skill is the cracktro skill that builds this deck; the workflow file is
-illustrative.
+A factory grows out of a prompt you keep retyping: solve a task once in chat with an agent, harden what worked into a
+skill (SKILL.md plus scripts, checks and guides an agent loads on demand), then bolt that skill onto an agentic
+workflow that lists it under skills:, runs on a schedule and may only open a pull request you review. The chat prompt
+is the real request behind this slide and the skill is the cracktro skill that builds this deck; the retyped copies,
+the workflow file and its weekly cadence are illustrative.
 
 #### Keywords
 
-prompt, chat, Copilot, agent skills, SKILL.md, reuse, automate, GitHub Agentic Workflows, skills frontmatter,
-schedule, trigger, safe outputs, pull request, review, cracktro, how a factory is built, power tools
+prompt, chat, Copilot, retyping, agent skills, SKILL.md, reuse, automate, GitHub Agentic Workflows, skills frontmatter,
+schedule, weekly, trigger, safe outputs, pull request, review, cracktro, how a factory is built, power tools
 
 #### Captions
 
 - Designing a factory sounds like a big platform project. Where does it actually start?
-- Where you already are: a prompt. You solve one task in chat with an agent. This slide started that way: "Add a slide on how the factory is built."
+- With a prompt you keep retyping. This slide began as one in chat: "Add a slide on how the factory is built." Typing it a third time is the signal.
 - But a chat is gone once you close it. How does that become repeatable?
-- You capture what worked as a skill: a folder of instructions, scripts and references an agent loads when needed. Now anyone, or any agent, can rerun it.
+- Harden what worked into a skill: SKILL.md plus scripts, checks and guides that an agent loads when needed. Now anyone, or any agent, can rerun it.
 - And the factory part? Somebody still has to type the prompt.
-- Not anymore. An agentic workflow declares that same skill, runs it weekly and ends in a pull request you review. Let's see how that first run goes.
+- Not anymore. An agentic workflow lists that same skill, runs it on a schedule and may only open a pull request you review. Let's see how that first run goes.
 
 #### Steps
 
-- "Reuse it." joins the heading. A Reuse arrow runs from the chat prompt to a skill card: the githubnext/cracktro
-  skill folder with SKILL.md instructions, scripts, checks and reference guides. Its lane reads Reusable: anyone, any
-  agent.
-- "Then automate it." completes the heading. An Automate arrow runs from SKILL.md to the highlighted skills: lines
-  of an illustrative agentic workflow file that runs weekly and may create a pull request. Its lane reads Automated:
-  pull request, you review.
+- The two retyped copies slide left and vanish into the first bubble, which hardens: tail off, corners square, blue
+  outline, four bolts. It is now SKILL.md from githubnext/cracktro with name and description frontmatter plus
+  scripts, checks and guides. Dashed wires show it loaded on demand by you next week, any agent and a teammate.
+  Lane: Reusable, anyone, any agent loads it.
+- A skills: coupling bolts the card onto a weekly clock from an illustrative workflow file
+  .github/workflows/refresh-deck.md (on: schedule: weekly). The hand sweeps; each Monday a green pull request,
+  Refresh evidence slides, slides down a safe-outputs: create-pull-request chute into a tray marked you review.
+  Lane: Automated, nobody types it.
 
 #### Reading
 
@@ -42,18 +44,19 @@ schedule, trigger, safe outputs, pull request, review, cracktro, how a factory i
 #### Visualization
 
 slide-type: diagram
-techniques: flow-diagram, code-listing
-composition: sequential
-animation: progressive-reveal
+techniques: custom:morph-transformation, custom:clockwork-machine, code-listing
+composition: custom:transformation-in-place
+animation: custom:state-morph
 devices: direct-labels
-continuity: turns a prompt into a reusable, automated process; #workflow-spark follows the weekly deck refresh through its first two runs
+continuity: one object changes state, chat bubble to SKILL.md to a part bolted on a scheduled machine; #workflow-spark follows the weekly deck refresh through its first two runs
 
 #### Rank
 
-total: 92.4
-scores: thesis 3, arc 3, focus 2, encoding 3, evidence 3, voice 3, memorability 2
-fingerprint: 1bcbcad6532d
-rubric: 1
-ranked: 2026-12-15
-why: Action title builds across steps and is true at each one: 'Every factory starts with a prompt.' then 'Reuse it. Then automate it.' The three-stage flow (one-off → reusable → automated) has a meaningful order. The peak is the highlighted skills: line, which ties the workflow back to the skill. It ends on 'Pull request → you review'. The single blue accent marks only the new idea at each step. Using the slide's own real prompt and the skill that built the deck is a strong self-referential moment, and the illustrative workflow is labelled. Captions add the questions that drive the reveal and hand off to #factory-definition. Step 02 adds a lot at once (title line, an 8-line YAML listing, footer), and the code text is small for a mainstage. The workflow/YAML visual may also echo #agents-on-actions and #factory-of-factories.
-fix: Keep this flow-diagram plus code-listing build. In step 02, reduce the workflow card to the three frontmatter keys (schedule, skills, create-pull-request) at larger size so the highlighted skills: line is the only thing the eye lands on. Lift the bottom pill row off the chrome dot grid. Title stays as is.
+total: 78.8
+scores: thesis 3, arc 3, focus 2, encoding 2, evidence 2, voice 3, memorability 1
+fingerprint: cc16e9bd8b80
+rubric: 3
+ranked: 2026-12-21
+why: Three side-by-side panels form a predictable template (boringness 2).
+fix: Transformation: chat bubble hardens into SKILL.md, bolts onto a clock-driven conveyor emitting a PR. Title: 'Every factory starts as a prompt you stop retyping.'
+

@@ -3,247 +3,199 @@ window.CracktroDeck.slide({
   scope: true,
   build: ({ h, s, stepper, how, eyebrow, frame }) => {
     const P = "s-fbl";
-    const LAST = 4;
+    const LAST = 2;
+    // stage geometry: the intent line is a rail at y = RY; dots are agent rounds left to right
+    const RY = 820, X0 = 250, X1 = 1780, N = 26, RUN_MS = 3000;
     const CSS = `
       .${P}-h { position: absolute; left: var(--u-mx); top: 104px; }
       .${P}-h > span { display: block; white-space: nowrap; }
       .${P}-svg { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; overflow: visible; }
-      .${P}-svg text { font-family: var(--sans); fill: var(--u-ink); }
-      .${P} .${P}-t { font-size: 30px; }
-      .${P} .${P}-t2 { font-size: 32px; }
-      .${P} .${P}-m { font: 400 15px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; fill: var(--u-ink-3); }
-      .${P} .${P}-m2 { font: 400 20px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; fill: var(--u-ink-2); }
-      .${P} .${P}-mb { fill: var(--u-blue-ink); } .${P} .${P}-mp { fill: var(--u-purple-ink); }
-      .${P} .${P}-mg { fill: var(--u-green-ink); } .${P} .${P}-mo { fill: var(--u-orange-ink); }
-      .${P} .${P}-mk { fill: var(--u-ink); }
-      .${P}-card { fill: var(--u-canvas); stroke: var(--u-c, var(--u-ink)); stroke-width: 2; }
-      .${P}-icb { fill: var(--u-blue-ink); } .${P}-icp { fill: var(--u-purple-ink); }
-      .${P}-wire { fill: none; stroke: var(--u-ink-3); stroke-width: 2; }
-      .${P}-head { fill: var(--u-ink-3); }
-      .${P}-fb { stroke: var(--u-green); }
-      .${P}-fbh { fill: var(--u-green); }
-      .${P}-err { stroke: var(--u-orange); }
-      .${P}-errh { fill: var(--u-orange); }
-      .${P}-sum { fill: var(--u-canvas); stroke: var(--u-ink); stroke-width: 2; }
-      .${P} .${P}-sign { font: 400 26px/1 var(--mono); fill: var(--u-ink); }
-      .${P}-pkt { stroke: var(--u-canvas); stroke-width: 3; opacity: 0; }
-      .${P}-pkt.on { opacity: 1; }
-      .${P}-pkt.o { fill: var(--u-orange); } .${P}-pkt.k { fill: var(--u-ink); } .${P}-pkt.g { fill: var(--u-green); }
-      /* chart */
-      .${P}-axis { fill: none; stroke: var(--u-ink-3); stroke-width: 2; }
-      .${P}-set { fill: none; stroke: var(--u-blue); stroke-width: 3; stroke-dasharray: 2 10; stroke-linecap: round; }
-      .${P}-open { fill: none; stroke: var(--u-orange); stroke-width: 4; stroke-dasharray: 14 10; stroke-linecap: round; }
-      .${P}-closed { fill: none; stroke: var(--u-green); stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
+      .${P}-svg text { font-family: var(--sans); fill: var(--u-ink); paint-order: stroke; stroke: var(--u-canvas); stroke-width: 8px; stroke-linejoin: round; }
+      .${P} .${P}-m { font: 400 20px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; fill: var(--u-ink-3); }
+      .${P} .${P}-k { font: 400 26px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; fill: var(--u-ink); }
+      .${P} .${P}-mb { fill: var(--u-blue-ink); } .${P} .${P}-mg { fill: var(--u-green-ink); } .${P} .${P}-mo { fill: var(--u-orange-ink); }
+      .${P}-rail { fill: none; stroke: var(--u-blue); stroke-width: 4; stroke-dasharray: 2 12; stroke-linecap: round; }
+      .${P}-pad { fill: var(--u-canvas); stroke: var(--u-blue); stroke-width: 3; }
+      .${P}-goal { fill: none; stroke: var(--u-blue); stroke-width: 3; }
+      .${P}-icb { fill: var(--u-blue-ink); }
+      .${P}-dot { opacity: 0; transition: opacity .3s; }
+      .${P}-dot.on { opacity: 1; }
+      .${P}-do { fill: var(--u-orange); }
+      .${P}-dg { fill: var(--u-green); stroke: var(--u-canvas); stroke-width: 2; }
+      .${P}-trail { fill: none; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+      .${P}-to { stroke: var(--u-orange); stroke-dasharray: 10 10; }
+      .${P}-tg { stroke: var(--u-green); }
+      .${P}-ghost { transition: opacity .5s; }
+      .${P}-faded .${P}-ghost { opacity: .28; }
+      .${P}-spring { fill: none; stroke: var(--u-green); stroke-width: 5; stroke-linejoin: round; stroke-linecap: round; }
+      .${P}-trolley { fill: var(--u-green); }
+      .${P}-snap { stroke-width: 3; opacity: .75; }
+      .${P}-mk { fill: var(--u-canvas); stroke: var(--u-ink); stroke-width: 3; }
+      .${P}-mki { fill: var(--u-ink); }
       .${P}-brk { fill: none; stroke: var(--u-orange); stroke-width: 3; }
-      .${P}-dimmable { transition: opacity .5s; }
-      .${P}-dim .${P}-dimmable { opacity: .3; }
-      /* PID weights: black bars, P dominant */
-      .${P}-bar { fill: var(--u-ink); }
-      .${P} .${P}-letter { font: 400 44px/1 var(--display); fill: var(--u-ink); }
-      .${P} .${P}-letter-s { font: 400 15px/1 var(--mono); fill: var(--u-ink); }
-      .${P} .${P}-eq { font: 400 24px/1 var(--mono); fill: var(--u-ink); }
-      /* the peak */
-      .${P} .${P}-q { font: 400 64px/1 var(--display); letter-spacing: -0.025em; fill: var(--u-ink); }
-      .${P} .${P}-q .${P}-qe { fill: var(--u-blue); }
-      .${P} .${P}-qm { font: 400 160px/1 var(--display); fill: var(--u-blue); }
-      /* progressive reveal: a group shows from step data-k (after data-at ms) and, with data-until, hides after it */
+      .${P}-tick { fill: none; stroke: var(--u-green); stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; }
       .${P}-rv { opacity: 0; transition: opacity .45s; }
       .${P}-rv.on { opacity: 1; }
-      .${P}-inst, .${P}-inst * { transition: none !important; }
-      @media (prefers-reduced-motion: reduce) { .${P}, .${P} * { transition: none !important; animation: none !important; } }
+      .${P}-ko { transition: opacity .35s; }
+      .${P}-inst *, .${P}-inst * * { transition: none !important; }
+      @media (prefers-reduced-motion: reduce) { .${P} * { transition: none !important; animation: none !important; } }
     `;
     if (!document.getElementById(`${P}-css`)) document.head.append(h("style", { id: `${P}-css` }, CSS));
 
     const aw = window.CracktroDeck.aw;
     const tx = (x, y, cls, text, anchor) => s("text", { x, y, class: cls, "text-anchor": anchor || null }, text);
-    const rect = (x, y, width, height, cls, rx = 12) => s("rect", { x, y, width, height, rx, class: cls });
-    const icon = (name, x, y, size, cls) => s("g", { class: cls }, aw.icon(name, x, y, size, null));
-    const arrow = (d, kind = "") => s("path", { d, class: `${P}-wire ${kind ? `${P}-${kind}` : ""}`.trim(), "marker-end": `url(#${P}-ah${kind ? `-${kind}` : ""})` });
     const rv = (k, at, until, ...kids) => s("g", { class: `${P}-rv`, "data-k": k, "data-at": at, "data-until": until ?? "" }, ...kids);
 
-    // ----- block diagram: forward path on y = 450, feedback path on y = 640 -----
-    const Y = 450, YF = 640, SUM = { cx: 330, r: 26 };
-    const intent = s("g", { class: "u-blue" },
-      rect(64, 390, 200, 120, `${P}-card`, 16),
-      icon("issue", 164, 422, 28, `${P}-icb`),
-      tx(164, 470, `${P}-t`, "Intent", "middle"),
-      tx(164, 496, `${P}-m ${P}-mb`, "Setpoint", "middle"));
-    const agent = s("g", { class: "u-purple" },
-      rect(750, 390, 200, 120, `${P}-card`, 16),
-      icon("copilot", 850, 422, 28, `${P}-icp`),
-      tx(850, 470, `${P}-t`, "Agent", "middle"),
-      tx(850, 496, `${P}-m ${P}-mp`, "The plant", "middle"));
-    const output = s("g", {},
-      arrow(`M950 ${Y} L1080 ${Y}`),
-      tx(1040, Y - 14, `${P}-m`, "Output", "middle"));
-    // open loop (step 0 only): intent goes straight to the agent, nothing measures what comes out
-    const openWire = rv(0, 0, 0,
-      arrow(`M264 ${Y} L742 ${Y}`),
-      tx(503, Y - 14, `${P}-m`, "Fire and forget", "middle"));
-    // the controller and its PID weights (mostly P); bars echo the strip below at 0.3 scale
-    const PID = [["P", 600], ["I", 90], ["D", 60]];
-    const miniBars = PID.map(([, w], i) => rect(474, 458 + i * 22, 0, 12, `${P}-bar`, 2));
-    const miniW = PID.map(([, w]) => w * 0.3);
-    const controller = s("g", { class: "u-black" },
-      rect(430, 375, 260, 150, `${P}-card`, 16),
-      tx(560, 414, `${P}-t`, "Controller", "middle"),
-      tx(560, 440, `${P}-m`, "Error → next fix", "middle"),
-      rv(2, 0, null, PID.map(([l], i) => tx(452, 469 + i * 22, `${P}-letter-s`, l)), miniBars));
-    const sensor = s("g", { class: "u-green" },
-      rect(540, 590, 340, 100, `${P}-card`, 16),
-      tx(710, 630, `${P}-t`, "Sensor", "middle"),
-      tx(710, 664, `${P}-m ${P}-mg`, "CI · tests · reviewers · evals", "middle"));
-    const closedLoop = rv(1, 0, null,
-      arrow(`M264 ${Y} L${SUM.cx - SUM.r - 6} ${Y}`),
-      s("circle", { cx: SUM.cx, cy: Y, r: SUM.r, class: `${P}-sum` }),
-      tx(SUM.cx - 48, Y - 14, `${P}-sign`, "+", "middle"),
-      tx(SUM.cx - 20, Y + 62, `${P}-sign`, "−", "middle"),
-      arrow(`M${SUM.cx + SUM.r} ${Y} L422 ${Y}`, "err"),
-      tx(392, Y - 14, `${P}-m ${P}-mo`, "Error", "middle"),
-      controller,
-      arrow(`M690 ${Y} L742 ${Y}`),
-      sensor,
-      arrow(`M1010 ${Y} L1010 ${YF} L888 ${YF}`, "fb"),
-      arrow(`M540 ${YF} L${SUM.cx} ${YF} L${SUM.cx} ${Y + SUM.r + 6}`, "fb"),
-      tx(1022, 560, `${P}-m ${P}-mg`, "Measure"),
-      tx(434, YF - 14, `${P}-m ${P}-mg`, "Feedback", "middle"));
-    // a signal circulates the loop at step 1: orange as error, black as the fix, green as a measurement
-    const pkt = s("circle", { r: 10, class: `${P}-pkt`, cx: SUM.cx, cy: Y });
-    const LOOP = [[SUM.cx, Y], [1010, Y], [1010, YF], [SUM.cx, YF], [SUM.cx, Y]];
-    const LOOP_LEN = LOOP.slice(1).reduce((a, p, i) => a + Math.abs(p[0] - LOOP[i][0]) + Math.abs(p[1] - LOOP[i][1]), 0);
-    const pointAt = u => {
-      let d = (u % 1) * LOOP_LEN;
-      for (let i = 1; i < LOOP.length; i++) {
-        const [x0, y0] = LOOP[i - 1], [x1, y1] = LOOP[i];
-        const len = Math.abs(x1 - x0) + Math.abs(y1 - y0);
-        if (d <= len) { const f = d / len; return [x0 + (x1 - x0) * f, y0 + (y1 - y0) * f]; }
-        d -= len;
-      }
-      return LOOP[0];
+    // illustrative shapes, not measured: the open run keeps drifting; the tethered run is caught at t1,
+    // overshoots and settles with damped wiggles
+    const openF = t => 380 * Math.pow(t, 0.9) + 52 * Math.sin(2 * Math.PI * 1.25 * t) * Math.pow(t, 0.6);
+    const T1 = 0.18, E1 = openF(T1);
+    const closedF = t => (t <= T1 ? openF(t) : E1 * Math.exp(-3.2 * (t - T1)) * Math.cos(2 * Math.PI * 2.2 * (t - T1)) * (1 - Math.pow((t - T1) / (1 - T1), 6)));
+    const xOf = t => X0 + (X1 - X0) * t;
+    const yOf = (f, t) => RY - f(t);
+    const ts = Array.from({ length: N }, (_, i) => i / (N - 1));
+    const line = f => Array.from({ length: 121 }, (_, i) => { const t = i / 120; return `${i ? "L" : "M"}${xOf(t).toFixed(1)} ${yOf(f, t).toFixed(1)}`; }).join(" ");
+    const dots = (f, cls, r) => ts.map((t, i) => s("circle", {
+      cx: xOf(t).toFixed(1), cy: yOf(f, t).toFixed(1), r, class: `${P}-dot ${cls}`, "data-cr-chart-mark": "",
+      style: `transition-delay:${Math.round(t * RUN_MS)}ms`,
+    }));
+    const openDots = dots(openF, `${P}-do`, 11);
+    const closedDots = dots(closedF, `${P}-dg`, 12);
+    const clipO = s("rect", { x: X0 - 20, y: 250, width: 0, height: 760 });
+    const clipC = s("rect", { x: X0 - 20, y: 250, width: 0, height: 760 });
+
+    const XE = X1, YE = yOf(openF, 1);
+    // a zigzag spring from the sensor trolley on the rail up (or down) to the agent
+    const springD = (x, y) => {
+      const len = y - RY, n = 13, w = 18;
+      if (Math.abs(len) < 8) return `M${x} ${RY} L${x} ${y}`;
+      let d = `M${x} ${RY}`;
+      for (let i = 1; i < n; i++) d += ` L${x + (i % 2 ? w : -w)} ${RY + len * i / n}`;
+      return `${d} L${x} ${y}`;
     };
+    const W = 2 * Math.PI * 2.2, SNAPS = [[T1, "Pulled back"], [T1 + Math.PI / W, "Overshoot, damped"]];
+    const spring = s("path", { class: `${P}-spring` });
+    const trolley = s("rect", { x: -26, y: RY - 9, width: 52, height: 18, rx: 9, class: `${P}-trolley` });
+    const trolleyG = s("g", { opacity: 0 }, spring, s("g", {}, trolley));
+    const marker = s("g", {},
+      s("circle", { cx: 0, cy: 0, r: 34, class: `${P}-mk` }),
+      s("g", { class: `${P}-mki` }, aw.icon("copilot", 0, 0, 36, null)));
 
-    // ----- illustrative trace: output over agent rounds; setpoint 1 at y 500, output 0 at y 690 -----
-    const C = { x0: 1140, x1: 1840, yb: 690, ys: 500 };
-    const yOf = o => C.yb - (C.yb - C.ys) * o;
-    const xOf = t => C.x0 + (C.x1 - C.x0) * t;
-    const curve = f => Array.from({ length: 141 }, (_, i) => { const t = i / 140; return `${i ? "L" : "M"}${xOf(t).toFixed(1)} ${yOf(f(t)).toFixed(1)}`; }).join(" ");
-    // open loop: rises toward the intent, then keeps going and drifts away
-    const openF = t => (1 - Math.exp(-8 * t)) * (1 + 0.55 * t) + 0.06 * Math.sin(14 * t) * t;
-    // closed loop: a gently underdamped step response, one small overshoot, then settled on the setpoint
-    const closedF = t => 1 - Math.exp(-6 * t) * (Math.cos(9 * t) + (6 / 9) * Math.sin(9 * t));
-    const clipOpen = s("rect", { x: C.x0 - 10, y: 330, width: 0, height: 400 });
-    const clipClosed = s("rect", { x: C.x0 - 10, y: 330, width: 0, height: 400 });
-    const TE = 0.62, YE = yOf(openF(TE)), XE = xOf(TE);
-    const chart = s("g", {},
-      s("path", { d: `M${C.x0} 370 L${C.x0} ${C.yb} L${C.x1} ${C.yb}`, class: `${P}-axis` }),
-      tx(C.x0 + 12, 376, `${P}-m`, "Output"),
-      tx(C.x1, C.yb + 30, `${P}-m`, "Agent rounds →", "end"),
-      s("path", { d: `M${C.x0} ${C.ys} L${C.x1} ${C.ys}`, class: `${P}-set` }),
-      tx(C.x1, C.ys - 12, `${P}-m ${P}-mb`, "Setpoint · intent", "end"),
-      s("g", { class: `${P}-dimmable` },
-        s("path", { d: curve(openF), class: `${P}-open`, "clip-path": `url(#${P}-co)` }),
-        rv(0, 900, null, tx(C.x1, 362, `${P}-m ${P}-mo`, "Open loop · drifts", "end")),
-        rv(1, 300, null,
-          s("path", { d: `M${XE - 8} ${YE.toFixed(1)} L${XE} ${YE.toFixed(1)} L${XE} ${C.ys} L${XE - 8} ${C.ys}`, class: `${P}-brk` }),
-          tx(XE + 12, (YE + C.ys) / 2 + 6, `${P}-m ${P}-mo`, "Error"))),
-      rv(2, 0, null,
-        s("path", { d: curve(closedF), class: `${P}-closed`, "clip-path": `url(#${P}-cc)` })),
-      rv(2, 1300, null, tx(C.x1, C.ys + 36, `${P}-m ${P}-mg`, "Closed loop · converges", "end")));
+    const kicker = ["Open loop · no sensor · fire and forget", "Sensor wired in · it measures the gap", "Closed loop · snapped back · lands"];
+    const kickEl = tx(64, 392, `${P}-k ${P}-ko`, kicker[0]);
 
-    // ----- step 2 strip: inside the controller, PID weighted mostly P -----
-    const SAYS = ["Proportional: fix in proportion to the error", "Integral: clear drift that lingers", "Derivative: damp the overshoot"];
-    const bigBars = PID.map((_, i) => rect(132, 812 + i * 58, 0, 32, `${P}-bar`, 4));
-    const strip = rv(2, 0, 2,
-      tx(64, 784, `${P}-m2 ${P}-mb`, "Inside the controller: PID, mostly P"),
-      tx(1856, 784, `${P}-eq`, "u = Kp·e + Ki·∫e dt + Kd·de/dt", "end"),
-      PID.map(([l], i) => tx(64, 844 + i * 58, `${P}-letter`, l)),
-      bigBars,
-      SAYS.map((t, i) => tx(780, 840 + i * 58, `${P}-t2`, t)),
-      tx(1856, 956, `${P}-m ${P}-mo`, "Too much gain thrashes · too little never arrives", "end"));
-
-    // ----- step 3: the peak, an original line from this talk -----
-    const quote = rv(3, 0, null,
-      tx(52, 912, `${P}-qm`, "“"),
-      s("text", { x: 140, y: 862, class: `${P}-q` }, "Reliability isn’t a property of the agent."),
-      s("text", { x: 140, y: 942, class: `${P}-q` }, s("tspan", { class: `${P}-qe` }, "It’s a property of the loop you build.”")));
+    const chart = s("g", { "data-cr-chart": "" },
+      tx(64, 350, `${P}-m ${P}-mo`, "Illustrative · not measured"),
+      kickEl,
+      s("path", { d: `M${X0 - 60} ${RY} L${X1} ${RY}`, class: `${P}-rail` }),
+      tx(X0 - 60, RY + 136, `${P}-m ${P}-mb`, "Intent · the spec in the issue"),
+      s("circle", { cx: X0 - 100, cy: RY, r: 34, class: `${P}-pad` }),
+      s("g", { class: `${P}-icb` }, aw.icon("issue", X0 - 100, RY, 30, null)),
+      s("circle", { cx: X1, cy: RY, r: 56, class: `${P}-goal` }),
+      s("text", { x: X0 - 100, y: RY - 60, class: `${P}-m`, transform: `rotate(-90 ${X0 - 100} ${RY - 60})` }, "± off intent →"),
+      tx(1880, 994, `${P}-m`, "Each dot · one agent round →", "end"),
+      s("g", { class: `${P}-ghost` },
+        s("path", { d: line(openF), class: `${P}-trail ${P}-to`, "clip-path": `url(#${P}-co)` }),
+        openDots,
+        rv(0, RUN_MS, null, tx(XE + 50, YE - 64, `${P}-k ${P}-mo`, "Drifted off intent", "end"))),
+      rv(1, 300, 1,
+        s("path", { d: `M${XE + 62} ${YE} L${XE + 74} ${YE} L${XE + 74} ${RY - 50} L${XE + 62} ${RY - 50}`, class: `${P}-brk` }),
+        tx(XE - 50, (YE + RY) / 2 - 10, `${P}-k ${P}-mo`, "Error", "end"),
+        tx(XE - 50, (YE + RY) / 2 + 22, `${P}-m ${P}-mo`, "intent − output", "end")),
+      rv(1, 0, null,
+        tx(X1 + 60, RY + 92, `${P}-m ${P}-mg`, "Sensor · CI · tests · agent reviewers · evals", "end")),
+      trolleyG,
+      s("path", { d: line(closedF), class: `${P}-trail ${P}-tg`, "clip-path": `url(#${P}-cc)` }),
+      // the spring left behind where the sensor pulled hardest: the snap back and the damped overshoot
+      SNAPS.map(([t, label], i) => rv(2, Math.round(t * RUN_MS), null,
+        s("path", { d: springD(xOf(t), yOf(closedF, t)), class: `${P}-spring ${P}-snap` }),
+        tx(xOf(t), i ? yOf(closedF, t) + 50 : RY + 44, `${P}-m ${P}-mg`, label, "middle"))),
+      closedDots,
+      rv(2, RUN_MS, null,
+        s("path", { d: `M${X1 - 16} ${RY - 76} l12 12 l22 -24`, class: `${P}-tick` }),
+        tx(X1 - 40, RY - 70, `${P}-k ${P}-mg`, "Lands on intent", "end")),
+      rv(0, 0, 0, tx(X1, RY - 76, `${P}-m ${P}-mb`, "Target", "middle")),
+      marker);
 
     const svg = s("svg", { class: `${P}-svg`, viewBox: "0 0 1920 1080", "aria-hidden": "true", focusable: "false" },
-      s("defs", {},
-        s("marker", { id: `${P}-ah`, viewBox: "0 0 10 10", refX: 8, refY: 5, markerWidth: 7, markerHeight: 7, orient: "auto" },
-          s("path", { d: "M0 0L10 5L0 10z", class: `${P}-head` })),
-        s("marker", { id: `${P}-ah-err`, viewBox: "0 0 10 10", refX: 8, refY: 5, markerWidth: 7, markerHeight: 7, orient: "auto" },
-          s("path", { d: "M0 0L10 5L0 10z", class: `${P}-errh` })),
-        s("marker", { id: `${P}-ah-fb`, viewBox: "0 0 10 10", refX: 8, refY: 5, markerWidth: 7, markerHeight: 7, orient: "auto" },
-          s("path", { d: "M0 0L10 5L0 10z", class: `${P}-fbh` })),
-        s("clipPath", { id: `${P}-co` }, clipOpen),
-        s("clipPath", { id: `${P}-cc` }, clipClosed)),
-      openWire, closedLoop, intent, agent, output, pkt, chart, strip, quote);
+      s("defs", {}, s("clipPath", { id: `${P}-co` }, clipO), s("clipPath", { id: `${P}-cc` }, clipC)),
+      chart);
 
     const root = frame(`u-process ${P}`, eyebrow("Feedback loops"),
-      h("h2", { class: `u-h u-h-s ${P}-h` }, h("span", {}, "Open loop, agents drift."), h("span", { class: "u-em" }, "Close the loop and they converge.")),
+      h("h2", { class: `u-h u-h-s ${P}-h` }, h("span", {}, "An agent without a sensor drifts."), h("span", { class: "u-em" }, "Wire CI and reviewers back in and it lands.")),
       svg);
     const slideEl = root.firstChild;
     const rvEls = [...root.querySelectorAll(`.${P}-rv`)];
 
-    const OPEN_MS = 1400, CLOSED_MS = 1600, BAR_MS = 900, PKT_MS = 3200;
-    const STEP_END = [OPEN_MS + 450, 750, Math.max(CLOSED_MS, 1300 + 450), 450];
-    const ease = u => 1 - Math.pow(1 - Math.max(0, Math.min(1, u)), 3);
     let step = 0, now = 0, t0 = 0, settled = true;
+    const place = (x, y, sx) => {
+      marker.setAttribute("transform", `translate(${x.toFixed(1)} ${y.toFixed(1)})`);
+      spring.setAttribute("d", sx != null && sx !== x ? `M${sx} ${RY}` : springD(x, y + (y < RY ? 34 : -34)));
+      trolley.setAttribute("transform", `translate(${(sx ?? x).toFixed(1)} 0)`);
+    };
     const draw = () => {
       const el = settled ? Infinity : now - t0;
       rvEls.forEach(g => {
         const k = +g.dataset.k, until = g.dataset.until === "" ? Infinity : +g.dataset.until;
         g.classList.toggle("on", step <= until && (k < step || (k === step && el >= +g.dataset.at)));
       });
-      const since = k => (step > k ? Infinity : step < k ? -1 : el);
-      const span = C.x1 - C.x0 + 20;
-      clipOpen.setAttribute("width", (span * ease(since(0) / OPEN_MS)).toFixed(1));
-      clipClosed.setAttribute("width", (span * Math.max(0, Math.min(1, since(2) / CLOSED_MS))).toFixed(1));
-      const grow = ease(since(2) / BAR_MS);
-      PID.forEach(([, w], i) => {
-        bigBars[i].setAttribute("width", (w * grow).toFixed(1));
-        miniBars[i].setAttribute("width", (miniW[i] * grow).toFixed(1));
-      });
-      slideEl.classList.toggle(`${P}-dim`, step >= 2);
-      // the circulating signal: step 1 only, capped at the deck's loop count, hidden while inside a block
-      const run = step === 1 && !settled && el < window.CracktroDeck.animationLoops() * PKT_MS;
-      if (run) {
-        const [x, y] = pointAt(el / PKT_MS);
-        const inside = (y === Y && ((x > 430 && x < 690) || (x > 750 && x < 950))) || (y === YF && x > 540 && x < 880);
-        pkt.setAttribute("cx", x.toFixed(1));
-        pkt.setAttribute("cy", y.toFixed(1));
-        pkt.setAttribute("class", `${P}-pkt ${inside ? "" : "on"} ${y === Y && x < 430 ? "o" : y === Y && x < 750 ? "k" : "g"}`);
-      } else pkt.setAttribute("class", `${P}-pkt`);
+      const u = Math.max(0, Math.min(1, el / RUN_MS));
+      const span = X1 - X0 + 40;
+      clipO.setAttribute("width", (span * (step > 0 ? 1 : u)).toFixed(1));
+      clipC.setAttribute("width", (span * (step < 2 ? 0 : u)).toFixed(1));
+      slideEl.classList.toggle(`${P}-faded`, step >= 2);
+      if (step === 0) {
+        trolleyG.setAttribute("opacity", 0);
+        place(xOf(u), yOf(openF, u));
+      } else if (step === 1) {
+        trolleyG.setAttribute("opacity", Math.min(1, el / 400));
+        place(XE, YE);
+      } else {
+        trolleyG.setAttribute("opacity", 1);
+        // once it has landed the sensor trolley parks beside the agent so the sensor stays in the final image
+        const park = Math.max(0, Math.min(1, (u - 0.9) / 0.1));
+        place(xOf(u), yOf(closedF, u), xOf(u) - 80 * park * park * (3 - 2 * park));
+      }
     };
     const show = (k, still) => {
+      const prev = step;
       step = k;
       t0 = now = window.CracktroDeck.now();
       settled = !!still;
       slideEl.classList.toggle(`${P}-inst`, settled);
+      openDots.forEach(d => d.classList.toggle("on", k >= 0));
+      closedDots.forEach(d => d.classList.toggle("on", k >= 2));
+      if (prev !== k || settled) kickEl.textContent = kicker[k];
       draw();
       if (settled) { void slideEl.offsetWidth; slideEl.classList.remove(`${P}-inst`); }
     };
     const SAY = [
-      "Illustrative. Open loop: intent goes straight to an agent, fire and forget, and nothing measures what comes out. On the chart of output over agent rounds, a dashed orange trace rises toward the blue dotted setpoint, overshoots it and keeps drifting away.",
-      "Close the loop. A green sensor, CI, tests, reviewers and evals, measures the output and feeds it back. It is compared with the intent; the orange difference is the error, and a black controller turns that error into the next fix for the agent. A signal circulates the loop. On the chart an orange bracket marks the error between the drifting trace and the setpoint.",
-      "Inside the controller: PID, mostly P. Three black bars: a long P bar, proportional, fix in proportion to the error; short I, integral, clear drift that lingers; shorter D, derivative, damp the overshoot. The formula reads u equals Kp e plus Ki integral of e plus Kd de by dt. Too much gain thrashes, too little never arrives. On the chart a solid green closed-loop trace overshoots once and settles on the setpoint; the open-loop trace fades.",
-      "The peak, an original line from this talk: Reliability isn't a property of the agent. It's a property of the loop you build.",
+      "Illustrative, not measured. A blue dotted rail is the intent, the spec in the issue. An agent marker sets off along it with no sensor, fire and forget; each orange dot is one agent round, and the dots wander further and further above the rail until the marker ends far off, labelled drifted off intent.",
+      "Sensor wired in. A green trolley appears on the rail under the drifted agent, tied to it by a stretched green spring; below the rail it is labelled sensor: CI, tests, agent reviewers, evals. An orange bracket marks the gap as the error, intent minus output.",
+      "Closed loop. The orange drift fades to a ghost and the agent runs again, the trolley riding the rail beneath it on its spring. It starts to drift, the spring snaps it back, it overshoots below the rail, wiggles smaller and smaller, leaving thin green springs labelled pulled back and overshoot, damped, and a trail of green dots lands on the target ring with a check: lands on intent. The trolley parks beside the landed agent. A rotated label on the left reads plus or minus off intent: above or below the rail are both off target.",
     ];
     const st = stepper(LAST, {
       onStep: (k, n, o) => {
         const via = how(k, n, o);
         show(k, via !== "next" || window.CracktroDeck.reducedMotion());
-        if (via === "enter" && o.direction > 0 && !window.CracktroDeck.reducedMotion()) settled = false;
+        if (via === "enter" && o.direction > 0 && !window.CracktroDeck.reducedMotion()) {
+          settled = false;
+          slideEl.classList.add(`${P}-inst`);
+          openDots.forEach(d => d.classList.remove("on"));
+          void slideEl.offsetWidth;
+          slideEl.classList.remove(`${P}-inst`);
+          openDots.forEach(d => d.classList.add("on"));
+        }
       },
       describe: k => SAY[k],
     });
     return {
       group: "review",
       notes:
-        "What: Control-systems basics on one loop: intent is the setpoint, the agent is the plant, CI, tests, agent reviewers and evals are the sensor, and a controller turns the error (intent minus measured output) into the next fix. PID, mostly P: correct in proportion to the error; a little I clears lingering drift, a little D damps overshoot. Too much gain thrashes, too little never converges. Traces are illustrative, not measured.\nWhy: Agents left open loop drift; stability is something you engineer by closing the loop, not by writing a longer prompt.\nWhen: After ready for review's review loop; press once per stage, say the quote on the last step, then ask whether the agent can close a loop before it even opens a PR.",
+        "What: Illustrative, not measured. With no sensor an agent drifts off its intent round after round; tie it to CI, tests, agent reviewers and evals and the measured gap, the error, pulls it back until it lands. If someone asks for control theory: intent is the setpoint, the agent the plant, mostly proportional correction does the work, a little integral clears lingering drift, a little derivative damps overshoot; too much gain thrashes, too little never arrives.\nWhy: Reliability is a property of the loop you build, not of the agent or a longer prompt.\nWhen: After ready for review's review loop; press once to wire the sensor, once to let it snap back, then hand over to the loop inside a single agent run.",
       el: root,
       ...st,
-      remaining() { return settled ? 0 : Math.max(0, STEP_END[step] - (now - t0)); },
+      remaining() { return settled ? 0 : Math.max(0, (step === 1 ? 750 : RUN_MS + 450) - (now - t0)); },
       tick(t) { now = t; if (!settled) draw(); },
     };
   },

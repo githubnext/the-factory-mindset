@@ -1,47 +1,54 @@
-### Don't buy one-offs. Subscribe to goodness. {#subscriptions-to-goodness}
+### Daily small PRs overtake one giant PR. {#subscriptions-to-goodness}
 
 #### Summary
 
-A self-running illustrative month, plus one measured figure. A one-off, one giant agent pull request, lands on day one as a big
-spike, then the value it still pays off decays as docs drift, tests rot and dependencies age. Below it, five subscriptions
-(docs freshness, test coverage, dependency hygiene, dead-code cleanup, issue triage), each a scheduled agentic workflow, drop
-one small, reviewable pull request every day, and every tile stays. On gh-aw, many workflows already run on a daily schedule,
-and each one is a subscription. Harvest goodness constantly.
+Every pull request's value decays as docs drift, tests rot and dependencies age, big or small. In one illustrative
+month under that single decay rule, one giant agent pull request lands tall on day one and melts toward zero, while a
+scheduled workflow that lands one small, reviewable pull request a day keeps refilling: its older tiles fade too, yet it
+overtakes the one-off within about ten days and then holds steady. gh-aw runs 144 workflows on a daily schedule
+(measured, snapshot 17 Nov 2026), a count of schedules rather than merged pull requests. Harvest goodness constantly.
 
 #### Keywords
 
-subscriptions to goodness, one-off, burst, giant pull request, decay, subscription, scheduled workflows, daily workflows,
-docs freshness, test coverage, dependency hygiene, dead-code cleanup, issue triage, small pull requests, reviewable, harvest,
-continuous improvement, calendar, gh-aw, many daily workflows, measured, show evidence, illustrative month
+daily small PRs, one giant PR, one-off, subscription, decay, same decay, crossover, overtake, plateau, holds steady,
+refill, scheduled workflows, daily schedule, reviewable, docs drift, tests rot, deps age, 144 daily workflows,
+schedules not merged PRs, gh-aw, measured, illustrative month, show evidence, harvest goodness
 
 #### Captions
 
-- The train runs on a timetable now. So what do we ship on it? One huge agent pull request that fixes everything?
-- That's a one-off. Watch the top lane: a big spike on day one, then docs drift, tests rot and its value decays within weeks.
-- So what fills the timetable instead?
-- Subscriptions. Each workflow owns one chore, docs, tests, dependencies, dead code, triage, and drops a small pull request every day. Every tile stays.
-- Is anyone actually running that many?
-- gh-aw already runs many daily workflows, and each one is a subscription. The month is illustrative. Harvest goodness constantly.
+- The train runs on a timetable now. So what do we ship on it? One huge agent pull request that fixes everything at once?
+- That's a one-off. Huge on day one, then it wears off. And to be fair, small pull requests wear off at exactly the same rate.
+- Then why would the small ones ever win?
+- Because the schedule keeps refilling. Old fixes fade, a fresh one lands every morning. Within about ten days the stream passes the big bang, then it just holds.
+- Is anyone actually running that many schedules?
+- The month is illustrative; the count isn't. gh-aw runs a hundred forty-four daily workflows. That's schedules, not merged pull requests, but each one is a tap. Harvest goodness constantly.
+
+#### Steps
+
+- Measured under the month: 144 appears and a ribbon of 144 mini plateau glyphs fills in, one per gh-aw workflow on a daily schedule, each a blue lane like the month above (schedules, not merged PRs; snapshot 17 Nov 2026), with Show evidence.
 
 #### Reading
 
-[{"type": "text", "text": "Illustrative month, not a measurement, that plays by itself in about twelve seconds, plus one measured figure. Heading: Don't buy one-offs. Subscribe to goodness. Lede: A one-off spikes once, then decays. (A subscription delivers every day. joins the lede on day eight, about 2.6 seconds in.) Tag: Illustrative month, one tile = one small PR."}, {"type": "text", "text": "Self-running, about twelve seconds, no presses (reduced motion and stills show the final frame). A playhead walks a 30-day calendar, one day every 0.3 seconds. 0.5 s, day one: the One-off lane (pink, One giant agent PR; bar: value still paying off) shows a tall spike, Big burst, done once; the five Subscriptions rows (green, scheduled agentic workflows, one small PR a day each) each get their first tile. Days 2–30, about 0.8–9.2 s: the one-off bars shrink day by day, labelled Docs drift (day 9), Tests rot (day 17) and Deps age (day 25), while every subscription row adds one tile a day and keeps them all. About 9.5 s, end of the month: the one-off lane reads Done once. Then it decays.; a bracket on the subscriptions reads Every day. Small, reviewable, and it all stays. About 10 s, the Peak: gh-aw already runs many daily workflows. Each one is a subscription. with a Show evidence button. About 11 s, the close lands."}, {"type": "table", "caption": "Two ways to spend the timetable (illustrative month)", "columns": ["Lane", "Day one", "Days 2–30", "End of the month"], "rows": [["One-off (pink): one giant agent PR", "A big spike, done once", "Value decays: docs drift, tests rot, deps age", "Done once. Then it decays."], ["Subscriptions (green): docs freshness, test coverage, dependency hygiene, dead-code cleanup, issue triage", "One small PR each", "One small, reviewable PR each, every day", "Thirty tiles per row, and they all stay"]]}, {"type": "text", "text": "Measured: gh-aw already runs many daily workflows (144 workflows in github/gh-aw .github/workflows with a daily schedule, snapshot 17 Nov 2026 (the point-in-time count shown on #week-of-daily-runs; recount with cracktro/refresh/week-of-daily-runs.md, whose 15 Dec 2026 re-measure found 146, not material); the stage says many. Show evidence quotes gh-aw's schedule syntax docs (fuzzy daily schedules). Close: Harvest goodness constantly. Every small win stays."}]
+[{"type": "text", "text": "Illustrative month, labelled on stage with its assumptions (every PR loses about 13% of its value a day; giant PR = 16 small PRs), with one measured anchor below. The month plays by itself in about nine seconds; one press reveals the count. Heading: Daily small PRs overtake one giant PR. Lede: Every PR decays the same way. Only a schedule keeps refilling."}, {"type": "text", "text": "On entry (reduced motion and stills show each end state): a playhead walks a 30-day month under one rule, every PR keeps e to the minus age over seven of its value. Day one: a tall dashed orange bar, One giant agent PR, lands once, then docs drift, tests rot, deps age. Each later day the orange bar is shorter and a dashed orange trend line follows its tops. Beside it a blue stack gains one full tile a day while its older tiles thin and pale; a solid blue trend line follows the stack tops, crossing the orange line in an X. At day nine a dashed marker reads Day 9: overtaken, with One small PR a day. Old ones fade too. At day thirty a dotted plateau reads Holds steady, refilled every day; the orange stub reads Melts to zero, nothing refills it. Press 1, under a rule: Measured, 144, gh-aw workflows on a daily schedule; schedules, not merged PRs; snapshot 17 Nov 2026; 144 mini plateau glyphs fill four rows, keyed one glyph = one daily schedule, not a merged PR; with a Show evidence button."}, {"type": "table", "caption": "One decay rule, two ways to spend the timetable (illustrative month)", "columns": ["Lane", "Day one", "Days 2–30", "Day thirty"], "rows": [["One giant agent PR (orange, dashed)", "A tall bar, 16 small PRs' worth", "Melts: same decay, nothing refills it", "Near zero"], ["One small PR a day (blue tiles)", "One tile", "One fresh tile a day, older tiles fade; overtakes on day nine", "Holds steady at about 7.5 small PRs' worth"]]}, {"type": "text", "text": "Measured: 144 workflows in github/gh-aw .github/workflows with a daily schedule, snapshot 17 Nov 2026 (the count on #week-of-daily-runs; a 15 Dec 2026 re-measure found 146; recount with cracktro/refresh/week-of-daily-runs.md). It counts schedules, not merged pull requests. Show evidence quotes gh-aw's schedule syntax docs."}]
 
 #### Visualization
 
-slide-type: concept
-techniques: unit-chart, bar-chart, illustration
-composition: juxtaposed
+slide-type: data
+techniques: unit-chart, bar-chart, line-chart, big-number
+composition: superposed
 animation: playhead, progressive-reveal
-devices: direct-labels, annotation, pictograms, evidence-drill, highlight
-continuity: answers the question #freight-not-race-cars hands off (once the rails run on a timetable, what do you ship on them?) with a calendar month where a one-off spike decays while five daily subscriptions add a small tile every day, noting that gh-aw already runs many daily workflows; releases into #eat-the-toil, which asks what those subscriptions buy the people in the factory
+analytical-intent: temporal
+narrative-pattern: contrast
+devices: direct-labels, annotation, reference-line, pictograms, evidence-drill, highlight
+continuity: answers the question #freight-not-race-cars hands off (once the rails run on a timetable, what do you ship on it?) with an illustrative month where every PR decays at the same rate, so one giant PR melts away while a daily stream of small PRs overtakes and holds steady, anchored by the measured 144 daily gh-aw workflows; releases into #eat-the-toil, which asks what that steady stream buys the people in the factory
 
 #### Rank
 
-total: 81.8
-scores: thesis 3, arc 3, focus 2, encoding 2, evidence 2, voice 3, memorability 2
-fingerprint: 6d3ec757af09
-rubric: 1
-ranked: 2026-12-16
-why: An action title that is true from frame one. A playhead-driven month builds Establisher (spike), then build (decay with drift, rot and age), then Peak (measured 144), then Release ('Harvest goodness constantly'). The captions are question-led and hand off cleanly. Points are lost for three accent hues, lanes in different units, a cryptic source tail, and dark-theme captures that render light.
-fix: Apply the visual-language.md 'one accent' technique with a juxtaposed small-multiples layout on a shared value axis: two lanes measured the same way, muted heading. Fix the dark tokens and trim the source line. New title: 'One-offs decay. Subscriptions compound.'
+total: 63.6
+scores: thesis 3, arc 2, focus 1, encoding 2, evidence 1, voice 2, memorability 2
+fingerprint: 7456dc05f55f
+rubric: 3
+ranked: 2026-12-21
+why: Two stacked takeaways crowd the navigator; 'many daily workflows' has no count or source.
+fix: Unit chart vs decay bar with a measured count. Title: 'Subscriptions compound. One-offs decay.'
+

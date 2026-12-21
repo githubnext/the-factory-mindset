@@ -52,3 +52,14 @@ composition: single
 animation: progressive-reveal, staged-transition
 devices: highlight, direct-labels, annotation, evidence-drill
 continuity: answers the question #workflows-evolve hands off (does anyone use what it delivers?) with gh-aw's measured adoption ledger; closes the evidence band and hands off to #factory-metaphor by naming the one number worth measuring
+
+#### Rank
+
+total: 92.4
+scores: thesis 3, arc 3, focus 2, encoding 3, evidence 3, voice 3, memorability 2
+fingerprint: fcb958c62716
+rubric: 3
+ranked: 2026-12-21
+why: Seven labelled states plus a side card compete with the thin green ribbon.
+fix: Flow/sankey reveal: fade non-adopted states to one grey river. Title: 'Delivered is not adopted: a person said yes to 3 in 100.'
+

@@ -1,9 +1,9 @@
 ---
 name: cracktro-refresh-week-of-daily-runs
-description: Recompute the measured data on the cracktro "No midnight, no stampede: 144 daily workflows, at most 17 an hour." slide and update deck.js.
+description: Recompute the measured data on the cracktro "Fuzzy schedules flatten a would-be 144-run midnight spike to at most 17 an hour." slide and update deck.js.
 ---
 
-# Refresh "No midnight, no stampede: 144 daily workflows, at most 17 an hour."
+# Refresh "Fuzzy schedules flatten a would-be 144-run midnight spike to at most 17 an hour."
 
 Host plan for slide `#week-of-daily-runs` in `cracktro/`, adapted from the cracktro skill's
 `.agents/skills/cracktro/refresh/week-of-daily-runs.md`. It uses the read-only helper
@@ -19,15 +19,16 @@ Load `.agents/skills/cracktro/SKILL.md` first. Never read `cracktro/deck.js` who
 
 ## 1. Slide
 
-- Marker: `// ---------- slide: week-of-daily-runs ----------` (`grep -n "slide: week-of-daily-runs" cracktro/deck.js`).
+- File: `cracktro/deck/week-of-daily-runs.js`.
 - CSS prefix `s-wodr-`; group `evidence`; root `frame("u-evidence s-wodr", ...)`.
 - Measured data lives in that block only (grep each):
-  1. `const WD = [...]` (Mon–Fri row) and `const WE = [...]` (Sat–Sun row): workflows per UTC hour 00–23. If the helper
-     ever returns different rows for days in the same group (a `dow` other than `*` or `1-5`), give each day its own row.
-  2. `W`, `WKND`, `WKD`, `MAX` and `PCT` derive from the rows; the title, lede, totals, annotations, `SAY` and `notes`
-     use them.
-  3. Literal dates and labels: the `s-wodr-src` source lines (snapshot), `Busiest: … at 05 UTC` (hour of the busiest
-     cell) and the `notes` band sentence.
+  1. `const WD = [...]` (Mon–Fri row, drawn as the skyline) and `const WE = [...]` (Sat–Sun row, weekend total in the
+     source line): workflows per UTC hour 00–23. If the helper ever returns different rows for days in the same group
+     (a `dow` other than `*` or `1-5`), reopen the story.
+  2. `W`, `WKND`, `WKD`, `MAX`, `PEAK_H` and `PCT` derive from the rows; the title, hypothetical tower height, readout,
+     counts, busiest-column outline, `SAY` and `notes` use them. Block pitch `PITCH` must keep the `W`-block tower inside
+     the chart (tower top `BASE - W * PITCH` below the lede).
+  3. Literal dates and labels: the `s-wodr-src` source lines (snapshot) and the `notes` band sentence.
 - Also in `cracktro/slides.md` section `{#week-of-daily-runs}`: heading, Summary, captions, Steps and Reading table.
 - Also the Story block below (evidence `e2`–`e4`).
 
@@ -80,8 +81,8 @@ source figures.
 ## 5. Update steps
 
 1. **Data:** replace `WD` and `WE`; the totals, `MAX` and `PCT` follow.
-2. **Source and notes:** update the snapshot date in the source line and in `notes`; check that the busiest hour is
-   still 05 UTC (the `Busiest:` label and the busiest-cell outline column) and that weekends still drop.
+2. **Source and notes:** update the snapshot date in the source line and in `notes`; check that `PEAK_H` still names
+   the busiest hour and that weekends still drop.
 3. If `MAX` passes 12% of `W` the Peak reads "under N%" with a new N; if 00–01 is no longer empty, the title no longer
    holds: reopen the story (see `reconsider`) instead of editing the sentence.
 4. Rewrite the slides.md section and the Story block. (The skill plan's `content-rules.md` exception bullet is gh-aw-only;
@@ -98,8 +99,8 @@ node .agents/skills/cracktro/verify/overflow.mjs <url> week-of-daily-runs
 node .agents/skills/cracktro/verify/shoot.mjs <url> week-of-daily-runs --theme light --out "$TMPDIR/wodr"
 ```
 
-- Every step: two-digit counts fit their cells, the band labels clear the grid and the `Runs a day` key, and the weekend
-  line, Peak and two source lines clear each other and the deck chrome. Stop the preview server afterwards.
+- Every step: the tower clears the lede, the tower label clears the readout, counts sit above their columns, the band
+  labels clear the Peak, and the two source lines clear the axis and the deck chrome. Stop the preview server afterwards.
 
 ## 7. Pitfalls
 
@@ -169,7 +170,7 @@ Dossier for `#week-of-daily-runs` (`.cracktro-work/` is gitignored, so it lives 
    "level": "outcome",
    "claim": "No daily workflow fires at 00–01 UTC; 02–05 UTC is the busiest stretch.",
    "value": "0 at 00–01 UTC",
-   "source": "same heat map; bands from pkg/parser/schedule_fuzzy_scatter.go",
+   "source": "same weekday × hour counts; bands from pkg/parser/schedule_fuzzy_scatter.go",
    "window": "point in time",
    "snapshot": "2026-11-17"
   },
@@ -178,7 +179,7 @@ Dossier for `#week-of-daily-runs` (`.cracktro-work/` is gitignored, so it lives 
    "level": "outcome",
    "claim": "The busiest hour holds 17 workflows (05 UTC on weekdays), under 12% of the fleet.",
    "value": "17",
-   "source": "same heat map",
+   "source": "same weekday × hour counts",
    "window": "point in time",
    "snapshot": "2026-11-17",
    "uncertainty": "an hour bucket, not minute-level concurrency; run durations are not measured"
@@ -189,47 +190,51 @@ Dossier for `#week-of-daily-runs` (`.cracktro-work/` is gitignored, so it lives 
    "prevention",
    "discovery"
   ],
-  "thesis": "A daily schedule at fleet scale does not stampede: gh-aw's 144 daily workflows never fire at midnight, and no hour carries more than 17.",
-  "structure": "recognition",
+  "thesis": "Writing daily instead of a fixed cron lets gh-aw scatter its 144 daily workflows: a would-be midnight spike of 144 becomes at most 17 an hour, and midnight stays empty.",
+  "structure": "reversal",
   "techniques": [
-   "specificity",
-   "juxtaposition"
+   "juxtaposition",
+   "specificity"
   ],
   "beats": [
    {
-    "assertion": "A week of daily runs fills hour by hour; 144 runs a day.",
+    "assertion": "Illustrative: if all 144 daily workflows shared one fixed 0 0 * * * cron, they would stack into one midnight tower.",
     "evidence": [
+     "e1",
      "e2"
     ],
-    "visual": "playhead sweeps a weekday × UTC hour heat map while runs-a-day bars count up"
+    "visual": "144 grey blocks drop into a single 00 UTC tower labelled ILLUSTRATIVE · HYPOTHETICAL; the tallest-stack readout counts to 144"
    },
    {
-    "assertion": "The scheduler never picks midnight and prefers the quiet early hours.",
+    "assertion": "Measured: fuzzy schedules scatter the same 144 blocks across the day; the tallest stack is 17.",
+    "evidence": [
+     "e2",
+     "e4"
+    ],
+    "visual": "blocks fly from the tower to their measured hour and turn purple; a dashed ghost keeps the tower height; readout falls 144 → 17"
+   },
+   {
+    "assertion": "The scheduler never picks midnight and prefers 02–05 UTC.",
     "evidence": [
      "e1",
      "e3"
     ],
-    "visual": "dashed Never band at 00–01, purple Preferred ×3 band at 02–05, busiest cell outlined"
-   },
-   {
-    "assertion": "Weekends run lighter: 33 workflows are weekday-only.",
-    "evidence": [
-     "e2"
-    ],
-    "visual": "Sat–Sun rows outlined with 111 runs a day, not 144"
+    "visual": "dashed Never band at 00–01, purple Preferred ×3 band at 02–05, busiest column outlined"
    },
    {
     "assertion": "The busiest hour holds under 12% of the fleet; midnight holds none.",
     "evidence": [
      "e4"
     ],
-    "visual": "one-line takeaway under the grid"
+    "visual": "takeaway under the readout"
    }
   ],
   "limits": [
    "daily schedules only: hourly and weekly workflows excluded",
    "first compiled cron only",
    "an hour bucket is not concurrency; run durations are not shown",
+   "the midnight tower is a hypothetical counterfactual, not a measurement",
+   "skyline shows Mon–Fri; weekends run 111 a day",
    "one repository's fleet"
   ]
  },
@@ -263,40 +268,40 @@ Dossier for `#week-of-daily-runs` (`.cracktro-work/` is gitignored, so it lives 
      "originality": 2,
      "performance": 3
     }
-   },
-   "selected": true,
-   "rationale": "Keeps the source heat map exactly (reviewer fix: finding in the title, annotated hot band and weekends); every number is on screen, and the playhead makes 'a week of runs' literal."
+   }
   },
   {
-   "stars": 7,
+   "stars": 11,
    "name": "Midnight stampede counterfactual",
-   "metaphor": "rush hour",
-   "mechanics": "first stack all 144 workflows on 00:00 as a fixed cron would, then let them scatter into the measured hours",
+   "metaphor": "skyline",
+   "mechanics": "144 unit blocks (one per daily workflow) drop into one hypothetical 00 UTC tower, then fly to the measured hour of each compiled fuzzy cron on the same scale; a tallest-stack readout falls from 144 to 17; scheduler bands and the busiest column annotated next",
    "scores": {
     "intent": 3,
-    "mapping": 2,
-    "evidence": 2,
+    "mapping": 3,
+    "evidence": 3,
     "surprise": 3,
-    "comprehension": 2,
+    "comprehension": 3,
     "originality": 2,
-    "feasibility": 2
+    "feasibility": 3
    },
    "visual": {
     "techniques": [
      "unit-chart",
-     "bar-chart"
+     "big-number"
     ],
     "composition": "single",
     "animation": "morph",
     "scores": {
-     "perception": 2,
-     "accuracy": 2,
+     "perception": 3,
+     "accuracy": 3,
      "memorability": 3,
      "accessibility": 2,
-     "originality": 2,
-     "performance": 2
+     "originality": 3,
+     "performance": 3
     }
-   }
+   },
+   "selected": true,
+   "rationale": "One image carries the point: a skyscraper of 144 runs collapses into a flat skyline topping out at 17, on one shared scale, with the counterfactual labelled hypothetical. Beats the heat map, which repeated five identical weekday rows and showed everything at step 0."
   },
   {
    "stars": 9,
@@ -329,25 +334,25 @@ Dossier for `#week-of-daily-runs` (`.cracktro-work/` is gitignored, so it lives 
    }
   }
  ],
- "layout": "Measured chart that animates into evidence: a heat map swept by a playhead, then annotated",
- "interaction": "Show evidence opens schedule-syntax.md (fuzzy schedules scatter run times) at the pinned commit; steps advance with Next",
+ "layout": "Measured chart that animates into evidence",
+ "interaction": "Show evidence opens schedule-syntax.md (fuzzy schedules scatter run times; fixed shared times create load) at the pinned commit; steps advance with Next",
  "band": {
   "id": "evidence",
-  "role": "Second evidence slide: does the factory keep running all week without stampeding?"
+  "role": "Second evidence slide: does the factory keep running without stampeding shared infrastructure?"
  },
  "visualization": {
   "takeaway": "The busiest hour holds under 12% of the fleet. Midnight holds none.",
   "audience": "Universe mainstage developers and engineering leaders who know GitHub Actions cron, not gh-aw internals.",
-  "data": "144 daily workflows placed by weekday and compiled UTC hour: two 24-hour rows (Mon–Fri, Sat–Sun) and runs a day.",
+  "data": "144 daily workflows as unit blocks placed by compiled UTC hour (Mon–Fri row), against a hypothetical tower of all 144 at 00 UTC; weekend total in the source line.",
   "intent": [
    "distribution",
-   "temporal"
+   "comparison"
   ],
   "patterns": [
-   "overview-to-detail",
-   "rhythm"
+   "contrast",
+   "transformation"
   ],
-  "inventory": "No other heat map in this deck; #how-prs-land uses histograms."
+  "inventory": "No other skyline or counterfactual in this deck; #how-prs-land uses unit-tile histograms, so this slide varies the mechanic with a single-tower-to-skyline morph."
  },
  "review": {
   "stage": "slide",
@@ -357,27 +362,41 @@ Dossier for `#week-of-daily-runs` (`.cracktro-work/` is gitignored, so it lives 
    "mechanism": 3,
    "grounding": 3,
    "significance": 2,
-   "metaphor": 1,
-   "delight": 2,
+   "metaphor": 2,
+   "delight": 3,
    "visual": 3,
-   "originality": 2,
+   "originality": 3,
    "honesty": 3,
    "coherence": 3
   },
-  "notes": "Measured; rows reuse the gh-aw source block at the 17 Nov 2026 snapshot. A 15 Dec 2026 re-measure finds 146 workflows with the same shape (0 at 00–01, max 17).",
+  "notes": "Measured weekday row at the 17 Nov 2026 snapshot; the midnight tower is a labelled hypothetical. A 15 Dec 2026 re-measure finds 146 workflows with the same shape (0 at 00–01, max 17).",
   "tests": {
-   "removal": "Without the band annotations the grid still shows the empty midnight columns and the early-morning peak.",
-   "substitution": "No metaphor; the heat map is the argument.",
-   "causality": "The bands are the scheduler's documented weights, not inferred from the data.",
-   "diversity": "Concepts differ in technique (heat map, unit-chart counterfactual, radial dial) and animation.",
-   "encoding": "Cell purple strength is linear in count on a shared 0–17 scale with the count printed; bar length is runs a day on a 0–144 scale."
+   "removal": "Without the tower, the skyline still shows the empty midnight and the 17 peak, but loses the scale of what scattering avoided.",
+   "substitution": "A skyline of blocks maps one workflow to one block; a heat map shows the same numbers without the spike that never happened.",
+   "causality": "The bands are the scheduler's documented weights; the tower is labelled hypothetical, so no measured spike is implied.",
+   "diversity": "Concepts differ in technique (heat map, unit-chart counterfactual, radial dial) and animation (playhead, morph, loop).",
+   "encoding": "Block height is one shared pitch for tower and skyline, so 144 vs 17 is a true length ratio; counts are printed over each hour; hypothetical blocks are grey, measured blocks purple, each with a text label."
   }
  },
  "metaphor": {
-  "world": "none",
-  "mapping": [],
+  "world": "skyline",
+  "mapping": [
+   {
+    "source": "tower",
+    "target": "all daily workflows firing in one hour under a fixed cron"
+   },
+   {
+    "source": "block",
+    "target": "one daily workflow"
+   },
+   {
+    "source": "skyline",
+    "target": "the measured spread across UTC hours"
+   }
+  ],
   "mechanics": [
-   "visualization: a playhead sweeping UTC hours makes the schedule a literal day",
+   "animation: blocks fly from the tower to their measured hour, so scattering is the motion",
+   "visualization: one shared block pitch makes 144 vs 17 a true height ratio",
    "evidence: Show evidence opens the fuzzy-schedule docs at the pinned commit"
   ]
  },

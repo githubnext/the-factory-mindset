@@ -1,4 +1,4 @@
-### Every repo's factory differs. A person still merges. {#factory-of-factories}
+### One prompt, a different factory per repo, the same merge. {#factory-of-factories}
 
 #### Notes
 
@@ -6,50 +6,57 @@ illustrative
 
 #### Summary
 
-Building a factory is itself a prompt: "/agentic-workflows make me a factory for …" produces one repository's factory
-(daily improvers and intent, a coding agent, a pull request, agent reviewers and a person who merges, with a fix loop).
-That factory can be copied and adapted for every repository, so factories multiply and each one differs: more or fewer
-reviewers and improvers, a triage agent, a fix loop, a different engine. What never mutates is the human merge. The
-factories, mutations and counts are illustrative.
+One prompt, "/agentic-workflows make me a factory for this repo", builds each repository's factory, and each one comes
+out different: a different coding engine (Copilot, Claude, Codex or Pi) and one to four agent reviewers. Zoom into any
+copy and the engine or reviewer count may have changed, but the step every variant keeps is a person merging. The 16
+factories are illustrative, not a fleet count.
 
 #### Keywords
 
-factory of factories, /agentic-workflows, prompt, workflow generation, process factory, budding, small multiples,
-mutation, no two alike, agent reviewers, daily improvers, triage agent, fix loop, engine, Copilot, Claude, person merges,
-human in the loop, scale, 128 repositories, close-up, illustrative
+factory of factories, /agentic-workflows, prompt, workflow generation, small multiples, semantic zoom, variation,
+agent reviewers, engine, Copilot, Claude, Codex, Pi, person merges, human in the loop, scale, 16 repositories,
+illustrative
 
 #### Captions
 
-- If a workflow can clean the factory, can a workflow build the next factory?
-- Yes. You type one prompt: make me a factory for this repo. Out comes improvers, a coding agent, agent reviewers, and a person who merges.
-- One factory is nice. What happens when every repository wants one?
-- It buds. Each copy adapts to its repo: more reviewers, no improvers, a triage agent, a different engine. Sorted by gene, no two cells match.
-- Pick any copy. What changed, and what didn't?
-- Repo 105 added triage and a reviewer, and dropped the improvers and the fix loop. Light every merge dot: that's the design rule. Illustrative, not a fleet count.
+- So the factory gets copied. Does every repository end up running the same one?
+- No. The same prompt builds a factory for this repo, and the result fits that repo. Here: Copilot codes, two agent reviewers check.
+- Run that prompt across sixteen repos. How different do they get?
+- Every cell differs: one to four reviewers, and Copilot, Claude, Codex or Pi writing the code. Illustrative, not a fleet count.
+- Zoom in on one. What actually changed?
+- This repo swapped to Claude and added a reviewer. The person who merges didn't move. Light every merge dot: sixteen factories, one rule.
 
 #### Steps
 
-- Illustrative. The speaker's prompt types itself across the slide: /agentic-workflows (green) make me a factory for …
-- The prompt shrinks to a command bar ("… for this repo") and produces one factory: two daily improvers file intent as an
-  issue, Copilot codes it, a pull request, two agent reviewers, a person merges (green ring), with a dashed fix loop back
-  to Copilot.
-- The factory folds into its cell of a 16×8 grid and buds, faster and faster, into 128 copies, one per combination of
-  five genes, sorted so the grid reads by gene: columns are blocks of 1–4 reviewers with 0–3 improvers inside; rows are
-  Copilot or Claude, with or without a triage agent and a fix loop. Every copy keeps a green merge dot. Below, a gene key:
-  across, reviewers and improvers; down, engine, triage and fix loop.
-- The grid dims and repo 105's factory is magnified: a triage agent and a third reviewer marked as added, Claude codes, and,
-  faded in place, the daily improvers and fix loop it dropped; a person still merges.
-- Everything in the grid fades except the 128 merge dots, which grow. Under the close-up: The merge never mutates.
+- Illustrative. The typed prompt (/agentic-workflows make me a factory for …) shrinks to a command bar ("… for this repo") and one factory assembles large: intent, Copilot codes, a pull
+  request, two agent reviewers, a person merges (bold green dot).
+- The factory shrinks into its cell of a 4×4 grid and buds into 16 factories as the prompt reads "each repo": columns are
+  1–4 agent reviewers, rows are Copilot, Claude, Codex and Pi. Every cell ends in a green merge dot; tagged Illustrative ·
+  16 repos.
+- Semantic zoom into the Claude, 3 reviewers cell (headed "up close"): labels mark the swapped engine, +1 reviewer, and person merges unchanged.
+- Back to the grid: everything fades except the 16 merge dots, which grow and ring at once. Below: Engines and reviewers
+  vary. A person still merges.
 
 #### Reading
 
-[{"type":"text","text":"Illustrative diagram. Heading: Every repo's factory differs. A person still merges. First, a prompt types itself in large monospace: \"/agentic-workflows\" in green, then \"make me a factory for …\". The prompt shrinks to a command bar ending \"this repo\" and a factory assembles left to right: two daily improver agents above feed an intent issue; Copilot codes it into a pull request; two agent reviewers check it; a person, ringed in green, merges; a dashed fix loop runs from the reviewers back to Copilot. The factory folds into its cell of a 16 by 8 grid and buds into 128 tiny copies, one per combination of five genes, sorted so the grid reads by gene: columns are blocks of 1 to 4 reviewers, each with 0 to 3 improvers; rows are Copilot or Claude, with or without a triage agent and a fix loop. Every copy ends in a green merge dot. The grid is headed \"One factory per repo, 128 repos, no two alike\", with a gene key below: across, reviewers and improvers; down, engine, triage and fix loop. Next, the grid dims and repo 105's factory is magnified in a panel: a triage agent and a third reviewer marked as added, Claude codes, and the daily improvers and fix loop it dropped shown faded; a person still merges. Last, everything in the grid fades except the 128 merge dots, which grow, and a line under the close-up reads: The merge never mutates. Source line: Illustrative, not a fleet measurement, 128 gene mixes of one prompt's factory, after the gh-aw cracktro #workflows-process-factory."}]
+[{"type":"text","text":"Illustrative diagram. Heading: One prompt, a different factory per repo, the same merge. First, a prompt types itself in large monospace: \"/agentic-workflows\" in green, then \"make me a factory for …\". The prompt shrinks to a command bar ending \"this repo\" and one factory assembles large, left to right: intent, Copilot codes, a pull request, two agent reviewers, and a person merges, drawn as a bold green dot. The factory shrinks into one cell of a four by four grid and buds into 16 factories while the prompt changes to \"each repo\": columns are 1, 2, 3 and 4 agent reviewers; rows are Copilot, Claude, Codex and Pi coding. Every cell ends in a green merge dot. A tag reads Illustrative, 16 repos. Next, the grid zooms into one cell, headed Claude, 3 reviewers, up close, labelled swapped engine, +1 reviewer, and person merges unchanged. Last, the grid returns and everything fades except the 16 merge dots, which grow and ring at once, above the line: Engines and reviewers vary. A person still merges."}]
 
 #### Visualization
 
 slide-type: diagram
 techniques: small-multiples, flow-diagram
-composition: sequential, nested
-animation: progressive-reveal, morph, semantic-zoom, custom:budding
+composition: panels, sequential
+animation: semantic-zoom, progressive-reveal, morph, custom:budding
 devices: highlight, direct-labels, annotation
-continuity: opens the Scale the factory band after #eat-the-toil closes The Steady Factory, answering the question #scale-the-factory asks (what happens with hundreds of repositories?) with the speaker's prompt and its budding copies; hands off to #enterprise-campaigns, which coordinates work across many repositories' factories
+continuity: follows #scale-the-factory, which establishes copying a working factory; this slide shows how the copies differ (engine, reviewers) while the human merge stays fixed, then hands off to #enterprise-campaigns, which coordinates work across many repositories' factories
+
+#### Rank
+
+total: 87.9
+scores: thesis 3, arc 3, focus 2, encoding 3, evidence 2, voice 3, memorability 2
+fingerprint: 4ef43607d32f
+rubric: 3
+ranked: 2026-12-21
+why: 128 tiny glyphs are hard to read at distance; SYNTHETIC label is only a footer.
+fix: Small multiples + semantic zoom with a SYNTHETIC tag on the grid. Title: '128 factories from one prompt, and every one ends at a human merge.'
+
