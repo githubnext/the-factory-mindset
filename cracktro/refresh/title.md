@@ -41,7 +41,7 @@ Conceptual title slide. It shows no data values, so there is nothing to recomput
     "limits": ["Conceptual picture, not data: card labels are example intents and tile counts are drawing choices", "A person still reviews and merges at the gate"],
     "beats": [
       { "assertion": "The talk is the factory mindset: stop hand-typing changes and build the factory that ships them.", "visual": "Wordmark assembles letter by letter; the action line rises under it.", "evidence": ["ev-social"] },
-      { "assertion": "Intent goes through a pull-request gate and comes out as merged features.", "visual": "Intent cards ride the belt into a gate with checks, review and merge chambers whose lamps light in order, and ducky/Mona tiles stack into the Universe tessellation; the hold shows the next card past checks and review, waiting on merge.", "evidence": ["ev-review", "ev-social"] }
+      { "assertion": "Intent goes through a pull-request gate and comes out as merged features.", "visual": "Mona watches from the left as intent cards ride the belt into a gate with checks, review and merge lamps that light in order. A stationary wall of ducky/Mona silhouettes represents merged features; the hold shows the next card past checks and review, waiting on merge.", "evidence": ["ev-review", "ev-social"] }
     ]
   },
   "concepts": [
@@ -54,7 +54,7 @@ Conceptual title slide. It shows no data values, so there is nothing to recomput
     },
     {
       "stars": 9, "selected": true, "name": "Tessellation factory line", "metaphor": "conveyor through a review gate",
-      "mechanics": "Intent cards on a belt enter a pull-request gate; checks, review and merge lamps light; each leaves as a ducky or Mona tile that stacks into the event's tessellation",
+      "mechanics": "Intent cards on a belt enter a pull-request gate; checks, review and merge lamps light; a stationary wall of ducky and Mona tiles represents the merged output",
       "rationale": "It keeps the GitHub Universe hero (tiles, Mona, wordmark) but makes the tiles the factory's output, so the branding itself carries the thesis; the gate names the trust step the audience already knows.",
       "scores": { "intent": 3, "mapping": 3, "evidence": 2, "surprise": 2, "comprehension": 3, "originality": 3, "feasibility": 3 },
       "visual": { "techniques": ["illustration"], "composition": "single", "animation": "staged-transition",
@@ -73,12 +73,12 @@ Conceptual title slide. It shows no data values, so there is nothing to recomput
     "mapping": [
       { "source": "card on the belt", "target": "a stated intent such as an issue or request" },
       { "source": "gate with checks, review and merge lamps", "target": "the pull request with CI checks, review and merge" },
-      { "source": "ducky and Mona tiles stacking up", "target": "merged features shipped by the process" },
+      { "source": "a wall of ducky and Mona tiles", "target": "merged features shipped by the process" },
       { "source": "moving belt", "target": "a repeatable process that keeps running without hand-typing" }
     ],
     "mechanics": [
       "animation: cards ride the belt and vanish into the gate as lamps light in turn",
-      "composition: intent on the left, gate in the centre, output pile in front of Mona on the right",
+      "composition: Mona and intent on the left, gate in the centre, stationary output wall on the right",
       "typography: the action line sits under the talk-title wordmark"
     ]
   },
