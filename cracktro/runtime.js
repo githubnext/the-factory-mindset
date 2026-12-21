@@ -6,7 +6,7 @@
   // this script's URL, readable only while it runs: lazily loaded engine files (pdf.js) sit beside it
   const RUNTIME_SRC = /** @type {HTMLScriptElement | null} */ (document.currentScript)?.src || "";
   // Release identity: the release bundle and the scaffold (from installer metadata) stamp this line; null is unversioned.
-  const RELEASE = /** @type {CracktroDeck.Release | null} */ ({"repo":"githubnext/cracktro","tag":"v0.9.0"}); // cracktro-release
+  const RELEASE = /** @type {CracktroDeck.Release | null} */ ({"repo":"githubnext/cracktro","tag":"v0.10.0"}); // cracktro-release
   // GitHub Pages serves every project site of an owner from one origin (owner.github.io/<repo>/), so saved viewer
   // preferences are keyed with the first path segment ("aw-skin@/repo/"); a deck at the site root keeps the bare name.
   // index.html's inline loader scripts (scaffold.mjs loaderBody, loaderAuto) apply the same rule.
@@ -142,6 +142,7 @@
   const dbgNav = debugLog("cracktro:nav");
   const dbgPdf = debugLog("cracktro:pdf");
   const dbgSpeech = debugLog("cracktro:speech");
+  const dbgPresenter = debugLog("cracktro:presenter");
   // ---------- helpers ----------
   const SVG_NS = "http://www.w3.org/2000/svg";
   // Labels in these elements stay literal text even when they look like markup.
@@ -412,6 +413,101 @@
     h("header", { class: "cr-head" }, kicker ? h("div", { class: "kicker" }, kicker) : null, h("h2", {}, title), lede ? h("p", { class: "cr-lede" }, lede) : null);
   const card = (label, title, ...body) =>
     h("div", { class: "cr-card" }, label ? h("div", { class: "cr-card-label" }, label) : null, title ? h("h3", {}, title) : null, ...body);
+
+  /** @param {string} id @param {CracktroDeck.ImageOptions} options @returns {HTMLElement} */
+  function image(id, options = {}) {
+    const frame = imageLayer(id, options, false);
+    if (!options.layers?.length) return frame;
+    if (!frame.querySelector("[data-ct-disclosure]")) throw new Error("CracktroDeck.image: a shared disclosure requires an AI scene");
+    frame.setAttribute("data-ct-scene", "");
+    for (const layer of options.layers) {
+      const { x, y, width, height } = layer;
+      if (![x, y, width, height].every(v => Number.isFinite(v) && v >= 0) ||
+          x + width > parseFloat(frame.style.width) || y + height > parseFloat(frame.style.height))
+        throw new Error("CracktroDeck.image: layer outside scene");
+      const node = imageLayer(layer.id, layer, true);
+      Object.assign(node.style, { position: "absolute", left: `${x}px`, top: `${y}px` });
+      frame.append(node);
+    }
+    return frame;
+  }
+
+  /** @param {string} id @param {CracktroDeck.ImageOptions} options @param {boolean} shared */
+  function imageLayer(id, options, shared) {
+    const fail = detail => { throw new Error(`CracktroDeck.image("${id}"): ${detail}`); };
+    const matches = window.CracktroImages?.assets?.filter(asset => asset.id === id);
+    if (!matches?.length) fail("unknown asset; load images.js before slides");
+    if (matches.length !== 1) fail("duplicate asset");
+    const { path, width: iw, height: ih, alt, source } = matches[0];
+    if (typeof path !== "string" || !/^(?:[\w-][\w.-]*\/)*[\w-][\w.-]*\.(png|jpe?g|webp)$/i.test(path))
+      fail("expected a deck-relative image path");
+    if (!["generated", "ai-edited", "authentic"].includes(source) || typeof alt !== "string" || !alt.trim())
+      fail("invalid source or alt");
+    if (![iw, ih].every(n => Number.isSafeInteger(n) && n > 0)) fail("invalid source dimensions");
+    const { fit = "cover", crop = [0, 0, 1, 1], focal, safe } = options;
+    if (fit !== "cover" && fit !== "contain") fail("expected cover or contain");
+    const normalized = (v, length) => Array.isArray(v) && v.length === length && Array.from(v).every(n => Number.isFinite(n) && n >= 0 && n <= 1);
+    const rect = v => normalized(v, 4) && v[2] > 0 && v[3] > 0 && v[0] + v[2] <= 1 && v[1] + v[3] <= 1;
+    if (!rect(crop)) fail("invalid normalized crop");
+    const aspect = iw * crop[2] / (ih * crop[3]);
+    const width = options.width ?? (options.height === undefined ? iw * crop[2] : options.height * aspect);
+    const height = options.height ?? width / aspect;
+    if (![width, height].every(n => Number.isFinite(n) && n > 0)) fail("expected positive width and height");
+    if (focal !== undefined && !normalized(focal, 2)) fail("invalid normalized focal point");
+    if (safe !== undefined && !rect(safe)) fail("invalid normalized safe area");
+
+    // Fit a uniformly scaled source into an inner clipping window. With contain,
+    // pixels outside the crop must not fill the frame's gutters.
+    const scale = (fit === "cover" ? Math.max : Math.min)(width / (iw * crop[2]), height / (ih * crop[3]));
+    const axis = (i, size, frame) => {
+      const full = size * scale, extent = Math.min(frame, full * crop[i + 2]), span = extent / full;
+      let min = crop[i], max = crop[i] + crop[i + 2] - span;
+      if (safe) {
+        min = Math.max(min, safe[i] + safe[i + 2] - span);
+        max = Math.min(max, safe[i]);
+        if (min > max + 1e-10) fail("safe area would be clipped; adjust crop or use contain");
+      }
+      const focus = focal?.[i] ?? crop[i] + crop[i + 2] / 2;
+      return { full, extent, offset: -full * Math.max(min, Math.min(max, focus - span / 2)) };
+    };
+    const x = axis(0, iw, width), y = axis(1, ih, height);
+    const frame = h("div", {
+      "data-ct-image": id,
+      style: `position:relative;flex:none;width:${width}px;height:${height}px`,
+    });
+    if (shared && source === "authentic") fail("authentic images must be placed separately from an AI scene");
+    if (!shared && source !== "authentic") {
+      if (width < 196 || height < 56) fail("frame too small for disclosure (minimum 196 × 56)");
+      // A real, non-cropped sibling, not a pseudo-element or baked into the asset.
+      // Reset skin and slide typography, including important rules, and preserve it in print.
+      const badge = h("span", {
+        "data-ct-disclosure": source,
+        style: `all:initial!important;visibility:inherit!important;position:absolute!important;top:8px!important;right:8px!important;z-index:2147483647!important;
+          width:180px!important;height:40px!important;font:bold 22px/40px Arial,sans-serif!important;text-align:center!important;
+          white-space:nowrap!important;color:#fff!important;background:#111!important;print-color-adjust:exact!important`,
+      }, "Made by AI");
+      frame.append(badge);
+      // Slide steps can rewrite descendants. Restore the engine-owned badge before paint.
+      const original = badge.cloneNode(true);
+      const protect = new MutationObserver(() => {
+        if (badge.parentNode !== frame) frame.append(badge);
+        if (!badge.isEqualNode(original)) {
+          for (const attr of [...badge.attributes]) badge.removeAttribute(attr.name);
+          for (const attr of original.attributes) badge.setAttribute(attr.name, attr.value);
+          badge.textContent = original.textContent;
+        }
+      });
+      protect.observe(frame, { childList: true });
+      protect.observe(badge, { attributes: true, childList: true, characterData: true, subtree: true });
+    }
+    frame.append(h("div", {
+      style: `position:absolute;isolation:isolate!important;overflow:hidden;left:${(width - x.extent) / 2}px;top:${(height - y.extent) / 2}px;width:${x.extent}px;height:${y.extent}px`,
+    }, h("img", {
+      src: path, alt, width: iw, height: ih,
+      style: `position:absolute;max-width:none;max-height:none;left:${x.offset}px;top:${y.offset}px;width:${x.full}px;height:${y.full}px`,
+    })));
+    return frame;
+  }
 
   /** @param {HTMLElement} el @param {number} [n] @param {CracktroDeck.RevealOptions} [options] @returns {CracktroDeck.Reveal} */
   const reveal = (el, n = 0, options = {}) => {
@@ -1011,12 +1107,313 @@
     `,
     sound: { wave: "sine", echo: 0.4 },
   };
+  /** @type {CracktroDeck.Skin} */
+  const ACADEMIC_SKIN = {
+    title: "Academic",
+    summary: "White slides, navy serif headings and understated references for research talks",
+    scheme: "light",
+    light: {
+      base: [255, 255, 255], pattern: "none", glow: 0, drift: 0,
+      accent: ["#234675", "#41618b", "#18365f", "#eaf0f8"],
+    },
+    lightTokens: {
+      "--surface": "#ffffff", "--ui-accent": "#234675",
+      "--academic-ink": "#182230", "--academic-navy": "#18365f",
+      "--academic-muted": "#4c5868", "--academic-rule": "#c7d0de",
+    },
+    type: {
+      display: 'Georgia, "Times New Roman", serif',
+      sans: 'system-ui, "Segoe UI", sans-serif',
+    },
+    css: `
+      html, body { background: var(--surface); }
+      body.light { color: var(--academic-ink); }
+      .stage .l-grad .ch { background-image: linear-gradient(var(--academic-navy), var(--academic-navy)); }
+      .bh-head h2 { font-size: 122px; line-height: 1.05; letter-spacing: -.025em; }
+      body.light .bh-sub { color: var(--academic-muted); }
+      body.light .bh-row li { border-radius: 0; border-top-width: 2px; }
+      .cr-bib-footer { border-top: 1px solid var(--academic-rule); }
+      .cr-cite { color: var(--academic-navy); background: transparent; }
+    `,
+    sound: { music: false, volume: 0, ui: 0 },
+  };
+  // Dracula for code demos: the Dracula dark palette, and a white light variant with the Alucard hues. Code panels
+  // (ansi, kinetic) stay Dracula dark in both schemes. Every --dracula-<hue> token is >= 4.5:1 on its scheme's canvas,
+  // and every ANSI hue is >= 4.5:1 on the #282a36 panel; --dracula-line and --dracula-comment are decorative only.
+  /** @type {CracktroDeck.Skin} */
+  const DRACULA_SKIN = {
+    title: "Dracula",
+    summary: "Dracula dark and a white Alucard light for code demos: vibrant syntax, editor windows and device frames",
+    dark: {
+      base: [40, 42, 54], pal: ["#bd93f9", "#ff79c6", "#8be9fd", "#50fa7b"], pattern: "none", glow: 0.35, drift: 0,
+      accent: ["#bd93f9", "#ff79c6", "#bd93f9", "#44475a"],
+    },
+    light: {
+      base: [255, 255, 255], pal: ["#eee8ff", "#ffe3f0", "#e0f4fb", "#e3f6df"], grid: [0, 0, 0, 0, 0],
+      pattern: "none", glow: 0, drift: 0, accent: ["#644ac9", "#a3144d", "#644ac9", "#eee8ff"],
+    },
+    tokens: {
+      "--ui-accent": "#bd93f9", "--surface": "#282a36",
+      "--dracula-canvas": "#282a36", "--dracula-panel": "#21222c", "--dracula-line": "#44475a",
+      "--dracula-ink": "#f8f8f2", "--dracula-ink-2": "#bcc2e0", "--dracula-ink-3": "#a4acd4", "--dracula-comment": "#6272a4",
+      "--dracula-purple": "#bd93f9", "--dracula-pink": "#ff79c6", "--dracula-cyan": "#8be9fd", "--dracula-green": "#50fa7b",
+      "--dracula-orange": "#ffb86c", "--dracula-yellow": "#f1fa8c", "--dracula-red": "#ff5555",
+    },
+    lightTokens: {
+      "--ui-accent": "#644ac9", "--surface": "#ffffff",
+      "--dracula-canvas": "#ffffff", "--dracula-panel": "#f4f4f8", "--dracula-line": "#dcdce8",
+      "--dracula-ink": "#1f1f1f", "--dracula-ink-2": "#3b3b4f", "--dracula-ink-3": "#55557a", "--dracula-comment": "#b0b0c8",
+      "--dracula-purple": "#644ac9", "--dracula-pink": "#a3144d", "--dracula-cyan": "#036a96", "--dracula-green": "#14710a",
+      "--dracula-orange": "#a34d14", "--dracula-yellow": "#846e15", "--dracula-red": "#cb3a2a",
+    },
+    type: {
+      mono: '"JetBrains Mono", "Fira Code", "Cascadia Code", ui-monospace, Menlo, Consolas, monospace',
+    },
+    css: `
+      html, body, html[data-scheme="light"], html[data-scheme="light"] body { background: var(--dracula-canvas); }
+      html[data-scheme="light"] body.light, body:not(.light) { color: var(--dracula-ink); }
+      html[data-scheme="light"] body.light .stage .l-grad .ch, body:not(.light) .stage .l-grad .ch {
+        background-image: linear-gradient(90deg, var(--dracula-purple), var(--dracula-pink)); }
+      html[data-scheme="light"] body.light .kicker, body:not(.light) .kicker { color: var(--dracula-pink); }
+      html[data-scheme="light"] body.light .bh-sub, body:not(.light) .bh-sub { color: var(--dracula-ink-2); }
+      html[data-scheme="light"] body.light .bh-row li, body:not(.light) .bh-row li { border: 2px solid var(--dracula-line); border-radius: 14px; }
+      html[data-scheme="light"] body.light .bh-row li:hover, body:not(.light) .bh-row li:hover { border-color: var(--dracula-purple); }
+      .cr-ansi { --cr-ansi-0: #44475a; --cr-ansi-1: #ff5555; --cr-ansi-2: #50fa7b; --cr-ansi-3: #f1fa8c; --cr-ansi-4: #bd93f9;
+        --cr-ansi-5: #ff79c6; --cr-ansi-6: #8be9fd; --cr-ansi-7: #f8f8f2; --cr-ansi-8: #8490c4; --cr-ansi-9: #ff6e6e;
+        --cr-ansi-10: #69ff94; --cr-ansi-11: #ffffa5; --cr-ansi-12: #d6acff; --cr-ansi-13: #ff92df; --cr-ansi-14: #a4ffff;
+        --cr-ansi-15: #ffffff; --cr-ansi-fgd: #f8f8f2; --cr-ansi-bgd: #282a36; border-color: #44475a; }
+      .cr-ansi mark.cr-ansi-l { background: #44475a; border-left-color: #ff79c6; }
+      .cr-ansi .cr-ansi-n { color: #6272a4; }
+      .kn { --kn-accent: #ff79c6; --kn-line: #44475a; --kn-panel: #282a36; }
+      .kn-panel, .kn-label { color: #f8f8f2; }
+      .kn-title { background: #21222c; color: #a4acd4; }
+      .kn-n, .kn-time { color: #6272a4; }
+      .kn-mark { background: #44475a; }
+      .kn-node { background: #21222c; color: #f8f8f2; }
+      .kn-node small { color: #a4acd4; }
+      .kn-lit { box-shadow: 0 0 0 5px #ff79c633; }
+      .kn-label { background: #282a36; }
+      .kn-note { background: #f8f8f2; color: #282a36; }
+      .kn-packet { background: #bd93f9; color: #282a36; }
+    `,
+    sound: { wave: "triangle", echo: 0.3 },
+  };
+  // Life-science, medical and chemistry talks: a white, figure-ready stage that matches plots exported from Prism, R or
+  // matplotlib, Helvetica/Arial type and ink axes as journal figure guides ask, the Okabe-Ito colour-blind-safe set
+  // (Wong 2011) as --sci-* hues for marks with --sci-*-ink variants at >= 4.5:1 for text, viridis and blue-grey-
+  // vermillion scales, a math font for MathML, booktabs tables, figure captions and baseline-neutral sub/superscripts.
+  /** @type {CracktroDeck.Skin} */
+  const SCIENCE_SKIN = {
+    title: "Science",
+    summary: "White figure-ready slides, Helvetica type, colour-blind-safe data hues and math type for life-science talks",
+    scheme: "light",
+    light: {
+      base: [255, 255, 255], pattern: "none", glow: 0, drift: 0,
+      accent: ["#0072b2", "#56b4e9", "#005a8c", "#e6f2fa"],
+    },
+    lightTokens: {
+      "--surface": "#ffffff", "--ui-accent": "#005a8c",
+      "--sci-ink": "#111418", "--sci-ink-2": "#3d4550", "--sci-muted": "#5b6470", "--sci-accent": "#005a8c",
+      "--sci-axis": "#1a1a1a", "--sci-grid": "#e6e8eb", "--sci-rule": "#c9ced6", "--sci-band": "#0072b22e",
+      "--sci-black": "#000000",
+      "--sci-blue": "#0072b2", "--sci-blue-ink": "#0072b2", "--sci-vermillion": "#d55e00", "--sci-vermillion-ink": "#c05500",
+      "--sci-green": "#009e73", "--sci-green-ink": "#008561", "--sci-purple": "#cc79a7", "--sci-purple-ink": "#a26085",
+      "--sci-sky": "#56b4e9", "--sci-sky-ink": "#3b7ba0", "--sci-orange": "#e69f00", "--sci-orange-ink": "#9c6c00",
+      "--sci-yellow": "#f0e442", "--sci-yellow-ink": "#7d7722",
+      "--sci-c1": "#0072b2", "--sci-c2": "#d55e00", "--sci-c3": "#009e73", "--sci-c4": "#cc79a7", "--sci-c5": "#56b4e9", "--sci-c6": "#e69f00",
+      "--sci-sequential": "linear-gradient(90deg, #440154, #3b528b, #21918c, #5ec962, #fde725)",
+      "--sci-diverging": "linear-gradient(90deg, #0072b2, #f2f2f2, #d55e00)",
+      "--sci-math": '"STIX Two Math", "Cambria Math", "Latin Modern Math", "STIXGeneral", math, serif',
+    },
+    type: {
+      display: '"Helvetica Neue", Helvetica, Arial, "Liberation Sans", sans-serif',
+      sans: '"Helvetica Neue", Helvetica, Arial, "Liberation Sans", sans-serif',
+      mono: 'ui-monospace, Menlo, Consolas, "Liberation Mono", monospace',
+      features: '"tnum", "lnum"',
+    },
+    css: `
+      html, body { background: var(--surface); }
+      body.light { color: var(--sci-ink); }
+      .stage .l-grad .ch { background-image: linear-gradient(var(--sci-ink), var(--sci-ink)); }
+      body.light .kicker { color: var(--sci-accent); font-family: var(--sans); font-weight: 600; letter-spacing: .08em; }
+      .bh-head h2 { font-size: 118px; line-height: 1.05; letter-spacing: -.02em; }
+      body.light .bh-sub { color: var(--sci-ink-2); }
+      body.light .bh-row li { border-radius: 0; border-top-width: 2px; }
+      .stage math, .evd-math math { font-family: var(--sci-math); }
+      .stage math[display="block"] { margin: .4em 0; }
+      .stage sub, .stage sup { line-height: 0; }
+      .stage figcaption { color: var(--sci-ink-2); font-size: .72em; line-height: 1.35; }
+      .stage figcaption > :is(b, strong):first-child { color: var(--sci-ink); }
+      .stage table { border-collapse: collapse; border-top: 2px solid var(--sci-axis); border-bottom: 2px solid var(--sci-axis); font-variant-numeric: tabular-nums lining-nums; }
+      .stage thead th { border-bottom: 1px solid var(--sci-axis); font-weight: 600; text-align: left; }
+      .stage :is(th, td) { padding: .3em .8em; border-left: 0; border-right: 0; }
+      .cr-bib-footer { border-top: 1px solid var(--sci-rule); }
+      .cr-cite { color: var(--sci-accent); background: transparent; }
+    `,
+    sound: { music: false, volume: 0, ui: 0 },
+  };
+  // Product, sales and executive reviews: a white, print-safe stage with bold sans headings, tabular figures and KPI
+  // tokens. --biz-up, --biz-down and --biz-warn are >= 4.5:1 on white for deltas and status; --biz-blue is for fills;
+  // --biz-rule, --biz-tint and --biz-highlight are decorative backgrounds, never text.
+  /** @type {CracktroDeck.Skin} */
+  const BUSINESS_SKIN = {
+    title: "Business",
+    summary: "White slides, bold sans headings, tabular figures and KPI colours for product, sales and executive reviews",
+    scheme: "light",
+    light: {
+      base: [255, 255, 255], pattern: "none", glow: 0, drift: 0,
+      accent: ["#1570ef", "#0b4fa3", "#0a3d82", "#eaf2fd"],
+    },
+    lightTokens: {
+      "--surface": "#ffffff", "--ui-accent": "#1570ef",
+      "--biz-ink": "#101828", "--biz-ink-2": "#344054", "--biz-muted": "#475467", "--biz-rule": "#d0d5dd",
+      "--biz-accent": "#0b4fa3", "--biz-blue": "#1570ef", "--biz-tint": "#eaf2fd", "--biz-highlight": "#fef0c7",
+      "--biz-up": "#067647", "--biz-down": "#b42318", "--biz-warn": "#93370d",
+    },
+    type: {
+      display: '"Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif',
+      sans: '"Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif',
+    },
+    css: `
+      html, body { background: var(--surface); }
+      body.light { color: var(--biz-ink); }
+      .stage { font-variant-numeric: lining-nums tabular-nums; }
+      .stage h2 { font-weight: 700; letter-spacing: -.02em; }
+      .stage .l-grad .ch { background-image: linear-gradient(var(--biz-ink), var(--biz-ink)); }
+      body.light .kicker { font-family: var(--sans); font-weight: 600; letter-spacing: .1em; color: var(--biz-accent); }
+      body.light .cr-lede { color: var(--biz-ink-2); }
+      .bh-head h2 { font-size: 128px; line-height: 1.04; letter-spacing: -.03em; }
+      body.light .bh-sub { color: var(--biz-muted); }
+      body.light .bh-q { color: var(--biz-ink-2); }
+      body.light .bh-row li { border: 1px solid var(--biz-rule); border-top: 4px solid var(--bh); border-radius: 10px; background: var(--surface); box-shadow: 0 1px 3px rgba(16, 24, 40, .08); }
+      .cr-bib-footer { border-top: 1px solid var(--biz-rule); }
+      .cr-cite { color: var(--biz-accent); background: transparent; }
+    `,
+    sound: { music: false, volume: 0.5, ui: 0.5 },
+  };
+  const PRESENTATION_SKINS = {
+    editorial: {
+      title: "Editorial",
+      summary: "Italic headlines, oxblood rules and warm newsprint for essays and interviews",
+      scheme: "light",
+      light: {
+        base: [255, 248, 235], pattern: "none", glow: 0, drift: 0,
+        accent: ["#9d233d", "#68182c", "#831c35", "#f9e3de"],
+      },
+      lightTokens: { "--surface": "#fff8eb", "--ui-accent": "#831c35" },
+      type: { display: '"Bodoni MT", Didot, "Times New Roman", serif', sans: 'Georgia, Cambria, serif' },
+      css: `
+        html, body { background: var(--surface); }
+        .stage :is(h1, h2) { font-style: italic; font-weight: 400; letter-spacing: -.035em; }
+        .bh-head h2 { font-size: 132px; line-height: 1.04; }
+        body.light .stage .l-grad .ch { background-image: linear-gradient(#391b20, #391b20); }
+        body.light .kicker { color: var(--ui-accent); font: bold 24px/1.2 Georgia, serif; letter-spacing: .16em; }
+        body.light .bh-row li { background: transparent; border: 0; border-top: 6px double var(--bh); border-radius: 0; }
+        .cr-bib-footer { border-top: 3px double var(--ui-accent); }
+      `,
+      sound: { music: false, ui: 0.4 },
+    },
+    fieldbook: {
+      title: "Fieldbook",
+      summary: "Typewriter headings and a survey grid for field reports and expedition logs",
+      scheme: "light",
+      light: {
+        base: [245, 250, 236], pattern: "cross", cell: 42, grid: [42, 86, 57, .012, .024], glow: 0, drift: 0,
+        accent: ["#316345", "#193f32", "#235138", "#deedda"],
+      },
+      lightTokens: { "--surface": "#f5faec", "--ui-accent": "#235138" },
+      type: { display: '"Courier New", Courier, monospace', sans: '"Trebuchet MS", system-ui, sans-serif' },
+      css: `
+        html, body { background: var(--surface); }
+        .stage :is(h1, h2) { font-weight: 700; letter-spacing: -.055em; }
+        .bh-head h2 { font-size: 110px; line-height: 1.06; }
+        body.light .stage .l-grad .ch { background-image: linear-gradient(#193f32, #193f32); }
+        body.light .kicker { color: var(--ui-accent); font-family: var(--display); font-weight: 700; }
+        body.light .bh-row li { border: 2px dashed var(--bh); border-radius: 0; background: var(--surface); }
+        .stage figcaption { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+      `,
+      sound: { music: false, echo: 0 },
+    },
+    workshop: {
+      title: "Workshop",
+      summary: "Rounded lettering, violet dot paper and note cards for hands-on classes",
+      scheme: "light",
+      light: {
+        base: [250, 247, 255], pattern: "dots", cell: 26, grid: [96, 56, 159, .022, .04], glow: 0, drift: 0,
+        accent: ["#713abb", "#432075", "#572395", "#eee3ff"],
+      },
+      lightTokens: { "--surface": "#faf7ff", "--ui-accent": "#572395" },
+      type: { display: 'ui-rounded, "Arial Rounded MT Bold", "Mona Sans", system-ui, sans-serif', weight: 500 },
+      css: `
+        html, body { background: var(--surface); }
+        .stage :is(h1, h2) { font-weight: 800; letter-spacing: -.03em; }
+        .stage .ch { font-variation-settings: "wght" 800, "wdth" 105; }
+        .bh-head h2 { font-size: 124px; line-height: 1.04; }
+        body.light .stage .l-grad .ch { background-image: linear-gradient(#432075, #572395); }
+        body.light .kicker { color: var(--ui-accent); font-family: var(--display); font-weight: 750; text-transform: none; letter-spacing: .015em; }
+        body.light .bh-row li { border: 3px solid var(--bh); border-radius: 32px; box-shadow: 6px 6px #d9c4fb; }
+      `,
+      sound: { music: false, wave: "triangle", echo: 0.25 },
+    },
+    poster: {
+      title: "Poster",
+      summary: "Heavy condensed headlines and vermilion blocks for launches and rally talks",
+      scheme: "light",
+      light: {
+        base: [255, 245, 237], pattern: "none", glow: 0, drift: 0,
+        accent: ["#c53110", "#871e06", "#a5270b", "#ffdfce"],
+      },
+      lightTokens: { "--surface": "#fff5ed", "--ui-accent": "#a5270b" },
+      type: { display: 'Impact, "Arial Narrow", "Mona Sans", sans-serif', width: 85 },
+      css: `
+        html, body { background: var(--surface); }
+        .stage :is(h1, h2) { text-transform: uppercase; font-weight: 900; letter-spacing: -.04em; }
+        .stage .ch { font-variation-settings: "wght" 900, "wdth" var(--wdth); }
+        .bh-head h2 { font-size: 108px; line-height: .98; }
+        body.light .stage .l-grad .ch { background-image: linear-gradient(#161411, #161411); }
+        body.light .kicker { color: var(--ui-accent); font-family: var(--display); font-weight: 900; letter-spacing: .04em; border-left: .7em solid; padding-left: .4em; }
+        body.light .bh-row li { border: 3px solid #161411; border-radius: 0; box-shadow: 8px 8px var(--bh); }
+      `,
+      sound: { wave: "triangle", echo: 0, detune: 0 },
+    },
+    gallery: {
+      title: "Gallery",
+      summary: "Fine sans titles, spaced captions and hairline frames for photography and portfolios",
+      dark: {
+        base: [15, 14, 18], pattern: "none", glow: 0, drift: 0,
+        accent: ["#e9c68e", "#fff1d6", "#f5dcb4", "#3d2c19"],
+      },
+      light: {
+        base: [249, 249, 248], pattern: "none", glow: 0, drift: 0,
+        accent: ["#80511d", "#543610", "#704512", "#f5ead8"],
+      },
+      tokens: { "--surface": "#0f0e12", "--ui-accent": "#e9c68e" },
+      lightTokens: { "--surface": "#f9f9f8", "--ui-accent": "#704512" },
+      type: { display: '"Helvetica Neue", "Mona Sans", Arial, sans-serif', weight: 400 },
+      css: `
+        html, body { background: var(--surface); }
+        .stage :is(h1, h2) { font-weight: 300; letter-spacing: -.025em; }
+        .stage .ch { font-variation-settings: "wght" 300, "wdth" 100; }
+        .bh-head h2 { font-size: 118px; line-height: 1.06; }
+        body .stage .l-grad .ch { background-image: linear-gradient(#f6f4ef, #f6f4ef); }
+        body.light .stage .l-grad .ch { background-image: linear-gradient(#242220, #242220); }
+        .stage .kicker, .stage figcaption { font-family: var(--sans); font-weight: 400; letter-spacing: .18em; }
+        body.light .bh-row li, body:not(.light) .bh-row li { background: transparent; border: 1px solid var(--bh); border-radius: 0; }
+      `,
+      sound: { music: false, ui: 0 },
+    },
+  };
   const deepFreeze = o => {
     for (const v of Object.values(o)) if (v && typeof v === "object") deepFreeze(v);
     return Object.freeze(o);
   };
   const BUILTIN_SKINS = deepFreeze({
     github: { ...GITHUB_SKIN, slideTemplates: { mona: githubMona, floatingMona: githubFloatingMona } },
+    academic: ACADEMIC_SKIN,
+    dracula: { ...DRACULA_SKIN, slideTemplates: { codeTour: draculaCodeTour, device: draculaDevice, frame: draculaFrame } },
+    science: SCIENCE_SKIN,
+    business: BUSINESS_SKIN,
+    ...PRESENTATION_SKINS,
   });
   const PATTERNS = ["grid", "dots", "cross", "lines", "none"];
   const SKIN_KEY = storeKey("aw-skin");
@@ -1837,6 +2234,97 @@
       cls: cls ? `gh-floating-mona ${cls}` : "gh-floating-mona",
       mascot: new URL("assets/github-skin/mona-full.png", RUNTIME_SRC || location.href).href,
     });
+  }
+
+  // Dracula skin templates: an editor, terminal or browser window, or a phone or laptop, framing a screenshot or any
+  // element; a stepped code tour in an editor window; and a slide around one framed screenshot. Their CSS ships in
+  // the runtime with Dracula fallbacks, so they keep their look under other skins.
+  const DRACULA_FRAMES = ["editor", "terminal", "browser", "phone", "laptop"];
+  /** @param {CracktroDeck.DraculaFrameOptions} [options] @returns {HTMLElement} */
+  function draculaFrame(options = {}) {
+    const { kind = "browser", title, url, src, alt, content, label } = options;
+    if (!DRACULA_FRAMES.includes(kind)) throw new Error(`CracktroDeck.skins.dracula.slideTemplates.frame: kind must be one of ${DRACULA_FRAMES.join(", ")}`);
+    if ((src == null) === (content == null)) throw new Error("CracktroDeck.skins.dracula.slideTemplates.frame: pass exactly one of src or content");
+    if (src != null && (typeof src !== "string" || !src)) throw new Error("CracktroDeck.skins.dracula.slideTemplates.frame: src must be a non-empty image URL");
+    if (src != null && typeof alt !== "string") throw new Error("CracktroDeck.skins.dracula.slideTemplates.frame: alt is required with src (\"\" for a decorative image)");
+    if (content != null && !(content instanceof Node)) throw new Error("CracktroDeck.skins.dracula.slideTemplates.frame: content must be a DOM node");
+    const dots = h("span", { class: "dr-frame-dots", "aria-hidden": "true" }, h("i"), h("i"), h("i"));
+    const bar = kind === "browser" ? h("div", { class: "dr-frame-bar" }, dots, h("span", { class: "dr-frame-url" }, url || title || "localhost"))
+      : kind === "editor" || kind === "terminal" ? h("div", { class: "dr-frame-bar" }, dots, title ? h("span", { class: "dr-frame-title" }, title) : null)
+      : null;
+    const screen = h("div", { class: "dr-frame-screen" }, src != null ? h("img", { src, alt, decoding: "async" }) : content);
+    return h("div", { class: `dr-frame dr-frame-${kind}`, ...(label && { role: "group", "aria-label": label }) }, bar, screen);
+  }
+
+  /** @param {CracktroDeck.DraculaCodeTourOptions} options @returns {CracktroDeck.Slide} */
+  function draculaCodeTour({ title, kicker, file, code, first = 1, stops, ...meta }) {
+    const name = "CracktroDeck.skins.dracula.slideTemplates.codeTour";
+    if (!title) throw new Error(`${name}: title is required`);
+    if (!Array.isArray(stops) || !stops.length) throw new Error(`${name}: stops must be a non-empty array`);
+    const pre = ansi(code, { first, label: file ? `${file} source` : "Source code" });
+    pre.classList.add("dr-tour-code");
+    const lines = /** @type {HTMLElement[]} */ ([...pre.querySelectorAll(".cr-ansi-l")]);
+    const last = first + lines.length - 1;
+    for (const [i, stop] of stops.entries()) {
+      if (typeof stop?.note !== "string" || !stop.note.trim()) throw new Error(`${name}: stops[${i}].note must be a non-empty string`);
+      if (!Array.isArray(stop.lines) || stop.lines.some(n => !Number.isInteger(n) || n < first || n > last))
+        throw new Error(`${name}: stops[${i}].lines must list line numbers in ${first}-${last}`);
+    }
+    const span = (/** @type {readonly number[]} */ ls) => {
+      if (!ls.length) return "Whole file";
+      const lo = Math.min(...ls), hi = Math.max(...ls);
+      return lo === hi ? `Line ${lo}` : `Lines ${lo}–${hi}`;
+    };
+    const count = h("span", { class: "dr-tour-count" }),
+      where = h("span", { class: "dr-tour-where" }),
+      note = h("p", { class: "dr-tour-note" }),
+      pips = stops.map(() => h("i"));
+    const tour = reveal(pre, stops.length - 1, {
+      describe: step => stops[step]?.note,
+      onStep(i, _n, { instant }) {
+        const stop = stops[i], on = new Set(stop.lines);
+        lines.forEach((line, j) => line.classList.toggle("dr-on", on.has(first + j)));
+        pre.classList.toggle("dr-focus", on.size > 0);
+        pips.forEach((pip, j) => pip.classList.toggle("on", j <= i));
+        count.textContent = `${i + 1} / ${stops.length}`;
+        where.textContent = span(stop.lines);
+        note.textContent = stop.note;
+        const still = instant || reducedMotion();
+        const top = on.size ? lines[Math.min(...stop.lines) - first] : null;
+        if (top) pre.scrollTo?.({ top: Math.max(0, top.offsetTop - pre.clientHeight / 4), behavior: still ? "instant" : "smooth" });
+        if (!still) note.animate?.([{ opacity: 0, transform: "translateY(12px)" }, { opacity: 1, transform: "none" }], { duration: 280, easing: "cubic-bezier(.2,.8,.2,1)" });
+      },
+    });
+    const editor = draculaFrame({ kind: "editor", title: file, content: pre });
+    return {
+      reading: { summary: title, blocks: [
+        { type: "code", text: Array.isArray(code) ? code.join("\n") : String(code) },
+        { type: "text", text: stops.map((stop, i) => `${i + 1}. ${span(stop.lines)}: ${stop.note}`).join("\n") },
+      ] },
+      ...meta,
+      el: h("section", { class: "slide dr-tour" }, head(kicker, title),
+        h("div", { class: "dr-tour-body" }, editor,
+          h("aside", { class: "dr-tour-side" }, h("div", { class: "dr-tour-pips", "aria-hidden": "true" }, pips),
+            h("div", { class: "dr-tour-meta" }, count, where), note))),
+      enter: tour.enter,
+      onNext: tour.onNext,
+      onPrev: tour.onPrev,
+      steps: tour.steps,
+      describe: tour.describe,
+      still: tour.still,
+    };
+  }
+
+  /** @param {CracktroDeck.DraculaDeviceOptions} options @returns {CracktroDeck.Slide} */
+  function draculaDevice({ title, kicker, caption, kind = "browser", url, src, alt, content, frameTitle, ...meta }) {
+    if (!title) throw new Error("CracktroDeck.skins.dracula.slideTemplates.device: title is required");
+    const frame = draculaFrame({ kind, title: frameTitle, url, src, alt, content });
+    return {
+      reading: { summary: caption || alt || title },
+      ...meta,
+      el: h("section", { class: `slide dr-device dr-device-${kind}` }, head(kicker, title),
+        h("figure", { class: "dr-device-fig" }, frame, caption ? h("figcaption", {}, caption) : null)),
+    };
   }
 
   // Tiles: an n×n board of green swatches and code glyphs (text, or aw.icons names) where `flips` random tiles turn
@@ -4469,9 +4957,20 @@
     color-scheme: light; color: #1f2328; background: #fff; visibility: visible; }
   .slide.cr-bib-page h2 { font: 700 ${W * .03}px/1.2 var(--sans); margin: 0; }
   .slide.cr-bib-page .cr-bib-index { font-size: ${W * .013}px; }
+  .slide.cr-bib-auto { display: grid; grid-template-rows: auto minmax(0, 1fr); gap: ${H * .022}px;
+    padding: ${H * .055}px ${W * .047}px ${H * .09}px; color: light-dark(#1f2328, #f0f6fc); }
+  .cr-bib-auto > header { display: flex; align-items: center; gap: ${W * .016}px; }
+  .cr-bib-auto > header h2 { margin: 0; font: 700 ${W * .042}px/1.05 var(--display); }
+  .slide.cr-bib-auto [data-bibliography-index] { max-height: none; }
+  .slide.cr-bib-auto .cr-bib-index { font-size: ${W / 60}px; }
   .evd .cr-bib-item { font-size: var(--evd-text-size); color-scheme: dark; }
   .notes .cr-bib-item, .prv-notes .cr-bib-item { color-scheme: dark; }
   .slide [data-bibliography-index] { min-height: 0; min-width: 0; max-height: ${H * .72}px; display: grid; grid-template-rows: minmax(0, 1fr); }
+  .slide [data-bibliography-downloads] { display: inline-flex; align-items: center; gap: .4em; font: 600 ${W * .016}px/1 var(--mono); }
+  .cr-bib-download { display: inline-flex; align-items: center; gap: .35em; padding: .45em .6em; border: 1px solid currentColor;
+    border-radius: .4em; color: inherit; text-decoration: none; white-space: nowrap; }
+  .cr-bib-download svg { width: 1em; height: 1em; }
+  .cr-bib-download:hover { text-decoration: underline; }
   .slide .cr-bib-index { font: 400 ${W * .013}px/1.4 var(--sans); display: flex; flex-direction: column; min-height: 0; }
   .cr-bib-controls { display: flex; align-items: center; flex-wrap: wrap; gap: .75em; margin-bottom: .65em; }
   .cr-bib-controls input { min-width: 0; flex: 1 1 12em; padding: .4em .7em; border: 1px solid currentColor; border-radius: .4em;
@@ -4495,10 +4994,10 @@
     .cr-bib-footer .cr-cite { font-size: ${W * .031}px; }
     .slide :not(.cr-bib-footer) > .cr-cite { font-size: ${W * .025}px; }
   }
-  .cr-bib-index :focus-visible { outline: 3px solid currentColor; outline-offset: 2px; }
+  :is(.cr-bib-index, [data-bibliography-downloads]) :focus-visible { outline: 3px solid currentColor; outline-offset: 2px; }
   .cracktro-reader .cr-bib-item a { color: inherit; }
   @media print {
-    .cr-bib-controls, .cr-bib-copy { display: none; }
+    .cr-bib-controls, .cr-bib-copy, .slide [data-bibliography-downloads] { display: none; }
     .cr-bib-item { break-inside: avoid; }
   }
   /* --- show evidence: an in-slide button (stage px) opens a bundled excerpt over the held slide --- */
@@ -4507,7 +5006,11 @@
   .evb svg { width: 20px; height: 20px; flex: none; }
   .evb:hover, .evb:focus-visible, .evb.cue { opacity: 1; color: #79c0ff; background: #4493f826; border-color: #4493f8; box-shadow: 0 0 18px #4493f866; }
   .evb:focus-visible { outline: 4px solid #ab7df8; outline-offset: 4px; }
-  .evb-slot { position: absolute; right: 110px; top: 76px; z-index: 5; }
+  .evb.evb-slot { position: absolute; right: 110px; top: 76px; z-index: 5; display: inline-flex; align-items: center; gap: 10px;
+    width: auto; height: auto; min-height: 48px; padding: 8px 18px; border: 2px solid #58a6ff; border-radius: 999px; opacity: 1;
+    background: #14345c; color: #f0f6fc; box-shadow: 0 4px 14px #0006; font: 650 22px/1.2 var(--sans); white-space: nowrap; }
+  .evb.evb-slot svg { width: 24px; height: 24px; color: #a5d6ff; }
+  .evb.evb-slot:is(:hover, :focus-visible, .cue) { color: #fff; background: #1c497d; border-color: #a5d6ff; box-shadow: 0 4px 18px #0008; }
   .evb-slot.evb-low { top: 150px; }
   body.evd-hold .slide.active, body.evd-hold .slide.active * { animation-play-state: paused !important; }
   .evd { width: min(1180px, calc(100% - 32px)); max-height: calc(100% - 32px); padding: 0; border: 2px solid #4493f8; border-radius: 16px; background: #0d1117; color: #f0f6fc;
@@ -4704,6 +5207,61 @@
   .gh-floating-mona.cn-split .cn-copy { left: 360px; width: 620px; }
   .gh-floating-mona .cn-mascot { width: 360px; }
   @media (prefers-reduced-motion: reduce) { .gh-floating-mona .cn-mascot svg { animation: none !important; } }
+  /* Dracula skin templates (frame, codeTour, device) also keep their look under other skins. */
+  .dr-frame { position: relative; box-sizing: border-box; display: flex; flex-direction: column; width: 100%; height: 100%; min-width: 0; min-height: 0;
+    color: #f8f8f2; color-scheme: dark; }
+  .dr-frame-editor, .dr-frame-terminal, .dr-frame-browser { overflow: hidden; border: 1px solid #44475a; border-radius: 18px; background: #282a36;
+    box-shadow: 0 0 0 1px #bd93f926, 0 28px 80px -18px #191a21b3, 0 0 90px -30px #bd93f980; }
+  .dr-frame-bar { flex: none; display: flex; align-items: center; gap: 18px; height: 56px; padding: 0 22px; box-sizing: border-box;
+    border-bottom: 1px solid #44475a; background: #21222c; color: #a4acd4; font: 500 21px/1 var(--mono); }
+  .dr-frame-dots { display: flex; flex: none; gap: 10px; }
+  .dr-frame-dots i { width: 15px; height: 15px; border-radius: 50%; background: #ff5555; }
+  .dr-frame-dots i:nth-child(2) { background: #f1fa8c; }
+  .dr-frame-dots i:nth-child(3) { background: #50fa7b; }
+  .dr-frame-title, .dr-frame-url { min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+  .dr-frame-editor .dr-frame-title { align-self: stretch; display: flex; align-items: center; padding: 0 22px; margin-bottom: -1px;
+    border-top: 3px solid #ff79c6; background: #282a36; color: #f8f8f2; }
+  .dr-frame-url { flex: 1; max-width: 900px; margin: 0 auto; padding: 9px 22px; border-radius: 999px; background: #282a36; color: #bcc2e0; text-align: center; }
+  .dr-frame-screen { position: relative; display: flex; flex-direction: column; flex: 1; min-height: 0; overflow: hidden; background: #282a36; }
+  .dr-frame-screen > img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top center; }
+  .dr-frame-screen > .cr-ansi { flex: 1; min-height: 0; overflow: auto; border: 0; border-radius: 0; }
+  .dr-frame-terminal .dr-frame-screen { background: #191a21; }
+  .dr-frame-phone { width: auto; aspect-ratio: 9 / 19.5; padding: 16px; border-radius: 64px; background: #191a21;
+    box-shadow: inset 0 0 0 3px #44475a, 0 0 0 2px #6272a4, 0 28px 80px -18px #191a21b3, 0 0 90px -30px #ff79c680; }
+  .dr-frame-phone::before { content: ""; position: absolute; z-index: 1; top: 30px; left: 50%; width: 26%; height: 30px; border-radius: 999px;
+    background: #000; transform: translateX(-50%); }
+  .dr-frame-phone .dr-frame-screen { border-radius: 48px; }
+  .dr-frame-laptop { width: auto; aspect-ratio: 16 / 10.6; margin-bottom: 30px; padding: 20px 20px 26px; border-radius: 26px 26px 6px 6px;
+    background: #191a21; box-shadow: inset 0 0 0 3px #44475a, 0 0 90px -30px #bd93f980; }
+  .dr-frame-laptop::after { content: ""; position: absolute; left: -7%; right: -7%; bottom: -30px; height: 30px; border-radius: 4px 4px 22px 22px;
+    background: linear-gradient(#6272a4, #44475a 45%, #21222c); }
+  .dr-frame-laptop .dr-frame-screen { border-radius: 6px; }
+  .dr-tour, .dr-device { display: flex; flex-direction: column; gap: 32px; padding: 64px 96px 60px; box-sizing: border-box; }
+  .dr-tour > .cr-head, .dr-device > .cr-head { flex: none; }
+  :where(.dr-tour, .dr-device) > .cr-head > h2 { font: 700 68px/1.08 var(--display); letter-spacing: -.02em; }
+  :where(.dr-tour, .dr-device) > .cr-head > .kicker { font: 600 22px/1 var(--mono); letter-spacing: .14em; text-transform: uppercase;
+    color: var(--dracula-pink, light-dark(#a3144d, #ff79c6)); }
+  .dr-tour-body { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr) 500px; grid-template-rows: minmax(0, 1fr); align-items: center; gap: 48px; }
+  .dr-tour-body > .dr-frame { height: auto; max-height: 100%; }
+  .dr-tour .dr-tour-code { position: relative; padding: 20px 0; font: 500 25px/1.55 var(--mono); }
+  .dr-tour .cr-ansi-l { transition: opacity .3s, background-color .3s, border-color .3s; }
+  .dr-tour .dr-focus .cr-ansi-l:not(.dr-on) { opacity: .45; }
+  .dr-tour .cr-ansi-l.dr-on { background: #44475a; border-left-color: #ff79c6; }
+  .dr-tour-side { display: flex; flex-direction: column; justify-content: center; gap: 22px; min-width: 0; }
+  .dr-tour-pips { display: flex; gap: 8px; }
+  .dr-tour-pips i { flex: 1; height: 6px; border-radius: 3px; background: var(--dracula-line, light-dark(#dcdce8, #44475a)); transition: background .3s; }
+  .dr-tour-pips i.on { background: linear-gradient(90deg, var(--dracula-purple, light-dark(#644ac9, #bd93f9)), var(--dracula-pink, light-dark(#a3144d, #ff79c6))); }
+  .dr-tour-meta { display: flex; justify-content: space-between; gap: 16px; font: 600 22px/1.2 var(--mono); letter-spacing: .08em; }
+  .dr-tour-count { color: var(--dracula-pink, light-dark(#a3144d, #ff79c6)); }
+  .dr-tour-where { color: var(--dracula-ink-3, light-dark(#55557a, #a4acd4)); }
+  .dr-tour-note { margin: 0; font: 400 36px/1.38 var(--sans); text-wrap: pretty; }
+  .dr-device-fig { flex: 1; min-height: 0; margin: 0; display: flex; flex-direction: column; align-items: center; gap: 22px; }
+  .dr-device-fig > .dr-frame { flex: 1; min-height: 0; }
+  .dr-device-editor .dr-device-fig > .dr-frame, .dr-device-terminal .dr-device-fig > .dr-frame, .dr-device-browser .dr-device-fig > .dr-frame { width: min(100%, 1500px); }
+  .dr-device-fig > figcaption { flex: none; max-width: 1400px; text-align: center; font: 400 28px/1.35 var(--sans);
+    color: var(--dracula-ink-3, light-dark(#55557a, #a4acd4)); }
+  @media (prefers-reduced-motion: reduce) { .dr-tour .cr-ansi-l, .dr-tour-pips i { transition: none; } }
+  @media (forced-colors: active) { .dr-frame { border: 2px solid CanvasText; } .dr-tour .cr-ansi-l.dr-on { outline: 3px solid Highlight; } }
   /* aw.history: scrolling timeline (track translates, cards fade in as the playhead crosses them) */
   .hs { position: relative; overflow: hidden; font-family: var(--sans); color: #f0f6fc; --c: #4493f8;
     mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent); }
@@ -5981,6 +6539,8 @@
           if (s.evidence) {
             const b = evidence(s.evidence);
             b.classList.add("cr-evb-slot");
+            b.removeAttribute("aria-label");
+            b.append("Evidence");
             if (PROTO[s.group] || s.experimental) b.classList.add("cr-evb-low");
             s.el.append(b);
           }
@@ -6014,6 +6574,23 @@
     let learningStorage = null;
     try { learningStorage = localStorage; } catch {}
     const publishedReading = config.captions?.reading || window.CracktroReading;
+    // Append after band placement and ID assignment so authored links and slide numbers stay stable.
+    let autoBibliography = -1;
+    if (slides.some((_, n) => citations(n).length) && !slides.some(s => publishedReading?.[s.id]?.bibliographyIndex)) {
+      let id = "bibliography";
+      for (let k = 2; slides.some(s => s.id === id) || Object.hasOwn(publishedReading, id); k++) id = `bibliography-${k}`;
+      const row = rows.at(-1);
+      const appendix = {
+        id, group: row.group, band: rows.length - 1, step: slides.length - row.start,
+        el: h("section", { class: "slide cr-bib-auto" },
+          h("header", {}, h("h2", {}, "Bibliography"),
+            h("nav", { "data-bibliography-downloads": "", "aria-label": "Citation downloads" })),
+          h("div", { "data-bibliography-index": "" })),
+      };
+      autoBibliography = slides.length;
+      row.items.push(appendix);
+      slides.push(appendix);
+    }
     const learner = createLearning(slides.map(slide => ({ id: slide.id, learning: publishedReading?.[slide.id]?.learning })), learningStorage, `cracktro-learning:${location.pathname}`);
     // Deprecated: a slide-level `evidence` field still renders its top-right button, but evidence belongs on the flow
     // node that represents its source, so the proof opens in context.
@@ -7547,7 +8124,8 @@
       if (citations(n).some(c => c.display)) paintCitations(n, slideSteps()?.[0] || 0);
       if (isBibliography(n)) {
         const host = slides[n].el.querySelector("[data-bibliography-index]");
-        if (host) host.replaceChildren(bibliographyIndex());
+        if (host) host.replaceChildren(bibliographyIndex({ copy: false }));
+        slides[n].el.querySelector("[data-bibliography-downloads]")?.replaceChildren(...bibliographyDownloads());
       }
       notes.scrollTop = 0;
       paintPresenter(n);
@@ -7950,7 +8528,11 @@
       pw = null;
     // joins the pair's channel once a pairing id exists (an audience window creates one when it opens the presenter)
     function connect() {
-      if (bc || !sid || EMBED || typeof BroadcastChannel !== "function") return;
+      if (bc || !sid || EMBED || typeof BroadcastChannel !== "function") {
+        if (!bc && sid) dbgPresenter("%s not joining the channel: %s", ROLE, EMBED ? "embedded deck" : "no BroadcastChannel");
+        return;
+      }
+      dbgPresenter("%s joins the presenter channel", ROLE);
       bc = new BroadcastChannel(`${SID_KEY}:${sid}`);
       bc.addEventListener("message", onPeer);
     }
@@ -7958,7 +8540,9 @@
       if (!bc || !(linked || force)) return;
       try {
         bc.postMessage({ ...m, role: ROLE });
-      } catch {}
+      } catch (error) {
+        dbgPresenter("%s post %s failed: %s", ROLE, m.t, /** @type {any} */ (error)?.name);
+      }
     }
     // finished drawings only; a drag in progress travels as inkd and joins the full state on pointerup
     const inkOf = s => (s.ink || []).map(g => g._shape).filter(Boolean);
@@ -8009,6 +8593,7 @@
     }
     function setLinked(on) {
       if (on === linked) return;
+      dbgPresenter("%s %s", ROLE, on ? "linked to its peer" : "unlinked from its peer");
       linked = on;
       if (!on) {
         peerN = -1;
@@ -8020,8 +8605,13 @@
     }
     function adopt(n) {
       peerN = n;
-      if (redT) pendingGo = n;
-      else if (n !== cur) go(n);
+      if (redT) {
+        dbgPresenter("peer move to slide %d deferred until the staged transition ends", n);
+        pendingGo = n;
+      } else if (n !== cur) {
+        dbgPresenter("adopting peer slide %d (was %d)", n, cur);
+        go(n);
+      }
     }
     // called at the end of show(): apply a peer move that waited for a staged transition (the slide it replaces is never
     // reported), else report a local move
@@ -8030,7 +8620,10 @@
       if (pendingGo != null) {
         const p = pendingGo;
         pendingGo = null;
-        if (p !== n) return go(p);
+        if (p !== n) {
+          dbgPresenter("applying deferred peer move to slide %d (shown %d)", p, n);
+          return go(p);
+        }
       }
       if (linked && n !== peerN && !pdfBusy && !vidRun) {
         peerN = n;
@@ -8052,7 +8645,10 @@
       if (!key || nv) setView(nv);
     }
     function onPeer({ data: m }) {
-      if (!m || typeof m !== "object" || m.role === ROLE || lobby || (readingMode && m.t !== "bye")) return;
+      if (!m || typeof m !== "object" || m.role === ROLE || lobby || (readingMode && m.t !== "bye")) {
+        if (m && typeof m === "object" && m.role !== ROLE && m.t !== "inkd") dbgPresenter("%s ignored peer %s while %s", ROLE, m.t, lobby ? "in the lobby" : "reading");
+        return;
+      }
       peerView = true;
       try {
         onPeerMsg(m);
@@ -8062,6 +8658,8 @@
     }
     function onPeerMsg(m) {
       const n = Number.isInteger(m.n) && m.n >= 0 && m.n < slides.length ? m.n : -1;
+      // a drag in progress (inkd) arrives every frame: not logged
+      if (m.t !== "inkd") dbgPresenter("%s got %s n=%s linked=%s", ROLE, m.t, m.n, linked);
       if (m.t === "hello") {
         // a (re)loaded peer starts fresh: reset this slide's steps and send the slide and drawings to adopt
         setLinked(true);
@@ -8109,11 +8707,21 @@
     addEventListener("pagehide", () => post({ t: "bye" }));
     function openPresenter() {
       if (PRESENTER || EMBED) return;
-      if (typeof BroadcastChannel !== "function") return toast("Presenter view needs a browser with BroadcastChannel");
-      if (pw && !pw.closed) return pw.focus();
+      if (typeof BroadcastChannel !== "function") {
+        dbgPresenter("open refused: no BroadcastChannel");
+        return toast("Presenter view needs a browser with BroadcastChannel");
+      }
+      if (pw && !pw.closed) {
+        dbgPresenter("presenter window already open: focusing it");
+        return pw.focus();
+      }
       // linked to a presenter window this one did not open (it reloaded): reopening by name would reload that window
-      if (linked) return toast("The presenter view is already open in another window");
+      if (linked) {
+        dbgPresenter("open refused: already linked to a presenter window this one did not open");
+        return toast("The presenter view is already open in another window");
+      }
       if (!sid) {
+        dbgPresenter("creating a pairing id");
         const r = new Uint8Array(8);
         if (globalThis.crypto?.getRandomValues) crypto.getRandomValues(r);
         else for (let i = 0; i < r.length; i++) r[i] = (Math.random() * 256) | 0;
@@ -8126,6 +8734,7 @@
       pwOpening = true;
       setTimeout(() => (pwOpening = false), 3000);
       pw = window.open(`${location.pathname}${location.search}${hashFor(cur)}&presenter=${sid}`, `cracktro-presenter-${sid}`, "popup,width=1280,height=800");
+      dbgPresenter("presenter window opened=%s at slide %d", !!pw, cur);
       if (!pw) toast("Allow pop-ups to open the presenter view");
     }
     function toast(text) {
@@ -8939,7 +9548,7 @@
       const s = slides[n];
       return s && !locks.has(s) ? publishedReading?.[s.id]?.bibliography || [] : [];
     }
-    const isBibliography = n => !locks.has(slides[n]) && publishedReading?.[slides[n].id]?.bibliographyIndex;
+    const isBibliography = n => n === autoBibliography || (!locks.has(slides[n]) && publishedReading?.[slides[n].id]?.bibliographyIndex);
     const sourceNumbers = new Map();
     slides.forEach((_, n) => citations(n).forEach(({ ref }) => {
       if (!sourceNumbers.has(ref)) sourceNumbers.set(ref, sourceNumbers.size + 1);
@@ -8949,7 +9558,7 @@
       const close = h("button", { class: "fz-x", type: "button", onclick: () => bibDialog.close() }, "Close · Esc");
       bibDialog.replaceChildren(h("div", { class: "evd-b" },
         h("div", { class: "evd-bar" }, h("h2", { class: "evd-t", id: "cr-bib-title" }, "Bibliography"), close),
-        bibliographyIndex(true)
+        bibliographyIndex({ dialog: true })
       ));
       bibDialog.showModal();
       bibDialog.querySelector("input")?.focus();
@@ -9027,14 +9636,34 @@
         return entry;
       }));
     }
-    function bibliographyIndex(dialog = false, selection = null) {
+    function bibliographyDownloads() {
+      if (EMBED || pdfBusy) return [];
+      const records = new Map(), entries = new Map();
+      slides.forEach((s, n) => {
+        for (const { ref, record } of citations(n)) {
+          records.set(ref, record);
+          const tex = publishedReading?.[s.id]?.bibliographyBibtex?.[ref];
+          if (tex) entries.set(ref, tex);
+        }
+      });
+      if (!records.size) return [];
+      const link = (format, badge, file, type, text) => h("a", {
+        class: "cr-bib-download", href: `data:${type};charset=utf-8,${encodeURIComponent(text)}`,
+        download: file, title: `Download ${format}`, "aria-label": `Download ${format}`,
+      }, strokeIcon({ "aria-hidden": "true" }, path("M12 3v12m-5-5 5 5 5-5M5 16v4h14v-4")), badge);
+      const links = [link("CSL-JSON", "CSL", "bibliography.csl.json", "application/json", `${JSON.stringify([...records.values()], null, 2)}\n`)];
+      if (entries.size === records.size) links.push(link("BibTeX", "BIB", "bibliography.bib", "text/plain",
+        [...records.keys()].map(ref => entries.get(ref)).join("\n")));
+      return links;
+    }
+    function bibliographyIndex({ dialog = false, selection = null, copy = dialog || !EMBED } = {}) {
       const works = new Map();
       const groups = new Set();
       slides.forEach((s, i) => {
         if ((selection && !selection.has(i)) || (EMBED && !isBibliography(cur) && i !== cur)) return;
         for (const c of citations(i)) {
           groups.add(s.group);
-          if (!works.has(c.ref)) works.set(c.ref, { entry: sourceEntry(c, true, dialog || !EMBED), uses: new Map() });
+          if (!works.has(c.ref)) works.set(c.ref, { entry: sourceEntry(c, true, copy), uses: new Map() });
           const { uses } = works.get(c.ref);
           if (!uses.has(i)) uses.set(i, []);
           uses.get(i).push(c);
@@ -10615,7 +11244,7 @@
     }
     async function pdfReferences(lib, order, out, run) {
       const el = h("section", { class: "slide cr-bib-page", "aria-hidden": "true" },
-        h("h2", {}, "References"), bibliographyIndex(false, new Set(order)));
+        h("h2", {}, "References"), bibliographyIndex({ selection: new Set(order) }));
       stage.append(el);
       try {
         return await renderPdfPages(lib, { el, group: slides[cur].group }, out, run, el.querySelector(".cr-bib-results"));
@@ -10790,7 +11419,9 @@
           if (run.cancelled) return;
           say(`Rendering slide ${i + 1} of ${order.length}: ${label(slides[n])}`);
           try {
-            pages.push(...await pdfPages(lib, n, out, run));
+            if (n === autoBibliography && order.some(i => citations(i).length))
+              pages.push(...await pdfReferences(lib, order, out, run));
+            else pages.push(...await pdfPages(lib, n, out, run));
           } catch (e) {
             if (e instanceof Error && e.name !== "SecurityError") e.message = `${label(slides[n])}: ${e.message}`;
             throw e;
@@ -12347,5 +12978,5 @@
     }
   }
 
-  window.CracktroDeck = { h: deckElement, s: svgElement, skins: BUILTIN_SKINS, letters, resetIndex, kbd, keys, head, card, ansi, reveal, stepper, evidence, explain, math, phone, slide, lazyEngine, registerWorker, registerToolbarButton, create, synth, uiSound, interactiveFrame, load, deck: () => DECK, font, reducedMotion, now, animationLoops, embed: EMBED, presenter: PRESENTER, aw, fuzzy: Object.freeze({ bounds: fuzzyBounds, score: fuzzyScore }), release: RELEASE && Object.freeze({ ...RELEASE }) };
+  window.CracktroDeck = { h: deckElement, s: svgElement, skins: BUILTIN_SKINS, letters, resetIndex, kbd, keys, head, card, image, ansi, reveal, stepper, evidence, explain, math, phone, slide, lazyEngine, registerWorker, registerToolbarButton, create, synth, uiSound, interactiveFrame, load, deck: () => DECK, font, reducedMotion, now, animationLoops, embed: EMBED, presenter: PRESENTER, aw, fuzzy: Object.freeze({ bounds: fuzzyBounds, score: fuzzyScore }), release: RELEASE && Object.freeze({ ...RELEASE }) };
 })();

@@ -1,13 +1,13 @@
 ---
 name: cracktro-refresh-ready-for-review
-description: Recompute the measured data on the cracktro "Agents review first. Humans meet a clean pull request." slide and update deck.js.
+description: Recompute the measured data on the cracktro "Agents play the review rounds, so a person steps in once." slide and update its deck file.
 ---
 
-# Refresh "Agents review first. Humans meet a clean pull request."
+# Refresh "Agents play the review rounds, so a person steps in once."
 
 Host plan for slide `#ready-for-review` in `cracktro/`. It reuses the skill's read-only helper
 `.agents/skills/cracktro/refresh/pr-review-squared.mjs` (same signals as the gh-aw slide `#pull-request-review-squared`
-it was remade from). Load `.agents/skills/cracktro/SKILL.md` first. Never read `cracktro/deck.js` whole; `grep -n`, then
+it was remade from). Load `.agents/skills/cracktro/SKILL.md` first. Edit `cracktro/deck/ready-for-review.js`; `grep -n`, then
 `view_range`.
 
 ## Workflows mined
@@ -22,17 +22,17 @@ it was remade from). Load `.agents/skills/cracktro/SKILL.md` first. Never read `
 
 ## 1. Slide
 
-- Marker: `// ---------- slide: ready-for-review ----------` (`grep -n "slide: ready-for-review" cracktro/deck.js`).
-- CSS prefix `s-rfr-`; group `process`. The flow (Draft-to-Ready card, five reviewer lanes, PR Sous Chef and its loop) is illustrative and
-  has no data; do not touch it.
-- Measured data lives in that block only:
+- File: `cracktro/deck/ready-for-review.js` (CSS prefix `s-rfr-`, group `review`). Both rallies (before lane, agents-first
+  lane, round counts 4 and 1, five reviewer rail, three passes) are illustrative and have no data; do not touch them.
+- Measured data lives in that file only:
   1. `const peak = rv(4, ...)`: the big number `"1.8 h"` (`s-rfr-num`), the two `s-rfr-src` lines
      (`MEASURED · github/gh-aw PRs merged 15 Oct – 13 Nov 2026 · snapshot 14 Nov 2026`,
-     `One repository, not a controlled comparison · n = 678 reviewed PRs`); the secondary counts (938 of 1,263
-     checked, 1,337 reviews, 965 Copilot fix commits) live only in `notes` and the slides.md Reading, not on stage.
-  2. `SAY[4]`: repeats the median, window and snapshot.
-  3. `notes:` What line: median, window, snapshot and the secondary counts.
-- Also in `cracktro/slides.md` section `{#ready-for-review}`: Summary, last caption, last Steps bullet and Reading.
+     `n = 678 agent-reviewed PRs · one repository · no baseline without agents, not a controlled comparison`); the
+     secondary counts (938 of 1,263 checked, 1,337 reviews, 965 Copilot fix commits) live only in `notes` and the
+     slide Reading, not on stage.
+  2. `SAY[4]`: repeats the median, n, window and snapshot.
+  3. `notes:` What line: median, n, window, snapshot and the secondary counts.
+- Also in `cracktro/slides/ready-for-review.md`: Summary, last caption, last Steps bullet and Reading.
 - Also `.cracktro-work/stories/ready-for-review.json` evidence `e2`/`e3` and the Story block below.
 
 ## 2. Window & snapshot
@@ -74,7 +74,7 @@ When rolling the window, use the helper's numbers for everything and say so in t
 
 1. Run the query for the new window; keep `/tmp/rfr.json`.
 2. Big number: `readyToMergeHours.median`, one decimal + ` h` (`"1.8 h"`). If it reaches two digits, check the lede at
-   x 440 still clears the number (run overflow.mjs).
+   x 560 still clears the number (run overflow.mjs).
 3. Source lines: window `D Mon – D Mon YYYY`, snapshot date, `n = <readyToMergeHours.n>`. Keep the caveat
    `One repository, not a controlled comparison`.
 4. Footnote: `checked` of `merged`, `reviews.total`, `fixCommits`, thousands comma.
@@ -85,7 +85,7 @@ When rolling the window, use the helper's numbers for everything and say so in t
 ## 6. Validation
 
 ```bash
-node --check cracktro/deck.js
+node --check cracktro/deck/ready-for-review.js
 node .agents/skills/cracktro/scaffold.mjs --reading          # do not commit captions.js unless asked
 node .agents/skills/cracktro/story/check.mjs --deck cracktro --slides cracktro/slides.md --no-rank .cracktro-work/stories/ready-for-review.json
 node .agents/skills/cracktro/refresh/evidence.mjs            # the Show evidence excerpt still matches its pinned lines
@@ -189,61 +189,62 @@ node .agents/skills/cracktro/verify/shoot.mjs <url> ready-for-review --theme lig
   ],
   "narrative": {
     "patterns": [
-      "prevention",
-      "transformation"
+      "transformation",
+      "prevention"
     ],
-    "thesis": "Ready for review flips one PR from draft to ready; agents review it in parallel and PR Sous Chef loops their reviews until it converges, so a person meets a clean PR: median 1.8 h to merge on gh-aw.",
+    "thesis": "Agents play the review rounds between reviewers and PR Sous Chef, so a person steps in once, on a clean PR; on gh-aw, ready for review to merge took a median 1.8 h (no baseline without agents).",
     "structure": "tension",
     "techniques": [
-      "specificity",
-      "callback",
-      "juxtaposition"
+      "juxtaposition",
+      "extended-metaphor",
+      "specificity"
     ],
     "beats": [
       {
-        "assertion": "Ready for review is a state change: the same pull request flips from draft to ready.",
+        "assertion": "Before agents, a person is pulled into every review round (illustrative).",
+        "evidence": [
+          "e4"
+        ],
+        "visual": "top lane: the PR bounces like a rally ball between author and human reviewer rails; Mona pops at each human touch; counter climbs to 4, labelled illustrative"
+      },
+      {
+        "assertion": "Ready for review is a state change that starts the agents.",
         "evidence": [
           "e1"
         ],
-        "visual": "one PR card: dashed grey Draft with a Ready for review button flips to solid green Ready"
+        "visual": "bottom lane: the same PR pill flips from dashed grey Draft to solid green Ready; Show evidence opens the ready_for_review trigger"
       },
       {
-        "assertion": "That event starts reviewers in parallel.",
+        "assertion": "Agents play the rounds: reviewers and PR Sous Chef trade the PR until it converges.",
         "evidence": [
           "e1",
-          "e4"
-        ],
-        "visual": "fan-out to five purple reviewer bars filling at their own pace; Show evidence opens the ready_for_review trigger"
-      },
-      {
-        "assertion": "PR Sous Chef eats the reviews, applies them and loops the PR back to the reviewers until it converges.",
-        "evidence": [
           "e5",
           "e3"
         ],
-        "visual": "fan-in to the purple PR Sous Chef node; a purple loop arrow back to the reviewer lanes, a dot rides it per pass, three pass pips, then Converged"
+        "visual": "purple rally between 5 agent reviewers and PR Sous Chef rails, three passes, converged tick; human counter stays 0"
       },
       {
-        "assertion": "Only then does a person appear, on a clean pull request.",
+        "assertion": "A person steps in once, on a clean pull request.",
         "evidence": [
-          "e2"
+          "e5"
         ],
-        "visual": "green clean PR with evidence ticks; Mona reviews and merges"
+        "visual": "green line to a single large Mona; counter 1 human touch against 4 above"
       },
       {
-        "assertion": "Measured: median 1.8 h from ready for review to merge.",
+        "assertion": "Measured: median 1.8 h from ready for review to merge, with no baseline without agents.",
         "evidence": [
           "e2",
           "e3"
         ],
-        "visual": "blue bracket from the ready card to the human; one accented number with source and caveat; secondary counts in the notes"
+        "visual": "blue bracket from the Ready pill to Mona; one accented number with source, n, window and caveat"
       }
     ],
     "limits": [
       "one repository, not a controlled comparison",
+      "no measured baseline without agent review: the before lane and its four human rounds are illustrative, not a measured comparison",
       "the five reviewer lanes are illustrative; gh-aw runs three reviewer workflows at the pinned commit",
       "the three review passes are illustrative; in gh-aw PR Sous Chef nudges the Copilot coding agent rather than editing the PR itself",
-      "no measured baseline without agent review, so no before/after"
+      "the x axis counts review rounds, not time"
     ]
   },
   "concepts": [
@@ -307,9 +308,7 @@ node .agents/skills/cracktro/verify/shoot.mjs <url> ready-for-review --theme lig
           "originality": 2,
           "performance": 3
         }
-      },
-      "selected": true,
-      "rationale": "Keeps the speaker's pptx story, shows ready for review as a state change and the review loop as a visible cycle, puts the human only at the end, and lands one measured number with its window and caveat; the tiles are accurate but forgettable."
+      }
     },
     {
       "stars": 9,
@@ -341,53 +340,87 @@ node .agents/skills/cracktro/verify/shoot.mjs <url> ready-for-review --theme lig
           "performance": 1
         }
       }
+    },
+    {
+      "stars": 11,
+      "name": "Review rally",
+      "metaphor": "table-tennis rally",
+      "mechanics": "two juxtaposed rallies on one grid of review rounds: before, the PR bounces between author and a human, Mona popping up at every return; agents first, the same PR flips Draft to Ready and rallies between agent reviewers and PR Sous Chef until it converges, then a single Mona; counters read 4 vs 1 human touches; a bracket lands the measured 1.8 h median",
+      "scores": {
+        "intent": 3,
+        "mapping": 3,
+        "evidence": 3,
+        "surprise": 3,
+        "comprehension": 3,
+        "originality": 3,
+        "feasibility": 3
+      },
+      "visual": {
+        "techniques": [
+          "custom:rally-strip",
+          "big-number"
+        ],
+        "composition": "juxtaposed",
+        "animation": "progressive-reveal",
+        "scores": {
+          "perception": 3,
+          "accuracy": 2,
+          "memorability": 3,
+          "accessibility": 3,
+          "originality": 3,
+          "performance": 3
+        }
+      },
+      "selected": true,
+      "rationale": "Beats the inspection line because the image itself carries the point: four human faces in a rally against one at the end is sketchable at thumbnail size, the flow detail survives as the agents' rally, and the before lane is labelled illustrative instead of faking a measured baseline the data does not have."
     }
   ],
   "metaphor": {
-    "world": "Factory inspection line",
+    "world": "Table-tennis rally",
     "mapping": [
       {
-        "source": "draft pull request flipping to ready",
-        "target": "part released onto the line"
+        "source": "pull request",
+        "target": "the ball"
       },
       {
-        "source": "agent reviewers",
-        "target": "parallel inspection stations"
+        "source": "author and human reviewer, or agent reviewers and PR Sous Chef",
+        "target": "the two players at either end of the table"
       },
       {
-        "source": "PR Sous Chef",
-        "target": "rework station that sends the part back to inspection"
+        "source": "a review round",
+        "target": "one return across the table"
       },
       {
-        "source": "clean PR + evidence",
-        "target": "inspected part with its certificate"
+        "source": "merge by a person",
+        "target": "the point is won"
       }
     ],
     "mechanics": [
-      "composition: stations left to right in the order the part travels, with a return loop from rework to inspection",
-      "revelation: each station appears only when the part reaches it; the person appears last",
-      "animation: the same PR card changes state from Draft to Ready",
-      "evidence: the bracket measures the line from ready for review to merged"
+      "composition: two lanes juxtaposed on the same grid of rounds so faces can be counted against each other",
+      "animation: the ball travels the zigzag and each touch pops in when it lands",
+      "revelation: the agents' lane appears only after the before rally; the single person appears last",
+      "evidence: a bracket measures ready for review to merged and lands the measured median"
     ]
   },
-  "layout": "Transform pipeline",
-  "interaction": "press once per stage; Show evidence on the reviewers opens the ready_for_review trigger of gh-aw's code quality reviewer",
+  "layout": "Side-by-side race / strike-out",
+  "interaction": "press once per stage; Show evidence by the agent reviewers opens the ready_for_review trigger of gh-aw's code quality reviewer",
   "band": {
     "id": "process",
-    "role": "How the factory reviews its own output: the pull request from #safety-and-control flips to ready, goes round the PR Sous Chef review loop and reaches a person; hands off to #feedback-loops"
+    "role": "How the factory reviews its own output: the pull request from #safety-and-control flips to ready, agents play the review rounds through PR Sous Chef and a person steps in once; hands off to #feedback-loops"
   },
   "visualization": {
-    "takeaway": "Ready for review starts agent reviews and a PR Sous Chef loop, so a person meets a clean pull request: median 1.8 h from ready for review to merge on gh-aw.",
+    "takeaway": "Agents play the review rounds, so a person steps in once on a clean pull request: median 1.8 h from ready for review to merge on gh-aw, with no baseline without agents.",
     "audience": "Universe mainstage developers and engineering leaders who know pull requests and Actions, not gh-aw internals.",
-    "data": "One measured median (1.8 h, n = 678) and three secondary counts (notes and reading only) for github/gh-aw PRs merged 15 Oct - 13 Nov 2026; the flow is illustrative.",
+    "data": "One measured median (1.8 h, n = 678) and three secondary counts (notes and reading only) for github/gh-aw PRs merged 15 Oct - 13 Nov 2026; both rallies and their round counts are illustrative.",
     "intent": [
+      "comparison",
       "flow"
     ],
     "patterns": [
-      "journey",
-      "reveal"
+      "contrast",
+      "journey"
     ],
-    "inventory": "story/check.mjs --visuals: flow-diagram already on #safety-and-control; this is the deck's only big-number and only data slide among classified slides; 13 of 18 slides unclassified, so a lower bound."
+    "inventory": "Neighbours: #review-the-process (loom opener), #feedback-loops (control loop + line chart), #aspire-qa-loops (bars inside a loop), #how-prs-land (histograms). No other rally or juxtaposed touch-count strip in the deck; big-number stays the only measured mark here."
   },
   "review": {
     "stage": "slide",
@@ -397,20 +430,20 @@ node .agents/skills/cracktro/verify/shoot.mjs <url> ready-for-review --theme lig
       "mechanism": 3,
       "grounding": 3,
       "significance": 2,
-      "metaphor": 2,
-      "delight": 2,
+      "metaphor": 3,
+      "delight": 3,
       "visual": 3,
-      "originality": 2,
+      "originality": 3,
       "honesty": 3,
       "coherence": 3
     },
-    "notes": "Flow illustrative in notes and reading (no on-stage pill, deck-wide choice); the number is measured with window, snapshot, n and caveat; Draft vs Ready distinguished by dash and label, not colour alone; secondary counts moved off stage to the notes and reading.",
+    "notes": "Plan/self: both rallies are labelled illustrative on stage; the only measured mark is the 1.8 h median with window, snapshot, n and the caveat 'no baseline without agents, not a controlled comparison'; touches are distinguished by shape and face, not colour alone; secondary counts stay in notes and reading.",
     "tests": {
-      "removal": "Without the inspection-line framing the slide still reads as a review flow plus one measured median.",
-      "substitution": "An inspection line fits: parts are checked at stations and sent back from rework to inspection until they pass, as pull requests are reviewed, fixed and reviewed again.",
-      "causality": "No causal claim: the median describes gh-aw's process, not an improvement over a baseline.",
-      "diversity": "Three concepts differ in technique and composition: tiles on a dashboard, a sequential flow with a big number, and a superposed strip-plot race.",
-      "encoding": "Stages are categorical positions; the dashed versus solid card encodes the draft versus ready state; the loop arrow encodes repeated review passes; only the big number and the bracket carry measured meaning."
+      "removal": "Remove the before lane and the slide loses its contrast but still reads as agents rallying the PR before one human touch plus one measured median.",
+      "substitution": "A rally fits: a review round is a return across the table, and the person's effort is how often they must return the ball.",
+      "causality": "No causal claim: the before lane is illustrative and the median describes gh-aw's process, not an improvement over a measured baseline.",
+      "diversity": "Four concepts differ in technique and composition: tiles on a dashboard, a sequential flow, a superposed strip-plot race and a juxtaposed rally strip.",
+      "encoding": "Position on a shared grid of rounds (not time) encodes each touch; face markers count human touches; counters state 4 vs 1 as illustrative; only the big number and bracket carry measured meaning."
     }
   },
   "reconsider": [

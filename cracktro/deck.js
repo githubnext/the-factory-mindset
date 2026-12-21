@@ -216,52 +216,11 @@
     },
   };
   // ---------- bands, solo rows and tours ----------
-  // group -> header. Solo groups have no BANDS entry, so no header slide; SOLO labels their rows.
-  const BANDS = {
-    // How the factory works: four mindset shifts, plus a separate band that defines the factory after the first shift.
-    // The first shift keeps the `process` id so existing #process links still open it; the second keeps
-    // `review-the-process` for the same reason, though its story is transforming any existing process.
-    process: {
-      title: "Agents are Power Tools",
-      id: "process",
-      kicker: "Coding to designing",
-      question: "How do agents become part of a production line?",
-      icon: "shieldCheck",
-    },
-    review: {
-      title: "Transform your process",
-      subtitle: "Start from where you are. Weave agents into your existing process.",
-      id: "review-the-process",
-      kicker: "Replacing to weaving",
-      question: "Where do agents fit into the processes you already run?",
-      icon: "check",
-    },
-    steady: {
-      title: "The Steady Factory",
-      subtitle: "Stop chasing bursts. Run slow, steady agents you can predict and manage.",
-      id: "the-steady-factory",
-      kicker: "Bursts to subscriptions",
-      question: "Why do steady, manageable agents beat an uncontrolled swarm?",
-      icon: "calendar",
-    },
-    scale: {
-      title: "Scale the factory",
-      subtitle: "Stop building each factory by hand. Grow one into many and keep them consistent.",
-      id: "scale-the-factory",
-      kicker: "One repo to many",
-      question: "How does one factory become many and stay consistent?",
-      icon: "repo",
-    },
-    "evidence": {
-      title: "gh-aw builds gh-aw",
-      subtitle: "Measured on its own repository",
-      id: "evidence",
-      kicker: "Evidence",
-      question: "Does a factory of agentic workflows actually ship, run and get adopted?",
-      icon: "github",
-    },
-  };
-  const SOLO = { intro: "Title", phone: "Phone to pull request", quote: "Augmentation, automation, reconstruction", thesis: "The factory mindset", definition: "Factory definition", metaphor: "The factory mindset" };
+  // Every band opens with an authored slide (deck/<id>.js) instead of a runtime band header, so no group has a BANDS
+  // entry; SOLO labels the rows. The openers keep the old header ids (#process, #review-the-process,
+  // #the-steady-factory, #scale-the-factory, #evidence) so existing links still open them.
+  const BANDS = {};
+  const SOLO = { intro: "Title", phone: "Phone to pull request", quote: "Augmentation, automation, reconstruction", process: "Agents are Power Tools", definition: "Factory definition", review: "Transform your process", thesis: "The factory mindset", steady: "The Steady Factory", scale: "Scale the factory", "evidence": "gh-aw builds gh-aw", metaphor: "The factory mindset" };
   // name -> { title, summary, bands?, slides? }; open with #<id>&tour=<name>. Short tours list content ids only.
   const TOURS = {
     short: {

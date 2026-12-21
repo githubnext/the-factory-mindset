@@ -3,104 +3,158 @@ window.CracktroDeck.slide({
   scope: true,
   build: ({ h, s, stepper, how, eyebrow, frame }) => {
     const P = "s-acd";
-    const TX = 214, Y1 = 500, Y2 = 910;
-    const STOPS = [["Build", 700], ["Test", 1000], ["Deploy", 1300]];
-    const X0 = 380, XE = 1560;
+    const BY = 820, GY = 1000, BX0 = 140, BX1 = 1300;
+    const DONE = [["Build", 400], ["Test", 600], ["Deploy", 800]];
+    const EMPTY = [1000, 1200];
     const CSS = `
       .${P} { --u-accent: var(--u-pink); --u-accent-ink: var(--u-pink-ink); }
-      .${P} .${P}-t { font-size: 80px; line-height: 1.08; }
+      .${P} .${P}-t { font-size: 76px; line-height: 1.06; }
       .${P}-t > span { display: block; }
       .${P} .${P}-t > .u-em { color: var(--u-pink); opacity: 0; transition: opacity .6s .15s; }
       .${P}.is-gap .${P}-t > .u-em { opacity: 1; }
       .${P}-art { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; overflow: visible; pointer-events: none; }
-      .${P}-ah { fill: var(--u-ink); }
-      .${P}-ah2 { fill: var(--u-ink-3); }
-      .${P}-br { stroke: var(--u-ink-3); stroke-width: 2; fill: none; }
-      .${P}-dash { stroke: var(--u-ink-3); stroke-dasharray: 10 8; }
-      .${P}-slot { fill: var(--u-canvas); stroke: var(--u-ink-3); stroke-width: 2; stroke-dasharray: 6 6; }
-      .${P}-pulse { fill: var(--u-green); }
+      .${P}-ink { fill: var(--u-canvas); stroke: var(--u-ink); stroke-width: 4; stroke-linejoin: round; }
+      .${P}-dk { fill: var(--u-ink); }
+      .${P}-ln { fill: none; stroke: var(--u-ink); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+      .${P}-belt { fill: none; stroke: var(--u-ink); stroke-width: 4; stroke-dasharray: 14 10; }
+      .${P}-ghost { fill: none; stroke: var(--u-ink-3); stroke-width: 3; stroke-dasharray: 10 10; transition: stroke .4s; }
+      .${P}.is-rail .${P}-ghost { stroke: var(--u-blue); stroke-width: 4; }
+      .${P}-pc rect { fill: var(--u-canvas); stroke: var(--u-ink); stroke-width: 3; transition: fill .25s; }
+      .${P}-pc text { font: 600 30px/1 var(--sans); text-anchor: middle; fill: var(--u-ink-3); paint-order: stroke; stroke: var(--u-canvas); stroke-width: 6px; }
+      .${P}-pc.is-ok rect { fill: var(--u-green-1); }
+      .${P}-pc.is-ok text { fill: var(--u-green-ink); stroke: var(--u-green-1); }
+      .${P}-pc.is-j rect { fill: var(--u-pink-lt); stroke: var(--u-pink); }
+      .${P}-pc.is-j text { fill: var(--u-pink-ink); stroke: var(--u-pink-lt); }
+      .${P}-bin { fill: var(--u-canvas); stroke: var(--u-green); stroke-width: 4; stroke-linejoin: round; }
+      .${P}-binok { fill: var(--u-green-1); stroke: var(--u-green); stroke-width: 3; }
+      .${P}-bk { font: 400 20px/1 var(--mono); letter-spacing: .12em; text-anchor: middle; fill: var(--u-green-ink); paint-order: stroke; stroke: var(--u-canvas); stroke-width: 8px; }
+      .${P}-box rect { fill: var(--u-pink-lt); stroke: var(--u-pink); stroke-width: 3; }
+      .${P}-box text { font: 500 22px/1 var(--sans); text-anchor: middle; fill: var(--u-ink); paint-order: stroke; stroke: var(--u-pink-lt); stroke-width: 6px; }
+      .${P}-box text.${P}-q { font-weight: 700; font-size: 30px; fill: var(--u-pink-ink); }
+      .${P}-drop { opacity: 0; transform: translateY(-420px); transition: opacity .3s, transform .55s cubic-bezier(.5,0,.75,1.25);
+        transition-delay: calc(var(--i) * 110ms + .15s); }
+      .${P}.is-gap .${P}-drop { opacity: 1; transform: none; }
+      .${P}-who { opacity: 0; transition: opacity .5s .9s; }
+      .${P}.is-gap .${P}-who { opacity: 1; }
       .${P}-lab { position: absolute; margin: 0; font: 400 20px/1 var(--mono); letter-spacing: .14em; text-transform: uppercase;
-        white-space: nowrap; color: var(--u-ink-2); }
-      .${P} .${P}-trig { position: absolute; left: 64px; top: ${Y1 - 20}px; width: 300px; box-sizing: border-box; justify-content: center;
-        padding: 8px 0; color: var(--u-blue-ink); }
-      .${P}-st { position: absolute; top: 416px; width: 300px; margin: 0 0 0 -150px; text-align: center;
-        font: 400 48px/1 var(--display); font-variation-settings: "wght" 400, "wdth" var(--u-dwdth); letter-spacing: -0.02em; }
-      .${P} .${P}-n { position: absolute; width: 28px; height: 28px; margin: -16px 0 0 -16px; transition: background .3s, border-color .3s; }
-      .${P} .${P}-n.is-lit { --u-c: var(--u-green); background: var(--u-green); }
-      .${P} .${P}-out { position: absolute; left: ${XE + 16}px; top: ${Y1 - 20}px; color: var(--u-green-ink); transition: background .3s, color .3s; }
-      .${P} .${P}-out.on { color: var(--u-canvas); }
-      .${P}-gap, .${P}-rail { opacity: 0; transition: opacity .6s; }
-      .${P} .${P}-main { transition: opacity .6s, background .3s, border-color .3s, color .3s; }
-      .${P}.is-gap .${P}-main { opacity: .4; }
-      .${P}-big { position: absolute; margin: 0; white-space: nowrap; color: var(--u-ink);
+        white-space: nowrap; color: var(--u-ink-2); background: var(--u-canvas); padding: 4px 6px; }
+      .${P} .${P}-trig { position: absolute; left: 110px; top: 556px; color: var(--u-blue-ink); background: var(--u-canvas); }
+      .${P}-st { position: absolute; top: 470px; width: 240px; margin: 0 0 0 -120px; text-align: center;
         font: 400 44px/1 var(--display); font-variation-settings: "wght" 400, "wdth" var(--u-dwdth); letter-spacing: -0.02em; }
+      .${P} .${P}-pink { color: var(--u-pink-ink); }
+      .${P}-gap, .${P}-rail { opacity: 0; transition: opacity .6s; }
       .${P}.is-gap .${P}-gap, .${P}.is-rail .${P}-rail { opacity: 1; }
-      .${P}-cards { position: absolute; left: ${X0}px; top: 680px; display: flex; gap: 28px; margin: 0; padding: 0; list-style: none; }
-      .${P} .${P}-card { padding: 18px 30px; font: 400 32px/1.2 var(--sans); white-space: nowrap; color: var(--u-ink);
-        opacity: 0; transform: translateY(-24px); transition: opacity .45s, transform .45s cubic-bezier(.2,.9,.2,1);
-        transition-delay: calc(var(--i) * 90ms + .2s); }
-      .${P}.is-gap .${P}-card { opacity: 1; transform: none; }
-      .${P}.is-rail .${P}-card { opacity: .5; transition-delay: 0s; }
-      .${P} .${P}-lab.${P}-pink { color: var(--u-pink-ink); }
-      .${P} .${P}-pr { position: absolute; left: ${XE + 16}px; top: ${Y2 - 20}px; color: var(--u-green-ink); }
-      .${P}-still, .${P}-still *, .motion-off .${P} * { transition: none !important; }
-      @media (prefers-reduced-motion: reduce) { .${P}, .${P} * { transition: none !important; } }
+      .${P}-call { position: absolute; left: 930px; top: 404px; margin: 0; width: 800px; }
+      .${P}-call b { display: block; font: 400 20px/1.3 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--u-blue-ink); }
+      .${P}-call > span { display: flex; align-items: center; gap: 20px; margin-top: 10px; font: 400 32px/1.2 var(--sans); color: var(--u-ink); }
+      .${P} .${P}-pr { color: var(--u-blue-ink); border-style: dashed; background: var(--u-canvas); }
+      .${P}-still *, .motion-off .${P} * { transition: none !important; }
+      @media (prefers-reduced-motion: reduce) { .${P} * { transition: none !important; } }
     `;
     if (!document.getElementById(`${P}-css`)) document.head.append(h("style", { id: `${P}-css` }, CSS));
 
-    const head = (id, cls) => s("marker", { id, viewBox: "0 0 10 10", refX: 8, refY: 5, markerWidth: 7, markerHeight: 7, orient: "auto" },
-      s("path", { class: cls, d: "M0 0L10 5L0 10z", "data-cracktro-arrow": "ignore" }));
-    const xs = [X0, ...STOPS.map(st => st[1]), XE];
-    const segs = xs.slice(1).map((x, i) => s("path", {
-      class: "u-wire", d: `M${i ? xs[i] + 18 : xs[i]} ${Y1}H${x - 18}`, "marker-end": `url(#${P}-ah)` }));
-    const pulse = s("circle", { class: `${P}-pulse`, cx: X0, cy: Y1, r: 10, opacity: 0 });
+    const gantry = (cx, ghost) => {
+      if (ghost) return s("g", {}, s("path", { class: `${P}-ghost`, d: `M${cx - 60} ${BY}V556H${cx + 60}V${BY}` }),
+        s("rect", { class: `${P}-ghost`, x: cx - 34, y: 640, width: 68, height: 48, rx: 6 }));
+      const head = s("g", {}, s("path", { class: `${P}-ln`, d: `M${cx} 564V640` }),
+        s("rect", { class: `${P}-ink`, x: cx - 36, y: 636, width: 72, height: 50, rx: 6 }),
+        s("rect", { class: `${P}-dk`, x: cx - 24, y: 686, width: 48, height: 8, rx: 3 }));
+      return { g: s("g", {}, s("rect", { class: `${P}-ink`, x: cx - 66, y: 560, width: 12, height: BY - 560 }),
+        s("rect", { class: `${P}-ink`, x: cx + 54, y: 560, width: 12, height: BY - 560 }),
+        s("rect", { class: `${P}-ink`, x: cx - 76, y: 546, width: 152, height: 18, rx: 4 }), head), head, cx };
+    };
+    const stations = DONE.map(([, x]) => gantry(x));
+    const beltLine = s("path", { class: `${P}-belt`, d: `M${BX0 + 20} ${BY + 14}H${BX1 - 20}` });
+    const parcels = [0, 1, 2, 3, 4].map(() => {
+      const t = s("text", { x: 0, y: 11 }, "");
+      const g = s("g", { class: `${P}-pc` }, s("rect", { x: -26, y: -52, width: 52, height: 52, rx: 5 }), s("g", { transform: "translate(0 -26)" }, t));
+      return { g, t };
+    });
+    const PILE = [
+      [1462, 916, 124, 84, -3, "Triage"], [1592, 906, 134, 94, 2, "Docs drift"],
+      [1474, 830, 128, 84, 4, "Flaky test"], [1608, 834, 104, 70, -5, "?"],
+      [1466, 746, 164, 82, -2, "Review prep"], [1646, 770, 72, 62, 7, "?"],
+      [1524, 670, 118, 74, 3, "Cleanup"],
+    ];
+    const pile = PILE.map(([x, y, w, ht, r, lab], i) => s("g", { class: `${P}-drop`, style: `--i:${PILE.length - 1 - i}` },
+      s("g", { class: `${P}-box`, transform: `rotate(${r} ${x + w / 2} ${y + ht / 2})` },
+        s("rect", { x, y, width: w, height: ht, rx: 5 }),
+        s("text", { x: x + w / 2, y: y + ht / 2 + 8, class: lab === "?" ? `${P}-q` : "" }, lab))));
+    const who = s("g", { transform: "translate(1776 1000) scale(1.3)" },
+      s("g", { class: `${P}-ln` }, s("path", { d: "M-30 0L0 -96L24 0" }), s("path", { d: "M0 -96L56 -142" }),
+        s("path", { d: "M54 -140L72 -84" }), s("path", { d: "M44 -132L22 -176" })),
+      s("circle", { class: `${P}-ink`, cx: 82, cy: -150, r: 18 }),
+      s("g", { transform: "translate(0 -96) rotate(-39)" },
+        [[-4, -60, 80, 56], [4, -114, 64, 52]].map(([x, y, w, ht]) =>
+          s("g", { class: `${P}-box` }, s("rect", { x, y, width: w, height: ht, rx: 5 }))),
+        s("path", { class: `${P}-ln`, d: "M24 2V-62M52 2V-62", style: "stroke-width:3" })));
     const art = s("svg", { class: `${P}-art`, viewBox: "0 0 1920 1080", "aria-hidden": "true", focusable: "false" },
-      s("defs", {}, head(`${P}-ah`, `${P}-ah`), head(`${P}-ah2`, `${P}-ah2`)),
-      s("g", { class: `${P}-main` }, segs, pulse,
-        s("path", { class: `${P}-br`, d: `M${X0} 532v12H1710v-12` })),
-      s("g", { class: `${P}-rail` },
-        s("path", { class: `u-wire ${P}-dash`, d: `M${TX} 524V${Y2}H${XE - 4}`, "marker-end": `url(#${P}-ah2)` }),
-        STOPS.map(([, x]) => s("rect", { class: `${P}-slot`, x: x - 28, y: Y2 - 28, width: 56, height: 56, rx: 8 }))));
-    const nodes = STOPS.map(([, x]) => h("span", { class: `u-node ${P}-n ${P}-main`, style: { left: `${x}px`, top: `${Y1}px` } }));
-    const shipped = h("span", { class: `u-pill u-green ${P}-out ${P}-main` }, "Shipped");
+      s("path", { class: `${P}-ln`, d: `M100 ${GY}H1900`, style: "stroke-width:3" }),
+      s("path", { class: `${P}-ink`, d: "M160 640H300L262 724H198Z" }),
+      [200, 560, 920, 1260].map(x => s("rect", { class: `${P}-dk`, x: x - 7, y: BY + 26, width: 14, height: GY - BY - 26 })),
+      stations.map(st => st.g), EMPTY.map(x => gantry(x, true)),
+      s("rect", { class: `${P}-ink`, x: BX0, y: BY, width: BX1 - BX0, height: 28, rx: 14 }), beltLine,
+      s("path", { class: `${P}-bin`, d: `M1312 880V${GY}H1440V880` }),
+      [[1330, 952], [1384, 952], [1356, 900]].map(([x, y]) => s("rect", { class: `${P}-binok`, x, y, width: 44, height: 44, rx: 4 })),
+      s("text", { class: `${P}-bk`, x: 1376, y: 860 }, "SHIPPED"),
+      parcels.map(p => p.g),
+      s("g", { class: `${P}-who` }, who), pile);
     const title = h("h2", { class: `u-h ${P}-t` },
-      h("span", {}, "CI/CD already runs the script."), " ", h("span", { class: "u-em" }, "It stops where judgment starts."));
-    const WORK = ["Triage issues", "Fix docs drift", "Chase flaky tests"];
+      h("span", {}, "CI/CD runs every script."), " ", h("span", { class: "u-em" }, "Judgment work still rides on your back."));
     const root = frame(`u-process ${P}`, eyebrow("Automation today · CI/CD"), title, art,
-      h("p", { class: `${P}-lab`, style: { left: "64px", top: "444px" } }, "Trigger"),
       h("span", { class: `u-pill u-blue ${P}-trig` }, "push to main"),
-      STOPS.map(([name, x]) => h("p", { class: `${P}-st ${P}-main`, style: { left: `${x}px` } }, name)),
-      nodes, shipped,
-      h("p", { class: `${P}-lab ${P}-main`, style: { left: `${X0}px`, top: "562px" } }, "Scripted · same steps every run · nobody types them"),
-      h("p", { class: `${P}-lab ${P}-gap ${P}-pink`, style: { left: `${X0}px`, top: "640px" } }, "Still by hand · needs judgment"),
-      h("ul", { class: `${P}-cards`, "aria-label": "Still by hand" },
-        WORK.map((w, i) => h("li", { class: `u-card u-pink ${P}-card`, "--i": i }, w))),
-      h("p", { class: `${P}-big ${P}-rail`, style: { left: `${X0}px`, top: "824px" } }, "Same Actions rails: triggers, runners, permissions"),
-      h("span", { class: `u-pill u-green ${P}-pr ${P}-rail` }, "PR · you review"));
+      DONE.map(([name, x]) => h("p", { class: `${P}-st`, style: { left: `${x}px` } }, name)),
+      h("p", { class: `${P}-lab`, style: { left: "300px", top: "900px" } }, "Scripted · same steps every run · nobody types them"),
+      h("p", { class: `${P}-lab ${P}-pink ${P}-gap`, style: { left: "1440px", top: "560px" } }, "Needs judgment · by hand"),
+      h("p", { class: `${P}-call ${P}-rail` }, h("b", {}, "Same rails · triggers, runners, permissions"),
+        h("span", {}, "These stations stand empty.", h("span", { class: `u-pill ${P}-pr` }, "→ PR · you review"))));
     const slideEl = root.firstChild;
 
     const reduced = () => window.CracktroDeck.reducedMotion();
-    const TRAVEL = 1800, PERIOD = 2600, DELAY = 400;
-    let step = 0, t0 = 0, lit = 0;
-    const light = n => {
-      lit = n;
-      nodes.forEach((el, i) => el.classList.toggle("is-lit", i < n));
-      shipped.classList.toggle("on", n > STOPS.length);
+    const V = 100, L = 1000, PERIOD = L / V * 1000;
+    let step = 0, t0 = 0;
+    const place = dt => {
+      const d = dt * V / 1000;
+      parcels.forEach((p, i) => {
+        const x = 250 + ((d + i * 200 + 150) % L);
+        const j = step >= 1 && i % 2 === 1;
+        const ok = !j && x >= 800;
+        p.g.classList.toggle("is-j", j);
+        p.g.classList.toggle("is-ok", ok);
+        p.t.textContent = j ? "?" : ok ? "✓" : "";
+        const fade = x < 270 ? (x - 250) / 20 : x > 1270 ? Math.max(0, (1290 - x) / 20) : 1;
+        p.g.setAttribute("transform", `translate(${x.toFixed(1)} ${BY})`);
+        p.g.setAttribute("opacity", fade.toFixed(2));
+      });
+      stations.forEach(st => {
+        const hit = parcels.some((p, i) => {
+          const x = 250 + ((d + i * 200 + 150) % L);
+          return !(step >= 1 && i % 2 === 1) && Math.abs(x - st.cx) < 18;
+        });
+        st.head.setAttribute("transform", hit ? "translate(0 18)" : "");
+      });
+      beltLine.setAttribute("stroke-dashoffset", (-d % 24).toFixed(1));
+      who.setAttribute("transform", `translate(1776 ${(1000 - Math.abs(Math.sin(dt / 380 * Math.PI)) * 6).toFixed(1)}) scale(1.3)`);
     };
     const paint = () => {
       slideEl.classList.toggle("is-gap", step >= 1);
       slideEl.classList.toggle("is-rail", step >= 2);
     };
+    const freeze = () => {
+      place(0);
+      parcels.forEach((p, i) => { if (i > 2 && !p.g.classList.contains("is-j")) p.g.setAttribute("opacity", 0); });
+    };
     const go = (n, jump) => {
       step = n;
       slideEl.classList.toggle(`${P}-still`, !!jump || reduced());
       paint();
+      if (reduced()) freeze();
       if (jump && !reduced()) { void slideEl.offsetWidth; slideEl.classList.remove(`${P}-still`); }
     };
     const SAY = [
-      "CI/CD already runs the script. A push to main triggers a pipeline: build, test, deploy, then Shipped. A pulse runs the line and each station turns green. Under it: scripted, same steps every run, nobody types them.",
-      "It stops where judgment starts. The pipeline fades back and three pink cards drop in below it, marked still by hand, needs judgment: triage issues, fix docs drift, chase flaky tests.",
-      "A dashed rail branches from the same trigger, labelled same Actions rails: triggers, runners, permissions. Its three stations are empty, and it ends in a pull request you review.",
+      "CI/CD runs every script. A line-art conveyor: a push to main drops parcels onto a belt that runs under three stations, Build, Test and Deploy. Each station's press stamps the parcel, it turns green and falls into a Shipped bin. Two more stations at the end of the belt are empty dashed outlines.",
+      "Judgment work still rides on your back. Pink parcels marked with a question mark now ride the belt too; the presses stay up and they reach the end unstamped. Past the Shipped bin they pile up in a heap labelled needs judgment, by hand: triage, docs drift, flaky test, review prep, cleanup. A person carries two more strapped to their back.",
+      "The two empty stations turn blue. Same rails: triggers, runners, permissions; these stations stand empty, and what would come out is a pull request you review.",
     ];
     const st = stepper(2, {
       onStep: (k, n, o) => {
@@ -108,42 +162,28 @@ window.CracktroDeck.slide({
         if (via === "still") {
           step = k;
           slideEl.classList.add(`${P}-still`);
-          pulse.setAttribute("opacity", 0);
-          light(STOPS.length + 1);
           paint();
+          freeze();
           return;
         }
-        if (via === "enter") {
-          t0 = window.CracktroDeck.now();
-          light(o.direction < 0 || reduced() ? STOPS.length + 1 : 0);
-          pulse.setAttribute("opacity", 0);
-        }
+        if (via === "enter") t0 = window.CracktroDeck.now();
         go(k, via === "enter");
+        if (reduced()) freeze();
       },
       describe: k => SAY[k],
     });
+    freeze();
     return {
       group: "process",
       notes:
-        "What: CI/CD on GitHub Actions is the automation this room already runs: a push to main triggers build, test and deploy, the same scripted steps every run. Illustrative and qualitative; no measured claims.\nWhy: It grounds the quote's automation stage in something familiar, then shows its limit: work that needs judgment (triage, docs drift, flaky tests, cleanup, review prep) is still done by hand.\nWhen: First in the Agents are Power Tools band, after its header; let the pulse ship, press → for the leftover work, press → for the empty rail, and leave what runs on it to the thesis slide.",
+        "What: CI/CD on GitHub Actions is automation this room already runs: a push to main and the same build, test and deploy steps ship every time. Illustrative picture; no measured claims.\nWhy: It shows the limit of that automation: work that needs judgment (triage, docs drift, flaky tests, cleanup, review prep) passes the stations unstamped and piles up for a person to carry by hand.\nWhen: First slide after the Agents are Power Tools opener; let a few parcels ship, press → for the pile on your back, press → to light the empty stations, and leave what goes in them to the next slide.",
       el: root,
       ...st,
       tick(t) {
         if (reduced()) return;
-        const dt = t - t0 - DELAY;
-        const loops = window.CracktroDeck.animationLoops();
-        const n = Math.floor(Math.max(0, dt) / PERIOD);
-        const f = (Math.max(0, dt) % PERIOD) / TRAVEL;
-        if (dt < 0 || n >= loops || f > 1) {
-          pulse.setAttribute("opacity", 0);
-          if (n >= loops && lit <= STOPS.length) light(STOPS.length + 1);
-          return;
-        }
-        const x = X0 + f * (XE - X0);
-        pulse.setAttribute("cx", Math.round(x));
-        pulse.setAttribute("opacity", 1);
-        const reached = xs.slice(1).filter(v => x >= v - 4).length;
-        if (reached > lit) light(reached);
+        const cap = window.CracktroDeck.animationLoops() * PERIOD;
+        const dt = Math.max(0, t - t0);
+        if (dt >= cap) freeze(); else place(dt);
       },
     };
   },

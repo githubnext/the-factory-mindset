@@ -1,4 +1,4 @@
-// Steady achieves throughput: two simulated highways with the same road and the same demand. A second-order macroscopic
+// Meter the ramps and more cars leave the same road: two simulated highways with the same road and the same demand. A second-order macroscopic
 // traffic model (Saint-Venant/Payne–Whitham form with Kerner–Konhäuser closure) runs in Cracktro's built-in PDE engine.
 // A slide worker advances the drawn cars from its snapshots; WebGL renders them. Interchanges are diamond on-ramps laid
 // out with highway geometry: clothoid (Euler spiral) transitions into circular arcs, a tangent, an acceleration lane and a taper.
@@ -17,7 +17,9 @@
       const YC = [404, 764];
       const RAMPS = [0.22, 0.5, 0.78], W_CELLS = 8, N = 300;
       const K = 475, GAP = 14 / LPX, GAP_PX = 14;
-      const MS_PER_UNIT = 2000, HOLD_T = 40;
+      // HOLD_T per animation loop: with the default 8 loops the live model holds at time 40. Both exits converge by
+      // time ~15, so stills, reduced motion and the takeaway fast-forward to STEADY_T (cheap enough to settle quickly).
+      const MS_PER_UNIT = 2000, HOLD_T = 5, STEADY_T = 24, SETTLED_T = 15, EARLY_T = 12;
       // veh/h at the exit: capacity of the equilibrium curve (q_max = 0.1394) is shown as 2,000 veh/h/lane x 3 lanes
       const VEH_H = 6000 / 0.1394, KMH = 120;
       const CSS = `
@@ -25,7 +27,8 @@
         .${P}-lede { position: absolute; left: var(--u-mx); top: 206px; margin: 0; max-width: 1700px; font-size: 30px; color: var(--u-ink-2); }
         .${P}-cv { position: absolute; left: ${CV.x}px; top: ${CV.y}px; width: ${CV.w}px; height: ${CV.h}px; pointer-events: none; }
         .${P}-side { position: absolute; left: var(--u-mx); width: 300px; transition: opacity .5s; }
-        .${P}-side .u-pill { font-size: 17px; }
+        .${P}-side .u-pill { font-size: 17px; background: var(--surface); }
+        .${P}-lede, .${P}-tag, .${P}-ovf, .${P}-stamp, .${P}-take { background: var(--surface); }
         .${P}-big { display: inline-block; margin-top: 18px; font: 400 92px/1 var(--display); letter-spacing: -0.04em; font-variant-numeric: tabular-nums; }
         .${P}-unit { font: 400 20px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--u-ink-3); margin-left: 8px; }
         .${P}-cap { margin: 16px 0 0; font: 400 17px/1.35 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--u-ink-3); }
@@ -42,13 +45,36 @@
           font: 400 16px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--u-ink-2); transition: opacity .4s; }
         .${P}-on .${P}-legend { opacity: 0; }
         .${P}-legend i { display: inline-block; width: 18px; height: 10px; border-radius: 3px; margin-right: 10px; vertical-align: 1px; background: var(--u-c); }
-        .${P}-take { position: absolute; right: var(--u-mx); top: 986px; margin: 0; text-align: right; font: 400 40px/1.1 var(--display);
+        .${P}-lede { transition: opacity .4s; }
+        .${P}-on .${P}-lede { opacity: 0; }
+        .${P}-take { position: absolute; left: var(--u-mx); top: 196px; margin: 0; font: 400 44px/1.1 var(--display);
           letter-spacing: -0.02em; opacity: 0; transform: translateY(12px); transition: opacity .5s, transform .5s; }
+        .${P}-take small { display: block; margin-top: 8px; font: 400 16px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--u-ink-3); }
+        .${P}-stamp { position: absolute; left: 790px; top: 996px; font: 400 15px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase;
+          color: var(--u-ink-3); border: 1.5px dashed var(--u-ink-3); border-radius: 4px; padding: 6px 10px; }
         .${P}-take .u-em { color: var(--u-green-ink); }
         .${P}-on .${P}-take { opacity: 1; transform: none; }
         .${P}-ev { position: absolute; right: var(--u-mx); top: 112px; z-index: 5; }
         .${P}-nogl { position: absolute; left: ${CV.x}px; top: 560px; font-size: 30px; color: var(--u-ink-3); }
+        .${P}-rate { position: relative; display: inline-block; }
+        .${P}-rate .${P}-big { transition: opacity .5s; }
+        .${P}-rate .${P}-q { position: absolute; left: 0; top: 0; opacity: 1; color: var(--u-ink-3); transition: opacity .5s; }
+        .${P}-rate .${P}-num { opacity: 0; }
+        .${P}-on .${P}-rate .${P}-q { opacity: 0; } .${P}-on .${P}-rate .${P}-num { opacity: 1; }
+        .${P}-bar > i { opacity: 0; transition: opacity .5s; } .${P}-on .${P}-bar > i { opacity: 1; }
+        .${P}-exit { position: absolute; transform: translateX(-100%); text-align: right; background: var(--surface);
+          border: 2px solid var(--u-ink); border-radius: 8px; padding: 8px 14px 10px; }
+        .${P}-exit b { display: block; font: 400 64px/1.2 var(--display); letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+        .${P}-exit.a b { color: var(--u-pink-ink); } .${P}-exit.b b { color: var(--u-green-ink); }
+        .${P}-exit span { display: block; white-space: nowrap; margin-top: 2px; font: 400 14px/1.2 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--u-ink-3); }
+        .${P}-map { position: absolute; font: 400 16px/1.2 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--u-ink);
+          background: var(--surface); border-left: 3px solid var(--u-blue-ink); padding: 4px 8px; white-space: nowrap; }
+        .${P}-map b { font-weight: 400; color: var(--u-blue-ink); }
+        .${P}-why { position: absolute; font: 400 16px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--u-green-ink);
+          background: var(--surface); white-space: nowrap; opacity: 0; transition: opacity .5s; }
+        .${P}-on .${P}-why { opacity: 1; }
         @media (prefers-reduced-motion: reduce) { .${P} * { transition: none !important; } }
+        .motion-off .${P} * { transition: none !important; }
       `;
       if (!document.getElementById(`${P}-css`)) document.head.append(h("style", { id: `${P}-css` }, CSS));
 
@@ -247,7 +273,7 @@
 
       // ---------- HTML overlay ----------
       const side = (cls, y, pillCls, pill, note) => {
-        const big = h("span", { class: `${P}-big` }, "—");
+        const big = h("span", { class: `${P}-big ${P}-num` }, "—");
         const fill = h("i", {});
         const speed = h("b", {}, "—");
         const waiting = h("b", {}, "—");
@@ -255,18 +281,34 @@
           "Mean speed ", speed, " km/h", h("br", {}), "Waiting on ramps ", waiting);
         const el = h("div", { class: `${P}-side ${cls}`, style: `top:${y}px` },
           h("span", { class: `u-pill ${pillCls}` }, pill),
-          h("div", {}, big, h("span", { class: `${P}-unit` }, "veh/h")),
+          h("div", {}, h("span", { class: `${P}-rate` }, big, h("span", { class: `${P}-big ${P}-q`, "aria-hidden": "true" }, "?")),
+            h("span", { class: `${P}-unit` }, "veh/h")),
           h("p", { class: `${P}-cap` }, note),
           h("div", { class: `${P}-bar ${pillCls}` }, fill),
           cap);
+        el.dataset.crChart = ""; big.dataset.crChartMark = ""; fill.dataset.crChartMark = "";
         return { el, big, fill, speed, waiting };
       };
-      const A = side(`${P}-a`, YC[0] - 112, "u-pink", "Unmetered on-ramps", "Throughput at the exit");
-      const B = side(`${P}-b`, YC[1] - 112, "u-green", "Metered on-ramps", "Throughput at the exit");
+      const A = side(`${P}-a`, YC[0] - 112, "u-pink", "Unmetered on-ramps", "Steady-state exit rate");
+      const B = side(`${P}-b`, YC[1] - 112, "u-green", "Metered on-ramps", "Steady-state exit rate");
       const tags = [];
       YC.forEach((yc, r) => {
         tags.push(h("span", { class: `${P}-tag r`, style: `left:${X0 + LPX}px;top:${yc - 50}px` }, "Eastbound · 3 lanes · exit →"));
       });
+      // on-road exit counters: cumulative cars that have left each road (drawn-car units, from the model's outflow)
+      const exits = YC.map((yc, r) => {
+        const n = h("b", { "data-cr-chart-mark": "" }, "0");
+        tags.push(h("div", { "data-cr-chart": "", class: `${P}-exit ${r === 0 ? "a" : "b"}`, style: `left:${X0 + LPX}px;top:${yc + 36}px` },
+          n, h("span", {}, "cars out since start")));
+        return n;
+      });
+      // what the road stands for in the factory
+      const g0 = GEOM[0][0], g1 = GEOM[1][0];
+      tags.push(
+        h("span", { class: `${P}-map`, style: `left:${g0.crossX + 3 * LANE / 2 + 22}px;top:${g0.bottom - 54}px` }, h("b", {}, "Ramp"), " = agent work queue"),
+        h("span", { class: `${P}-map`, style: `left:${g0.gx + 20}px;top:${YC[0] + 2 * LANE + 26}px` }, h("b", {}, "Merge"), " = review"),
+        h("span", { class: `${P}-map`, style: `left:${g1.gx + 20}px;top:${YC[1] + 2 * LANE + 26}px` }, h("b", {}, "Meter"), " = paced release"),
+        h("span", { class: `${P}-why`, style: "left:var(--u-mx);top:1002px" }, "Emptier road, more cars out: nobody stops"));
       const ovf = GEOM.map((row, r) => row.map(g => {
         const el = h("span", { class: `${P}-ovf ${r === 0 ? "a" : ""}`, style: `left:${g.crossX + 3 * LANE / 2}px;top:${g.bottom + 6}px` }, "");
         tags.push(el);
@@ -275,7 +317,9 @@
       const legend = h("div", { class: `${P}-legend` },
         ...[["u-green", "Flowing"], ["u-orange", "Slowing"], ["u-pink", "Stopped"], ["u-blue", "Waiting at the meter"]].map(([c, t]) => h("span", { class: c }, h("i", {}), t)));
       const takeNum = h("span", { class: "u-em" }, "");
-      const take = h("p", { class: `${P}-take` }, "Same road, same demand: ", takeNum);
+      const takeAt = h("small", {}, "");
+      const take = h("p", { class: `${P}-take` }, "Same road, same demand: ", takeNum, takeAt);
+      const stamp = h("span", { class: `${P}-stamp` }, "Simulated · illustrative, not calibrated");
       const nogl = glOk ? null : h("p", { class: `${P}-nogl` }, "This simulation needs WebGL.");
 
       const evBtn = window.CracktroDeck.explain({
@@ -293,38 +337,49 @@
       const evSlot = h("div", { class: `${P}-ev` }, evBtn);
 
       const root = frame(`u-process ${P}`, eyebrow("The Steady Factory · Flow"),
-        h("h2", { class: `u-h u-h-s ${P}-h` }, "Steady achieves ", h("span", { class: "u-em" }, "throughput.")),
-        h("p", { class: `${P}-lede` }, "Two simulated highways, identical road and demand. Flood the on-ramps and the whole road jams; meter them and the road runs near capacity."),
-        canvas, A.el, B.el, ...tags, legend, take, evSlot, ...(nogl ? [nogl] : []));
+        h("h2", { class: `u-h u-h-s ${P}-h` }, "Meter the ramps and ", h("span", { class: "u-em" }, "more cars"), " leave the same road."),
+        h("p", { class: `${P}-lede` }, "Same road, same demand. Top: every ramp floods in at once. Bottom: one car at a time."),
+        canvas, A.el, B.el, ...tags, legend, take, stamp, evSlot, ...(nogl ? [nogl] : []));
       const slideEl = root.firstChild;
 
       const show = f => {
         const ra = f.roads[0], rb = f.roads[1];
         [[A, ra], [B, rb]].forEach(([S, rd]) => {
           const vh = rd.thr * VEH_H;
-          S.big.textContent = rd.thr && Number.isFinite(vh)
-            ? window.CracktroMeasurements.format({ value: Math.round(vh / 10) * 10, digits: 0 })
-            : "—";
-          S.fill.style.width = `${Math.min(100, vh / 60).toFixed(1)}%`;
+          // the rolling window is empty for a moment after a seek; keep the last reading instead of blinking to zero
+          if (rd.thr > 0 && Number.isFinite(vh)) {
+            S.big.textContent = window.CracktroMeasurements.format({ value: Math.round(vh / 10) * 10, digits: 0 });
+            S.fill.style.width = `${Math.min(100, vh / 60).toFixed(1)}%`;
+          }
           const wait = rd.waiting.reduce((a, b) => a + b, 0);
           S.speed.textContent = String(Math.round(rd.speed * KMH));
           S.waiting.textContent = String(wait);
         });
-        f.roads.forEach((rd, r) => rd.hidden.forEach((n, k) => { ovf[r][k].textContent = n > 0 ? `+${n} queued` : ""; }));
+        exits.forEach((n, r) => { if (outs[r] != null) n.textContent = window.CracktroMeasurements.format({ value: Math.round(K * outs[r]), digits: 0 }); });
+        // skip the queue tags on intermediate fast-forward frames so they do not blink on and off
+        if (!finalFrame || Math.abs(f.t - finalFrame.target) < 1e-6) f.roads.forEach((rd, r) => rd.hidden.forEach((n, k) => { ovf[r][k].textContent = n > 0 ? `+${n} queued` : ""; }));
         if (ra.thr && rb.thr) {
           const d = Math.round(100 * (rb.thr / ra.thr - 1));
-          takeNum.textContent = `${d >= 0 ? "+" : ""}${d}% throughput when the intake is steady.`;
+          takeNum.textContent = `${d >= 0 ? "+" : ""}${d}% more cars out of the exit.`;
+          takeAt.textContent = `Simulated, model time ${Math.round(f.t)}${f.t >= SETTLED_T ? " · steady state" : " · still settling"} · illustrative`;
         }
         draw(f);
       };
 
       const SAY = [
-        "Illustrative simulation. Two highways, three lanes eastbound, with three diamond interchanges each. Identical demand: the cross-street signals release platoons onto each on-ramp. Top, unmetered: platoons merge at once, the merges break down and the jam spills back over the whole road; pink cars are stopped. Bottom, metered: a signal at each ramp releases one car at a time, blue cars wait at the meter, and the freeway stays green near capacity.",
-        "The takeaway: same road, same demand, more cars out of the exit when the intake is steady. Factories work the same way: release agent work at the rate review can absorb.",
+        "Illustrative simulation. Two highways, three lanes eastbound, with three diamond interchanges each. Labels map the road to the factory: ramp = agent work queue, merge = review, meter = paced release. Identical demand: the cross-street signals release platoons onto each on-ramp. Top, unmetered: platoons merge at once, the merges break down and the jam spills back over the whole road; pink cars are stopped. Bottom, metered: a signal at each ramp releases one car at a time, blue cars wait at the meter, and the freeway stays green. An exit counter on each road tallies cars out so far; the steady-state exit rates stay hidden as question marks.",
+        "The simulation fast-forwards to its steady state, the question marks resolve to about 3,500 and 5,400 vehicles an hour, a note explains that the metered road looks emptier because nobody stops, and the takeaway replaces the lede: same road, same demand, +54% more cars out of the exit. Factories work the same way: release agent work at the rate review can absorb.",
       ];
       const st = stepper(LAST, {
         el: slideEl,
-        onStep: k => slideEl.classList.toggle(`${P}-on`, k >= 1),
+        onStep: k => {
+          slideEl.classList.toggle(`${P}-on`, k >= 1);
+          // the takeaway quotes the converged exit numbers, so fast-forward the model to its hold time first
+          if (k >= 1) {
+            if (latestTime != null && latestTime >= STEADY_T) { frozen = true; owed = 0; }
+            else void seekToHold()?.catch(() => {});
+          }
+        },
         describe: k => SAY[k],
       });
       const reduced = () => window.CracktroDeck.reducedMotion();
@@ -336,10 +391,13 @@
         metered: { ...CracktroSim.pde1d({ cells: N, traffic: { ...traffic, metered: true } }), seed: 20261215 },
       };
       let worker = null, clock = null, offFrame = () => {}, owed = 0, last = null;
-      let stepping = false, frozen = false, latestTime = null, finalFrame = null;
-      const holdT = () => { const n = window.CracktroDeck.animationLoops(); return Number.isFinite(n) ? n * HOLD_T : Infinity; };
+      let stepping = false, frozen = false, latestTime = null, finalFrame = null, outs = [null, null];
+      // never hold before the model has converged, so stills and the takeaway always quote the steady state
+      const holdT = () => { const n = window.CracktroDeck.animationLoops(); return Number.isFinite(n) ? Math.max(STEADY_T, n * HOLD_T) : Infinity; };
+      let failed = false;
+      const atHold = () => latestTime != null && Math.abs(latestTime - target) < 1e-6;
       const reportError = error => {
-        frozen = true;
+        frozen = true; failed = true;
         if (finalFrame) {
           finalFrame.reject(error);
           finalFrame = null;
@@ -394,11 +452,14 @@
           if (clock === activeClock && !frozen) reportError(error);
         });
       };
-      const seekToHold = () => {
+      // the takeaway step quotes converged rates, so it seeks STEADY_T; a still of the opening frame stops earlier, before the rates are revealed
+      let target = STEADY_T;
+      const holdFor = () => slideEl.classList.contains(`${P}-on`) ? STEADY_T : EARLY_T;
+      const seekToHold = (to = STEADY_T) => {
         if (!clock || !worker) return;
-        const target = holdT();
-        if (!Number.isFinite(target)) return;
-        if (latestTime != null && Math.abs(latestTime - target) < 1e-6) return Promise.resolve();
+        if (finalFrame && finalFrame.target !== to) return finalFrame.promise.then(() => seekToHold(to));
+        target = to;
+        if (atHold()) return Promise.resolve();
         if (finalFrame) return finalFrame.promise;
         let resolve, reject;
         const promise = new Promise((ok, no) => { resolve = ok; reject = no; });
@@ -424,12 +485,12 @@
       const slide = {
         group: "steady",
         notes:
-          "What: Two simulated highways, same road and same demand from three on-ramps fed in platoons by cross-street signals. A second-order macroscopic traffic model (Saint-Venant/Payne–Whitham form with a Kerner–Konhäuser equilibrium speed) runs in Cracktro's built-in 1D PDE engine. Unmetered, platoons merge at once and the merges break down into stop-and-go waves that discharge below capacity. Metered (ALINEA-style feedback on downstream density), cars wait briefly at the ramp signal and the freeway holds near capacity, so more cars leave the exit. Interchanges are drawn with clothoid spiral–arc–spiral ramps, a parallel acceleration lane and a taper. Illustrative, not calibrated.\nWhy: Throughput comes from steady intake, not from pushing more work in at once. A factory that floods review with agent pull requests jams the same way.\nWhen: Opens The Steady Factory band, right after its header; let the top road jam end to end, then press for the takeaway before the tortoise and the hare.",
+          "What: Two simulated highways, same road and same demand from three on-ramps fed in platoons by cross-street signals. A second-order macroscopic traffic model (Saint-Venant/Payne–Whitham form with a Kerner–Konhäuser equilibrium speed) runs in Cracktro's built-in 1D PDE engine. Unmetered, platoons merge at once and the merges break down into stop-and-go waves that discharge below capacity. Metered (ALINEA-style feedback on downstream density), cars wait briefly at the ramp signal and the freeway holds near capacity, so more cars leave the exit. Interchanges are drawn with clothoid spiral–arc–spiral ramps, a parallel acceleration lane and a taper. Illustrative, not calibrated.\nWhy: Throughput comes from steady intake, not from pushing more work in at once. A factory that floods review with agent pull requests jams the same way.\nWhen: Opens The Steady Factory band, right after its header; point at the labels (ramp = agent work queue, merge = review) and the exit counters, let the top road jam end to end, then press: the model fast-forwards to steady state, the question marks resolve and the takeaway shows the simulated +54%, before the tortoise and the hare.",
         reading: {
           summary: "Illustrative simulation: ramp metering keeps a freeway near capacity; unmetered platoons trigger stop-and-go waves and lower throughput.",
           blocks: [
-            { type: "text", text: "Heading: Steady achieves throughput. Two simulated three-lane highways share the same road and demand: three diamond-interchange on-ramps fed in platoons by cross-street signals. Top, unmetered: platoons merge at once, the merges break down and the jam spills back over the whole road. Bottom, metered: ramp signals release one car at a time, holding density just downstream of each merge below critical, so the freeway flows near capacity." },
-            { type: "text", text: "Model: Cracktro's built-in declarative 1D PDE engine solves a second-order macroscopic traffic model in Saint-Venant form, rho_t + q_x = S and q_t + (q v + c0^2 rho)_x = nu q_xx + rho (Ve(rho) - v) / tau. In this setup the metered road leaves about half again as many vehicles per hour at the exit. Illustrative, not calibrated to a real freeway." },
+            { type: "text", text: "Heading: Meter the ramps and more cars leave the same road. Ramp = agent work queue, merge = review, meter = paced release. Two simulated three-lane highways share the same road and demand: three diamond-interchange on-ramps fed in platoons by cross-street signals. Top, unmetered: platoons merge at once, the merges break down and the jam spills back over the whole road. Bottom, metered: ramp signals release one car at a time, holding density just downstream of each merge below critical, so the freeway flows near capacity." },
+            { type: "text", text: "Model: Cracktro's built-in declarative 1D PDE engine solves a second-order macroscopic traffic model in Saint-Venant form, rho_t + q_x = S and q_t + (q v + c0^2 rho)_x = nu q_xx + rho (Ve(rho) - v) / tau. At the converged state the takeaway step fast-forwards to, the metered road leaves about half again as many vehicles per hour at the exit (about 5,400 against 3,500). Illustrative, not calibrated to a real freeway." },
             { type: "text", text: "Takeaway: same road, same demand, more throughput when the intake is steady. Release agent work at the rate review can absorb." },
           ],
         },
@@ -438,9 +499,10 @@
         enter(dir) {
           st.enter(dir);
           frozen = reduced();
-          owed = 0; last = null; latestTime = null;
+          failed = false;
+          owed = 0; last = null; latestTime = null; outs = [null, null];
           startWorker();
-          if (frozen && clock) void seekToHold();
+          if (frozen && clock) void seekToHold(holdFor());
         },
         leave() {
           frozen = true;
@@ -448,9 +510,10 @@
         },
         still() {
           st.still();
-          return seekToHold();
+          return seekToHold(holdFor());
         },
-        remaining() { return 0; },
+        // while the model fast-forwards (takeaway step, reduced motion, stills) the slide is not settled yet
+        remaining() { return !failed && (finalFrame || (reduced() && !atHold())) ? 250 : 0; },
         tick(t) {
           if (last != null) owed += Math.min(100, t - last) / MS_PER_UNIT;
           last = t;
@@ -463,12 +526,13 @@
         ready(_, attachedSlide, groupClock) {
           clock = groupClock;
           offFrame = clock.onFrame((snapshots, position) => {
+            outs = [snapshots.free.state, snapshots.metered.state].map(s => s.fields.find(f => f.name === "density")?.outlet ?? null);
             if (worker) worker.postMessage({
               type: "frame", t: position.time,
               roads: [snapshots.free.state, snapshots.metered.state],
             });
           });
-          if (frozen) void seekToHold()?.catch(() => {});
+          if (frozen) void seekToHold(holdFor())?.catch(() => {});
           else pump();
         },
       });

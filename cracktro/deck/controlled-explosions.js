@@ -65,7 +65,7 @@ window.CracktroDeck.slide({
       .${P}-s4 .${P}-rise { transform: none; }
       .${P}-s4 .${P}-agent { animation: ${P}-work 1.6s ease-in-out .6s var(--${P}-loops, 8) both; }
       @keyframes ${P}-work { 0%, 100% { transform: none; } 50% { transform: scale(1.06); } }
-      .${P}-still, .${P}-still * { transition: none !important; animation: none !important; }
+      .${P}-still * { transition: none !important; animation: none !important; }
       @media (prefers-reduced-motion: reduce) {
         .${P}, .${P} * { transition: none !important; animation: none !important; }
       }

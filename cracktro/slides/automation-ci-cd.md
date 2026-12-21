@@ -1,4 +1,4 @@
-### CI/CD already runs the script. It stops where judgment starts. {#automation-ci-cd}
+### CI/CD runs every script. Judgment work still rides on your back. {#automation-ci-cd}
 
 #### Notes
 
@@ -6,10 +6,11 @@ illustrative
 
 #### Summary
 
-CI/CD on GitHub Actions is automation the audience already runs: a push to main triggers build, test and
-deploy, the same scripted steps every run with nobody typing them. It automates only what can be scripted; work that
-needs judgment, such as triage, docs drift, flaky-test investigation, code cleanup and review prep, is still done by
-hand. The same rails (triggers, runners, permissions) could carry that work and end in a pull request a person reviews.
+CI/CD on GitHub Actions is automation the audience already runs: a push to main and the same build, test and deploy
+steps ship every change with nobody typing them. It automates only what can be scripted. Work that needs judgment,
+such as issue triage, docs drift, flaky-test investigation, code cleanup and review prep, passes the stations unstamped
+and piles up for a person to carry by hand. The same rails (triggers, runners, permissions) have room for more
+stations, and what would come out of them is a pull request a person reviews.
 
 #### Keywords
 
@@ -19,29 +20,41 @@ scripted steps, judgment, triage, docs drift, flaky tests, code cleanup, review 
 #### Captions
 
 - Everyone here already automates. What happens on your repository the moment a change lands on main?
-- Actions picks it up: build, test, deploy. Same steps every time, and nobody types them. That's the automation stage from the quote.
+- Actions picks it up: build, test, deploy. Same steps every time, and nobody types them. That's the automation stage of the three-stage lens from earlier.
 - Then why does the team still feel buried in work?
-- Because that line only runs what you can script. Sorting new issues, docs that drift, a flaky test, cleanup, getting a change ready for review: each needs judgment, so we still do it by hand.
+- Because that line only runs what you can script. Sorting new issues, docs that drift, a flaky test, cleanup, getting a change ready for review: each needs judgment, so it still lands on someone's back.
 - Could that judgment work ride the same line?
 - Same triggers, same runners, same permissions. The stations are empty for now, and what comes out isn't a deploy but a pull request you review. Filling those stations means changing what we build: the process, not each change by hand.
 
 #### Steps
 
-- "It stops where judgment starts." completes the title; the pipeline fades back and three pink cards drop in below
-  it under "Still by hand · needs judgment": triage issues, fix docs drift, chase flaky tests.
-- A dashed rail branches off the same trigger under "Same Actions rails: triggers, runners, permissions"; its three
-  stations are empty and it ends in a "PR · you review" pill.
+- "Judgment work still rides on your back." completes the title; pink "?" parcels now ride the belt and the presses
+  stay up. Past the Shipped bin a heap of pink parcels (triage, docs drift, flaky test, review prep, cleanup) drops in
+  under "Needs judgment · by hand", and a person carries two more strapped to their back.
+- The two empty dashed stations at the end of the belt turn blue under "Same rails · triggers, runners, permissions.
+  These stations stand empty.", followed by a dashed "→ PR · you review" tag.
 
 #### Reading
 
-[{"type":"text","text":"Title: CI/CD already runs the script. Below it, a pipeline: a blue trigger pill, \"push to main\", feeds three stations on one line, Build, Test and Deploy, ending in a green \"Shipped\" pill. A pulse runs the line and each station turns green. Under it: \"Scripted · same steps every run · nobody types them\". Next the title gains \"It stops where judgment starts.\" in pink, the pipeline fades back, and three pink cards appear below it under \"Still by hand · needs judgment\": Triage issues, Fix docs drift, Chase flaky tests. Last, a dashed rail branches down from the same trigger, labelled \"Same Actions rails: triggers, runners, permissions\". Its three stations are empty dashed squares, and it ends in a green \"PR · you review\" pill."}]
+[{"type":"text","text":"Illustrative line-art scene, not data. Title: CI/CD runs every script. A conveyor belt starts at a hopper marked \"push to main\" and runs under three stations, Build, Test and Deploy; each press stamps a parcel, which turns green with a check and falls into a Shipped bin. Two more stations at the end of the belt are empty dashed outlines. Under the belt: \"Scripted · same steps every run · nobody types them\". Next the title gains \"Judgment work still rides on your back.\" in pink. Pink parcels marked \"?\" ride the belt unstamped; past the Shipped bin a heap of pink parcels labelled Triage, Docs drift, Flaky test, Review prep and Cleanup piles up under \"Needs judgment · by hand\", and a stick figure carries two more strapped to their back. Last, the two empty stations turn blue under \"Same rails · triggers, runners, permissions. These stations stand empty.\" with a dashed \"→ PR · you review\" tag."}]
 
 #### Visualization
 
-slide-type: diagram
+slide-type: concept
 narrative-pattern: contrast
-techniques: flow-diagram, custom:empty-rail
-composition: superposed
-animation: progressive-reveal, outcome-loop
-devices: direct-labels, annotation
-continuity: grounds the quote's automation stage in the CI/CD pipeline this audience already runs; its empty dashed rail and "PR · you review" output set up #agents-on-actions, which puts an agent on those same rails
+techniques: illustration, custom:conveyor-pile
+composition: custom:belt-and-heap
+animation: progressive-reveal, ambient
+devices: pictograms, direct-labels, annotation
+continuity: reuses the line-art conveyor of the #process opener (its pin 1, "Rails: the CI/CD you run") and leaves the empty stations and "PR · you review" tag for #agents-on-actions, which mounts an agent on those same rails
+
+#### Rank
+
+total: 87.7
+scores: thesis 3, arc 3, focus 2, encoding 3, evidence -, voice 2, memorability 2
+fingerprint: dd9bf9db605d
+rubric: 3
+ranked: 2026-12-21
+why: Two rails, three chips and a long label dilute focus.
+fix: Contrast archetype: empty stations pulse as judgment chips drop in. Title: 'CI/CD runs the script. Judgment work still waits for hands.'
+

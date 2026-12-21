@@ -2,56 +2,140 @@ window.CracktroDeck.slide({
   id: "aspire-qa-loops",
   scope: true,
   css: `
-    .s-aqa .u-h { position: absolute; left: var(--u-mx); top: 104px; font-size: 96px; }
-    .s-aqa .stack { position: absolute; left: var(--u-mx); right: var(--u-mx); top: 224px; margin: 0;
-      display: flex; align-items: center; gap: 22px; white-space: nowrap; font-size: 40px; }
-    .s-aqa .stack span { color: var(--u-blue-ink); }
-    .s-aqa .stack small { margin-left: auto; border-left: 2px solid var(--u-muted); padding-left: 32px;
-      color: var(--u-ink-2); font-size: 30px; }
-    .s-aqa .loops { position: absolute; inset: 0; width: 100%; height: 100%; fill: var(--u-ink); }
-    .s-aqa .outer { color: var(--u-blue); }
-    .s-aqa .inner { color: var(--u-purple); }
-    .s-aqa .track { fill: none; stroke: currentColor; stroke-width: 3; }
-    .s-aqa .arrow { fill: currentColor; }
-    .s-aqa .label { font: 400 34px/1 var(--sans); }
-    .s-aqa .owner { font: 400 28px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; }
-    .s-aqa .outer .owner { fill: var(--u-blue-ink); }
-    .s-aqa .inner .owner { fill: var(--u-purple-ink); }
-    .s-aqa .result { font: 400 112px/1 var(--display); font-variant-numeric: tabular-nums; }
-    .s-aqa .replay { fill: var(--u-green-ink); }
-    .s-aqa .prompt { font: 400 52px/1.2 var(--display); letter-spacing: -.02em; }
-    .s-aqa .source { position: absolute; top: 924px; left: 0; width: 100%; display: flex; justify-content: center; align-items: center; gap: 20px;
+    .s-aqa .u-h { position: absolute; left: var(--u-mx); top: 92px; max-width: 1792px; font-size: 64px; }
+    .s-aqa .nw { white-space: nowrap; }
+    .s-aqa .art { position: absolute; inset: 0; width: 100%; height: 100%; fill: var(--u-ink); }
+    .s-aqa .art text { paint-order: stroke; stroke: var(--u-canvas); stroke-width: 6px; stroke-linejoin: round; }
+    .s-aqa .art .onbar, .s-aqa .art .inlens { stroke: none; }
+    .s-aqa .rail { font: 400 22px/1 var(--mono); letter-spacing: .04em; fill: var(--u-ink-3); }
+    .s-aqa .rail .hot { fill: var(--u-purple-ink); }
+    .s-aqa .rail .arrow { fill: var(--u-ink-3); stroke: none; }
+    .s-aqa .cap { font: 400 28px/1 var(--sans); fill: var(--u-ink-2); }
+    .s-aqa .val { font: 400 48px/1 var(--display); font-variant-numeric: tabular-nums; letter-spacing: -.02em; }
+    .s-aqa .slowt { fill: var(--u-orange-ink); }
+    .s-aqa .fastt { fill: var(--u-green-ink); }
+    .s-aqa .giant { font: 400 200px/1 var(--display); letter-spacing: -.04em; fill: var(--u-ink); }
+    .s-aqa .say { font: 400 38px/1 var(--sans); fill: var(--u-ink); }
+    .s-aqa .small { font: 400 22px/1 var(--mono); fill: var(--u-ink); }
+    .s-aqa .note { font: 400 22px/1 var(--mono); fill: var(--u-ink-3); }
+    .s-aqa .big { font: 400 44px/1 var(--sans); fill: var(--u-ink); }
+    .s-aqa .stamp { font: 400 112px/1 var(--display); letter-spacing: -.03em; fill: var(--u-green-ink); }
+    .s-aqa .lensnum { font: 400 84px/1 var(--display); fill: var(--u-canvas); }
+    .s-aqa .lenslbl { font: 400 20px/1 var(--mono); letter-spacing: .06em; fill: var(--u-canvas); }
+    .s-aqa .slow { fill: var(--u-orange); }
+    .s-aqa .run { fill: var(--u-ink); }
+    .s-aqa .paper { fill: var(--u-canvas); }
+    .s-aqa .ring { fill: none; stroke: var(--u-ink); stroke-width: 12; }
+    .s-aqa .handle { stroke: var(--u-ink); stroke-width: 30; stroke-linecap: round; }
+    .s-aqa .axis { stroke: var(--u-rule); stroke-width: 2; }
+    .s-aqa .grid { stroke: var(--u-rule); stroke-width: 1.5; stroke-dasharray: 3 7; }
+    .s-aqa .tick { font: 400 20px/1 var(--mono); fill: var(--u-ink-3); }
+    .s-aqa .ghost { fill: none; stroke: var(--u-orange); stroke-width: 3; stroke-dasharray: 10 8; opacity: 0; transition: opacity .5s; }
+    .s-aqa.fixed .ghost { opacity: 1; transition-delay: .35s; }
+    .s-aqa .shrink { transform-box: fill-box; transform-origin: left center;
+      transition: transform 1s cubic-bezier(.6,0,.2,1), fill .8s; }
+    .s-aqa.fixed .shrink { transform: var(--to); fill: var(--u-green); transition-delay: .35s; }
+    .s-aqa .plan { transform: scaleX(0); transition: transform .9s cubic-bezier(.2,.8,.2,1), fill .8s; }
+    .s-aqa.open .plan { transform: scaleX(1); }
+    .s-aqa.open.fixed .plan { transform: var(--to); }
+    .s-aqa .inbar, .s-aqa .side, .s-aqa .after, .s-aqa .hair { opacity: 0; transition: opacity .4s; }
+    .s-aqa.open .inbar { opacity: 1; transition-delay: .5s; }
+    .s-aqa.open .hair { opacity: 1; }
+    .s-aqa.open .side { opacity: 1; transition-delay: 1.4s; }
+    .s-aqa .lens { opacity: 0; transform: scale(.15); transform-box: view-box; transform-origin: 1036px 640px;
+      transition: opacity .3s, transform .7s cubic-bezier(.2,1.4,.4,1); }
+    .s-aqa.open .lens { opacity: 1; transform: scale(1); transition-delay: .9s; }
+    .s-aqa.fixed .inbar, .s-aqa.fixed .side, .s-aqa.fixed .lens, .s-aqa.fixed .hair { opacity: 0; transition-delay: 0s; }
+    .s-aqa.fixed .after { opacity: 1; transition: opacity .5s 1.25s; }
+    .s-aqa .ask { font: 400 280px/1 var(--display); fill: var(--u-ink-3); transition: opacity .3s; }
+    .s-aqa.open .ask { opacity: 0; }
+    .s-aqa .was { transition: fill .4s; }
+    .s-aqa.fixed .was { fill: var(--u-ink-3); }
+    .s-aqa .source { position: absolute; top: 960px; left: 0; width: 100%; display: flex; justify-content: center; align-items: center; gap: 20px;
       color: var(--u-ink-3); font: 400 20px/1 var(--mono); }
-    @media (prefers-reduced-motion: no-preference) {
-      .s-aqa .reveal { animation: aqa-in .35s ease-out; }
-    }
-    @keyframes aqa-in { from { opacity: 0; } to { opacity: 1; } }
+    .s-aqa.inst *, .still .s-aqa *, .still .s-aqa .ghost, .still .s-aqa .shrink, .still .s-aqa .plan, .still .s-aqa .inbar,
+    .still .s-aqa .side, .still .s-aqa .after, .still .s-aqa .hair, .still .s-aqa .lens, .still .s-aqa .was, .still .s-aqa .ask { transition: none !important; }
+    @media (prefers-reduced-motion: reduce) { .s-aqa * { transition: none !important; } }
   `,
-  build: ({ h, s, eyebrow, frame, stepper }) => {
-    const text = (x, y, value, cls = "label") => s("text", { x, y, class: cls, "text-anchor": "middle" }, value);
-    const arrow = (x, y, back = false) => s("path", { class: "arrow", d: "M-12 -9 L9 0 L-12 9 Z",
-      transform: `translate(${x} ${y}) rotate(${back ? 180 : 0})` });
-    const outer = s("g", { class: "outer" },
-      s("path", { class: "track", d: "M120 350 H108 Q66 350 66 392 V832 Q66 874 108 874 H1812 Q1854 874 1854 832 V392 Q1854 350 1812 350 H1768 M325 350 H425 M705 350 H969 M1165 350 H1440" }),
-      text(222, 360, "GitHub", "owner"),
-      text(565, 361, "Schedule QA"), arrow(959, 350),
-      text(1067, 361, "Draft PR"), arrow(1430, 350),
-      text(1604, 361, "Review & merge"), arrow(960, 874, true));
-    const inner = s("g", { class: "inner" },
-      s("path", { class: "track", d: "M210 448 H208 Q166 448 166 490 V731 Q166 773 208 773 H770 M1150 773 H1712 Q1754 773 1754 731 V490 Q1754 448 1712 448 H1704 M366 448 H414 M702 448 H799 M1211 448 H1290 M1450 448 H1528" }),
-      text(288, 458, "Agent", "owner"),
-      text(558, 459, "Open Value tab"), arrow(789, 448),
-      text(1005, 459, "Inspect OpenTelemetry"), arrow(1280, 448),
-      text(1370, 459, "Fix SQL"), arrow(1518, 448),
-      text(1616, 459, "Restart"),
-      text(960, 784, "Replay the same tab"), arrow(761, 773, true));
-    const question = s("g", {}, text(1320, 592, "Four calls in parallel.", "prompt"), text(1320, 660, "No errors. Why the wait?", "prompt"));
-    const diagnosis = s("g", {}, text(1320, 592, "PostgreSQL spent seconds", "prompt"), text(1320, 660, "planning the query.", "prompt"));
-    const replay = s("g", { class: "replay" }, text(1320, 562, "Replay · per call", "owner"), text(1320, 686, "2.0–2.2 s", "result"));
-    const svg = s("svg", { class: "loops", viewBox: "0 0 1920 1080", "aria-hidden": "true" },
-      outer, inner, text(600, 562, "First try · per call", "owner"), text(600, 686, "13.4–14.5 s", "result"),
-      s("path", { d: "M904 617 H1000 M974 591 L1000 617 L974 643", class: "track" }),
-      question, diagnosis, replay);
+  build: ({ h, s, eyebrow, frame, stepper, uid, url }) => {
+    const X0 = 120, PX = 116, x = (sec) => X0 + sec * PX;
+    const ZOOM = 250, LX = x(7.9), LY = 640, LR = 180;
+    const text = (tx, ty, value, cls, anchor = "start", extra = {}) =>
+      s("text", { x: tx, y: ty, class: cls, "text-anchor": anchor, ...extra }, value);
+    const to = (css) => ({ style: `--to: ${css}` });
+
+    const railSeg = (tx, label, cls = "") => text(tx, 284, label, cls);
+    const arrow = (ax) => s("path", { class: "arrow", d: "M-10 -8 L8 0 L-10 8 Z", transform: `translate(${ax} 276)` });
+    const hotTrace = railSeg(560, "read trace");
+    const hotFix = railSeg(780, "fix SQL · restart · replay");
+    const hotPr = railSeg(1310, "draft PR #22229 → review & merge");
+    const rail = s("g", { class: "rail" },
+      railSeg(X0, "GitHub schedules QA"), arrow(415),
+      railSeg(440, "Agent:", "hot"), hotTrace, text(738, 284, "→", ""), hotFix, arrow(1285), hotPr);
+
+    const gridX = [0, 2, 4, 6, 8, 10, 12, 14];
+    const grid = s("g", {}, ...gridX.map((t) => s("line", { x1: x(t), x2: x(t), y1: 360, y2: 820, class: "grid" })));
+    const ticks = s("g", {},
+      s("line", { x1: X0, x2: x(14.6), y1: 826, y2: 826, class: "axis" }),
+      ...gridX.map((t) => text(x(t), 858, t === 0 ? "0 s" : `${t} s`, "tick", "middle")));
+
+    // Labels below sit on the canvas with a canvas halo; the dashed ghost behind them is hollow.
+    const seeThrough = { "data-cracktro-see-through-text": "ignore" };
+    // Row 1: one Value-tab API call, reported as a 13.4–14.5 s range.
+    const callY = 366, callH = 56;
+    const call = s("g", {},
+      s("rect", { x: X0, y: callY, width: 14.5 * PX, height: callH, rx: 4, class: "ghost" }),
+      s("rect", { x: X0, y: callY, width: 13.4 * PX, height: callH, rx: 4, class: "slow shrink", "data-cr-chart-mark": "",
+        ...to(`scaleX(${(2.0 / 13.4).toFixed(4)})`) }),
+      s("rect", { x: x(13.4), y: callY, width: 1.1 * PX, height: callH, rx: 4, class: "slow shrink", "fill-opacity": .45,
+        ...to(`translateX(${(-11.4 * PX).toFixed(1)}px) scaleX(${(0.2 / 1.1).toFixed(4)})`) }));
+    const callCap = text(X0, 348, "One Value-tab API call · 4 ran at once · all succeeded", "cap");
+    const callVal = text(x(14.5), 352, "13.4–14.5 s", "val slowt was", "end");
+    const callAfter = s("g", { class: "after" }, text(x(2.2) + 22, callY + 44, "2.0–2.2 s", "val fastt", "start", seeThrough));
+
+    // Row 2: one captured statement. 7.9 s deciding how to run it; 8 ms running it.
+    const planY = 470, planH = 340;
+    const plan = s("g", {},
+      s("rect", { x: X0, y: planY, width: 7.9 * PX, height: planH, rx: 6, class: "ghost" }),
+      s("rect", { x: X0, y: planY, width: 7.9 * PX, height: planH, rx: 6, class: "slow shrink plan", "data-cr-chart-mark": "",
+        ...to(`scaleX(${(0.659 / 7.9).toFixed(4)})`) }),
+      s("rect", { x: LX, y: planY, width: 1.2, height: planH, class: "run hair", "data-cr-chart-mark": "" }));
+    const inBar = s("g", { class: "inbar" },
+      text(150, 648, "7.9 s", "giant onbar", "start", seeThrough),
+      text(156, 758, "deciding how to run one query", "say onbar", "start", seeThrough),
+      text(156, 794, "PostgreSQL “planning” · EXPLAIN ANALYZE", "small onbar", "start", seeThrough));
+
+    // The loupe magnifies the end of the bar ×250 so the 8 ms becomes 232 px wide.
+    const run = 8 * PX / 1000 * ZOOM;
+    const clip = uid("aqalens");
+    const lens = s("g", { class: "lens" },
+      s("defs", {}, s("clipPath", { id: clip }, s("circle", { cx: LX, cy: LY, r: LR }))),
+      s("g", { "clip-path": url("aqalens") },
+        s("rect", { x: LX - LR, y: LY - LR, width: 2 * LR, height: 2 * LR, class: "paper" }),
+        s("rect", { x: LX - LR, y: LY - LR, width: LR - run / 2, height: 2 * LR, class: "slow" }),
+        s("rect", { x: LX - run / 2, y: LY - LR, width: run, height: 2 * LR, class: "run" }),
+        text(LX, LY + 24, "8 ms", "lensnum inlens", "middle", seeThrough),
+        text(LX, LY + 66, "RUNNING", "lenslbl inlens", "middle", seeThrough)),
+      s("circle", { cx: LX, cy: LY, r: LR, class: "ring" }),
+      s("line", { x1: LX + LR * .72, y1: LY + LR * .72, x2: 1236, y2: 832, class: "handle" }));
+    const side = s("g", { class: "side" },
+      text(1260, 576, "The query itself", "big"),
+      text(1260, 628, "ran in 8 ms.", "big"),
+      text(1260, 674, "lens ×250 · true width under 1 px", "note"));
+
+    const after = s("g", { class: "after" },
+      text(x(0.659) + 24, 620, "deciding: 659 ms after the fix", "cap", "start", seeThrough),
+      text(x(0.659) + 24, 656, "(planning telemetry; 8,028 ms before)", "note", "start", seeThrough),
+      text(1090, 488, "Draft PR #22229 goes to review with", "cap", "start", seeThrough),
+      text(1090, 640, "14 s → 2 s", "stamp", "start", seeThrough),
+      text(1090, 704, "per call, same tab replayed · plus a regression test", "note", "start", seeThrough));
+
+    const ask = text(960, 720, "?", "ask", "middle");
+
+    const chart = s("g", { "data-cr-chart": "" }, grid, ticks, call, plan, inBar, lens);
+    const svg = s("svg", { class: "art", viewBox: "0 0 1920 1080", "aria-hidden": "true" },
+      rail, ask, chart, callCap, callVal, callAfter, side, after);
+
     const evidence = window.CracktroDeck.evidence({
       kind: "pull",
       title: "One virtual user, the same four calls",
@@ -81,25 +165,28 @@ window.CracktroDeck.slide({
         href: "https://github.com/githubnext/gh-cao/blob/313aa847e0ee852643f41f9860ed96d703dba7f7/.github/workflows/aspire-devops-qa.md?plain=1#L269-L273",
       },
     });
+    const el = frame("u-process s-aqa", eyebrow("Aspire DevOps QA · Testing a client/server app"),
+      h("h2", { class: "u-h" }, "Before review, the agent found 7.9 s spent deciding how to run a query that took 8 ms, ",
+        h("span", { class: "u-em" }, "and fixed it.")),
+      svg, h("div", { class: "source" }, "Measured · durations to scale in seconds, drawn from 0 · githubnext/gh-cao#22229 · 5 Dec 2026 · One local Aspire run with synthetic data", evidence));
+    const root = el.firstElementChild;
     return {
       group: "review",
       notes:
-        "What: Test the whole client/server app. A virtual DevOps user drives the dashboard in Chromium with Playwright. The browser client calls the Go API server, which queries PostgreSQL. The collector reads synthetic GitHub data. Azure is one possible host, but this run used local Aspire, not Azure or production.\nWhy: GitHub schedules QA every 30 minutes unless a QA PR is open. In githubnext/gh-cao run 47544624442 on 5 Dec 2026, four concurrent Value calls took 13.4–14.5 s each with no errors. OpenTelemetry child spans put 12.8–13.5 s in PostgreSQL. EXPLAIN isolated planning. Limiting SQL inlining to depth six cut planning for one captured statement from 8,028 to 659 ms. After restart, only Value was replayed: 2.0–2.2 s per call.\nWhen: Trace the click from browser to database. Reveal the diagnosis, then the replay. The run started at 16:53 UTC, opened draft PR #22229 at 17:34 and the fix merged with a regression test at 18:01. What does the reviewer still need to check?",
-      el: frame("u-process s-aqa", eyebrow("Aspire DevOps QA · Testing a client/server app"),
-        h("h2", { class: "u-h" }, "Close the loop ", h("span", { class: "u-em" }, "inside the agent.")),
-        h("p", { class: "stack" }, "Virtual user", h("span", {}, "→"), "Browser client", h("span", {}, "→"),
-          "Go API server", h("span", {}, "→"), "PostgreSQL", h("small", {}, "Tested locally. Azure is one possible host.")),
-        svg, h("div", { class: "source" }, "Measured · githubnext/gh-cao#22229 · 5 Dec 2026 · One local Aspire run with synthetic data", evidence)),
+        "What: One Value-tab API call took 13.4–14.5 s and succeeded. The agent opened the trace: for one captured statement, EXPLAIN ANALYZE showed PostgreSQL spent about 7.9 s deciding how to run it (planning) and 8 ms running it. On the shared seconds scale 8 ms is under one pixel, so the loupe magnifies it 250 times. Then the agent's fix collapses both bars: about 2.0–2.2 s per call on replay, planning 8,028 → 659 ms by telemetry. Local Aspire stack, synthetic GitHub data, not Azure or production.\nWhy: Nothing failed, so only the trace could explain the wait. GitHub schedules QA every 30 minutes unless a QA PR is open; in githubnext/gh-cao run 47544624442 on 5 Dec 2026 the agent limited SQL inlining to depth six, restarted the stack and replayed only the Value tab before opening the draft.\nWhen: Let the 14-second bar sit, open the trace and pause on the loupe, then press once to collapse it. The run started at 16:53 UTC, opened draft PR #22229 at 17:34 and merged with a regression test at 18:01. Ask what the reviewer still needs to check.",
+      el,
       ...stepper(2, {
-        onStep(k, n, { direction, instant }) {
-          [question, diagnosis, replay].forEach((el, i) => {
-            el.setAttribute("visibility", i === k ? "visible" : "hidden");
-            el.classList.toggle("reveal", i === k && direction > 0 && !instant && !window.CracktroDeck.reducedMotion());
-          });
+        onStep(k, n, { instant }) {
+          root.classList.toggle("inst", !!instant);
+          root.classList.toggle("open", k >= 1);
+          root.classList.toggle("fixed", k >= 2);
+          hotTrace.classList.toggle("hot", k >= 1);
+          hotFix.classList.toggle("hot", k >= 2);
+          hotPr.classList.toggle("hot", k >= 2);
         },
         describe: [
-          "Inside GitHub’s scheduled QA loop, the agent follows OpenTelemetry traces to PostgreSQL. Query planning accounts for seconds of waiting despite no errors.",
-          "The agent fixes the SQL, restarts the stack and replays Value. Each of the four calls now takes about 2.0 to 2.2 seconds instead of 13.4 to 14.5. The draft goes back to GitHub for review and merge.",
+          "The agent opens the trace: a huge orange bar shows PostgreSQL spent about 7.9 seconds deciding how to run one captured statement. At its end, a loupe magnifies a hairline 250 times: running the query took 8 milliseconds.",
+          "The agent limits SQL inlining, restarts the stack and replays the Value tab. Both bars collapse to green stubs inside dashed outlines of the first try: each call takes about 2.0 to 2.2 seconds instead of 13.4 to 14.5, and deciding time falls from 8,028 to 659 milliseconds. The draft goes to GitHub for review and merge.",
         ],
       }),
     };

@@ -1,32 +1,31 @@
-### Slow and steady wins the race. {#tortoise-and-hare}
+### A swarm stalls at review. One steady agent finishes first. {#tortoise-and-hare}
 
 #### Summary
 
-A self-running conceptual race, not a measurement: an uncontrolled swarm of agents bursts ahead and merges a quick handful, then stalls
-at review as pull requests pile up, agents conflict, merges are reverted and a human has to rescue it; one steady agent keeps
-a constant pace, merges on a regular beat, passes review with a small pull request and finishes first. A small hare and
-tortoise peek in with La Fontaine's line from Le Lièvre et la Tortue. A factory pays off by being reliable, predictable and
-manageable.
+An illustrative race, not a measurement: a swarm of twelve agents bursts ahead, then stalls at the review gate behind a
+tower of its own pull requests, while one steady agent keeps a single pace, merges on every beat, clears review with small
+pull requests and finishes first. Review capacity, not agent count, sets throughput, so a factory pays off by being
+reliable, predictable and manageable.
 
 #### Keywords
 
-tortoise and hare, La Fontaine, Le Lièvre et la Tortue, Rien ne sert de courir, slow and steady, agent swarm, burst, stall,
-review queue, merge conflicts, reverts, steady agents, constant pace, reliability, predictability, manageability, conceptual
+tortoise and hare, agent swarm, burst, stall, review gate, review queue, pull request pile-up, human reviewer, steady agent,
+constant pace, small pull requests, throughput, reliability, predictability, manageability, illustrative
 
 #### Captions
 
 - The checks are trusted now. So why not unleash a swarm of agents and let them race?
-- Watch it run. For a few seconds the swarm looks great: twelve agents sprint off and merge a handful while the steady agent is barely a fifth of the way.
+- For a couple of seconds it looks brilliant. Twelve agents sprint off while the steady one has barely left the start.
 - So where does the swarm lose the lead?
-- At review. Pull requests pile up, agents collide, merges get reverted and someone has to rescue it. All that speed turns into your cleanup.
+- At the one gate both lanes share: a human review. Every agent drops pull requests faster than anyone can read them, so the queue becomes a tower.
 - And the single agent just keeps going?
-- Same pace, small pull requests, a quick skim each time, and it finishes first. La Fontaine knew: rien ne sert de courir, il faut partir à point.
+- Same pace, one small pull request at a time, a quick skim each, and it crosses first. Review capacity sets the speed, not the number of agents.
 - Then what's the real lesson for a factory?
 - It pays off by being reliable, predictable and manageable. You can't schedule a burst, but you can plan around a steady beat.
 
 #### Reading
 
-[{"type": "text", "text": "Conceptual race, not a measurement, that plays by itself in about twelve seconds. Heading: Slow and steady wins the race. Lede: A swarm sprints. Then it hits review. (the second sentence arrives with the stall, about 2.5 seconds in)"}, {"type": "text", "text": "Self-running, about twelve seconds, no presses (reduced motion and stills show the final frame). 0–2.5 s, the burst: twelve swarm agents launch at once and race far ahead, merging a quick handful (Fast start); one steady agent sets off at a constant pace. 2.5–7.5 s, the stall (Then it hits review. joins the lede): the swarm jams at the Review gate; Reviews pile up, Conflicts flash, two agents fall back and two merges turn into reverts (Reverted), and it Needs rescue; the steady agent keeps its pace and passes review (Small PR, quick skim). 7.5–11.5 s, the finish: the steady agent crosses first (Finished first) with ten evenly spaced merges while the swarm is Still stuck and only one agent squeezes through; a sleeping hare and a tortoise peek in with La Fontaine. About 12 s, the close: the race dims and the closing line lands."}, {"type": "table", "caption": "Two lanes in the same race (conceptual)", "columns": ["Lane", "Start", "At review", "Merges", "Finish"], "rows": [["Swarm (pink): many agents at once", "Bursts far ahead", "Reviews pile up, conflicts, reverts, needs rescue", "A quick handful, then two reverted and one late", "Still stuck at the gate"], ["Steady agent (blue): one pace you manage", "Constant pace", "Small PR, quick skim", "Ten, evenly spaced", "Finished first"]]}, {"type": "text", "text": "Peekaboo: a sleeping hare and a tortoise, with La Fontaine, Le Lièvre et la Tortue: « Rien ne sert de courir ; il faut partir à point. » (There's no use running; you have to set off on time.) Close: A factory pays off by being reliable, predictable, manageable."}]
+[{"type": "text", "text": "Illustrative race, not a measurement, that plays by itself in about eleven seconds. Heading: A swarm stalls at review. One steady agent finishes first."}, {"type": "text", "text": "Self-running, about eleven seconds, no presses (reduced motion and stills show the final frame). 0–2 s, the burst: twelve swarm agents launch at once and race ahead toward the Review gate; one steady agent sets off at a constant pace. 2–9 s, the pile-up: pull request cards stack two wide into a tower against the gate (Review queue piles up: 12 agents, one human reviewer) while the swarm jitters in place behind it; the steady agent drops a merge on every beat and passes review with a check. 11 s, the finish: the steady agent crosses the finish line (Finished first: small PRs, one at a time) with ten evenly spaced merges; the swarm is still stuck behind its pile."}, {"type": "table", "caption": "Two lanes in the same race (illustrative)", "columns": ["Lane", "Start", "At review", "Merges", "Finish"], "rows": [["Swarm (pink): 12 agents at once", "Bursts far ahead", "A tower of 20 waiting pull requests", "None through the gate", "Still stuck behind the pile"], ["Steady (blue): 1 agent, one pace", "Constant pace", "Small PR, quick skim", "Ten, evenly spaced", "Finished first"]]}]
 
 #### Visualization
 
@@ -40,9 +39,10 @@ continuity: follows #steady-throughput (a steady intake beats a flood) by racing
 #### Rank
 
 total: 84.2
-scores: thesis 2, arc 3, focus 2, encoding 3, evidence -, voice 3, memorability 2
-fingerprint: aa2643542dbd
-rubric: 1
-ranked: 2026-12-16
-why: [object Object]
-fix: Keep the steady lane and FINISHED FIRST at full strength in the final frame and mute only the swarm; consider the title 'A steady agent beats a swarm stuck at review'.
+scores: thesis 3, arc 3, focus 2, encoding 2, evidence -, voice 2, memorability 3
+fingerprint: b90d8553d085
+rubric: 3
+ranked: 2026-12-21
+why: Faded stray annotations add noise.
+fix: Swimlane + unit chart with one red reverted count. Title: 'A swarm sprints into review and stalls. One steady agent finishes first.'
+

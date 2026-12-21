@@ -1,4 +1,4 @@
-### Close the loop inside the agent. {#aspire-qa-loops}
+### Before review, the agent found 7.9 s spent deciding how to run a query that took 8 ms, and fixed it. {#aspire-qa-loops}
 
 #### Summary
 
@@ -6,7 +6,8 @@ GitHub schedules Aspire DevOps QA and brings the resulting pull request to revie
 user tests a client/server app through its browser client, Go API server and PostgreSQL. The agent follows
 OpenTelemetry traces, fixes the code, restarts the stack and repeats the task. Azure is one possible host,
 but this test ran locally. On 5 Dec 2026, all four concurrent API calls for the Value tab succeeded but each took 13.4–14.5 seconds.
-After the SQL fix the same calls took about 2.0–2.2 seconds each. These are measurements reported in
+The trace pointed to PostgreSQL, where one captured statement spent about 7.9 seconds deciding how to run
+(planning) but 8 milliseconds running. After the SQL fix the same calls took about 2.0–2.2 seconds each. These are measurements reported in
 githubnext/gh-cao#22229 on a local Aspire stack with synthetic GitHub data, not production traffic.
 
 #### Keywords
@@ -24,16 +25,17 @@ query planning, synthetic data, replay, regression test
 - Do I need to deploy that to Azure first?
 - No. Azure is one possible host. This test ran locally with Aspire. The collector got synthetic GitHub data, but the app and database were real.
 - All four calls succeeded. So what went wrong?
-- Each took about fourteen seconds. OpenTelemetry traces pointed to PostgreSQL. The database spent seconds planning a query that ran in milliseconds.
+- Each took about fourteen seconds, and nothing logged an error. The trace led into PostgreSQL, where the time went before the query had even started.
 - How did the agent know the fix worked?
-- It limited SQL inlining, restarted the stack and replayed just that tab. About two seconds per call. The pull request came with that comparison and a regression test.
+- It limited SQL inlining, restarted the stack and replayed the same tab: about two seconds per call. The reviewer gets that comparison and a regression test, not a promise.
 
 #### Steps
 
-- Inside GitHub's scheduled QA loop, the agent follows OpenTelemetry traces to PostgreSQL. Query planning accounts
-  for seconds of waiting despite no errors.
-- The agent fixes the SQL, restarts the stack and replays Value. Each of the four calls now takes about 2.0 to
-  2.2 seconds instead of 13.4 to 14.5. The draft goes back to GitHub for review and merge.
+- The agent opens the trace: a huge orange bar shows PostgreSQL spent about 7.9 seconds deciding how to run one
+  captured statement. At its end, a loupe magnifies a hairline 250 times: running the query took 8 milliseconds.
+- The agent limits SQL inlining, restarts the stack and replays the Value tab. Both bars collapse to green stubs
+  inside dashed outlines of the first try: each call takes about 2.0 to 2.2 seconds instead of 13.4 to 14.5, and
+  deciding time falls from 8,028 to 659 milliseconds. The draft goes to GitHub for review and merge.
 
 #### Reading
 
@@ -42,10 +44,21 @@ query planning, synthetic data, replay, regression test
 #### Visualization
 
 slide-type: data
-analytical-intent: comparison, flow
-narrative-pattern: reveal, contrast
-techniques: flow-diagram, big-number
-composition: nested
-animation: progressive-reveal
-devices: direct-labels, annotation, highlight
+analytical-intent: comparison
+narrative-pattern: anomaly, transformation
+techniques: bar-chart, custom:magnifier-loupe, big-number
+composition: superposed
+animation: staged-transition, semantic-zoom
+devices: direct-labels, annotation, highlight, predict-reveal, reference-line
 continuity: turns #feedback-loops into a measured example inside one agent run; #trust-your-process asks how much human review remains once the PR carries evidence
+
+#### Rank
+
+total: 77.3
+scores: thesis 2, arc 3, focus 2, encoding 2, evidence 3, voice 3, memorability 1
+fingerprint: f2ee56c8717a
+rubric: 3
+ranked: 2026-12-21
+why: Boringness 2: text-led nested loops; 14 s→2 s shown as numerals, not length.
+fix: Big number with comparison: bars to scale inside the loop. Title: 'Inside one run, the agent traced and fixed a 14-second query down to 2 seconds.'
+
