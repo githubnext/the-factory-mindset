@@ -3,13 +3,11 @@
 #### Summary
 
 The talk's title, THE FACTORY MINDSET with one green full stop, assembles letter by letter like the UNIVERSE'26 logo
-under a GITHUB AGENTIC WORKFLOWS kicker, and the action line follows: stop hand-typing changes, build the factory that
-ships them. Below, the GitHub Universe hero becomes a factory line: plain intent cards ride a conveyor into a dark
-pull-request gate with three chambers, checks, review and merge, whose lamps light in turn; each card comes out as a
-ducky or Mona tile that stacks into the event's tessellation of merged features, with Mona's profile behind. The scene
-holds with two cards waiting and one inside, checks and review passed and merge still open, while the newest tile wears
-a MERGED tag with the intent it came from, "Add missing tests". Mona's whole head watches from the end of the line. The
-intents are examples.
+under the GITHUB AGENTIC WORKFLOWS and GITHUB UNIVERSE ’26 labels, and the action line follows: stop hand-typing changes,
+build the factory that ships them. Below, Mona watches from the left as intent cards ride a conveyor into a light,
+purple-outlined pull-request gate. Its checks, review and merge lamps light in turn. On the right, a stationary wall
+of interlocking Ducky and Mona silhouettes represents merged features; "Add missing tests" is tagged MERGED as an
+example. The scene holds with two cards waiting and one inside, checks and review passed and merge still open.
 
 #### Keywords
 
@@ -22,7 +20,7 @@ title, factory mindset, GitHub Agentic Workflows, gh-aw, GitHub Universe, openin
 
 #### Reading
 
-[{"type":"text","text":"Illustration, not data. Example intent cards (such as \"Add missing tests\") ride a conveyor into a pull-request gate with three chambers: checks, review, merge. Each card leaves the gate as a ducky or Mona tile that stacks into the GitHub Universe tessellation. The scene holds with checks and review passed and merge still open; the newest tile carries a MERGED tag. Action line: stop hand-typing changes, build the factory that ships them."}]
+[{"type":"text","text":"Illustration, not data. Mona watches as example intent cards ride a conveyor into a pull-request gate with three status lamps: checks, review, merge. A stationary wall of GitHub Universe silhouettes represents merged features, with \"Add missing tests\" tagged as an example. The scene holds with checks and review passed and merge still open. Action line: stop hand-typing changes, build the factory that ships them."}]
 
 #### Visualization
 

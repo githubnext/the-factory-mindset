@@ -100,7 +100,7 @@
     .slide.bh .bh-q { width: max-content; max-width: 1640px; }
 
     /* title: Universe bold-face opening with the event's Mona hero, framed by thin grid rules. title.js drives the
-       wordmark and hero entrance on the deck clock; CSS only fades in the kicker and blinks the cue. */
+       wordmark entrance and conveyor on the deck clock; CSS only fades in the kicker and blinks the cue. */
     .s-title { position: absolute; inset: 0; color: var(--u-ink); background: var(--u-canvas); }
     .s-title-art { position: absolute; inset: 0; width: 1920px; height: 1080px; pointer-events: none; overflow: hidden; }
     .s-title-rule { stroke: var(--u-rule); stroke-width: 2; fill: none; shape-rendering: crispEdges; }

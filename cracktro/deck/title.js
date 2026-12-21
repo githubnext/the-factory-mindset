@@ -1,14 +1,15 @@
 // Title: the githubuniverse.com 2026 hero rebuilt as a factory line. The wordmark keeps the UNIVERSE'26 logo entrance
 // (a green bar flashes up at each letter's left edge, then the letter scales in) and an action line states the point.
-// Hero: intent cards ride a conveyor into a pull-request review gate (checks, review, merge lamps light in turn) and
-// come out as the event's ducky/Mona tiles, stacking into the tessellation in front of the official Mona profile.
-// Everything is drawn from the deck clock; reduced motion and stills show the held final frame.
+// Hero: Mona watches intent cards ride into a pull-request review gate. A static wall of Universe tiles represents
+// the merged output. The belt and lamps run on the deck clock; reduced motion and stills show the held final frame.
 window.CracktroDeck.slide({
   id: "title",
   scope: true,
   css: `
     .slide.s-title .s-title-h.s-title-sm { top: 96px; font-size: 112px; line-height: 1.08; }
     .slide.s-title .s-title-h.s-title-sm .line { display: inline; }
+    .s-title-kicker.s-title-event { left: auto; right: 96px; display: flex; align-items: center; gap: 12px; }
+    .s-title-event svg { fill: var(--u-green); shape-rendering: crispEdges; }
     .s-title-act { position: absolute; left: 88px; top: 252px; margin: 0; font: 400 58px/1.1 var(--display);
       font-variation-settings: "wght" 500, "wdth" 100; letter-spacing: -.01em; color: var(--u-ink); white-space: nowrap; }
     .s-title-act b { font-weight: inherit; font-variation-settings: "wght" 700, "wdth" 100; color: var(--u-green-ink); }
@@ -25,13 +26,14 @@ window.CracktroDeck.slide({
     .s-title-card circle.s-title-pip { fill: var(--u-green); stroke: none; }
     .s-title-card text { font: 500 23px/1 var(--sans); fill: var(--u-ink); }
     .s-title-card text.s-title-kind { font: 400 17px/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; fill: var(--u-ink-3); }
-    .s-title-gate { fill: var(--u-purple-dk); }
-    .s-title-mouth { fill: var(--u-ink); }
-    .s-title-flap { stroke: var(--u-ink-2); stroke-width: 3; }
-    .s-title-gate-t { font: 400 20px/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; fill: var(--u-canvas); }
-    .s-title-lamp { fill: none; stroke: var(--u-muted); stroke-width: 3; }
-    .s-title-lamp.on { fill: var(--u-green-1); stroke: var(--u-green-1); }
-    .s-title-tick { fill: none; stroke: var(--u-purple-dk); stroke-width: 3.5; stroke-linecap: round; stroke-linejoin: round;
+    .s-title-gate { fill: var(--u-canvas); stroke: var(--u-purple); stroke-width: 3; }
+    .s-title-gate-rule { stroke: var(--u-rule); stroke-width: 2; }
+    .s-title-gate-t { font: 400 17px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; fill: var(--u-ink-2); }
+    .s-title-gate-head { fill: var(--u-purple-ink); }
+    .s-title-gate-arrow { fill: var(--u-green); }
+    .s-title-lamp { fill: none; stroke: var(--u-ink-3); stroke-width: 2.5; }
+    .s-title-lamp.on { fill: var(--u-green-1); stroke: var(--u-green-ink); }
+    .s-title-tick { fill: none; stroke: var(--u-green-ink); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round;
       visibility: hidden; }
     .s-title-tick.on { visibility: visible; }
     .s-title-critter > * { stroke: var(--u-canvas); stroke-width: 3; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
@@ -45,7 +47,6 @@ window.CracktroDeck.slide({
   build: ({ h, s, resetIndex, letters }) => {
     // ---------- GSAP easings and a minimal tween track ----------
     const expo = p => (p >= 1 ? 1 : 1 - Math.pow(2, -10 * p));
-    const clamp01 = p => Math.max(0, Math.min(1, p));
     // `init` until the first tween; each tween eases from the previous value to `to`, in time order (GSAP `to`).
     const track = (t, init, tweens) => {
       let v = init;
@@ -60,17 +61,16 @@ window.CracktroDeck.slide({
     // The band is drawn in local units (LW x LH) and scaled by K so the factory line dominates the stage.
     const BAND = { x: 64, y: 386, w: 1792, h: 614 };
     const K = BAND.h / 472, LW = BAND.w / K, LH = 472;
-    const BELT_Y = 392, BELT_END = 1170;
-    const GATE = { x: 560, w: 360, y: 58 };
+    const BELT_Y = 392, BELT_END = 1310;
+    const GATE = { x: 536, w: 332, y: 146 };
+    const EXIT_X = GATE.x + GATE.w;
     const CARD = { w: 240, h: 104 };
     const V = 420; // belt speed, px per second
     const GAP = 0.64; // seconds between cards
     const T0 = 0.4; // when the first card's nose reaches the gate
     const tg = j => T0 + GAP * j; // card j's nose reaches the gate mouth
-    const te = j => tg(j) + 0.45; // its feature leaves the gate
-    const ARRIVALS = 6;
-    // Hold where the last feature has landed and the next two cards wait in full view on the belt.
-    const END = tg(ARRIVALS + 1) - 0.06;
+    const PENDING = 6; // card waiting on merge in the held frame
+    const END = tg(PENDING + 1) - 0.06;
 
     const SHAPE = {
       ducky: "M453.32 453.297H841.977C841.026 433.828 837.558 418.62 824.435 403.865C809.635 387.207 790.619 373.109 781.825 351.963C754.695 286.642 826.293 244.713 867.566 210.307C890.594 191.11 884.587 163.096 884.587 163.096C884.587 163.096 911.083 136.057 905.96 117.291C900.838 98.5242 883.771 108.769 883.771 108.769C883.771 108.769 833.433 151.424 792.908 151.424C792.908 151.424 732.778 0 606.49 0H453.32V453.297Z",
@@ -80,40 +80,16 @@ window.CracktroDeck.slide({
 
     // Merged features: the site's tessellation, three columns of three critters stacked on the belt after the gate.
     // [characters top to bottom, colour]; drawn right to left, as on the site, so heads overlap right-hand neighbours.
-    // Column 0 sits mostly inside the gate, already shipped.
     const COLS = [[[M, D, M], "var(--u-pink)"], [[D, M, D], "var(--u-green-1)"], [[M, D, M], "var(--u-purple)"]];
-    const CH = 100, CW = 237, SX = 90, PX = 700;
-    const SLOT = [[0, -1.98], [0.35, -0.99], [0.7, 0]];
+    const CH = 100, CW = 180, SX = 88, PX = EXIT_X + 16;
+    const SLOT = [[0, -1.98], [0.18, -0.99], [0.36, 0]];
     const slotXY = (c, k) => [PX + c * SX + SLOT[k][0] * CW, BELT_Y - CH + SLOT[k][1] * CH];
-    // Columns 1 and 2 are built live, bottom first; the last arrival (column 2, top) is tagged with its intent.
-    const ORDER = [[1, 2], [1, 1], [1, 0], [2, 2], [2, 1], [2, 0]];
-    const critters = COLS.map(([chars, color], c) => chars.map((ch, k) => {
-      const el = s("svg", { width: CW, height: CH, viewBox: "0 0 907 454", preserveAspectRatio: "none", overflow: "visible", fill: color, class: "s-title-critter" },
+    const colGroups = COLS.map(([chars, color], c) => s("g", {}, chars.map((ch, k) => {
+      const [x, y] = slotXY(c, k);
+      return s("svg", { x, y, width: CW, height: CH, viewBox: "0 0 907 454", preserveAspectRatio: "none", overflow: "visible",
+        fill: color, class: "s-title-critter" },
         s("rect", { width: 454, height: 453.297 }), s("path", { d: SHAPE[ch] }));
-      return { el, c, k, arrival: ORDER.findIndex(([oc, ok]) => oc === c && ok === k) };
-    }));
-    const colGroups = critters.map(col => s("g", {}, col.map(x => x.el)));
-    const placeCritter = (cr, t) => {
-      const [sx, sy] = slotXY(cr.c, cr.k);
-      let x = sx, y = sy, on = true;
-      if (cr.arrival >= 0) {
-        const t1 = te(cr.arrival);
-        const beltY = BELT_Y - CH;
-        if (t < t1) on = false;
-        const slide = expo(clamp01((t - t1) / 0.4));
-        const lift = expo(clamp01((t - t1 - 0.35) / 0.4));
-        x = GATE.x + (sx - GATE.x) * slide;
-        y = beltY + (sy - beltY) * lift;
-      } else {
-        const t1 = 0.15 + 0.08 * (cr.c * 3 + (2 - cr.k));
-        const p = expo(clamp01((t - t1) / 0.6));
-        y = sy + (1 - p) * 40;
-        cr.el.style.opacity = p;
-      }
-      cr.el.style.visibility = on ? "visible" : "hidden";
-      cr.el.setAttribute("x", x);
-      cr.el.setAttribute("y", y);
-    };
+    })));
 
     // Intent cards: plain requests on the belt; the labels are examples, not counts.
     const INTENTS = [["Issue", "Triage new issues"], ["Prompt", "Fix the flaky test"], ["Schedule", "Update the docs"],
@@ -136,31 +112,32 @@ window.CracktroDeck.slide({
       s("rect", { class: "s-title-belt", x: -20, y: BELT_Y, width: BELT_END + 20, height: 24, rx: 12 }), tread,
       Array.from({ length: Math.floor(BELT_END / 80) }, (_, i) => s("circle", { class: "s-title-roller", cx: 40 + i * 80, cy: BELT_Y + 44, r: 13 })));
 
-    // The review gate: three chambers in belt order; checks, review and merge lamps light as each card passes through.
+    // The review gate sits on the belt; checks, review and merge lamps light as each card passes through.
     const LAMPS = ["Checks", "Review", "Merge"];
     const CHW = GATE.w / LAMPS.length;
+    const statusTop = GATE.y + 42, mouthY = BELT_Y - CARD.h - 22;
     const lampEls = LAMPS.map((name, i) => {
-      const cx = GATE.x + CHW * (i + 0.5), cy = GATE.y + 150;
-      const lamp = s("circle", { class: "s-title-lamp", cx, cy, r: 18 });
-      const tick = s("path", { class: "s-title-tick", d: `M${cx - 9} ${cy}l6 6l11-12` });
+      const cx = GATE.x + CHW * (i + 0.5), cy = statusTop + 50;
+      const lamp = s("circle", { class: "s-title-lamp", cx, cy, r: 12 });
+      const tick = s("path", { class: "s-title-tick", d: `M${cx - 5} ${cy}l3.5 3.5l6.5-7` });
       return { lamp, tick, g: s("g", {}, lamp, tick,
-        s("text", { class: "s-title-gate-t", x: cx, y: GATE.y + 106, "text-anchor": "middle" }, name),
-        i ? s("line", { class: "s-title-flap", x1: GATE.x + CHW * i, y1: GATE.y + 76, x2: GATE.x + CHW * i, y2: GATE.y + 190 }) : null) };
+        s("text", { class: "s-title-gate-t", x: cx, y: statusTop + 24, "text-anchor": "middle" }, name),
+        i ? s("line", { class: "s-title-gate-rule", x1: GATE.x + CHW * i, y1: statusTop, x2: GATE.x + CHW * i, y2: mouthY }) : null) };
     });
-    const mouthY = BELT_Y - CARD.h - 22;
+    const gateRule = y => s("line", { class: "s-title-gate-rule", x1: GATE.x + 2, y1: y, x2: EXIT_X - 2, y2: y });
     const gate = s("g", {},
-      s("rect", { class: "s-title-gate", x: GATE.x, y: GATE.y, width: GATE.w, height: BELT_Y + 24 - GATE.y, rx: 16 }),
-      s("text", { class: "s-title-gate-t", x: GATE.x + GATE.w / 2, y: GATE.y + 44, "text-anchor": "middle" }, "Pull request"),
-      lampEls.map(l => l.g),
-      s("rect", { class: "s-title-mouth", x: GATE.x, y: mouthY, width: GATE.w, height: BELT_Y - mouthY }),
-      Array.from({ length: 17 }, (_, i) => s("line", { class: "s-title-flap", x1: GATE.x + 12 + i * 21, y1: mouthY + 4, x2: GATE.x + 12 + i * 21, y2: BELT_Y - 6 })));
+      s("rect", { class: "s-title-gate", x: GATE.x, y: GATE.y, width: GATE.w, height: BELT_Y - GATE.y, rx: 12 }),
+      s("text", { class: "s-title-gate-t s-title-gate-head", x: GATE.x + GATE.w / 2, y: GATE.y + 27, "text-anchor": "middle" }, "Pull request"),
+      gateRule(statusTop), lampEls.map(l => l.g), gateRule(mouthY),
+      s("path", { class: "s-title-gate-arrow", transform: `translate(${GATE.x + GATE.w / 2 - 28} ${(mouthY + BELT_Y) / 2 - 28})`,
+        d: "M24 0h8v8h8v8h8v8h8v8h-8v8h-8v8h-8v8h-8V36H0V20h24z" }));
     const LIT = [0.1, 0.24, 0.38];
-    // The card after the last arrival is still in the gate when the scene holds: checks and review pass, merge waits.
+    // At the hold, checks and review pass but the merge waits.
     const drawLamps = t => {
       let j = -1;
-      for (let i = 0; i <= ARRIVALS; i++) if (t >= tg(i) + LIT[0]) j = i;
+      for (let i = 0; i <= PENDING; i++) if (t >= tg(i) + LIT[0]) j = i;
       lampEls.forEach((l, i) => {
-        const on = j >= 0 && t >= tg(j) + LIT[i] && (j < ARRIVALS || i < LAMPS.length - 1);
+        const on = j >= 0 && t >= tg(j) + LIT[i] && (j < PENDING || i < LAMPS.length - 1);
         l.lamp.classList.toggle("on", on);
         l.tick.classList.toggle("on", on);
       });
@@ -171,33 +148,27 @@ window.CracktroDeck.slide({
       s("circle", { cx: 5, cy: 4, r: 4 }), s("circle", { cx: 5, cy: 24, r: 4 }), s("circle", { cx: 21, cy: 14, r: 4 }),
       s("path", { d: "M5 8v12M5 8c0 6 6 6 12 6" }));
     const labels = s("text", { class: "s-title-lbl", x: 32, y: 48 }, "Intent in");
-    // The newest feature carries the intent it came from, so input and output read as one item.
-    const [lastC, lastK] = ORDER[ARRIVALS - 1];
-    const [tagX, tagY] = slotXY(lastC, lastK);
-    const tag = s("g", { class: "s-title-tag" },
-      s("line", { x1: tagX + 180, y1: tagY - 2, x2: tagX + 180, y2: tagY + 36 }),
-      s("circle", { cx: tagX + 180, cy: tagY + 36, r: 6 }),
-      s("rect", { x: tagX + 50, y: tagY - 34, width: 340, height: 44, rx: 22 }),
-      mergeIcon(tagX + 68, tagY - 26),
-      s("text", { class: "s-title-tag-k", x: tagX + 100, y: tagY - 5 }, "Merged"),
-      s("text", { x: tagX + 186, y: tagY - 4 }, INTENTS[ARRIVALS - 1][1]));
-    const drawTag = t => { tag.style.opacity = clamp01((t - te(ARRIVALS - 1) - 0.55) / 0.2); };
+    // Label an example merged feature with the intent it came from.
+    const [tagX, tagY] = slotXY(COLS.length - 1, 0);
+    const tag = s("g", { class: "s-title-tag", transform: `translate(${tagX - 56} ${tagY - 58})` },
+      s("line", { x1: 170, y1: 44, x2: 170, y2: 90 }),
+      s("circle", { cx: 170, cy: 90, r: 6 }),
+      s("rect", { width: 340, height: 44, rx: 22 }),
+      mergeIcon(18, 8),
+      s("text", { class: "s-title-tag-k", x: 50, y: 29 }, "Merged"),
+      s("text", { x: 136, y: 30 }, INTENTS[PENDING - 1][1]));
 
-    // Mona's whole head fits the band, facing out at the end of the line.
-    const monaSize = LH * 1.19;
+    const monaSize = LH * 0.8;
     const mona = s("image", {
       href: "./assets/universe-mona.webp", width: monaSize, height: monaSize,
-      x: LW - 20 - monaSize * 0.88, y: -0.02 * monaSize,
+      x: 78, y: 8,
     });
 
     const drawHero = t => {
       const tb = Math.min(t, END);
       tread.setAttribute("stroke-dashoffset", -V * tb);
       placeCards(tb);
-      critters.flat().forEach(cr => placeCritter(cr, tb));
       drawLamps(tb);
-      drawTag(tb);
-      mona.setAttribute("transform", `translate(${track(t, -100, [[0.6, 2.25, 0]]) * LW / 100} 0)`);
     };
 
     const rule = (x1, y1, x2, y2) => s("line", { class: "s-title-rule", x1, y1, x2, y2 });
@@ -205,7 +176,7 @@ window.CracktroDeck.slide({
       s("defs", {}, s("clipPath", { id: "s-title-clip" }, s("rect", { width: LW, height: LH }))),
       s("g", { transform: `translate(${BAND.x} ${BAND.y}) scale(${K})`, "clip-path": "url(#s-title-clip)" },
         s("rect", { class: "s-title-band", width: LW, height: LH }), mona, belt,
-        s("g", {}, cardEls), s("g", {}, [...colGroups].reverse()), gate, labels, tag),
+        s("g", {}, cardEls), s("g", {}, colGroups.reverse()), gate, labels, tag),
       rule(0, 72, 1920, 72), rule(0, BAND.y, 1920, BAND.y), rule(0, BAND.y + BAND.h, 1920, BAND.y + BAND.h),
       rule(BAND.x, 0, BAND.x, 1080), rule(BAND.x + BAND.w, 0, BAND.x + BAND.w, 1080),
       rule(960, 0, 960, 72), rule(960, BAND.y + BAND.h, 960, 1080));
@@ -240,6 +211,10 @@ window.CracktroDeck.slide({
     const titleEl = h("section", { class: "slide s-title" },
       art,
       h("p", { class: "s-title-kicker" }, "GitHub Agentic Workflows"),
+      h("p", { class: "s-title-kicker s-title-event" },
+        s("svg", { width: 18, height: 18, viewBox: "0 0 18 18", "aria-hidden": "true", focusable: "false" },
+          s("path", { d: "M12 0h6v6h-6zM0 6h6v6H0zM6 12h6v6H6z" })),
+        "GitHub Universe ’26"),
       heading,
       h("p", { class: "s-title-act" }, "Stop hand-typing changes. ", h("b", {}, "Build the factory that ships them.")),
       h("p", { class: "s-title-cue s-title-cue-in" }, "Press → to start"));
@@ -249,7 +224,7 @@ window.CracktroDeck.slide({
     const finish = () => { done = true; draw(Infinity); };
     return {
       group: "intro",
-      notes: "What: The talk's title, The factory mindset, and its point: stop hand-typing changes and build the factory that ships them.\nWhy: The hero is the whole talk in one picture: intent cards ride a belt through a pull-request gate (checks, review, merge) and come out as the GitHub Universe ducky and Mona tiles, merged features stacking up; it holds with the next card past checks and review, waiting on merge.\nWhen: Let the letters assemble and a few cards pass the gate (about five seconds), then press → to start.\nSource: https://githubuniverse.com/",
+      notes: "What: The talk's title, The factory mindset, and its point: stop hand-typing changes and build the factory that ships them.\nWhy: Mona watches intent cards ride a belt through a pull-request gate (checks, review, merge). The wall of GitHub Universe silhouettes represents merged features; the scene holds with the next card past checks and review, waiting on merge.\nWhen: Let the letters assemble and a few cards pass the gate (about five seconds), then press → to start.\nSource: https://githubuniverse.com/",
       el: titleEl,
       enter() {
         const still = window.CracktroDeck.reducedMotion();
