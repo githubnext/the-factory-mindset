@@ -1,6 +1,15 @@
 /** Public API of the classic-script cracktro runtime. */
 interface Window {
   CracktroReading?: CracktroDeck.ReadingIndex;
+  CracktroOntology?: (options: {
+    el: HTMLElement;
+    id: string;
+    graph: CracktroDeck.Ontology;
+    selected(): string;
+    inSlide(): boolean;
+    onSelect(id: string): void;
+    links(node: CracktroDeck.Concept): CracktroDeck.Child[];
+  }) => CracktroDeck.EngineHooks & { selectConcept(id: string): void };
   cracktroDispose?: (reason: "leave") => void;
 }
 
@@ -144,7 +153,21 @@ declare namespace CracktroDeck {
     reset(): void;
   }
 
-  type LazyEngineId = "graph" | "kinetic" | "repotown" | "uas";
+  interface Concept {
+    id: string;
+    label: string;
+    type: string;
+    domain?: string;
+    topic?: string;
+    summary?: string;
+    slides: string[];
+    refs: string[];
+  }
+  interface Ontology {
+    nodes: Concept[];
+    edges: { source: string; target: string; label: string }[];
+  }
+  type LazyEngineId = "graph" | "ontology" | "kinetic" | "repotown" | "uas";
   type EngineHooks = Pick<Slide, "enter" | "leave" | "steps" | "onNext" | "onPrev" | "describe" | "remaining" | "still">;
   interface LazyEngineOptions {
     el: HTMLElement;
@@ -230,6 +253,8 @@ declare namespace CracktroDeck {
     /** Shows a looping or clock-driven slide's finished frame for export; return a promise to wait for a worker snapshot. Tick is paused until leave. */
     still?(): void | Promise<void>;
     header?: boolean;
+    /** Set by `definition(cfg)`: a dictionary entry slide, exempt from Story Rank. */
+    definition?: boolean;
     parent?: Slide;
     kids?: Slide[];
     band?: number;
@@ -587,6 +612,26 @@ declare namespace CracktroDeck {
     el?: HTMLElement | null;
   }
 
+  interface CompareSide {
+    /** Unique within this comparison; exposed as `data-compare-id`. */
+    id: string;
+    /** Visible panel heading. */
+    label: string;
+    /** Visible panel content; the helper moves these nodes into its layout. */
+    art: Child;
+    /** Accessible description used while this side is focused. */
+    summary: string;
+  }
+
+  interface CompareOptions extends Omit<StepperOptions, "el"> {
+    /** Two to four always-visible sides, focused in order as the presenter steps. */
+    sides: readonly CompareSide[];
+    /** Descriptions for trailing deck-owned beats; these steps keep focus on the last side. */
+    extra?: readonly string[];
+    /** Side-by-side panels by default; column for wide diagrams. */
+    layout?: "row" | "column";
+  }
+
   interface RevealStepMeta {
     direction: 1 | -1;
     instant: boolean;
@@ -646,7 +691,9 @@ declare namespace CracktroDeck {
     keys: API["keys"];
     head: API["head"];
     card: API["card"];
+    definition: API["definition"];
     font: API["font"];
+    compare: API["compare"];
     sound: Sound;
     current(): Slide | undefined;
     /** Opt-in connectors for flex/grid HTML cards; endpoints must be descendants of container. */
@@ -764,6 +811,8 @@ declare namespace CracktroDeck {
     sound?: Sound;
     /** Milliseconds each slide stays up in kiosk mode (K) after its in-slide steps, which kiosk plays one every quarter interval; default 15000, minimum 1000. */
     kioskInterval?: number;
+    /** Milliseconds between automatic in-slide steps: a slide left alone plays its next `onNext` step on its own (after any `remaining()` autoplay) until its last step, never changing slide; the first manual step or pointer press within the slide stops it until the slide is entered again. Default 10000, minimum 500; `0` or `false` turns it off. An `autostep=<ms>` URL parameter overrides it; under automation (`navigator.webdriver`) it is off unless that parameter is set. Kiosk and embed modes keep their own stepping. */
+    autoStep?: number | false;
     /** How many times every slide animation loops per visit before holding its finished frame: infinite CSS and Web Animations in the current slide, and `aw.process` / `aw.race` cycles. A positive integer, or `Infinity` to loop forever; default 8. Any other value throws. Slide `tick` loops read it with `CracktroDeck.animationLoops()`. */
     animationLoops?: number;
     /** Closed captions (C, CC) in kiosk mode: `scripts` maps a slide id to two speakers' alternating lines, captioned as roll-up speech-to-text; slides without one read their heading and slides.md summary. */
@@ -825,6 +874,8 @@ declare namespace CracktroDeck {
     parent: string | null;
     /** True for a generated band header. */
     header: boolean;
+    /** True for a dictionary-style `definition(cfg)` slide, which Story Rank exempts. */
+    definition: boolean;
     voice: VoiceStatus;
   }
 
@@ -1022,6 +1073,39 @@ declare namespace CracktroDeck {
     /** Increments when navigation or an observed step starts changing. */
     revision: number;
     settled: boolean;
+  }
+
+  /** One sense of a {@link Definition}: the meaning, an optional register or domain label and an optional usage example. */
+  interface DefinitionSense {
+    text: string;
+    /** Small uppercase label before the sense, e.g. `computing` or `informal`. */
+    label?: string;
+    /** A usage example, shown in italic quotes under the sense. */
+    example?: string;
+  }
+
+  /** A dictionary entry slide for `definition(cfg)`. Declare `slide-type: definition` in its slides.md Visualization field. */
+  interface Definition {
+    /** The headword; it is the slide heading. */
+    term: string;
+    group: string;
+    id?: string;
+    notes?: string;
+    under?: string;
+    /** Small line above the headword (default `Definition`; empty string hides it). */
+    kicker?: string;
+    /** Pronunciation, e.g. `/ˈkræk.trəʊ/`. */
+    pronunciation?: string;
+    /** Part of speech, e.g. `noun`. */
+    partOfSpeech?: string;
+    /** At least one sense; several are numbered. */
+    senses: (string | DefinitionSense)[];
+    /** Etymology line. */
+    origin?: string;
+    /** Related terms, shown in small caps. */
+    seeAlso?: string[];
+    /** Reveal each sense after the first as one presenter step (default false: all senses at once). */
+    reveal?: boolean;
   }
 
   /** A phone dialog for `phone(cfg)`: one user message in a full-screen phone (GitHub app chat), e.g. the prompt that started a workflow. */
@@ -1679,12 +1763,16 @@ declare namespace CracktroDeck {
     head(kicker: Child, title: Child, lede?: Child): HTMLElement;
     /** A card, `div.cr-card`: an optional `.cr-card-label`, an optional `h3` title, then the body. */
     card(label: Child, title: Child, ...body: Child[]): HTMLElement;
+    /** A dictionary entry slide (`section.slide.cr-def`) defining one term: headword, pronunciation, part of speech, numbered senses with examples, origin and see-also. Returns a complete slide marked `definition: true`; Story Rank exempts it when slides.md declares `slide-type: definition`. Throws on an invalid config. */
+    definition(cfg: Definition): Slide & { definition: true };
     /** Frame a local manifest asset with its alt. Generated and AI-edited frames require at least 196 × 56 stage pixels for the automatic “Made by AI” disclosure. */
     image(id: string, options?: ImageOptions): HTMLElement;
     /** Manage descendant data-step items (integer 0..n) with cr-reveal-item and exactly one cr-reveal-future/current/previous class, and toggle cr-reveal-lit on descendants whose data-lit lists the current step ("1 3"). Mirrors the step on `el.dataset.step`, snaps to step `n` with `cr-still` on `still()`, and calls `options.onStep(step, n, meta)` after every change. n is the consumable press count; omitted/0 keeps every item current and visible. Items are captured at construction. Throws on invalid counts, markers or options. */
     reveal(el: HTMLElement, n?: number, options?: RevealOptions): Reveal;
     /** Step state machine for slides driven by JS/SVG/canvas updates: manages `0..n` steps, `enter(dir)`, `reset(dir)`, `onNext()`, `onPrev()`, `still()` (toggling `cr-still` on `options.el`), and optional `describe`. */
     stepper(n?: number, options?: StepperOptions): Stepper;
+    /** Keep 2–4 labeled panels visible and focus them in order using the ordinary slide-step hooks; optional `extra` descriptions add trailing deck-owned beats. */
+    compare(el: HTMLElement, options: CompareOptions): Stepper;
     /** Create one inert same-origin iframe on enter and load src only after activation; repeated entry is idempotent. leave invokes window.cracktroDispose once before removal. Shift+Esc returns focus to the deck. */
     interactiveFrame(host: HTMLElement, options: InteractiveFrameOptions): InteractiveFrame;
     /** Agentic source highlighting: renders code the agent coloured with terminal ANSI SGR escape codes (`\x1b[…m`: bold 1, dim 2, italic 3, underline 4, inverse 7, strike 9, their resets, colours 30-37/90-97 and backgrounds 40-47/100-107, `38;5;n` and `38;2;r;g;b`, 39/49 defaults, 0 reset) as a `pre.cr-ansi` of `.cr-ansi-l` lines of styled spans (never markup). Other escape sequences are dropped; SGR state carries across lines. Colours 0-15 use the `--cr-ansi-0`…`--cr-ansi-15` CSS variables (GitHub dark terminal palette). Throws on invalid `src`, `first` or `mark`. `ansi.strip(text)` removes the codes. */
@@ -1704,7 +1792,7 @@ declare namespace CracktroDeck {
     /** Add a top-level dock button before or after create/load. Returns a function that removes this registration. */
     registerToolbarButton(options: ToolbarButton): () => void;
     create(config?: Config): Controller;
-    /** Built-in skins to list in `config.skins` or spread and extend. `github`: GitHub Universe light and Primer dark, with opt-in slide templates. `academic`: white research slides with serif headings. `science`: white figure-ready slides with Okabe–Ito `--sci-*` data tokens, math type and booktabs tables. `business`: white product, sales and executive slides with KPI tokens. `dracula`: Dracula dark and a white light for code demos, with code tour and device templates. */
+    /** Built-in skins to list in `config.skins` or spread and extend. `github`: GitHub Universe light and Primer dark, with opt-in slide templates. `academic`: white research slides with serif headings. `science`: white figure-ready slides with Okabe–Ito `--sci-*` data tokens, math type and booktabs tables. `business`: white product, sales and executive slides with KPI tokens. `dracula`: Dracula dark and a white light for code demos, with code tour and device templates. `broadcast`, `courtroom`, `weather`, `flightdeck` and `playbill`: community looks with author-facing image guidance and skin-specific styling tokens. */
     readonly skins: Readonly<{
       github: Readonly<Skin & { slideTemplates: Readonly<GitHubSlideTemplates> }>;
       academic: Readonly<Skin>;
@@ -1720,6 +1808,17 @@ declare namespace CracktroDeck {
       tempo: Readonly<Skin>;
       transit: Readonly<Skin>;
       storybook: Readonly<Skin>;
+      broadcast: Readonly<Skin>;
+      courtroom: Readonly<Skin>;
+      weather: Readonly<Skin>;
+      flightdeck: Readonly<Skin>;
+      playbill: Readonly<Skin>;
+      tabletop: Readonly<Skin>;
+      comics: Readonly<Skin>;
+      recipe: Readonly<Skin>;
+      pattern: Readonly<Skin>;
+      chalkboard: Readonly<Skin>;
+      koka: Readonly<Skin>;
       dracula: Readonly<Skin & { slideTemplates: Readonly<DraculaSlideTemplates> }>;
     }>;
     /** Reads `config.content`, passes it to `config.parse` (which owns the format) and calls `create` with the result merged over the rest of `config`. Rejects, and dispatches the window event `cracktro:error` (`detail.error`), when reading, parsing or creating fails; a fetch from a `file://` page names HTTP serving as the fix. */

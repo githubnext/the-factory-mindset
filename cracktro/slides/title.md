@@ -1,26 +1,24 @@
-### Stop hand-typing changes. Build the factory that ships them. {#title}
+### Turn intent into reviewed changes. Build the factory. {#title}
 
 #### Summary
 
-The talk's title, THE FACTORY MINDSET with one green full stop, assembles letter by letter like the UNIVERSE'26 logo
-under the GITHUB AGENTIC WORKFLOWS and GITHUB UNIVERSE ’26 labels, and the action line follows: stop hand-typing changes,
-build the factory that ships them. Below, Mona watches from the left as intent cards ride a conveyor into a light,
-purple-outlined pull-request gate. Its checks, review and merge lamps light in turn. On the right, a stationary wall
-of interlocking Ducky and Mona silhouettes represents merged features; "Add missing tests" is tagged MERGED as an
-example. The scene holds with two cards waiting and one inside, checks and review passed and merge still open.
+THE FACTORY MINDSET introduces the talk; the action heading states the point: turn intent into reviewed changes by
+building the factory. Below, example intent cards ride a conveyor past an agentic workflow that proposes a change,
+through a pull-request gate for checks, review and merge, and toward example merged changes. The final frame holds
+with checks and review passed and merge still open. This is a conceptual illustration, not measured output.
 
 #### Keywords
 
-title, factory mindset, GitHub Agentic Workflows, gh-aw, GitHub Universe, opening, conveyor, intent, pull request review, merged features, tessellation
+title, factory mindset, GitHub Agentic Workflows, GitHub Universe, opening, conveyor, intent, proposed change, pull request review, merged changes
 
 #### Captions
 
-- Everyone here ships through pull requests and Actions. So what actually changes when agents join the line?
-- We stop typing every change by hand and start building the process that turns intent into reviewed work.
+- What changes when agents join a workflow built around pull requests and Actions?
+- The workflow can propose a change from intent; checks and review still give people a gate before merge.
 
 #### Reading
 
-[{"type":"text","text":"Illustration, not data. Mona watches as example intent cards ride a conveyor into a pull-request gate with three status lamps: checks, review, merge. A stationary wall of GitHub Universe silhouettes represents merged features, with \"Add missing tests\" tagged as an example. The scene holds with checks and review passed and merge still open. Action line: stop hand-typing changes, build the factory that ships them."}]
+[{"type":"text","text":"Conceptual illustration: example intent cards move along a conveyor past an agentic workflow that proposes changes, through a pull-request gate labelled checks, review and merge, toward example merged changes. The final gate has passed checks and review but is still awaiting merge. Heading: turn intent into reviewed changes; build the factory."}]
 
 #### Visualization
 
@@ -29,7 +27,7 @@ narrative-pattern: transformation
 techniques: illustration
 composition: single
 animation: staged-transition, ambient
-devices: direct-labels, pictograms
+devices: direct-labels
 continuity: opens the deck with the factory line motif that #factory-definition and #factory-metaphor return to
 
 #### Rank

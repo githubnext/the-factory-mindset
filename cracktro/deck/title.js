@@ -1,16 +1,13 @@
-// Title: the githubuniverse.com 2026 hero rebuilt as a factory line. The wordmark keeps the UNIVERSE'26 logo entrance
-// (a green bar flashes up at each letter's left edge, then the letter scales in) and an action line states the point.
-// Hero: Mona watches intent cards ride into a pull-request review gate. A static wall of Universe tiles represents
-// the merged output. Graph cues synchronize the entrances, belt and lamps; stills show the held final frame.
+// Title: a conceptual factory turns intent into proposed changes and reviewed pull requests.
 window.CracktroDeck.slide({
   id: "title",
   scope: true,
   css: `
-    .slide.s-title .s-title-h.s-title-sm { top: 96px; font-size: 112px; line-height: 1.08; }
+    .slide.s-title .s-title-h.s-title-sm { top: 96px; font-size: 68px; line-height: 1.08; }
     .slide.s-title .s-title-h.s-title-sm .line { display: inline; }
     .s-title-kicker.s-title-event { left: auto; right: 96px; display: flex; align-items: center; gap: 12px; }
     .s-title-event svg { fill: var(--u-green); shape-rendering: crispEdges; }
-    .s-title-act { position: absolute; left: 88px; top: 252px; margin: 0; font: 400 58px/1.1 var(--display);
+    .s-title-act { position: absolute; left: 88px; top: 206px; margin: 0; font: 400 64px/1.1 var(--display);
       font-variation-settings: "wght" 500, "wdth" 100; letter-spacing: -.01em; color: var(--u-ink); white-space: nowrap; }
     .s-title-act b { font-weight: inherit; font-variation-settings: "wght" 700, "wdth" 100; color: var(--u-green-ink); }
     .s-title-kicker { --s-title-in: var(--title-kicker, var(--s-title-cue-start, 1)); }
@@ -45,6 +42,13 @@ window.CracktroDeck.slide({
     .s-title-tag text { font: 500 22px/1 var(--sans); fill: var(--u-ink); }
     .s-title-tag text.s-title-tag-k { font: 400 17px/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; fill: var(--u-purple-ink); }
     .s-title-merge { fill: none; stroke: var(--u-purple); stroke-width: 3; stroke-linecap: round; }
+    .s-title-machine { fill: var(--u-canvas); stroke: var(--u-blue); stroke-width: 4; }
+    .s-title-machine-pipe { fill: none; stroke: var(--u-blue); stroke-width: 8; stroke-linejoin: round; }
+    .s-title-machine-head { font: 500 21px/1 var(--mono); letter-spacing: .06em; fill: var(--u-blue); }
+    .s-title-machine-text { font: 500 24px/1 var(--sans); fill: var(--u-ink); }
+    .s-title-output { fill: var(--u-canvas); stroke: var(--u-green-ink); stroke-width: 3; }
+    .s-title-output-text { font: 500 24px/1 var(--sans); fill: var(--u-ink); }
+    .s-title-output-label { font: 400 17px/1 var(--mono); letter-spacing: .1em; fill: var(--u-green-ink); }
   `,
   build: ({ h, s, resetIndex, letters }) => {
     // ---------- GSAP easings and a minimal tween track ----------
@@ -160,11 +164,19 @@ window.CracktroDeck.slide({
       s("text", { class: "s-title-tag-k", x: 50, y: 29 }, "Merged"),
       s("text", { x: 136, y: 30 }, INTENTS[PENDING - 1][1]));
 
-    const monaSize = LH * 0.8;
-    const mona = s("image", {
-      href: "./assets/universe-mona.webp", width: monaSize, height: monaSize,
-      x: 78, y: 8,
-    });
+    const machine = s("g", {},
+      s("path", { class: "s-title-machine-pipe", d: `M90 244v${BELT_Y - 244}M356 244v${BELT_Y - 244}M120 80V60h205v20` }),
+      s("rect", { class: "s-title-machine", x: 48, y: 80, width: 350, height: 164, rx: 12 }),
+      s("text", { class: "s-title-machine-head", x: 70, y: 115 }, "AGENTIC WORKFLOW"),
+      s("line", { class: "s-title-gate-rule", x1: 48, y1: 132, x2: 398, y2: 132 }),
+      s("text", { class: "s-title-machine-text", x: 70, y: 173 }, "Turns intent into a"),
+      s("text", { class: "s-title-machine-text", x: 70, y: 207 }, "proposed change"));
+    const output = s("g", {},
+      s("text", { class: "s-title-lbl", x: 928, y: 48 }, "Reviewed changes out"),
+      ["Tests added", "Docs updated", "Build fixed"].map((text, i) => s("g", { transform: `translate(930 ${80 + i * 95})` },
+        s("rect", { class: "s-title-output", width: 335, height: 78, rx: 10 }),
+        s("text", { class: "s-title-output-label", x: 18, y: 27 }, "MERGED"),
+        s("text", { class: "s-title-output-text", x: 18, y: 59 }, text))));
 
     const drawHero = t => {
       const tb = Math.min(t, END);
@@ -177,8 +189,8 @@ window.CracktroDeck.slide({
     const art = s("svg", { class: "s-title-art", viewBox: "0 0 1920 1080", "aria-hidden": "true", focusable: "false" },
       s("defs", {}, s("clipPath", { id: "s-title-clip" }, s("rect", { width: LW, height: LH }))),
       s("g", { transform: `translate(${BAND.x} ${BAND.y}) scale(${K})`, "clip-path": "url(#s-title-clip)" },
-        s("rect", { class: "s-title-band", width: LW, height: LH }), mona, belt,
-        s("g", {}, cardEls), s("g", {}, colGroups.reverse()), gate, labels, tag),
+        s("rect", { class: "s-title-band", width: LW, height: LH }), machine, belt,
+        s("g", {}, cardEls), output, gate, labels),
       rule(0, 72, 1920, 72), rule(0, BAND.y, 1920, BAND.y), rule(0, BAND.y + BAND.h, 1920, BAND.y + BAND.h),
       rule(BAND.x, 0, BAND.x, 1080), rule(BAND.x + BAND.w, 0, BAND.x + BAND.w, 1080),
       rule(960, 0, 960, 72), rule(960, BAND.y + BAND.h, 960, 1080));
@@ -188,7 +200,7 @@ window.CracktroDeck.slide({
     const word2 = letters("mindset");
     const dot = h("span", { class: "s-title-g" }, ".");
     word2.append(h("span", { class: "ch s-title-dot" }, dot));
-    const heading = h("h1", { class: "s-title-h s-title-sm" }, letters("The factory"), " ", word2);
+    const heading = h("p", { class: "s-title-h s-title-sm" }, letters("The factory"), " ", word2);
     // Each letter becomes a green bar plus a glyph, so the glyph can scale while the bar keeps its own transform.
     const parts = [...heading.querySelectorAll(".ch:not(.s-title-dot)")].map(el => {
       const bar = h("i", { class: "s-title-bar", "aria-hidden": "true" });
@@ -218,7 +230,7 @@ window.CracktroDeck.slide({
           s("path", { d: "M12 0h6v6h-6zM0 6h6v6H0zM6 12h6v6H6z" })),
         "GitHub Universe ’26"),
       heading,
-      h("p", { class: "s-title-act" }, "Stop hand-typing changes. ", h("b", {}, "Build the factory that ships them.")),
+      h("h1", { class: "s-title-act" }, "Turn intent into reviewed changes. ", h("b", {}, "Build the factory.")),
       h("p", { class: "s-title-cue" }, "Press → to start"));
 
     const worker = window.location.protocol !== "file:";
@@ -233,7 +245,7 @@ window.CracktroDeck.slide({
     draw(END);
     return {
       group: "intro",
-      notes: "What: The talk's title, The factory mindset, and its point: stop hand-typing changes and build the factory that ships them.\nWhy: Mona watches intent cards ride a belt through a pull-request gate (checks, review, merge). The wall of GitHub Universe silhouettes represents merged features; the scene holds with the next card past checks and review, waiting on merge.\nWhen: Let the letters assemble and a few cards pass the gate (about five seconds), then press → to start.\nSource: https://githubuniverse.com/",
+      notes: "What: The factory mindset turns intent into reviewed changes.\nWhy: An agentic workflow proposes a change; checks and human review remain at the pull-request gate. The cards are examples, not measured output.\nWhen: Let the line run and hold on the pending merge, then press → to start.",
       el: titleEl,
       ...(worker ? {
         loop: { cues: {
