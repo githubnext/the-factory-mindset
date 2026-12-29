@@ -42,53 +42,56 @@ window.CracktroDeck.slide({
     const median = (chart, origin) => format({ value: chart[origin], unit: chart.unit });
     const TOTAL = CHARTS[0].totals.reduce((a, b) => a + b, 0);
     const WF_N = CHARTS[0].data[0].reduce((a, b) => a + b, 0);
-    // normalise each group to 100 tiles (largest remainder), so 2,724 workflow PRs and 18,137 PRs compare as shapes
-    const tiles = counts => {
-      const n = counts.reduce((a, b) => a + b, 0), q = counts.map(v => v * 100 / n), f = q.map(Math.floor);
-      q.map((v, i) => [v - f[i], i]).sort((a, b) => b[0] - a[0]).slice(0, 100 - f.reduce((a, b) => a + b, 0))
-        .forEach(([, i]) => f[i]++);
-      return f;
-    };
+    const [TIME, SIZE] = CHARTS;
+    // share of a group in bins i to j, for the spread quoted in the evidence note
+    const share = (counts, i, j) => `${Math.round(counts.slice(i, j).reduce((a, b) => a + b, 0) * 100 / counts.reduce((a, b) => a + b, 0))}%`;
+    const pair = (c, i, j) => `${share(c.data[0], i, j)} of workflow PRs and ${share(c.totals, i, j)} of all PRs`;
+    const SPREAD = `Behind the medians: ${pair(TIME, 0, 3)} merged within an hour, ${pair(TIME, 0, 4)} within 6 hours; ${pair(SIZE, 0, 2)} changed fewer than 50 lines. The slide's reading table lists every bin.`;
 
-    const COLS = 5, TILE = 14, PITCH = 17, BLOCK = COLS * PITCH - (PITCH - TILE);
-    const UP = 640, DOWN = 690, SPINE = 671; // purple grows up from UP, grey hangs down from DOWN
-    const PW = 840, PX = [64, 1016], GUT = 118;
+    // One changed line is one stripe PITCH px tall in both slips, so their heights compare directly.
+    const PITCH = 4.1, W = 220, GROUND = 884, SMALL_X = 700, TALL_X = 1140;
+    const CLOCK = { x: 330, y: 494, r: 150 }, PIVOT = { x: 420, y: 748 };
+    const deg = min => min * 6; // one lap of the dial is 60 minutes
     const CSS = `
-      .${P}-h { position: absolute; left: var(--u-mx); top: 104px; width: 1500px; }
-      .${P}-lede { position: absolute; left: var(--u-mx); top: 300px; margin: 0; font-size: 28px; line-height: 1.3;
-        color: var(--u-ink-2); white-space: nowrap; }
-      .${P}-ev { position: absolute; right: var(--u-mx); top: 296px; z-index: 5; }
-      .${P}-svg { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; overflow: visible; }
+      .${P} .${P}-h { position: absolute; left: var(--u-mx); top: 104px; width: 1780px; font-size: 76px; line-height: 1.12; }
+      .${P}-ev { position: absolute; right: var(--u-mx); top: 922px; z-index: 5; }
+      .${P}-svg { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; overflow: hidden; }
       .${P}-svg text { font-family: var(--sans); fill: var(--u-ink); }
-      .${P} .${P}-k { font: 400 22px/1 var(--mono); letter-spacing: .12em; fill: var(--u-ink); }
-      .${P} .${P}-p90 { font: 400 18px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; fill: var(--u-ink-3); }
-      .${P} .${P}-ax { font: 400 17px/1 var(--mono); letter-spacing: .02em; fill: var(--u-ink-2); font-variant-numeric: tabular-nums; }
-      .${P} .${P}-gl { font: 400 17px/1.1 var(--mono); letter-spacing: .1em; text-transform: uppercase; fill: var(--u-ink-2); }
-      .${P} .${P}-glw { fill: var(--u-purple-ink); }
-      .${P} .${P}-ml { font: 400 26px/1 var(--display); letter-spacing: -0.01em; font-variant-numeric: tabular-nums; fill: var(--u-ink-2); }
-      .${P} .${P}-mw { fill: var(--u-purple-ink); }
-      .${P} .${P}-call { font: 400 44px/1 var(--display); letter-spacing: -0.02em; fill: var(--u-purple-ink); }
-      .${P} .${P}-hr { font: 400 16px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; fill: var(--u-purple-ink); }
-      .${P} .${P}-src { font: 400 16px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; fill: var(--u-ink-3); }
-      .${P}-spine { stroke: var(--u-rule); stroke-width: 1; }
-      .${P}-band { fill: var(--u-purple); opacity: .07; }
-      .${P}-bandl { stroke: var(--u-purple); stroke-width: 2; stroke-dasharray: 3 5; }
-      .${P}-all { fill: var(--u-muted); }
-      .${P}-wf { fill: var(--u-purple); }
-      .${P}-tk { stroke: var(--u-ink-2); stroke-width: 2; stroke-dasharray: 6 5; }
-      .${P}-tw { stroke: var(--u-purple); stroke-width: 4; }
-      .${P}-t { opacity: 0; transition: opacity .35s ease, transform .55s cubic-bezier(.2,.8,.3,1.15); }
-      .${P}-tu { transform: translateY(-46px); }
-      .${P}-td { transform: translateY(46px); }
-      .${P}-on .${P}-t { opacity: 1; transform: none; }
-      .${P}-st { opacity: 0; transition: opacity .45s ease; }
+      .${P} .${P}-who { font-size: 38px; }
+      .${P} .${P}-n { font: 400 100px/1 var(--display); letter-spacing: -.03em; }
+      .${P} .${P}-min { font-size: 42px; }
+      .${P} .${P}-w { fill: var(--u-purple-ink); }
+      .${P} .${P}-fit { font-size: 38px; fill: var(--u-purple-ink); }
+      .${P} .${P}-src { font-size: 26px; fill: var(--u-ink-2); }
+      .${P} .${P}-sign { font-size: 40px; fill: var(--u-canvas); }
+      .${P}-ink { fill: var(--u-ink); }
+      .${P}-line { stroke: var(--u-ink); stroke-width: 5; }
+      .${P}-dial { fill: var(--u-canvas); stroke: var(--u-ink); stroke-width: 14; }
+      .${P}-tick { stroke: var(--u-ink); stroke-width: 6; }
+      .${P}-paper { fill: var(--u-canvas); stroke: var(--u-ink); stroke-width: 4; }
+      .${P}-sa { fill: var(--u-ink-3); }
+      .${P}-sw { fill: var(--u-purple); }
+      .${P}-copy { fill: var(--u-purple); fill-opacity: .2; stroke: var(--u-purple); stroke-width: 6; }
+      .${P}-slip { transform: translateX(-1500px); transition: transform 1.5s cubic-bezier(.3,.1,.2,1); }
+      .${P}-hand { stroke-width: 11; stroke-linecap: round; transform-origin: ${CLOCK.x}px ${CLOCK.y}px; opacity: 0;
+        transition: transform 1.5s cubic-bezier(.3,.1,.2,1), opacity .2s; }
+      .${P}-ha { stroke: var(--u-ink-3); } .${P}-hw { stroke: var(--u-purple); }
+      .${P}-st { opacity: 0; transition: opacity .4s ease 1.1s; }
+      .${P}-fly { opacity: 0; transform: var(--from); transition: transform .8s cubic-bezier(.4,0,.2,1) var(--d), opacity .2s var(--d); }
+      .${P}-slip.${P}-on, .${P}-fly.${P}-on { transform: none; opacity: 1; }
+      .${P}-hand.${P}-on { transform: rotate(var(--to)); opacity: 1; }
       .${P}-st.${P}-on { opacity: 1; }
-      .cr-still .${P}-t, .cr-still .${P}-st, .still .${P}-t, .still .${P}-st,
-      .motion-off .${P}-t, .motion-off .${P}-st { transition: none !important; transition-delay: 0s !important; }
-      @media (prefers-reduced-motion: reduce) { .${P}-t, .${P}-st { transition: none !important; transition-delay: 0s !important; } }
-      .${P} .${P}-h > .u-em { transition: color .5s; }
-      .${P}:not(.${P}-s1):not(.${P}-s2) .${P}-h > .u-em.${P}-e1,
-      .${P}:not(.${P}-s2) .${P}-h > .u-em.${P}-e2 { color: var(--u-ink); }
+      .${P}-boom { transform-origin: ${PIVOT.x}px ${PIVOT.y}px; transform: rotate(-62deg); }
+      .${P}-lift .${P}-boom { animation: ${P}-lift 1.1s cubic-bezier(.3,.1,.2,1); }
+      @keyframes ${P}-lift { from { transform: rotate(0deg); } }
+      .${P}-inst .${P}-slip, .${P}-inst .${P}-hand, .${P}-inst .${P}-st, .${P}-inst .${P}-fly,
+      .still .${P}-slip, .still .${P}-hand, .still .${P}-st, .still .${P}-fly,
+      .motion-off .${P}-slip, .motion-off .${P}-hand, .motion-off .${P}-st, .motion-off .${P}-fly { transition: none !important; }
+      .still .${P}-boom, .motion-off .${P}-boom { animation: none !important; }
+      @media (prefers-reduced-motion: reduce) {
+        .${P}-slip, .${P}-hand, .${P}-st, .${P}-fly { transition: none !important; }
+        .${P}-boom { animation: none !important; }
+      }
     `;
     if (!document.getElementById(`${P}-css`)) document.head.append(h("style", { id: `${P}-css` }, CSS));
 
@@ -97,60 +100,49 @@ window.CracktroDeck.slide({
     const staged = [];
     const stage = (step, el) => { staged.push([step, el]); return el; };
 
-    const panels = CHARTS.map((c, ci) => {
-      const x0 = PX[ci] + GUT, slot = (PW - GUT) / c.bins.length;
-      const center = i => x0 + slot * (i + 0.5);
-      const left = i => center(i) - BLOCK / 2;
-      // x of a value: its bin's tile block, log-interpolated across the block's width
-      const xOf = v => {
-        const i = c.edges.findIndex((e, j) => v >= e && v < c.edges[j + 1]);
-        const u = (Math.log(v) - Math.log(c.edges[i])) / (Math.log(c.edges[i + 1]) - Math.log(c.edges[i]));
-        return left(i) + u * BLOCK;
-      };
-      const wfT = tiles(c.data[0]), allT = tiles(c.totals);
-      const tileSet = (counts, up, cls) => counts.flatMap((n, b) => Array.from({ length: n }, (_, k) => {
-        const row = Math.floor(k / COLS), col = k % COLS;
-        const y = up ? UP - (row + 1) * PITCH + (PITCH - TILE) : DOWN + row * PITCH;
-        return s("rect", {
-          x: (left(b) + col * PITCH).toFixed(1), y, width: TILE, height: TILE, rx: 3,
-          class: `${P}-t ${up ? `${P}-tu` : `${P}-td`} ${cls}`, "data-cr-chart-mark": "",
-          style: `transition-delay: ${b * 70 + row * 45 + col * 8}ms`,
-        });
-      }));
-      const wfStep = ci + 1;
-      const xa = xOf(c.all), xw = xOf(c.wf);
-      const head = s("g", {},
-        tx(PX[ci], 392, `${P}-k`, c.label.toUpperCase()),
-        tx(PX[ci] + PW, 392, `${P}-p90`, `all PRs: ${c.p90}`, "end"),
-        s("line", { x1: x0 - 8, x2: PX[ci] + PW, y1: SPINE - 22, y2: SPINE - 22, class: `${P}-spine` }),
-        s("line", { x1: x0 - 8, x2: PX[ci] + PW, y1: SPINE + 12, y2: SPINE + 12, class: `${P}-spine` }),
-        c.bins.map((b, i) => tx(center(i), SPINE + 6, `${P}-ax`, b, "middle")),
-        s("text", { x: PX[ci], y: 590, class: `${P}-gl ${P}-glw` }, s("tspan", { x: PX[ci] }, "Workflow"), s("tspan", { x: PX[ci], dy: 20 }, "PRs ▲")),
-        s("text", { x: PX[ci], y: 720, class: `${P}-gl` }, s("tspan", { x: PX[ci] }, "All PRs ▼")));
-      // the hour boundary sits between the 30m–1h and 1–6h bins
-      const hourX = ci === 0 ? (center(2) + center(3)) / 2 : null;
-      const hour = ci === 0 ? stage(1, s("g", { class: `${P}-st` },
-        s("rect", { x: x0 - 8, y: 470, width: hourX - x0 + 8, height: 372, class: `${P}-band` }),
-        s("line", { x1: hourX, x2: hourX, y1: 470, y2: 842, class: `${P}-bandl` }),
-        tx(x0, 868, `${P}-hr`, "◀ within the hour"))) : null;
-      const allG = stage(0, s("g", {}, tileSet(allT, false, `${P}-all`)));
-      const wfG = stage(wfStep, s("g", {}, tileSet(wfT, true, `${P}-wf`)));
-      const allMed = stage(0, s("g", { class: `${P}-st` },
-        s("line", { x1: xa, x2: xa, y1: SPINE + 12, y2: 842, class: `${P}-tk` }),
-        tx(xa + 10, 868, `${P}-ml`, `all PRs median ${median(c, "all")}`, "start")));
-      const wfMed = stage(wfStep, s("g", { class: `${P}-st` },
-        s("line", { x1: xw, x2: xw, y1: SPINE - 22, y2: 440, class: `${P}-tw` }),
-        tx(xw - 10, 450, `${P}-ml ${P}-mw`, `workflow median ${median(c, "wf")}`, "end")));
-      const call = stage(wfStep, s("g", { class: `${P}-st` },
-        tx(PX[ci] + PW, 520, `${P}-call`, ci === 0 ? "same hour" : "under a third the size", "end")));
-      return s("g", { "data-cr-chart": "" }, hour, head, allG, wfG, allMed, wfMed, call);
-    });
+    const slip = (x, lines, cls) => {
+      const top = GROUND - lines * PITCH;
+      return s("g", { class: `${P}-slip`, "data-cr-chart-mark": "" },
+        s("rect", { x, y: top, width: W, height: lines * PITCH, class: `${P}-paper` }),
+        ...Array.from({ length: lines }, (_, i) => s("rect", {
+          x: x + 14 + (i * 7 % 4) * 12, y: (top + i * PITCH + .8).toFixed(1), width: 70 + (i * 37 + i * i * 5) % 86, height: 2.6, class: cls,
+        })));
+    };
+    const tall = stage(0, slip(TALL_X, SIZE.all, `${P}-sa`));
+    const small = stage(1, slip(SMALL_X, SIZE.wf, `${P}-sw`));
+    const copyH = SIZE.wf * PITCH;
+    const copies = [0, 1, 2].map(i => stage(2, s("rect", {
+      x: TALL_X, y: (GROUND - (i + 1) * copyH).toFixed(1), width: W, height: copyH.toFixed(1), class: `${P}-copy ${P}-fly`, "data-cr-chart-mark": "",
+      style: `--from: translate(${SMALL_X - TALL_X}px, ${(i * copyH).toFixed(1)}px); --d: ${i * 260}ms`,
+    })));
 
-    const src = s("g", {},
-      tx(64, 930, `${P}-src`, `Measured · ${fmt(TOTAL)} gh-aw PRs ${WINDOW} · GitHub API · snapshot ${SNAPSHOT}`),
-      tx(64, 956, `${P}-src`, "Time = merged − opened · size = lines added + removed, lock files included · correlation, not causation: workflows scope their PRs"));
-    const svg = s("svg", { class: `${P}-svg`, viewBox: "0 0 1920 1080", "aria-hidden": "true", focusable: "false" },
-      panels, src);
+    const hand = (min, len, cls) => s("line", { x1: CLOCK.x, y1: CLOCK.y, x2: CLOCK.x, y2: CLOCK.y - len, class: `${P}-hand ${cls}`,
+      "data-cr-chart-mark": "", style: `--to: ${deg(min)}deg` });
+    const gate = s("g", {},
+      s("rect", { x: CLOCK.x - 22, y: CLOCK.y + CLOCK.r, width: 44, height: GROUND - CLOCK.y - CLOCK.r, class: `${P}-ink` }),
+      s("circle", { cx: CLOCK.x, cy: CLOCK.y, r: CLOCK.r, class: `${P}-dial` }),
+      ...Array.from({ length: 12 }, (_, i) => s("line", { x1: CLOCK.x, x2: CLOCK.x, y1: CLOCK.y - CLOCK.r + 12, y2: CLOCK.y - CLOCK.r + (i % 3 ? 26 : 38),
+        class: `${P}-tick`, transform: `rotate(${i * 30} ${CLOCK.x} ${CLOCK.y})` })),
+      stage(0, hand(TIME.all, 104, `${P}-ha`)), stage(1, hand(TIME.wf, 104, `${P}-hw`)),
+      s("circle", { cx: CLOCK.x, cy: CLOCK.y, r: 14, class: `${P}-ink` }),
+      s("g", { class: `${P}-boom` },
+        s("line", { x1: PIVOT.x, y1: PIVOT.y, x2: PIVOT.x + 330, y2: PIVOT.y, stroke: "var(--u-ink)", "stroke-width": 26 }),
+        s("line", { x1: PIVOT.x + 50, y1: PIVOT.y, x2: PIVOT.x + 324, y2: PIVOT.y, stroke: "var(--u-canvas)", "stroke-width": 16, "stroke-dasharray": "42 38" })),
+      s("rect", { x: PIVOT.x - 24, y: PIVOT.y - 30, width: 48, height: GROUND - PIVOT.y + 30, rx: 6, class: `${P}-ink` }),
+      s("rect", { x: CLOCK.x - 90, y: 664, width: 180, height: 62, rx: 8, class: `${P}-ink` }),
+      tx(CLOCK.x, 709, `${P}-sign`, "1 hour", "middle"));
+
+    const label = (x, who, c, cls) => s("g", { class: `${P}-st` },
+      tx(x, 490, `${P}-who`, who), tx(x, 616, `${P}-n ${cls}`, median(SIZE, c)), tx(x, 680, `${P}-min`, `merged in ${median(TIME, c)}`));
+    const LX = TALL_X + W + 44;
+    const svg = s("svg", { class: `${P}-svg`, viewBox: "0 0 1920 1080", "aria-hidden": "true", focusable: "false", "data-cr-chart": "" },
+      s("line", { x1: 210, x2: 1856, y1: GROUND + 2, y2: GROUND + 2, class: `${P}-line` }),
+      tall, small, copies, gate,
+      stage(1, label(SMALL_X, "Median workflow PR", "wf", `${P}-w`)),
+      stage(0, label(LX, "Median of all PRs", "all", "")),
+      stage(2, s("g", { class: `${P}-st` }, tx(LX, 790, `${P}-fit`, "Three workflow PRs"), tx(LX, 836, `${P}-fit`, "fit inside one."))),
+      tx(210, 944, `${P}-src`, `Measured medians, 1 stripe = 1 changed line · ${fmt(WF_N)} workflow PRs among all ${fmt(TOTAL)} merged gh-aw PRs`),
+      tx(210, 984, `${P}-src`, `Opened 12 Aug 2025 – 28 Oct 2026, GitHub API, snapshot ${SNAPSHOT} · Correlation, not causation`));
 
     const report = window.CracktroMeasurements.create({
       kind: "measured",
@@ -180,35 +172,36 @@ window.CracktroDeck.slide({
         ],
         first: 61,
         mark: [63],
-        note: "gh-aw documents this marker for finding workflow-created items. The slide does not count by it: it uses the gh-aw history slide's broader, unpublished classification (2,724). Counting by body marker alone (re-measured 15 Dec 2026) finds 1,995, with medians of 50 min and 39 lines; the conclusion holds.",
+        note: `gh-aw documents this marker for finding workflow-created items. The slide does not count by it: it uses the gh-aw history slide's broader, unpublished classification (2,724). Counting by body marker alone (re-measured 15 Dec 2026) finds 1,995, with medians of 50 min and 39 lines; the conclusion holds. ${SPREAD}`,
         href: "https://github.com/github/gh-aw/blob/030f5fbce12609d01383913e50703ca804ef3b7c/docs/src/content/docs/reference/footers.md?plain=1#L61-L68",
       },
     });
     const evSlot = h("div", { class: `${P}-ev` }, report.evidenceButton());
 
     const root = frame(`u-evidence ${P}`, eyebrow("Evidence · how PRs land"),
-      h("h2", { class: `u-h u-h-s ${P}-h` }, "Workflow PRs are ", h("span", { class: `u-em ${P}-e2` }, "under a third the size"), h("br"),
-        "and still merge ", h("span", { class: `u-em ${P}-e1` }, "within the hour"), "."),
-      h("p", { class: `${P}-lede` }, `1 tile = 1% of its group · ${fmt(WF_N)} workflow PRs above, all ${fmt(TOTAL)} merged gh-aw PRs below`),
+      h("h2", { class: `u-h ${P}-h` }, "At the median, workflow PRs are ", h("span", { class: "u-em" }, "under a third the size"), h("br"),
+        "and still merge ", h("span", { class: "u-em" }, "within the hour"), "."),
       svg, evSlot);
     const slideEl = root.firstChild || root;
 
     const SAY = [
-      `Measured on gh-aw: ${fmt(TOTAL)} pull requests ${WINDOW}. Two grey piles of tiles hang below a spine of bins, one tile per 1% of all PRs: time to merge from under 10 minutes to over 7 days, peaking at 1 to 6 hours; lines changed from under 10 to 5,000+, spread across the middle bins. Dashed lines mark the medians, ${median(CHARTS[0], "all")} and ${median(CHARTS[1], "all")}.`,
-      `The ${fmt(WF_N)} workflow pull requests rise above the time spine in purple, also 1 tile per 1%: a near mirror of the grey pile. A shaded band marks everything within the hour; the purple median, ${median(CHARTS[0], "wf")}, sits beside the grey ${median(CHARTS[0], "all")}. Callout: same hour.`,
-      `Peak: the purple pile rises above the size spine and leans hard left, its tallest stack at 10 to 49 lines, while the grey pile sits to the right. Purple median ${median(CHARTS[1], "wf")} against ${median(CHARTS[1], "all")}. Callout: under a third the size. Correlation, not causation: workflows scope their own pull requests. Snapshot ${SNAPSHOT}.`,
+      `Measured on gh-aw. A one-hour clock stands on a gate post. The barrier lifts and a tall slip of paper passes through: the median of all ${fmt(TOTAL)} merged pull requests, drawn as ${SIZE.all} stripes, one per changed line. The clock hand stops at ${median(TIME, "all")}.`,
+      `A short slip passes the same gate: the median of the ${fmt(WF_N)} workflow pull requests, ${SIZE.wf} stripes at the same scale. A purple hand stops at ${median(TIME, "wf")}, next to the grey one.`,
+      `Peak: three purple copies of the short slip stack up on the tall one, with room left over. Three workflow PRs fit inside one. Correlation, not causation: workflows scope their own pull requests. Snapshot ${SNAPSHOT}.`,
     ];
+    let until = 0;
     const apply = (k, instant) => {
-      slideEl.classList.toggle(`${P}-s1`, k >= 1);
-      slideEl.classList.toggle(`${P}-s2`, k >= 2);
-      const set = () => staged.forEach(([at, el]) => el.classList.toggle(`${P}-on`, k >= at));
-      if (instant || D.reducedMotion()) return set();
-      // let newly shown tiles start from their offset so the drop plays
-      staged.forEach(([at, el]) => { if (at === k && k > 0) el.classList.remove(`${P}-on`); });
-      if (k === 0) staged.forEach(([at, el]) => { if (at === 0) el.classList.remove(`${P}-on`); });
-      // force a style flush so the removed state commits and the transition plays
-      void slideEl.getBoundingClientRect();
-      set();
+      const quiet = instant || D.reducedMotion();
+      slideEl.classList.toggle(`${P}-inst`, quiet);
+      slideEl.classList.remove(`${P}-lift`);
+      if (!quiet) {
+        // start this step's marks from their off position so the move plays
+        staged.forEach(([at, el]) => { if (at === k) el.classList.remove(`${P}-on`); });
+        void slideEl.getBoundingClientRect();
+        slideEl.classList.toggle(`${P}-lift`, k < 2);
+      }
+      staged.forEach(([at, el]) => el.classList.toggle(`${P}-on`, k >= at));
+      until = D.now() + (quiet ? 0 : 1600);
     };
     const st = stepper(2, {
       el: slideEl,
@@ -219,10 +212,10 @@ window.CracktroDeck.slide({
       id: "how-prs-land",
       group: "evidence",
       notes:
-        `What: Measured on gh-aw (GitHub API, snapshot ${SNAPSHOT}): ${fmt(TOTAL)} PRs ${WINDOW}, each group scaled to 100 tiles. Median time to merge ${median(CHARTS[0], "all")} (${CHARTS[0].p90}); median size ${median(CHARTS[1], "all")} added + removed (${CHARTS[1].p90}). The ${fmt(WF_N)} PRs opened by agentic workflows: median ${median(CHARTS[0], "wf")} and ${median(CHARTS[1], "wf")}. Copilot PRs from workflow-written issues 58 min / 102 lines, from human-written issues 2.2 h / 257 lines.\nWhy: A factory has to ship: small, scoped agent work reaches main about as fast as everything else, at under a third of the size. Correlation, not causation; issues drafted in the Copilot app or CLI count as human-written; size includes lock files; merged PRs only. The workflow split uses the gh-aw history slide's unpublished rules; counting by body marker alone finds 1,995 (50 min, 39 lines), and the conclusion holds.\nWhen: Right after the evidence opener; show all PRs, raise the purple time pile (same hour), then the purple size pile leaning left (under a third), then hand to a week of daily runs.`,
+        `What: Measured on gh-aw (GitHub API, snapshot ${SNAPSHOT}): ${fmt(TOTAL)} PRs ${WINDOW}, slips drawn to scale, one stripe per changed line. Median time to merge ${median(CHARTS[0], "all")} (${CHARTS[0].p90}); median size ${median(CHARTS[1], "all")} added + removed (${CHARTS[1].p90}). The ${fmt(WF_N)} PRs opened by agentic workflows: median ${median(CHARTS[0], "wf")} and ${median(CHARTS[1], "wf")}. Copilot PRs from workflow-written issues 58 min / 102 lines, from human-written issues 2.2 h / 257 lines.\nWhy: A factory has to ship: small, scoped agent work reaches main about as fast as everything else, at under a third of the size. Correlation, not causation; issues drafted in the Copilot app or CLI count as human-written; size includes lock files; merged PRs only. The workflow split uses the gh-aw history slide's unpublished rules; counting by body marker alone finds 1,995 (50 min, 39 lines), and the conclusion holds.\nWhen: Right after the evidence opener; send the typical PR through the gate, then the workflow PR through the same gate, then stack three small ones on the tall one and hand to a week of daily runs. ${SPREAD}`,
       reading: {
         blocks: [
-          { type: "text", text: "Source: GitHub API, gh-aw. Time to merge is merged minus opened; size is lines added plus removed, lock files included. On stage each group is scaled to 100 tiles (1 tile = 1% of its pull requests)." },
+          { type: "text", text: "Source: GitHub API, gh-aw. Time to merge is merged minus opened; size is lines added plus removed, lock files included. On stage the two slips show the median sizes at one scale, one stripe per changed line; the tables below give the full spread." },
           ...report.reading.blocks,
           ...CHARTS.map(c => ({
             type: "table",
@@ -230,11 +223,12 @@ window.CracktroDeck.slide({
             columns: ["Bin", "Workflow PRs", "All PRs"],
             rows: c.bins.map((bin, i) => [bin, fmt(c.data[0][i]), fmt(c.totals[i])]),
           })),
-          { type: "text", text: `${CHARTS[0].p90} to merge; ${CHARTS[1].p90} lines changed. Other origins: Copilot coding agent from a workflow-written issue 58 min and 102 lines, from a human-written issue 2.2 h and 257 lines, with no linked issue 39 min and 176 lines; other authors 35 min and 187 lines. Workflow PRs are under a third of the median PR's size, merged within the hour. Correlation, not causation: workflows scope their own PRs; issues drafted in the Copilot app or CLI count as human-written. Merged PRs only: closed and still-open PRs are not counted.` },
+          { type: "text", text: `${CHARTS[0].p90} to merge; ${CHARTS[1].p90} lines changed. Other origins: Copilot coding agent from a workflow-written issue 58 min and 102 lines, from a human-written issue 2.2 h and 257 lines, with no linked issue 39 min and 176 lines; other authors 35 min and 187 lines. Workflow PRs are under a third of the median PR's size and, at the median, merged within the hour. ${SPREAD} Correlation, not causation: workflows scope their own PRs; issues drafted in the Copilot app or CLI count as human-written. Merged PRs only: closed and still-open PRs are not counted.` },
         ],
       },
       el: root,
       ...st,
+      remaining() { return D.reducedMotion() ? 0 : Math.max(0, until - D.now()); },
     };
   },
 });

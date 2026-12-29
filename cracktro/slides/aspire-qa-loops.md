@@ -1,4 +1,4 @@
-### Before review, the agent found 7.9 s spent deciding how to run a query that took 8 ms, and fixed it. {#aspire-qa-loops}
+### The agent traced a 14 s call to slow query planning and cut it to 2 s. {#aspire-qa-loops}
 
 #### Summary
 
@@ -31,11 +31,13 @@ query planning, synthetic data, replay, regression test
 
 #### Steps
 
-- The agent opens the trace: a huge orange bar shows PostgreSQL spent about 7.9 seconds deciding how to run one
-  captured statement. At its end, a loupe magnifies a hairline 250 times: running the query took 8 milliseconds.
-- The agent limits SQL inlining, restarts the stack and replays the Value tab. Both bars collapse to green stubs
-  inside dashed outlines of the first try: each call takes about 2.0 to 2.2 seconds instead of 13.4 to 14.5, and
-  deciding time falls from 8,028 to 659 milliseconds. The draft goes to GitHub for review and merge.
+- The agent opens the trace: below the 14-second call, an orange bar on the same scale shows PostgreSQL spent about
+  7.9 seconds planning one captured statement. At its end, a large magnifier enlarges a hairline 250 times: running
+  the query took 8 milliseconds.
+- The agent limits SQL inlining, restarts the stack and replays the Value tab. The call bar collapses to a green stub
+  inside a dashed outline of the first try: about 2.0 to 2.2 seconds instead of 13.4 to 14.5. The planning bar and
+  magnifier stay, faded, as the state before the fix. Draft PR #22229 brings the replay and a regression test to
+  review.
 
 #### Reading
 

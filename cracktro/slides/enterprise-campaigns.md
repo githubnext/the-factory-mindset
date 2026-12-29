@@ -9,7 +9,7 @@ illustrative
 Scaling up to enterprise problems: one control repository (gh cao, Central Agentic Ops, a GitHub Next research prototype
 whose interfaces may change) holds centralized campaigns for compliance, security and quality. Its dispatcher sends one
 worker per repository with a one-mission prompt through a single gate that widens in stages: review reaches one repo,
-limited live a few, scheduled live every enrolled repo. A repo that is not enrolled sits behind a permanent weld and never
+limited live a few, scheduled live every enrolled repo. A repo that is not enrolled sits behind a padlocked barrier and never
 connects. Campaign workers run from the control repo, each against one enrolled repo. Centralized campaigns, many repositories,
 less maintenance toil. Simulated and illustrative, not operational data; the counts are invented.
 
@@ -30,17 +30,17 @@ scheduled live, enrolled, not enrolled, padlock, hub and spoke, less maintenance
 
 #### Steps
 
-- Security enters review: the wall opens a narrow slot toward A, a purple wedge shines through and one worker reaches A,
-  which turns green. The worker prompt reads: one repo, one mission. Tally: 1 of 11.
-- Limited live: the slot widens to the next detent and workers reach B and C. Tally: 3 of 11.
-- Scheduled live: the wall retracts to a short padlocked stub; workers fan out to D through K. Every enrolled repo is
-  green; L stays outside. Tally: 11 of 11.
-- Peak: Compliance and Quality replay the same gates (shut, review, limited live, scheduled live); every pip of every
-  enrolled repo fills. Line: One edit in one repo. No per-repo copies.
+- Security gets one edited line, File one issue, and enters review. A pulse rings out from the control repo, the gate
+  opens a narrow slot and one worker travels to repo A, which turns green. Counter: 1 of 11.
+- Limited live: the gate opens wider and workers reach B and C. Counter: 3 of 11.
+- Scheduled live: the gate opens all the way round to the padlocked barrier in front of L. Workers fan out to D
+  through K and every enrolled repo is green. L is never reached. Counter: 11 of 11.
+- Peak: Compliance and Quality pass the same gates: the wall swings shut, then opens in the same three stages while
+  their workers reach each enrolled repo. L stays behind the barrier. Line: One edit in one repo. No per-repo copies.
 
 #### Reading
 
-[{"type": "text", "text": "Illustrative diagram. Eyebrow: Scaling up to enterprise problems. Heading: Change one campaign; eleven factories follow. The unenrolled repo never connects. On the left, labelled Illustrative, simulated rollout, three centralized campaigns in a control repo (gh cao) are listed in purple: Compliance, Security and Quality, each with a stage pill and a tally of enrolled repos; under them a dashed worker prompt reads: one repo, one mission, Audit this repo. File one issue. On the right, the control repo is a hub labelled dispatcher inside a thick circular gate wall with detent ticks; twelve repo factories, A to L, sit on a ring outside it. Repo L, at the bottom, is dashed grey behind a padlocked weld: not enrolled, never connects. Step by step, Security moves from review to limited live to scheduled live: the wall opens a slot toward A and a purple wedge shines through, then widens to reach B and C, then retracts to a short padlocked stub so workers reach every enrolled repo, which turn green as the tally climbs from 1 to 3 to 11 of 11. At the peak, Compliance and Quality replay the same gates, every pip of the eleven enrolled repos fills, and a line reads: One edit in one repo. No per-repo copies. Source lines: Illustrative, simulated rollout, not operational data; campaigns, repos and counts are invented. gh cao, Central Agentic Ops, is a GitHub Next research prototype whose interfaces may change; after the gh-aw cracktro centralized campaigns slide. Simplified: in CAO, review also routes output to a review repository instead of the target, and scheduled live normally starts with a small max_repos rather than every enrolled repo (gh-cao docs, rollout-and-routing.md)."}]
+[{"type": "text", "text": "Illustrative diagram. Eyebrow: Scaling up to enterprise problems. Heading: Change one campaign; eleven factories follow. The unenrolled repo never connects. Left: one control repo holds a Security campaign card, with Compliance and Quality as small icons below. Right: the control repo is a hub inside a closed circular gate; twelve repos, A to L, stand in a ring outside it. L, at the bottom, is not enrolled: a heavy striped barrier with a padlock stands in front of it. Counter: 0 of 11 repos reached, gate closed. Security gets one edited line, File one issue, and enters review. A pulse rings out from the control repo, the gate opens a narrow slot and one worker travels to repo A, which turns green. Counter: 1 of 11. Limited live: the gate opens wider and workers reach B and C. Counter: 3 of 11. Scheduled live: the gate opens all the way round to the padlocked barrier in front of L. Workers fan out to D through K and every enrolled repo is green. L is never reached. Counter: 11 of 11. Peak: Compliance and Quality pass the same gates: the wall swings shut, then opens in the same three stages while their workers reach each enrolled repo. L stays behind the barrier. Line: One edit in one repo. No per-repo copies. The slide is labelled illustrative: a simulated rollout, not operational data; campaigns, repos and counts are invented. gh cao, Central Agentic Ops, is a GitHub Next research prototype whose interfaces may change; after the gh-aw cracktro centralized campaigns slide. Simplified: in CAO, review also routes output to a review repository instead of the target, and scheduled live normally starts with a small max_repos rather than every enrolled repo (gh-cao docs, rollout-and-routing.md)."}]
 
 #### Visualization
 

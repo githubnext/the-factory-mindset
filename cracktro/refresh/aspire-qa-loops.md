@@ -3,7 +3,7 @@ name: cracktro-refresh-aspire-qa-loops
 description: Verify the Value tab replay in one Aspire DevOps QA run against the generated pull request and run-pinned workflow.
 ---
 
-# Refresh "Before review, the agent found 7.9 s spent deciding how to run a query that took 8 ms, and fixed it."
+# Refresh "The agent traced a 14 s call to slow query planning and cut it to 2 s."
 
 This is a fixed case, not a rolling benchmark. Snapshot: 16 Dec 2026. Keep the run, pull request,
 workflow revision and measurements together. Do not substitute the latest run or rerun the workload.
@@ -132,7 +132,7 @@ diagnosis and replay and that the source clears the navigation controls.
       "discovery",
       "transformation"
     ],
-    "thesis": "Inside one QA run the trace showed the database spent 7.9 s deciding how to run a query that took 8 ms; the agent fixed it and replayed the same calls before review.",
+    "thesis": "Inside one QA run the agent traced a 14 s call to 7.9 s of planning for a query that ran in 8 ms, fixed it and replayed the same calls in about 2 s before review.",
     "structure": "recognition",
     "techniques": [
       "juxtaposition",
@@ -150,14 +150,14 @@ diagnosis and replay and that the source clears the navigation controls.
           "loop",
           "replay"
         ],
-        "visual": "One orange bar for a Value-tab call runs 13.4 s solid with a faint end to 14.5 s on a seconds axis, labelled all succeeded."
+        "visual": "One orange bar for a Value-tab call runs 13.4 s solid with a faint end to 14.5 s; below it the question: where did 14 s go?"
       },
       {
         "assertion": "The trace put the time in deciding how to run a query (planning), not in running it.",
         "evidence": [
           "trace"
         ],
-        "visual": "A stage-filling 7.9 s orange bar ends in an invisible 8 ms hairline; a giant loupe magnifies it 250 times into a black 8 ms block."
+        "visual": "A 7.9 s planning bar on the same scale ends in an invisible 8 ms hairline; a giant magnifier enlarges it 250 times into a black 8 ms block."
       },
       {
         "assertion": "The agent's fix, replayed on the same tab, cut each call from 14 s to 2 s before the draft went to review.",
@@ -166,7 +166,7 @@ diagnosis and replay and that the source clears the navigation controls.
           "replay",
           "trace"
         ],
-        "visual": "The loupe vanishes and both bars collapse in one staged move to green stubs inside dashed outlines of the first try; a 14 s → 2 s stamp lands."
+        "visual": "The call bar collapses to a green 2.0–2.2 s stub inside its dashed outline; the planning bar and magnifier stay faded as the state before the fix; draft PR #22229 is named."
       }
     ]
   },
@@ -331,9 +331,9 @@ diagnosis and replay and that the source clears the navigation controls.
       "stars": 11,
       "name": "Loupe on a hairline",
       "metaphor": "none",
-      "mechanics": "A stage-filling 7.9 s planning bar ends in an 8 ms hairline under one seconds scale; a giant loupe magnifies the hairline 250 times. Then the loupe vanishes and the call and planning bars collapse together to green stubs inside dashed ghosts, with a 14 s → 2 s stamp.",
+      "mechanics": "A 14 s call bar sits above a 7.9 s planning bar on one seconds scale; a giant magnifier enlarges the 8 ms hairline at its end 250 times. The call bar then collapses to a green stub in a dashed outline while the planning bar and magnifier stay as a faded before picture.",
       "selected": true,
-      "rationale": "The waterfall spread the eye across four lanes and labels; only its magnifier was remembered. Making the 1000-fold disproportion physical, then collapsing everything in one move, gives one sketchable image per step with fewer bars and plain words.",
+      "rationale": "The waterfall spread the eye across four lanes and labels; only its magnifier was remembered. The process ribbon and planning telemetry moved to the notes and evidence note, so the magnifier is the one image from the diagnosis to the last step.",
       "scores": {
         "intent": 3,
         "mapping": 3,
@@ -376,8 +376,14 @@ diagnosis and replay and that the source clears the navigation controls.
     "reason": "The audience compares interval lengths on a shared time axis, including a hairline. Depth would foreshorten the measured lengths."
   },
   "visualization": {
-    "engines": { "considered": ["plot", "dynamics"], "reason": "Plot fits distributions, but the source reports only two duration ranges for four calls from one local run. A distribution or trajectory would invent samples, so the slide draws the reported intervals on one time axis." },
-    "takeaway": "Have the agent repeat the same user task before asking for review.",
+    "engines": {
+      "considered": [
+        "plot",
+        "dynamics"
+      ],
+      "reason": "Plot fits distributions, but the source reports only two duration ranges for four calls from one local run. A distribution or trajectory would invent samples, so the slide draws the reported intervals on one time axis."
+    },
+    "takeaway": "The agent traced a 14 s call to slow query planning and cut it to 2 s.",
     "audience": "Universe developers and engineering leaders familiar with GitHub and PRs.",
     "data": "Two reported duration ranges for four concurrent API calls in one local QA run.",
     "intent": [
