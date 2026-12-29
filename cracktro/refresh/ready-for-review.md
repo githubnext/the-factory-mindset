@@ -25,9 +25,9 @@ it was remade from). Load `.agents/skills/cracktro/SKILL.md` first. Edit `crackt
 - File: `cracktro/deck/ready-for-review.js` (CSS prefix `s-rfr-`, group `review`). Both rallies (before lane, agents-first
   lane, round counts 4 and 1, five reviewer rail, three passes) are illustrative and have no data; do not touch them.
 - Measured data lives in that file only:
-  1. `const peak = rv(4, ...)`: the big number `"1.8 h"` (`s-rfr-num`), the two `s-rfr-src` lines
-     (`MEASURED · github/gh-aw PRs merged 15 Oct – 13 Nov 2026 · snapshot 14 Nov 2026`,
-     `n = 678 agent-reviewed PRs · one repository · no baseline without agents, not a controlled comparison`); the
+  1. `const measured = rv(4, ...)`: the number `"1.8 h"` (`s-rfr-num`), the two `s-rfr-src` lines
+     (`Measured: github/gh-aw PRs merged 15 Oct – 13 Nov 2026 · snapshot 14 Nov 2026 · n = 678 agent-reviewed PRs`,
+     `One repository · no baseline without agents, not a controlled comparison`); the
      secondary counts (938 of 1,263 checked, 1,337 reviews, 965 Copilot fix commits) live only in `notes` and the
      slide Reading, not on stage.
   2. `SAY[4]`: repeats the median, n, window and snapshot.
@@ -73,8 +73,8 @@ When rolling the window, use the helper's numbers for everything and say so in t
 ## 5. Update steps
 
 1. Run the query for the new window; keep `/tmp/rfr.json`.
-2. Big number: `readyToMergeHours.median`, one decimal + ` h` (`"1.8 h"`). If it reaches two digits, check the lede at
-   x 560 still clears the number (run overflow.mjs).
+2. Measured number: `readyToMergeHours.median`, one decimal + ` h` (`"1.8 h"`). The lede follows it in the same text
+   line, so it moves with the number.
 3. Source lines: window `D Mon – D Mon YYYY`, snapshot date, `n = <readyToMergeHours.n>`. Keep the caveat
    `One repository, not a controlled comparison`.
 4. Footnote: `checked` of `merged`, `reviews.total`, `fixCommits`, thousands comma.
@@ -94,7 +94,7 @@ node .agents/skills/cracktro/verify/overflow.mjs <url> ready-for-review
 node .agents/skills/cracktro/verify/shoot.mjs <url> ready-for-review --theme light --out "$TMPDIR/rfr"
 ```
 
-- Final step: the number, lede and source lines do not overlap Mona or the deck chrome bottom-left.
+- Final step: the number, lede and source lines stay under the divider and clear of the deck chrome bottom-left.
 - Stop the preview server afterwards.
 
 ## 7. Pitfalls
@@ -144,6 +144,10 @@ node .agents/skills/cracktro/verify/shoot.mjs <url> ready-for-review --theme lig
       {
         "when": "by github/gh-aw@030f5fb",
         "change": "Grumpy Code Reviewer and PR Nitpick Reviewer consolidated into one PR Code Quality Reviewer"
+      },
+      {
+        "when": "2026-12-29",
+        "change": "4 against 1 made the largest marks; tables with nets added; the bracket removed and the measured 1.8 h reduced to a ruled-off line"
       }
     ]
   },
@@ -236,7 +240,7 @@ node .agents/skills/cracktro/verify/shoot.mjs <url> ready-for-review --theme lig
           "e2",
           "e3"
         ],
-        "visual": "blue bracket from the Ready pill to Mona; one accented number with source, n, window and caveat"
+        "visual": "one small line under a divider, separate from the rallies: 1.8 h with source, n, window and caveat; 4 and 1 stay the largest marks"
       }
     ],
     "limits": [
@@ -345,7 +349,7 @@ node .agents/skills/cracktro/verify/shoot.mjs <url> ready-for-review --theme lig
       "stars": 11,
       "name": "Review rally",
       "metaphor": "table-tennis rally",
-      "mechanics": "two juxtaposed rallies on one grid of review rounds: before, the PR bounces between author and a human, Mona popping up at every return; agents first, the same PR flips Draft to Ready and rallies between agent reviewers and PR Sous Chef until it converges, then a single Mona; counters read 4 vs 1 human touches; a bracket lands the measured 1.8 h median",
+      "mechanics": "two juxtaposed rallies on one grid of review rounds: before, the PR bounces between author and a human, Mona popping up at every return; agents first, the same PR flips Draft to Ready and rallies between agent reviewers and PR Sous Chef until it converges, then a single Mona; counters read 4 vs 1 human touches; a small ruled-off line gives the measured 1.8 h median",
       "scores": {
         "intent": 3,
         "mapping": 3,
@@ -399,7 +403,7 @@ node .agents/skills/cracktro/verify/shoot.mjs <url> ready-for-review --theme lig
       "composition: two lanes juxtaposed on the same grid of rounds so faces can be counted against each other",
       "animation: the ball travels the zigzag and each touch pops in when it lands",
       "revelation: the agents' lane appears only after the before rally; the single person appears last",
-      "evidence: a bracket measures ready for review to merged and lands the measured median"
+      "evidence: a ruled-off line under the rallies states the measured median"
     ]
   },
   "layout": "Side-by-side race / strike-out",
@@ -425,7 +429,7 @@ node .agents/skills/cracktro/verify/shoot.mjs <url> ready-for-review --theme lig
       "contrast",
       "journey"
     ],
-    "inventory": "Neighbours: #review-the-process (loom opener), #feedback-loops (control loop + line chart), #aspire-qa-loops (bars inside a loop), #how-prs-land (histograms). No other rally or juxtaposed touch-count strip in the deck; big-number stays the only measured mark here."
+    "inventory": "Neighbours: #review-the-process (loom opener), #feedback-loops (control loop + line chart), #aspire-qa-loops (bars inside a loop), #how-prs-land (histograms). No other rally or juxtaposed touch-count strip in the deck; the 1.8 h line is the only measured mark here; the big 4 and 1 are illustrative counts."
   },
   "review": {
     "stage": "slide",

@@ -73,6 +73,10 @@ node .agents/skills/cracktro/card/finish.mjs agents-on-actions --shared --story 
       {
         "when": "2026-12-21",
         "change": "Rebuilt as a side-view engine hoist: one frontmatter line lifts Copilot out and drops Claude Code into the same bay while the bolted-on firewall bulkhead, read-only repo line and safe-outputs gate stay put; dropped the cage wording, engine rack and billing from the stage."
+      },
+      {
+        "when": "2026-12-29",
+        "change": "Engine and engine: line enlarged and tinted orange as the only changing parts; leader lines, the shared guardrail label and glows removed; on-stage qualifier added for credentials, models and allow-list."
       }
     ]
   },
@@ -134,7 +138,7 @@ node .agents/skills/cracktro/card/finish.mjs agents-on-actions --shared --story 
           "frame",
           "guards"
         ],
-        "visual": "The line flips to engine: claude; the hoist lifts Copilot out and rolls it away, Claude Code rolls in and drops into the same bay; the blue bolted firewall bulkhead, read-only repo line and safe-outputs gate glow under one label, Bolted to the workflow."
+        "visual": "The line flips to engine: claude; the hoist lifts Copilot out and rolls it away, Claude Code rolls in and drops into the same bay; the blue firewall bulkhead, read-only repo token and safe-outputs gate do not move. The card adds: Credentials, models and network allow-list may change too."
       },
       {
         "assertion": "Whatever engine runs, its work leaves only through the checked gate as a pull request.",
@@ -213,7 +217,7 @@ node .agents/skills/cracktro/card/finish.mjs agents-on-actions --shared --story 
       "metaphor": "car engine bay with an overhead engine hoist",
       "mechanics": "One frontmatter line drives an overhead hoist: Copilot lifts out of the open bay and parks, Claude Code rolls along the rail and drops into the same bay; the bolted firewall bulkhead, read-only repo line and rear safe-outputs gate never move; then the engine fires and its exhaust leaves only through the gate as a pull request.",
       "selected": true,
-      "rationale": "Beats the top-down car because one physical lift-out/drop-in is the single focal moment, every part is a real car part (the firewall is literally the bulkhead behind the engine bay), and one 'bolted to the workflow' label replaces three unchanged tags. The close-up bay with a hoist leads into #controlled-explosions, which cuts into the engine itself.",
+      "rationale": "Beats the top-down car because one physical lift-out/drop-in is the single focal moment, every part is a real car part (the firewall is literally the bulkhead behind the engine bay), and colour separates the one part that changes (orange) from the parts that stay (blue). The close-up bay with a hoist leads into #controlled-explosions, which cuts into the engine itself.",
       "scores": {
         "intent": 3,
         "mapping": 3,
@@ -283,7 +287,7 @@ node .agents/skills/cracktro/card/finish.mjs agents-on-actions --shared --story 
         "target": "the engine: frontmatter field"
       },
       {
-        "source": "dashed blue firewall frame around the engine bay plus the bulkhead between bay and cabin, labelled allow-list; every hose from the engine passes through it",
+        "source": "blue bulkhead between the engine bay and the cabin; the repo line passes through it",
         "target": "network firewall with allow-listed hosts"
       },
       {
@@ -301,7 +305,7 @@ node .agents/skills/cracktro/card/finish.mjs agents-on-actions --shared --story 
     ],
     "mechanics": [
       "animation: the hoist lifts one engine out and drops another into the same bay",
-      "revelation: bolted parts glow unchanged, then output exits through the gate",
+      "revelation: bolted parts stay put, then output exits through the gate",
       "composition: open bay under one hoist rail, bolted guardrails around it"
     ]
   },

@@ -33,22 +33,22 @@ evidence, measured, illustrative, no baseline
 
 #### Steps
 
-- On entry, before (illustrative): one pull request bounces like a rally ball between its author and a human reviewer;
-  Mona pops up at each human round (nits, tests?, re-review, merge) and the counter climbs to 4. First press, agents
-  review first (illustrative): a second lane appears with rails for 5 agent reviewers and PR Sous Chef, a counter at 0
-  human touches, and the same pull request as a dashed grey Draft pill.
+- On entry, before (illustrative): one pull request bounces like a rally ball over the net between its author and a human
+  reviewer; Mona pops up at each human round (nits, tests?, re-review, merge) and the counter climbs to 4. First press,
+  agents review first (illustrative): a second table appears with 5 agent reviewers on one side and PR Sous Chef on the
+  other, a counter at 0 human touches, and the same pull request as a dashed grey Draft pill.
 - Ready for review: the pill flips from dashed grey Draft to solid green Ready, and the flip starts the agent rally:
   the pull request bounces between a row of five purple reviewer dots and PR Sous Chef, which applies their reviews,
   for three review passes until the last row ticks converged. The human counter stays 0.
 - Clean PR: a green line carries the pull request to a single Mona, clean PR, review and merge; the counter turns to 1
   human touch against 4 above.
-- Peak, measured: the illustrative before lane fades back; a blue bracket marks ready for review to merged (the lanes count rounds, not time) and the number
-  reads 1.8 h, the median on github/gh-aw for 678 agent-reviewed pull requests merged 15 Oct to 13 Nov 2026 (snapshot
-  14 Nov 2026; one repository, no baseline without agents, not a controlled comparison).
+- The 4 and the 1 stay; ruled off below, one small measured line: 1.8 h, the median from ready for review to merge on
+  github/gh-aw for 678 agent-reviewed pull requests merged 15 Oct to 13 Nov 2026 (snapshot 14 Nov 2026; one repository,
+  no baseline without agents, not a controlled comparison).
 
 #### Reading
 
-[{"type": "text", "text": "Illustrative flow, left to right. Heading: Agents review first. Humans meet a clean pull request."}, {"type": "table", "caption": "One pull request through ready for review (illustrative)", "columns": ["Stage", "Who", "What happens"], "rows": [["Draft pull request", "Agent", "The agent opens the pull request as a draft and is still working on it"], ["Ready for review", "Event", "The same pull request changes state from Draft to Ready; that event starts the reviewers"], ["Parallel reviewers", "Five agents", "Code, tests, security, maintainability and specs review at the same time"], ["PR Sous Chef", "Agent", "Takes the reviews and applies them"], ["Feedback loop", "PR Sous Chef to reviewers", "Sends the pull request back for another review pass until it converges"], ["Clean PR + evidence", "Human", "Reviews applied, tests pass, evidence linked; a person reviews and merges a clean pull request"]]}, {"type": "text", "text": "Measured: median 1.8 hours from ready for review to merge on github/gh-aw, pull requests merged 15 Oct to 13 Nov 2026, snapshot 14 Nov 2026, n = 678 reviewed pull requests; one repository, not a controlled comparison. Also 938 of 1,263 merged pull requests checked by agents first, 1,337 reviews and 965 Copilot fix commits. In gh-aw, reviewer workflows start on ready_for_review and the PR Sous Chef workflow (.github/workflows/pr-sous-chef.md) nudges the Copilot coding agent to apply their reviews; the five reviewer lanes follow the talk's slide and the three review passes are illustrative."}]
+[{"type": "text", "text": "Two illustrative rallies, one above the other. Heading: Agents play the review rounds, so a person steps in once. Before: the pull request bounces between its author and a human reviewer, 4 human review rounds (nits, tests?, re-review, merge). Agents review first: 5 agent reviewers and PR Sous Chef play the rounds, and there is 1 human touch."}, {"type": "table", "caption": "One pull request through ready for review (illustrative)", "columns": ["Stage", "Who", "What happens"], "rows": [["Draft pull request", "Agent", "The agent opens the pull request as a draft and is still working on it"], ["Ready for review", "Event", "The same pull request changes state from Draft to Ready; that event starts the reviewers"], ["Parallel reviewers", "Five agents", "Code, tests, security, maintainability and specs review at the same time"], ["PR Sous Chef", "Agent", "Takes the reviews and applies them"], ["Feedback loop", "PR Sous Chef to reviewers", "Sends the pull request back for another review pass until it converges"], ["Clean PR + evidence", "Human", "Reviews applied, tests pass, evidence linked; a person reviews and merges a clean pull request"]]}, {"type": "text", "text": "Measured: median 1.8 hours from ready for review to merge on github/gh-aw, pull requests merged 15 Oct to 13 Nov 2026, snapshot 14 Nov 2026, n = 678 reviewed pull requests; one repository, not a controlled comparison. Also 938 of 1,263 merged pull requests checked by agents first, 1,337 reviews and 965 Copilot fix commits. In gh-aw, reviewer workflows start on ready_for_review and the PR Sous Chef workflow (.github/workflows/pr-sous-chef.md) nudges the Copilot coding agent to apply their reviews; the five reviewer lanes follow the talk's slide and the three review passes are illustrative."}]
 
 #### Visualization
 

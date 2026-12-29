@@ -24,16 +24,16 @@ firewall, read-only token, safe outputs, separate job, pull request, engine hois
 
 #### Steps
 
-- The frontmatter line flips from `engine: copilot` to `engine: claude`; the hoist on the GitHub Actions rail lifts
-  Copilot out of the bay and rolls it away, and Claude Code rolls in and drops into the same bay. The firewall bulkhead,
-  the read-only repo line and the safe-outputs gate never move; their bolts clunk tight and they glow under one label, "Bolted to the workflow", with leader lines to
-  each part. Copilot stays parked on the rail as a dashed ghost.
-- Claude Code fires; its output runs down the exhaust, the safe-outputs gate checks it, and the waiting pull request
-  lights up as the only way out.
+- The line in the workflow file flips from `engine: copilot` to `engine: claude`; the hoist on the GitHub Actions rail
+  lifts Copilot out of the bay and parks it as a dashed ghost, and Claude Code rolls in and drops into the same bay.
+  Orange marks what changes. The blue firewall, read-only repo token and safe outputs gate never move. A note on the card
+  adds: credentials, models and network allow-list may change too.
+- Claude Code runs; its output flows green along the exhaust, the safe outputs gate checks it, and the waiting pull
+  request lights up as the only way out.
 
 #### Reading
 
-[{"type":"text","text":"Four example coding-agent engines approach one GitHub Actions workflow. The solid line shows GitHub Copilot, the default engine, as the engine for this run. Dashed tracks show alternatives: Claude Code, OpenAI Codex and Pi. Available models depend on the engine, account and policy. The workflow reveals three guardrails: firewalled agent execution, read-only repository access by default and safe outputs for declared, checked writes. Under the workflow, the cost cards show Actions minutes for runner compute and model inference with integrated billing through Copilot. Direct providers bill separately. This is not a diagram of the retired GitHub Models service."}]
+[{"type": "text", "text": "Heading: Swap Copilot for Claude in one line. The firewall, token and gate stay bolted on. A car stands with its engine bay open under a hoist rail labelled GitHub Actions. The engine is the coding agent; one line in the workflow file, engine: copilot or engine: claude, selects it. When the line changes, the hoist lifts GitHub Copilot, the default engine, out of the bay and drops Claude Code in."}, {"type": "table", "caption": "What changes and what stays", "columns": ["Part", "When the engine line changes"], "rows": [["Engine (orange)", "Changes: GitHub Copilot out, Claude Code in"], ["Credentials, models and network allow-list", "May change too"], ["Firewall (blue)", "Stays"], ["Repo token, read-only (blue)", "Stays"], ["Safe outputs gate (blue)", "Stays; it checks the output, which leaves only as a pull request"], ["GitHub Actions", "Stays; the same rail carries every engine"]]}]
 
 #### Visualization
 

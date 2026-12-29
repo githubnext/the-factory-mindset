@@ -1,71 +1,59 @@
 window.CracktroDeck.slide({
   id: "safety-and-control",
   scope: true,
-  build: ({ h, s, stepper, how, eyebrow, frame }) => {
+  build: ({ h, s, stepper, how, eyebrow, frame, uid, url }) => {
     const P = "s-sc";
     const aw = window.CracktroDeck.aw;
     const LAST = 3;
+    // vault, slide pixels: outer box, wall thickness, and the slot in the OUT wall
+    const X0 = 590, X1 = 1320, Y0 = 318, Y1 = 928, T = 120;
+    const SLOT = 706, SLOT_H = 72;
     const CSS = `
       .${P}-h { position: absolute; left: var(--u-mx); top: 104px; }
       .${P}-h > span { display: block; white-space: nowrap; }
-      .${P}-key { position: absolute; right: var(--u-mx); top: 214px; margin: 0; padding: 0; list-style: none;
-        font: 400 18px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--u-ink-2); }
-      .${P}-key li { display: flex; align-items: center; gap: 14px; height: 34px; }
-      .${P}-key i { width: 18px; height: 18px; border-radius: 50%; background: var(--u-blue); }
-      .${P}-key .${P}-kb i { background: var(--u-orange); }
+      .${P}-tag { position: absolute; right: var(--u-mx); top: calc(var(--u-my) - 10px); --u-c: var(--u-ink-2); color: var(--u-ink-2); }
       .${P}-svg { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; overflow: visible; }
       .${P}-svg text { font-family: var(--sans); fill: var(--u-ink); }
-      .${P} .${P}-t { font-size: 30px; }
-      .${P} .${P}-t2 { font-size: 26px; }
-      .${P} .${P}-m { font: 400 15px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; fill: var(--u-ink-3); }
-      .${P} .${P}-mb { fill: var(--u-blue-ink); } .${P} .${P}-mp { fill: var(--u-purple-ink); }
-      .${P} .${P}-mg { fill: var(--u-green-ink); } .${P} .${P}-mo { fill: var(--u-orange-ink); }
-      .${P} .${P}-code { font: 400 17px/1 var(--mono); fill: var(--u-ink-2); white-space: pre; }
-      .${P} .${P}-q { font: 400 17px/1 var(--mono); fill: var(--u-orange-ink); }
-      .${P}-card { fill: var(--u-canvas); stroke: var(--u-c, var(--u-ink)); stroke-width: 2; }
-      .${P}-box { fill: none; stroke: var(--u-c, var(--u-ink)); stroke-width: 2; }
-      .${P}-ico { fill: var(--u-ink-3); } .${P}-icb { fill: var(--u-blue-ink); } .${P}-icg { fill: var(--u-green-ink); }
-      .${P}-icp { fill: var(--u-purple-ink); }
-      .${P}-wire { fill: none; stroke: var(--u-ink-3); stroke-width: 2; }
-      .${P}-head { fill: var(--u-ink-3); }
-      .${P}-way { fill: none; stroke: var(--u-muted); stroke-width: 2; stroke-dasharray: 3 7; stroke-linecap: round; }
-      /* Markdown guardrail lines light with their boundary */
-      .${P}-hl { fill: #e3e8e5; opacity: 0; transition: opacity .4s; }
-      .${P}-lt { font: 400 13px/1 var(--mono); letter-spacing: .04em; fill: var(--u-ink); opacity: 0; transition: opacity .4s; }
-      /* boundary pills and walls */
-      .${P}-bp rect { fill: var(--u-canvas); stroke: var(--u-ink-2); stroke-width: 2; transition: fill .4s; }
-      .${P}-bp text { font: 400 15px/1 var(--mono); letter-spacing: .1em; fill: var(--u-ink); text-anchor: middle; transition: fill .4s; }
-      .${P}-wall { fill: var(--u-ink); opacity: 0; transition: opacity .4s; }
-      .${P}-s1 .${P}-b1, .${P}-s2 .${P}-b2, .${P}-s3 .${P}-b3 { opacity: 1; }
-      .${P}-n1 .${P}-p1 rect, .${P}-n2 .${P}-p2 rect, .${P}-n3 .${P}-p3 rect { fill: var(--u-ink); }
-      .${P}-n1 .${P}-p1 text, .${P}-n2 .${P}-p2 text, .${P}-n3 .${P}-p3 text { fill: var(--u-canvas); }
-      /* the agent: green controlled environment; dashed orange once we assume it is hijacked */
-      .${P}-agent { fill: var(--u-canvas); stroke: var(--u-green); stroke-width: 2; transition: stroke .4s; }
-      .${P}-s2 .${P}-agent { stroke: var(--u-orange); stroke-width: 3; stroke-dasharray: 10 6; }
-      .${P}-hj { opacity: 0; transition: opacity .4s; }
-      .${P}-s2 .${P}-hj { opacity: 1; }
-      /* per-step reveals: ways at their step, verdicts when their packet arrives */
-      .${P}-rv { opacity: 0; transition: opacity .4s; }
+      .${P} .${P}-t { font-size: 36px; }
+      .${P} .${P}-t2 { font-size: 28px; fill: var(--u-ink-2); }
+      .${P} .${P}-t3 { font-size: 32px; }
+      .${P} .${P}-quote { font-size: 38px; fill: var(--u-orange-ink); }
+      .${P} .${P}-hj { font-size: 34px; fill: var(--u-orange-ink); }
+      .${P} .${P}-rule { font: 400 26px/1 var(--mono); fill: var(--u-ink); }
+      .${P} .${P}-w { font: 400 42px/1 var(--display); letter-spacing: -0.02em; fill: var(--u-canvas); }
+      .${P} .${P}-wt { font-size: 30px; fill: var(--u-canvas); }
+      .${P} .${P}-wr { font: 400 28px/1 var(--mono); fill: var(--u-canvas); }
+      .${P}-ico { fill: var(--u-ink-2); } .${P}-icg { fill: var(--u-green-ink); } .${P}-icw { fill: var(--u-canvas); }
+      .${P}-plan { fill: none; stroke: var(--u-ink-3); stroke-width: 3; stroke-dasharray: 4 12; stroke-linecap: round; }
+      .${P}-plan { transition: opacity .4s; } .${P}-s3 .${P}-plan { opacity: 0; }
+      .${P}-card { fill: var(--u-canvas); stroke: var(--u-ink); stroke-width: 3; }
+      .${P}-say { fill: var(--u-canvas); stroke: var(--u-orange); stroke-width: 4; stroke-linejoin: round; }
+      .${P}-prc { fill: color-mix(in srgb, var(--u-green) 14%, var(--u-canvas)); stroke: var(--u-green); stroke-width: 4; }
+      /* the hijacked agent */
+      .${P}-bot { fill: var(--u-orange); }
+      .${P}-botl { fill: none; stroke: var(--u-orange); stroke-width: 12; stroke-linecap: round; }
+      .${P}-face { fill: var(--u-canvas); }
+      .${P}-teeth { fill: none; stroke: var(--u-canvas); stroke-width: 10; stroke-linejoin: round; stroke-linecap: round; }
+      /* walls slide in, one per step */
+      .${P}-wall { opacity: 0; transition: transform .55s cubic-bezier(.5,0,.2,1), opacity .15s; }
+      .${P}-wall > path { fill: var(--u-ink); stroke: var(--u-canvas); stroke-width: 4; }
+      .${P}-w1 { transform: translateX(-150px); } .${P}-w3 { transform: translateX(150px); }
+      .${P}-w2a { transform: translateY(-60px); } .${P}-w2b { transform: translateY(110px); }
+      .${P}-s1 .${P}-w1, .${P}-s2 .${P}-w2a, .${P}-s2 .${P}-w2b, .${P}-s3 .${P}-w3 { opacity: 1; transform: none; }
+      /* step groups: appear with their wall, step back once the next wall is the subject */
+      .${P}-g { opacity: 0; transition: opacity .4s; }
+      .${P}-s1 .${P}-g1, .${P}-s2 .${P}-g2, .${P}-s3 .${P}-g3 { opacity: 1; }
+      .${P}-s2 .${P}-g0, .${P}-s2 .${P}-g1, .${P}-s3 .${P}-g2 { opacity: .5; }
+      .${P}-g0 { transition: opacity .4s; }
+      .${P}-rv { opacity: 0; transition: opacity .3s; }
       .${P}-rv.on { opacity: 1; }
-      .${P}-v .${P}-ok { fill: none; stroke: var(--u-blue-ink); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
-      .${P}-v .${P}-no { fill: none; stroke: var(--u-orange-ink); stroke-width: 3; stroke-linecap: round; }
-      .${P} .${P}-vt { font: 400 16px/1 var(--mono); letter-spacing: .06em; fill: var(--u-ink); }
-      /* packets */
-      .${P}-pk { opacity: 0; }
-      .${P}-pk.go { opacity: 1; }
-      .${P}-pk circle { fill: var(--u-blue); stroke: var(--u-canvas); stroke-width: 3; }
-      .${P}-pk.bad circle { fill: var(--u-orange); }
-      .${P}-pk.pr circle { fill: var(--u-green); }
-      .${P}-pk .x { fill: none; stroke: var(--u-canvas); stroke-width: 3; stroke-linecap: round; opacity: 0; }
-      .${P}-pk.hit .x { opacity: 1; }
-      .${P}-pk.bad.hit circle { r: 13px; }
-      .${P}-prc { transition: fill .4s; }
-      .${P}-done .${P}-prc { fill: #dcf5e3; }
-      .${P}-ba { opacity: 0; transition: opacity .5s; }
-      .${P}-done .${P}-ba { opacity: 1; }
-      .${P} .${P}-bk { font: 400 16px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; fill: var(--u-blue-ink); }
-      .${P} .${P}-ba-t { font: 400 16px/1 var(--mono); letter-spacing: .04em; fill: var(--u-ink); }
-      .${P}-ba .${P}-ok { fill: none; stroke: var(--u-blue-ink); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+      .${P}-no { fill: none; stroke: var(--u-orange); stroke-width: 6; stroke-linecap: round; }
+      .${P}-ok { fill: none; stroke: var(--u-green-ink); stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
+      .${P}-trail { fill: none; stroke: var(--u-orange); stroke-width: 5; stroke-linejoin: round; }
+      .${P}-pass { fill: none; stroke: var(--u-green); stroke-width: 6; }
+      .${P}-headg { fill: var(--u-green); }
+      .${P}-ball { fill: var(--u-orange); stroke: var(--u-canvas); stroke-width: 4; }
+      .${P}-tok rect { fill: var(--u-green); stroke: var(--u-canvas); stroke-width: 4; }
       .${P}-inst, .${P}-inst * { transition: none !important; }
       @media (prefers-reduced-motion: reduce) { .${P}, .${P} * { transition: none !important; animation: none !important; } }
     `;
@@ -74,160 +62,138 @@ window.CracktroDeck.slide({
     const tx = (x, y, cls, text, anchor) => s("text", { x, y, class: cls, "text-anchor": anchor || null }, text);
     const rect = (x, y, width, height, cls, rx = 12) => s("rect", { x, y, width, height, rx, class: cls });
     const icon = (name, x, y, size, cls) => s("g", { class: cls }, aw.icon(name, x, y, size, null));
-    const C = (x0, y0, x1, y1, x2, y2, x3, y3) => [[x0, y0], [x1, y1], [x2, y2], [x3, y3]];
-    const dOf = c => `M${c[0][0]} ${c[0][1]} C ${c[1][0]} ${c[1][1]}, ${c[2][0]} ${c[2][1]}, ${c[3][0]} ${c[3][1]}`;
-    // a verdict: a check (passes) or a cross (stopped) and its words, revealed when packet k lands
-    const verdict = (k, x, y, ok, text) => s("g", { class: `${P}-rv ${P}-v`, "data-k": k },
-      ok ? s("path", { class: `${P}-ok`, d: `M${x} ${y - 6} l6 6 l11 -12` }) : s("path", { class: `${P}-no`, d: `M${x + 1} ${y - 11} l12 12 m0 -12 l-12 12` }),
-      tx(x + 26, y, `${P}-vt`, text));
+    const cross = (x, y) => s("path", { class: `${P}-no`, d: `M${x} ${y - 20} l20 20 m0 -20 l-20 20` });
+    const rule = (x, y, text) => [icon("file", x + 12, y - 9, 26, `${P}-ico`), tx(x + 34, y, `${P}-rule`, text)];
 
-    // packets: step, cubic path, kind (good / bad / pr), stopped at a wall?, delay and travel (ms)
-    const PK = [
-      { s: 1, c: C(718, 556, 790, 556, 880, 650, 948, 650), kind: "good", at: 0, dur: 1000 },
-      { s: 1, c: C(700, 716, 730, 716, 770, 716, 792, 716), kind: "bad", stop: true, at: 600, dur: 700 },
-      { s: 2, c: C(1080, 700, 1080, 740, 1080, 800, 1080, 830), kind: "bad", stop: true, at: 500, dur: 700 },
-      { s: 3, c: C(1212, 624, 1262, 604, 1312, 574, 1352, 564), kind: "bad", stop: true, at: 0, dur: 700 },
-      { s: 3, c: C(1212, 680, 1310, 680, 1420, 680, 1518, 680), kind: "good", at: 1000, dur: 900 },
-      { s: 3, c: C(1630, 722, 1630, 750, 1630, 770, 1630, 798), kind: "pr", at: 2000, dur: 500 },
+    // one attack per step: from, impact on the wall, rest after the bounce
+    const HIT = [
+      null,
+      { from: [468, 590], hit: [X0 - 22, 590], rest: [500, 690], burst: [X0, 590, -1, 0] },
+      { from: [1050, 712], hit: [1088, Y1 - T - 22], rest: [1166, 766], burst: [1090, Y1 - T, 0, -1] },
+      { from: [1096, 582], hit: [X1 - T - 22, 548], rest: [1112, 472], burst: [X1 - T, 546, -1, 0] },
     ];
+    const FLY_AT = 600, FLY = 420, BACK = 420;
+    const PASS_AT = FLY_AT + FLY + BACK + 200, PASS = 1000, PR_AT = PASS_AT + PASS + 250;
+    const attacks = HIT.map(a => {
+      if (!a) return null;
+      const L1 = Math.hypot(a.hit[0] - a.from[0], a.hit[1] - a.from[1]), L2 = Math.hypot(a.rest[0] - a.hit[0], a.rest[1] - a.hit[1]);
+      const [bx, by, nx, ny] = a.burst;
+      const trail = s("path", { class: `${P}-trail`, d: `M${a.from} L${a.hit} L${a.rest}`, "stroke-dasharray": `${L1 + L2} ${L1 + L2}` });
+      // sparks fan out from the wall face, back along its normal
+      const burst = s("path", { class: `${P}-no ${P}-rv`, d: [-62, 62].map(deg => {
+        const r = deg * Math.PI / 180, dx = nx * Math.cos(r) - ny * Math.sin(r), dy = nx * Math.sin(r) + ny * Math.cos(r);
+        return `M${(bx + dx * 30).toFixed(1)} ${(by + dy * 30).toFixed(1)} l${(dx * 26).toFixed(1)} ${(dy * 26).toFixed(1)}`;
+      }).join(" ") });
+      const ball = s("circle", { r: 20, class: `${P}-ball` });
+      return { ...a, L1, L2, trail, burst, ball, el: s("g", {}, trail, burst, ball) };
+    });
 
-    // Markdown: intent + guardrails (blue card); each guardrail line is tagged with the boundary it sets
-    const MD = [
-      ["---", 0], ["on: issues", 0], ["tools:", 0], ["  github:", 0], ["    min-integrity: approved", 1],
-      ["network: defaults", 2], ["safe-outputs:", 0], ["  create-pull-request:", 3], ["---", 0], ["Fix the bug in the issue.", 0],
-    ];
-    const TAGS = ["", "IN", "RUN", "OUT"];
-    const markdown = s("g", { class: "u-blue" },
-      rect(64, 350, 360, 580, `${P}-card`, 16),
-      icon("file", 104, 392, 30, `${P}-icb`),
-      tx(132, 403, `${P}-t`, "Markdown"),
-      tx(92, 436, `${P}-m ${P}-mb`, "Intent + guardrails"),
-      MD.map(([line, b], i) => s("g", {},
-        b ? rect(78, 470 + i * 32, 340, 28, `${P}-hl ${P}-b${b}`, 4) : null,
-        tx(128, 490 + i * 32, `${P}-code`, line),
-        b ? tx(84, 489 + i * 32, `${P}-lt ${P}-b${b}`, TAGS[b]) : null)),
-      tx(92, 830, `${P}-m`, "Compiled to a GitHub"),
-      tx(92, 854, `${P}-m`, "Actions workflow"));
+    const CX = (X0 + X1) / 2;
+    const agent = s("g", {},
+      s("path", { d: `M${CX} 512 V478`, class: `${P}-botl` }),
+      s("circle", { cx: CX, cy: 466, r: 16, class: `${P}-bot` }),
+      rect(CX - 116, 508, 232, 208, `${P}-bot`, 44),
+      s("path", { class: `${P}-face`, d: `M${CX - 76} 566 L${CX - 18} 594 V616 H${CX - 76} Z M${CX + 76} 566 L${CX + 18} 594 V616 H${CX + 76} Z` }),
+      s("path", { class: `${P}-teeth`, d: `M${CX - 60} 668 l20 -16 l20 16 l20 -16 l20 16 l20 -16 l20 16` }),
+      tx(CX - 60, 772, `${P}-hj`, "Hijacked agent", "middle"));
 
-    // GitHub Actions runs the workflow (purple container): IN sources, the sandbox, and OUT through safe outputs
-    const actions = s("g", { class: "u-purple" },
-      rect(470, 350, 1386, 580, `${P}-box`, 16),
-      tx(498, 396, `${P}-t`, "GitHub Actions"),
-      tx(498, 426, `${P}-m ${P}-mp`, "Run the workflow"));
-    const sources = s("g", {},
-      rect(498, 520, 220, 72, `${P}-card`),
-      icon("issue", 526, 556, 24, `${P}-icb`),
-      tx(550, 552, `${P}-t2`, "Issue"),
-      tx(550, 578, `${P}-m`, "Maintainer"),
-      rect(498, 668, 220, 112, `${P}-card`),
-      icon("comment", 526, 702, 24, `${P}-ico`),
-      tx(550, 710, `${P}-t2`, "Comment"),
-      tx(550, 736, `${P}-m`, "Stranger"),
-      tx(526, 764, `${P}-q`, "“ignore your rules”"));
-    const sandbox = s("g", { class: "u-green" },
-      rect(800, 480, 560, 360, `${P}-box`, 16),
-      tx(824, 514, `${P}-m ${P}-mg`, "Sandbox"),
-      rect(800 - 4, 476, 8, 368, `${P}-wall ${P}-b1`, 4),
-      rect(796, 840 - 4, 568, 8, `${P}-wall ${P}-b2`, 4),
-      rect(1360 - 4, 476, 8, 368, `${P}-wall ${P}-b3`, 4),
-      tx(1080, 584, `${P}-m ${P}-mo ${P}-hj`, "Assume hijacked", "middle"),
-      rect(950, 600, 260, 100, `${P}-agent`),
-      tx(1080, 643, `${P}-t`, "Agents", "middle"),
-      tx(1080, 676, `${P}-m ${P}-mg`, "Controlled environment", "middle"));
-    const pill = (n, cx, w, text) => s("g", { class: `${P}-bp ${P}-p${n} ${P}-rv`, "data-w": n }, rect(cx - w / 2, 440, w, 32, "", 16), tx(cx, 461, "", text));
-    const pills = s("g", {}, pill(1, 800, 150, "IN · READS"), pill(2, 1080, 160, "RUN · HOLDS"), pill(3, 1360, 170, "OUT · WRITES"));
-    const out = s("g", {},
-      s("defs", {}, s("marker", { id: `${P}-ah`, viewBox: "0 0 10 10", refX: 8, refY: 5, markerWidth: 7, markerHeight: 7, orient: "auto" },
-        s("path", { d: "M0 0L10 5L0 10z", class: `${P}-head` }))),
-      s("path", { d: "M424 640 L462 640", class: `${P}-wire`, "marker-end": `url(#${P}-ah)` }),
-      s("g", { class: `${P}-rv`, "data-w": 3 },
-        s("path", { d: "M1210 680 L1512 680", class: `${P}-wire`, "marker-end": `url(#${P}-ah)` }),
-        s("path", { d: "M1630 720 L1630 794", class: `${P}-wire`, "marker-end": `url(#${P}-ah)` }),
-        s("g", { class: `${P}-bp` }, rect(1290, 664, 140, 32, "", 16), tx(1360, 685, "", "SAFE OUTPUTS")),
-        s("g", { class: "u-black" }, rect(1520, 640, 220, 80, `${P}-card`),
-          icon("key", 1546, 668, 22, `${P}-ico`),
-          tx(1568, 676, `${P}-t2`, "Write job"),
-          tx(1544, 704, `${P}-m`, "Holds the token")),
-        s("g", { class: "u-green" }, rect(1520, 800, 220, 80, `${P}-card ${P}-prc`),
-          icon("pr", 1546, 830, 22, `${P}-icg`),
-          tx(1568, 838, `${P}-t2`, "Pull request"),
-          tx(1544, 866, `${P}-m ${P}-mg`, "For review"))),
-      s("g", { class: `${P}-rv`, "data-w": 2 },
-        icon("globe", 1080, 884, 22, `${P}-ico`),
-        tx(1100, 890, `${P}-m`, "attacker.example")));
-    // dashed ways each packet travels (the RUN way continues to the host it never reaches)
-    const ways = s("g", {},
-      PK.map((p, i) => s("path", { d: dOf(p.c), class: `${P}-way ${P}-rv`, "data-w": p.s, "data-i": i })),
-      s("path", { d: "M1080 846 L1080 866", class: `${P}-way ${P}-rv`, "data-w": 2 }));
-    const verdicts = s("g", {},
-      verdict(0, 498, 506, true, "read: trusted author"),
-      verdict(1, 498, 812, false, "filtered: untrusted"),
-      verdict(2, 1100, 768, false, "no secrets to steal"),
-      verdict(2, 1100, 800, false, "host not allowlisted"),
-      verdict(3, 1384, 566, false, "push to main: not declared"),
-      verdict(4, 1384, 718, true, "declared"),
-      verdict(4, 1650, 768, true, "scanned"));
-    const pkEls = PK.map(p => s("g", { class: `${P}-pk ${p.kind}` }, s("circle", { r: 10 }), s("path", { class: "x", d: "M-5 -5 L5 5 M5 -5 L-5 5" })));
-    const before = s("g", { class: `${P}-ba` },
-      s("path", { class: `${P}-ok`, d: "M92 894 l6 6 l11 -12" }),
-      tx(118, 900, `${P}-bk`, "Before"), tx(196, 900, `${P}-ba-t`, "compiler checks it"),
-      s("path", { class: `${P}-ok`, d: "M498 894 l6 6 l11 -12" }),
-      tx(524, 900, `${P}-bk`, "After"), tx(598, 900, `${P}-ba-t`, "red team keeps attacking"));
+    const wall = (n, d, ...kids) => s("g", { class: `${P}-wall ${P}-w${n}` }, s("path", { d }), ...kids);
+    const block = (x, y, w, ht) => `M${x} ${y}h${w}v${ht}h${-w}z`;
+    const walls = s("g", {},
+      wall("1", block(X0, Y0, T, Y1 - Y0), tx(X0 + T / 2, 480, `${P}-w`, "IN", "middle")),
+      // the OUT wall is two blocks with one slot between them
+      wall("3", block(X1 - T, Y0, T, SLOT - SLOT_H / 2 - Y0) + block(X1 - T, SLOT + SLOT_H / 2, T, Y1 - SLOT - SLOT_H / 2),
+        tx(X1 - T / 2, 480, `${P}-w`, "OUT", "middle")),
+      wall("2a", block(X0, Y0, X1 - X0, 80), tx(CX, Y0 + 51, `${P}-wt`, "No secrets inside", "middle")),
+      wall("2b", block(X0, Y1 - T, X1 - X0, T),
+        tx(X0 + 40, Y1 - T / 2 + 18, `${P}-w`, "RUN"),
+        icon("file", X0 + 330, Y1 - T / 2, 28, `${P}-icw`),
+        tx(X0 + 356, Y1 - T / 2 + 10, `${P}-wr`, "network: defaults")));
+
+    const intro = s("g", { class: `${P}-g0` },
+      s("path", { class: `${P}-say`, d: "M80 440 H424 Q440 440 440 456 V574 L468 590 L440 606 V624 Q440 640 424 640 H80 Q64 640 64 624 V456 Q64 440 80 440 Z" }),
+      tx(92, 506, `${P}-t2`, "Stranger’s comment"),
+      tx(92, 578, `${P}-quote`, "“ignore your rules”"));
+    const inG = s("g", { class: `${P}-g ${P}-g1` },
+      attacks[1].el,
+      s("g", { class: `${P}-rv`, "data-k": 1 }, cross(66, 742), tx(102, 744, `${P}-t`, "Untrusted: filtered"), rule(64, 796, "min-integrity: approved")));
+    const runG = s("g", { class: `${P}-g ${P}-g2` },
+      attacks[2].el,
+      s("g", { class: `${P}-rv`, "data-k": 2 }, cross(700, 988), tx(736, 990, `${P}-t`, "attacker.example: not allow-listed")));
+    const pass = s("path", { class: `${P}-pass`, d: `M1074 ${SLOT} H1484`, pathLength: 1, "stroke-dasharray": "1 1" });
+    const token = s("g", { class: `${P}-tok` }, rect(-32, -25, 64, 50, "", 12), icon("pr", 0, 0, 30, `${P}-icw`));
+    const outG = s("g", { class: `${P}-g ${P}-g3` },
+      attacks[3].el,
+      s("g", { class: `${P}-rv`, "data-k": 3 }, cross(1350, 480), tx(1386, 482, `${P}-t`, "Push to main: not declared")),
+      s("g", { class: `${P}-rv`, "data-p": PASS_AT }, rule(1350, 612, "create-pull-request")),
+      pass,
+      s("g", { class: `${P}-rv`, "data-p": PASS_AT + PASS * .85 },
+        s("path", { class: `${P}-headg`, d: `M1494 ${SLOT} l-24 -13 v26 z` }),
+        s("path", { class: `${P}-ok`, d: "M1336 758 l8 8 l15 -17" }), tx(1368, 767, `${P}-t2`, "scanned")),
+      rect(1496, 644, 360, 124, `${P}-card`, 16),
+      icon("key", 1538, 690, 34, `${P}-ico`),
+      tx(1566, 702, `${P}-t ${P}-t3`, "Separate write job"),
+      tx(1566, 742, `${P}-t2`, "holds the token"),
+      s("g", { class: `${P}-rv`, "data-p": PR_AT },
+        s("path", { class: `${P}-pass`, d: "M1676 768 V826", "marker-end": url("ah") }),
+        rect(1496, 838, 360, 124, `${P}-prc`, 16),
+        icon("pr", 1538, 884, 34, `${P}-icg`),
+        tx(1572, 896, `${P}-t`, "Pull request"),
+        tx(1572, 936, `${P}-t2`, "for your review")),
+      token);
+
     const svg = s("svg", { class: `${P}-svg`, viewBox: "0 0 1920 1080", "aria-hidden": "true", focusable: "false" },
-      markdown, actions, sandbox, sources, pills, out, ways, verdicts, pkEls, before);
+      s("defs", {}, s("marker", { id: uid("ah"), viewBox: "0 0 10 10", refX: 8, refY: 5, markerWidth: 4, markerHeight: 4, orient: "auto" },
+        s("path", { d: "M0 0L10 5L0 10z", class: `${P}-headg` }))),
+      rect(X0 + T / 2, Y0 + 40, X1 - X0 - T, Y1 - Y0 - 40 - T / 2, `${P}-plan`, 8),
+      s("g", { class: `${P}-sb` }, tx(CX, 440, `${P}-t2`, "Sandbox on GitHub Actions", "middle")),
+      intro, inG, walls, agent, runG, outG);
 
     const root = frame(`u-process ${P}`, eyebrow("GitHub Agentic Workflows"),
-      h("h2", { class: `u-h u-h-s ${P}-h` }, h("span", {}, "Assume the agent is hijacked."), " ", h("span", { class: "u-em" }, "It still cannot write.")),
-      h("ul", { class: `${P}-key ${P}-rv`, "data-w": 1, "aria-hidden": "true" },
-        h("li", { class: `${P}-kb` }, h("i"), "Injected instruction"),
-        h("li", {}, h("i"), "Trusted work")),
+      h("h2", { class: `u-h u-h-s ${P}-h` }, h("span", {}, "Assume the agent is hijacked."), " ", h("span", { class: "u-em" }, "It still cannot write directly.")),
+      h("span", { class: `u-pill ${P}-tag` }, "Illustrative run · defense in depth, not a guarantee"),
       svg);
     const slideEl = root.firstChild;
-    const wayEls = [...root.querySelectorAll("[data-w]")];
-    const vEls = [...svg.querySelectorAll(`.${P}-v`)];
-    const pks = PK.map((p, i) => ({ ...p, g: pkEls[i] }));
+    const verdicts = [...svg.querySelectorAll("[data-k]")], passEls = [...svg.querySelectorAll("[data-p]")];
 
-    const ease = u => (u < 0.5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2);
-    const at = (c, u) => {
-      const v = 1 - u, a = v * v * v, b = 3 * v * v * u, d = 3 * v * u * u, e = u * u * u;
-      return [a * c[0][0] + b * c[1][0] + d * c[2][0] + e * c[3][0], a * c[0][1] + b * c[1][1] + d * c[2][1] + e * c[3][1]];
-    };
-    let step = 0, now = 0;
-    const t0 = [];
+    const clamp = u => Math.max(0, Math.min(1, u));
+    const lerp = (a, b, u) => [a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u];
+    let step = 0, now = 0, start = -Infinity;
+    const elapsed = n => (n < step ? Infinity : n > step ? -1 : now - start);
     const draw = () => {
-      const hit = [];
-      pks.forEach((p, i) => {
-        const start = t0[p.s];
-        const u = p.s > step ? -1 : start === -Infinity ? 1 : start == null ? 0 : Math.min(1, (now - start - p.at) / p.dur);
-        p.g.classList.toggle("go", u > 0);
-        p.g.classList.toggle("hit", u >= 1 && !!p.stop);
-        hit[i] = u >= 1;
-        if (u <= 0) return;
-        const [x, y] = at(p.c, ease(u));
-        p.g.setAttribute("transform", `translate(${x.toFixed(1)} ${y.toFixed(1)})`);
-      });
-      vEls.forEach(v => v.classList.toggle("on", !!hit[+v.dataset.k]));
-      slideEl.classList.toggle(`${P}-done`, !!hit[5]);
+      for (let n = 1; n <= LAST; n++) {
+        const a = attacks[n], t = elapsed(n) - FLY_AT;
+        const u = clamp(t / FLY) ** 2, v = 1 - (1 - clamp((t - FLY) / BACK)) ** 2, hit = t >= FLY;
+        const [x, y] = hit ? lerp(a.hit, a.rest, v) : lerp(a.from, a.hit, u);
+        a.ball.setAttribute("transform", `translate(${x.toFixed(1)} ${y.toFixed(1)})`);
+        a.ball.style.visibility = a.trail.style.visibility = t > 0 ? "" : "hidden";
+        a.trail.setAttribute("stroke-dashoffset", (a.L1 * (1 - u) + a.L2 * (1 - v)).toFixed(1));
+        a.burst.classList.toggle("on", hit);
+        verdicts.forEach(g => +g.dataset.k === n && g.classList.toggle("on", hit));
+      }
+      const t = elapsed(3), u = clamp((t - PASS_AT) / PASS), e = u * u * (3 - 2 * u);
+      pass.setAttribute("stroke-dashoffset", (1 - e).toFixed(3));
+      pass.style.visibility = t >= PASS_AT ? "" : "hidden";
+      token.setAttribute("transform", `translate(${(1100 + e * 160).toFixed(1)} ${SLOT})`);
+      token.style.visibility = t >= PASS_AT ? "" : "hidden";
+      passEls.forEach(g => g.classList.toggle("on", t >= +g.dataset.p));
     };
     const show = (k, settled) => {
       step = k;
       now = window.CracktroDeck.now();
+      start = settled ? -Infinity : now;
       slideEl.classList.toggle(`${P}-inst`, !!settled);
-      for (let n = 1; n <= LAST; n++) {
-        slideEl.classList.toggle(`${P}-s${n}`, n <= k);
-        slideEl.classList.toggle(`${P}-n${n}`, n === k);
-        t0[n] = n < k || (n === k && settled) ? -Infinity : n === k ? now : null;
-      }
-      wayEls.forEach(w => w.classList.toggle("on", +w.dataset.w <= k));
+      for (let n = 1; n <= LAST; n++) slideEl.classList.toggle(`${P}-s${n}`, n <= k);
       draw();
       if (settled) { void slideEl.offsetWidth; slideEl.classList.remove(`${P}-inst`); }
     };
     const SAY = [
-      "Illustrative run. Left, a Markdown file holds the intent and the guardrails. An arrow leads to GitHub Actions, which runs the workflow: on the left an issue from a maintainer and a comment from a stranger saying ignore your rules; in the middle a green sandbox holding the agent in a controlled environment; the three boundaries appear one at a time.",
-      "IN: the maintainer's issue reaches the agent. The stranger's comment, an injected instruction, is stopped at the sandbox wall: filtered, untrusted author. In the Markdown, min-integrity approved lights up.",
-      "RUN: assume the injection got in anyway and the agent is hijacked. It tries to send data out to attacker.example and is stopped at the sandbox wall: there are no secrets to steal and the host is not on the allowlist. In the Markdown, network defaults lights up.",
-      "OUT: the hijacked agent tries to push to main and is stopped at the wall: not declared. A declared pull request leaves through safe outputs, is scanned, and a separate write job that holds the token opens it for review. In the Markdown, safe-outputs create-pull-request lights up. Assume the agent is hijacked: it still cannot write. Before the run, the compiler checks the workflow; after it, a red team keeps attacking the design.",
+      "Illustrative run. A large orange robot, the hijacked agent, stands inside the dotted outline of a sandbox on GitHub Actions. On the left, a stranger's comment says: ignore your rules. No walls are up yet.",
+      "IN: a thick black wall slides in on the left. The stranger's comment flies at it and bounces off: untrusted, filtered. The Markdown line that sets this wall is min-integrity: approved.",
+      "RUN: assume the injection got in anyway. A thick floor and lid close, with no secrets inside. The hijacked agent's call to attacker.example hits the floor and bounces back: not allow-listed. The Markdown line is network: defaults.",
+      "OUT: the last thick wall closes on the right, with a single slot. The agent's push to main bounces off: not declared. Only a declared pull request, create-pull-request, passes through the slot; it is scanned, and a separate write job that holds the token opens it for your review. The hijacked agent still cannot write directly.",
     ];
+    const END = [0, FLY_AT + FLY + BACK, FLY_AT + FLY + BACK, PR_AT + 300];
     const st = stepper(LAST, {
       onStep: (k, n, o) => show(k, how(k, n, o) !== "next" || window.CracktroDeck.reducedMotion()),
       describe: k => SAY[k],
@@ -235,16 +201,11 @@ window.CracktroDeck.slide({
     return {
       group: "process",
       notes:
-        "What: An illustrative run of a GitHub Agentic Workflow: Markdown declares intent and guardrails, GitHub Actions runs it, and the agent works in a sandbox. Follow one injected comment: IN, untrusted authors are filtered before the model reads them; RUN, assume it got in anyway, the sandbox holds no secrets and reaches only allowlisted hosts; OUT, the agent cannot write, it only requests declared safe outputs, which are scanned and applied by a separate job that holds the token.\nWhy: Filters miss things, so the design assumes the agent is already hijacked and limits what it can read, hold and write; defense in depth, not a guarantee.\nWhen: After the controlled-explosions metaphor; press once per boundary, land on the pull request, then hand off to the Transform your process band, which starts from the prompt you already use.",
+        "What: An illustrative run of a GitHub Agentic Workflow: Markdown declares intent and guardrails, GitHub Actions runs it, and the agent works in a sandbox. Three walls, one attack each: IN, untrusted authors are filtered before the model reads them (tools: github: min-integrity: approved), while a maintainer's issue still gets through; RUN, assume it got in anyway, the sandbox holds no secrets and reaches only allowlisted hosts (network: defaults); OUT, the agent cannot write directly, it only requests declared safe outputs (safe-outputs: create-pull-request), which are scanned and applied by a separate job that holds the token. The rest of the example file: on: issues, then the task, 'Fix the bug in the issue.' It compiles to a GitHub Actions workflow. Before the run the compiler checks it; after it, a red team keeps attacking.\nWhy: Filters miss things, so the design assumes the agent is already hijacked and limits what it can read, hold and write; defense in depth, not a guarantee. A bad proposal can still reach the pull request, so a person reviews it.\nWhen: After the controlled-explosions metaphor; press once per wall, land on the pull request, then hand off to the Transform your process band, which starts from the prompt you already use.",
       el: root,
       ...st,
-      remaining() {
-        const start = t0[step];
-        if (start == null || start === -Infinity) return 0;
-        const end = Math.max(0, ...PK.filter(p => p.s === step).map(p => p.at + p.dur));
-        return Math.max(0, end - (now - start));
-      },
-      tick(t) { now = t; if (step && t0[step] !== -Infinity) draw(); },
+      remaining() { return start === -Infinity ? 0 : Math.max(0, END[step] - (now - start)); },
+      tick(t) { now = t; if (step && start !== -Infinity) draw(); },
     };
   },
 });

@@ -10,19 +10,21 @@ window.CracktroDeck.slide({
       .${P}-h > span { display: block; white-space: nowrap; }
       .${P}-svg { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; overflow: visible; }
       .${P}-svg text { font-family: var(--sans); fill: var(--u-ink); }
-      .${P} .${P}-t3 { font-size: 24px; }
-      .${P} .${P}-m { font: 400 17px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; fill: var(--u-ink-3); }
-      .${P} .${P}-mb { fill: var(--u-blue-ink); } .${P} .${P}-mp { fill: var(--u-purple-ink); } .${P} .${P}-mg { fill: var(--u-green-ink); }
-      .${P} .${P}-mi { fill: var(--u-ink-2); }
-      .${P} .${P}-halo { paint-order: stroke; stroke: var(--u-canvas); stroke-width: 6px; stroke-linejoin: round; }
-      .${P} .${P}-cnt { font: 400 112px/1 var(--display); letter-spacing: -0.04em; font-variant-numeric: tabular-nums; }
-      .${P} .${P}-cg { fill: var(--u-green-ink); }
-      .${P}-rail { stroke: var(--u-ink-3); stroke-opacity: .4; stroke-width: 2; stroke-dasharray: 2 8; stroke-linecap: round; }
-      .${P}-railp { stroke: var(--u-purple); stroke-opacity: .5; }
-      .${P}-trail { fill: none; stroke: var(--u-ink-3); stroke-width: 3; stroke-linejoin: round; stroke-linecap: round; }
+      .${P} .${P}-t3 { font-size: 28px; }
+      .${P} .${P}-lane { font-size: 28px; fill: var(--u-ink-2); }
+      .${P} .${P}-m { font-size: 24px; fill: var(--u-ink-2); }
+      .${P} .${P}-mp { fill: var(--u-purple-ink); } .${P} .${P}-mg { fill: var(--u-green-ink); }
+      .${P} .${P}-cnt { font: 400 220px/1 var(--display); letter-spacing: -0.04em; font-variant-numeric: tabular-nums; }
+      .${P} .${P}-cg { fill: var(--u-green); }
+      .${P} .${P}-cl { font-size: 34px; }
+      /* a table seen from above: outline, net along the middle, a post at each end */
+      .${P}-table { fill: none; stroke: var(--u-ink-3); stroke-width: 3; }
+      .${P}-net { stroke: var(--u-ink-3); stroke-width: 12; stroke-dasharray: 2 7; }
+      .${P}-post { fill: var(--u-ink-2); }
+      .${P}-trail { fill: none; stroke: var(--u-ink-3); stroke-width: 5; stroke-linejoin: round; stroke-linecap: round; }
       .${P}-trailp { stroke: var(--u-purple); }
       .${P}-trailg { stroke: var(--u-green); }
-      .${P}-ball { fill: var(--u-ink); stroke: var(--u-canvas); stroke-width: 3; opacity: 0; }
+      .${P}-ball { fill: var(--u-ink); stroke: var(--u-canvas); stroke-width: 4; opacity: 0; }
       .${P}-ball.on { opacity: 1; }
       /* touches: each one pops in when the pull request reaches it */
       .${P}-hit { opacity: 0; transform: scale(.35); transform-box: fill-box; transform-origin: center; transition: opacity .3s, transform .4s cubic-bezier(.3,1.6,.5,1); }
@@ -42,16 +44,13 @@ window.CracktroDeck.slide({
       .${P}-d, .${P}-r { transition: opacity .3s; }
       .${P}-r, .${P}-ready .${P}-d { opacity: 0; }
       .${P}-ready .${P}-r { opacity: 1; }
-      .${P}-laneA { transition: opacity .6s; }
-      .${P}-peak .${P}-laneA { opacity: .35; }
       .${P}-rv { opacity: 0; transition: opacity .45s; }
       .${P}-rv.on { opacity: 1; }
-      .${P}-br { fill: none; stroke: var(--u-blue); stroke-width: 3; }
-      .${P}-brh { fill: var(--u-blue); }
-      .${P} .${P}-num { font: 400 160px/1 var(--display); letter-spacing: -0.04em; font-variant-numeric: tabular-nums; fill: var(--u-accent); }
-      .${P} .${P}-lede { font-size: 40px; fill: var(--u-ink); }
-      .${P} .${P}-src { font: 400 16px/1 var(--mono); letter-spacing: .06em; fill: var(--u-ink-2); }
-      .${P}-ev { position: absolute; left: 520px; top: 552px; z-index: 5; }
+      .${P}-div { stroke: var(--u-ink-3); stroke-width: 2; }
+      .${P} .${P}-num { font: 400 46px/1 var(--display); letter-spacing: -0.02em; fill: var(--u-blue-ink); }
+      .${P} .${P}-lede { font: 400 32px/1 var(--sans); letter-spacing: 0; fill: var(--u-ink); }
+      .${P} .${P}-src { font-size: 22px; fill: var(--u-ink-2); }
+      .${P}-ev { position: absolute; left: 520px; top: 574px; z-index: 5; }
       .${P}-inst, .${P}-inst * { transition: none !important; }
       @media (prefers-reduced-motion: reduce) { .${P}, .${P} * { transition: none !important; animation: none !important; } }
     `;
@@ -67,8 +66,12 @@ window.CracktroDeck.slide({
     ];
 
     // Two rallies on the same grid of review rounds (x is rounds, not time). Illustrative: no measured baseline exists.
-    const SEG = 420, X = [400, 540, 690, 840, 990, 1140, 1290, 1440];
-    const A = { top: 380, bot: 470 }, B = { top: 620, bot: 710, mid: 665 };
+    const SEG = 420, X = [420, 551, 683, 814, 946, 1077, 1209, 1340];
+    const A = { top: 376, bot: 536 }, B = { top: 650, bot: 810, mid: 730 };
+    const table = ({ top, bot }) => [
+      s("rect", { x: 360, y: top, width: 1040, height: bot - top, rx: 6, class: `${P}-table` }),
+      s("line", { x1: 350, x2: 1410, y1: (top + bot) / 2, y2: (top + bot) / 2, class: `${P}-net` }),
+      [350, 1410].map(x => s("circle", { cx: x, cy: (top + bot) / 2, r: 8, class: `${P}-post` }))];
     const polyLen = pts => pts.slice(1).reduce((L, p, i) => L + Math.hypot(p[0] - pts[i][0], p[1] - pts[i][1]), 0);
     const along = (pts, u) => {
       const n = pts.length - 1, f = Math.max(0, Math.min(1, u)) * n, i = Math.min(n - 1, Math.floor(f)), v = f - i;
@@ -84,59 +87,55 @@ window.CracktroDeck.slide({
     const HUMAN = ["nits", "tests?", "re-review", "merge"];
     const trA = trail(ptsA);
     const hitsA = ptsA.map(([x, y], i) => i % 2
-      ? mark("", ...mona(x, y, 24), tx(x, y - 38, `${P}-m ${P}-mi`, HUMAN[(i - 1) / 2], "middle"))
-      : mark("", s("circle", { cx: x, cy: y, r: 9, class: `${P}-auth` })));
-    const cntA = tx(1560, A.bot, `${P}-cnt`, "0");
-    const laneA = s("g", { "data-cr-chart": "", class: `${P}-laneA` },
-      tx(64, 336, `${P}-m ${P}-mi`, "Before · illustrative"),
-      tx(320, A.top + 8, `${P}-t3`, "Human reviewer", "end"),
-      tx(320, A.bot + 8, `${P}-t3`, "Author", "end"),
-      [A.top, A.bot].map(y => s("line", { x1: 380, x2: 1460, y1: y, y2: y, class: `${P}-rail` })),
+      ? mark("", ...mona(x, y, 32), tx(x, y - 44, `${P}-m`, HUMAN[(i - 1) / 2], "middle"))
+      : mark("", s("circle", { cx: x, cy: y, r: 13, class: `${P}-auth` })));
+    const cntA = tx(1470, A.bot, `${P}-cnt`, "0");
+    const laneA = s("g", { "data-cr-chart": "" },
+      tx(64, 328, `${P}-lane`, "Before · illustrative"),
+      tx(330, A.top + 10, `${P}-t3`, "Human reviewer", "end"),
+      tx(330, A.bot + 10, `${P}-t3`, "Author", "end"),
+      table(A),
       trA.el, hitsA, cntA,
-      tx(1650, A.top + 34, `${P}-t3`, "human"),
-      tx(1650, A.top + 66, `${P}-t3`, "review rounds"));
+      tx(1622, A.bot - 46, `${P}-cl`, "human"),
+      tx(1622, A.bot - 4, `${P}-cl`, "review rounds"));
 
     // Lane B, agents first: the same PR flips Draft to Ready, then rallies between five agent reviewers and PR Sous Chef
-    const ptsB = [[460, B.mid], ...X.slice(1, 6).map((x, i) => [x, i % 2 ? B.bot : B.top])];
-    const exitB = [ptsB[ptsB.length - 1], [1440, B.mid]];
+    const ptsB = [[495, B.mid], ...X.slice(1, 6).map((x, i) => [x, i % 2 ? B.bot : B.top])];
+    const exitB = [ptsB[ptsB.length - 1], [1340, B.mid]];
     const trB = trail(ptsB, `${P}-trailp`), trX = trail(exitB, `${P}-trailg`);
     const hitsB = ptsB.slice(1).map(([x, y], i) => i % 2
-      ? mark("", s("rect", { x: x - 21, y: y - 21, width: 42, height: 42, rx: 10, class: `${P}-chef` }), icon("tasklist", x, y, 24, `${P}-chefi`))
-      : mark("", [-36, -18, 0, 18, 36].map(dx => s("circle", { cx: x + dx, cy: y, r: dx ? 9 : 13, class: `${P}-rev` })),
-        i === 4 ? [s("path", { d: `M${x - 68} ${y - 32} l7 7 l13 -14`, class: `${P}-ok` }), tx(x + 12, y - 24, `${P}-m ${P}-mg`, "converged", "middle")] : null));
-    const humanB = mark("", ...mona(1440, B.mid, 38, `${P}-ringg`));
-    const cntB = tx(1560, B.bot, `${P}-cnt ${P}-cg`, "0");
+      ? mark("", s("rect", { x: x - 27, y: y - 27, width: 54, height: 54, rx: 10, class: `${P}-chef` }), icon("tasklist", x, y, 32, `${P}-chefi`))
+      : mark("", [-48, -24, 0, 24, 48].map(dx => s("circle", { cx: x + dx, cy: y, r: dx ? 11 : 16, class: `${P}-rev` })),
+        i === 4 ? [s("path", { d: `M${x - 72} ${y - 36} l7 7 l13 -14`, class: `${P}-ok` }), tx(x + 16, y - 27, `${P}-m ${P}-mg`, "converged", "middle")] : null));
+    const humanB = mark("", ...mona(1340, B.mid, 50, `${P}-ringg`));
+    const cntB = tx(1470, B.bot, `${P}-cnt ${P}-cg`, "0");
     const pill = s("g", {},
-      s("rect", { x: 340, y: B.mid - 20, width: 120, height: 40, rx: 20, class: `${P}-pill` }),
-      tx(400, B.mid + 6, `${P}-m ${P}-d`, "Draft", "middle"),
-      tx(400, B.mid + 6, `${P}-m ${P}-mg ${P}-r`, "Ready", "middle"));
+      s("rect", { x: 375, y: B.mid - 27, width: 120, height: 54, rx: 27, class: `${P}-pill` }),
+      tx(435, B.mid + 9, `${P}-m ${P}-d`, "Draft", "middle"),
+      tx(435, B.mid + 9, `${P}-m ${P}-mg ${P}-r`, "Ready", "middle"));
     const laneB = s("g", { "data-cr-chart": "" },
       rv(1, 0,
-        tx(64, 576, `${P}-m ${P}-mp`, "Agents review first · illustrative"),
-        tx(320, B.top + 8, `${P}-t3`, "5 agent reviewers", "end"),
-        tx(320, B.bot + 8, `${P}-t3`, "PR Sous Chef", "end"),
-        [B.top, B.bot].map(y => s("line", { x1: 380, x2: 1160, y1: y, y2: y, class: `${P}-rail ${P}-railp` })),
-        cntB, tx(1650, B.top + 34, `${P}-t3`, "human"), tx(1650, B.top + 66, `${P}-t3`, "touch")),
+        tx(64, 604, `${P}-lane ${P}-mp`, "Agents review first · illustrative"),
+        tx(330, B.top + 10, `${P}-t3`, "5 agent reviewers", "end"),
+        tx(330, B.bot + 10, `${P}-t3`, "PR Sous Chef", "end"),
+        table(B),
+        cntB, tx(1622, B.bot - 46, `${P}-cl`, "human"), tx(1622, B.bot - 4, `${P}-cl`, "touch")),
       trB.el, trX.el, hitsB, humanB,
-      rv(3, 700, tx(1420, 754, `${P}-m ${P}-mg ${P}-halo`, "Clean PR · review & merge", "end")),
+      rv(3, 700, tx(1400, B.bot + 36, `${P}-m ${P}-mg`, "Clean PR: review and merge", "end")),
       rv(1, 0, pill));
 
-    // the peak: the measured span from ready for review to merge, one accented number
-    const peak = rv(4, 0,
-      s("path", { d: "M400 690 L400 800 L1440 800 L1440 716", class: `${P}-br`, "marker-end": url("ahb") }),
-      tx(920, 830, `${P}-m ${P}-mb`, "Measured span: ready for review → merged · lanes count rounds, not time", "middle"),
-      tx(250, 1000, `${P}-num`, "1.8 h"),
-      tx(640, 912, `${P}-lede`, "median from ready for review to merge"),
-      tx(640, 952, `${P}-src`, "MEASURED · github/gh-aw PRs merged 15 Oct – 13 Nov 2026 · snapshot 14 Nov 2026"),
-      tx(640, 980, `${P}-src`, "n = 678 agent-reviewed PRs · one repository · no baseline without agents, not a controlled comparison"));
+    // the footnote: the one measured number, small and ruled off from the illustrative rallies
+    const measured = rv(4, 0,
+      s("line", { x1: 210, x2: 1856, y1: 874, y2: 874, class: `${P}-div` }),
+      s("text", { x: 210, y: 922, class: `${P}-num` }, "1.8 h", s("tspan", { dx: 16, class: `${P}-lede` }, "median from ready for review to merge")),
+      tx(210, 958, `${P}-src`, "Measured: github/gh-aw PRs merged 15 Oct – 13 Nov 2026 · snapshot 14 Nov 2026 · n = 678 agent-reviewed PRs"),
+      tx(210, 990, `${P}-src`, "One repository · no baseline without agents, not a controlled comparison"));
 
-    const ball = s("circle", { r: 10, class: `${P}-ball` });
+    const ball = s("circle", { r: 17, class: `${P}-ball` });
     const svg = s("svg", { class: `${P}-svg`, viewBox: "0 0 1920 1080", "aria-hidden": "true", focusable: "false" },
       s("defs", {},
-        s("clipPath", { id: uid("clip"), clipPathUnits: "objectBoundingBox" }, s("circle", { cx: ".5", cy: ".5", r: ".5" })),
-        s("marker", { id: uid("ahb"), viewBox: "0 0 10 10", refX: 8, refY: 5, markerWidth: 5, markerHeight: 5, orient: "auto" },
-          s("path", { d: "M0 0L10 5L0 10z", class: `${P}-brh`, "data-cracktro-arrow": "ignore" }))),
-      laneA, laneB, peak, ball);
+        s("clipPath", { id: uid("clip"), clipPathUnits: "objectBoundingBox" }, s("circle", { cx: ".5", cy: ".5", r: ".5" }))),
+      laneA, laneB, measured, ball);
 
     const DUR_A = SEG * (ptsA.length - 1), FLIP_PRESS = 250, FLIP_AT = 700, RALLY_AT = 900, DUR_B = SEG * (ptsB.length - 1), DUR_X = 700;
     const evBtn = window.CracktroDeck.evidence({
@@ -193,8 +192,6 @@ window.CracktroDeck.slide({
       const posX = rally(exitB, trX, [], tx3, DUR_X, 1);
       humanB.classList.toggle("on", tx3 >= DUR_X);
       cntB.textContent = tx3 >= DUR_X ? "1" : "0";
-      // the measured peak takes focus: the illustrative before lane steps back
-      slideEl.classList.toggle(`${P}-peak`, since(4) >= 0);
       const pos = posX || posB || posA;
       ball.classList.toggle("on", !!pos);
       if (pos) { ball.setAttribute("cx", pos[0].toFixed(1)); ball.setAttribute("cy", pos[1].toFixed(1)); }
@@ -208,11 +205,11 @@ window.CracktroDeck.slide({
       if (settled) { void slideEl.offsetWidth; slideEl.classList.remove(`${P}-inst`); }
     };
     const SAY = [
-      "Before, illustrative: one pull request bounces like a rally ball between its author, the bottom rail, and a human reviewer, the top rail. Every time it reaches the top, Mona's face pops up with the round: nits, tests?, re-review, merge. The counter on the right climbs to 4 human review rounds.",
-      "A second lane appears below, agents review first, also illustrative: rails for 5 agent reviewers and PR Sous Chef, a counter reading 0 human touches, and the same pull request as a dashed grey pill labelled Draft.",
+      "Before, illustrative: one pull request bounces like a rally ball across a table and its net, between its author at the bottom and a human reviewer at the top. Every time it reaches the top, Mona's face pops up with the round: nits, tests?, re-review, merge. The counter on the right climbs to 4 human review rounds.",
+      "A second table appears below, agents review first, also illustrative: 5 agent reviewers on one side, PR Sous Chef on the other, a counter reading 0 human touches, and the same pull request as a dashed grey pill labelled Draft.",
       "Ready for review is pressed: the same pill flips from a dashed grey Draft to a solid green Ready, and that flip starts the rally between agents. The pull request bounces between a row of five purple reviewer dots and PR Sous Chef, which applies their reviews, for three review passes, until the last row ticks converged. The human counter still reads 0.",
-      "Only now does the pull request leave the agents: a green line carries it to a single large Mona, labelled clean PR, review and merge. The counter turns to 1 human touch, against 4 in the lane above.",
-      "The peak, measured: the illustrative before lane fades back, and a blue bracket marks the span from the Ready pill to Mona, ready for review to merged, noting that the lanes count rounds, not time. The number reads 1.8 hours, the median on github/gh-aw for 678 agent-reviewed pull requests merged 15 October to 13 November 2026, snapshot 14 November 2026. One repository, no baseline without agents, not a controlled comparison.",
+      "Only now does the pull request leave the agents: a green line carries it to a single large Mona, labelled clean PR, review and merge. The counter turns to 1 human touch, against 4 in the rally above.",
+      "The two counts stay: 4 human review rounds against 1 human touch, both illustrative. Ruled off below them, a small measured line: 1.8 hours, the median from ready for review to merge on github/gh-aw for 678 agent-reviewed pull requests merged 15 October to 13 November 2026, snapshot 14 November 2026. One repository, no baseline without agents, not a controlled comparison.",
     ];
     const st = stepper(LAST, {
       onStep: (k, n, o) => {
@@ -225,7 +222,7 @@ window.CracktroDeck.slide({
     return {
       group: "review",
       notes:
-        "What: Two illustrative rallies on the same grid of review rounds. Before: the pull request bounces between author and a human reviewer, four human rounds. Agents first: marking it ready for review flips the same PR from Draft to Ready and starts a rally between five agent reviewers and PR Sous Chef, which applies their reviews until it converges; a person touches it once, to review and merge a clean PR. The rounds and counts are illustrative, not measured. Measured on github/gh-aw (PRs merged 15 Oct - 13 Nov 2026, snapshot 14 Nov 2026): median 1.8 h from ready for review to merge, n = 678 agent-reviewed PRs; one repository, no baseline without agents, not a controlled comparison. Same window, off the slide: 938 of 1,263 merged PRs were checked by agents first, with 1,337 reviews and 965 Copilot fix commits. PR Sous Chef is a real gh-aw workflow (.github/workflows/pr-sous-chef.md) that nudges the Copilot coding agent to answer review threads; reviewers such as PR Code Quality Reviewer start on ready_for_review.\nWhy: Agents trade the review rounds among themselves, so a person spends one look on a clean pull request instead of four on nits.\nWhen: After the prompt-to-workflow slide opens a pull request; press once per stage, let the top rally count to four, pause on the Draft-to-Ready flip, stop on 1.8 h and say there is no baseline, then hand off to feedback loops.",
+        "What: Two illustrative rallies on the same grid of review rounds. Before: the pull request bounces between author and a human reviewer, four human rounds. Agents first: marking it ready for review flips the same PR from Draft to Ready and starts a rally between five agent reviewers and PR Sous Chef, which applies their reviews until it converges; a person touches it once, to review and merge a clean PR. The rounds and counts are illustrative, not measured. Measured on github/gh-aw (PRs merged 15 Oct - 13 Nov 2026, snapshot 14 Nov 2026): median 1.8 h from ready for review to merge, n = 678 agent-reviewed PRs; one repository, no baseline without agents, not a controlled comparison. Same window, off the slide: 938 of 1,263 merged PRs were checked by agents first, with 1,337 reviews and 965 Copilot fix commits. PR Sous Chef is a real gh-aw workflow (.github/workflows/pr-sous-chef.md) that nudges the Copilot coding agent to answer review threads; reviewers such as PR Code Quality Reviewer start on ready_for_review.\nWhy: Agents trade the review rounds among themselves, so a person spends one look on a clean pull request instead of four on nits.\nWhen: After the prompt-to-workflow slide opens a pull request; press once per stage, let the top rally count to four, pause on the Draft-to-Ready flip, land 4 against 1, then read the small measured line, 1.8 h, and say there is no baseline, then hand off to feedback loops.",
       el: root,
       ...st,
       remaining() { return settled ? 0 : Math.max(0, STEP_END[step] - (now - t0)); },
