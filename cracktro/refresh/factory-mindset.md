@@ -40,8 +40,8 @@ review verdicts stay labelled as an illustration rather than counts.
     "techniques": ["extended-metaphor", "motif", "specificity"],
     "limits": ["Conceptual picture, not data: intent labels are examples and the number of PRs and send-backs are drawing choices", "A person still reviews every PR; some go back"],
     "beats": [
-      { "assertion": "Hand-translating intent into code is slow, one tile at a time, and stops when you stop.", "visual": "A cursor places faded tiles into a dashed frame one by one, slightly crooked.", "evidence": ["ev-social"] },
-      { "assertion": "The same parts become a process: each intent prints a PR you review, and the reviewed output piles up.", "visual": "Tiles shrink into the press plate; intents drop in, the plate rebuilds row by row, PR cards carrying the mosaic stack into a checked tower; two go back to intent.", "evidence": ["ev-social", "ev-trust"] }
+      { "assertion": "Hand-translating intent into code is slow, one tile at a time, and stops when you stop.", "visual": "One-character tiles spelling six lines of code are set into a dashed frame one by one, slightly crooked; the rest lie loose.", "evidence": ["ev-social"] },
+      { "assertion": "The same parts become a process: each intent prints a PR you review, and the reviewed output piles up.", "visual": "Tiles shrink into the press plate; intents drop in, each prints a large crisp copy on a PR sheet, and a person reaches out to review it. Four checked sheets stack into a tower; one is sent back, the dial turns and its reprint passes.", "evidence": ["ev-social", "ev-trust"] }
     ]
   },
   "concepts": [
@@ -54,7 +54,7 @@ review verdicts stay labelled as an illustration rather than counts.
     },
     {
       "stars": 9, "selected": true, "name": "Mosaic press", "metaphor": "printing press",
-      "mechanics": "The hand-built mosaic becomes the press plate; each intent rebuilds the plate and prints a PR card carrying that mosaic; checked cards pile into a tower, rejected ones return to the intent lane",
+      "mechanics": "The hand-built mosaic becomes the press plate; each intent prints a large crisp copy on a PR sheet; a person reviews each one; checked sheets stack into a tower, a rejected one returns to the press and is reprinted after tuning",
       "rationale": "It keeps the deck's mosaic motif but turns it into a machine with an obvious before/after: hand-placing versus a press you tune and a tower of reviewed output. It avoids the title's conveyor-and-gate and #factory-definition's belt stations.",
       "scores": { "intent": 3, "mapping": 3, "evidence": 2, "surprise": 2, "comprehension": 3, "originality": 3, "feasibility": 3 },
       "visual": { "techniques": ["illustration", "custom:pixel-mosaic", "custom:print-press"], "composition": "custom:before-after-morph", "animation": "morph",
@@ -72,14 +72,14 @@ review verdicts stay labelled as an illustration rather than counts.
     "world": "printing press",
     "mapping": [
       { "source": "tiles placed one at a time by hand", "target": "translating intent into code yourself, line by line" },
-      { "source": "press plate rebuilt per intent", "target": "an agentic workflow producing a new change from each stated intent" },
-      { "source": "printed sheet carrying the mosaic", "target": "a pull request carrying the change" },
-      { "source": "'you tune it' on the press, 'you review' at the tower", "target": "people improve the process and review its output" },
-      { "source": "sheet sent back to the intent lane", "target": "a pull request that fails review and goes back for another pass" }
+      { "source": "press plate printing once per intent", "target": "an agentic workflow producing a new change from each stated intent" },
+      { "source": "printed sheet carrying the code", "target": "a pull request carrying the change" },
+      { "source": "'You tune it' dial on the press, 'You review' person at the tower", "target": "people improve the process and review its output" },
+      { "source": "sheet sent back into the press", "target": "a pull request that fails review and goes back for another pass" }
     ],
     "mechanics": [
-      "animation: tiles morph from the hand frame into the press plate, then each intent drives a scan, a press thunk and a sheet that slides to the tower",
-      "composition: press on the left, growing tower of reviewed PRs on the right, intent lane above",
+      "animation: tiles morph from the hand frame into the press plate, then each intent drives a press thunk, a sheet that slides to the tower and a reviewing hand",
+      "composition: press on the left, growing tower of reviewed PRs in the middle, a human reviewer on the right",
       "typography: two-line heading, the second line appears with the press"
     ]
   },

@@ -43,8 +43,8 @@ still name the band's slides in order (`automation-ci-cd`, `agents-on-actions`, 
     "limits": ["Conceptual picture, not data: tile counts and belt speed are drawing choices", "A person still reviews the pull requests the station emits"],
     "beats": [
       { "assertion": "An agent today is a power tool held by hand.", "visual": "A loose Copilot drill wobbles beside a belt with an empty, dashed station.", "evidence": ["ev-ci"] },
-      { "assertion": "A workflow bolts the agent to the line, so pull requests move past it unattended.", "visual": "The drill swings into the clamp; the belt starts and PRs leave the station green.", "evidence": ["ev-engine", "ev-prompt"] },
-      { "assertion": "The station's parts are the band: rails, clamp, shield, exit gate, work order, v1.", "visual": "Six numbered pins land on the belt, clamp, shield, gate, clipboard and v1 tag.", "evidence": ["ev-ci", "ev-engine", "ev-safety", "ev-prompt"] }
+      { "assertion": "A workflow bolts the agent to the line, so pull requests move past it unattended.", "visual": "The drill swings into the clamp; the belt starts; PRs turn amber under the bit and green once past the exit gate.", "evidence": ["ev-engine", "ev-prompt"] },
+      { "assertion": "The station's parts are the band: rails, clamp, shield, exit gate, work order, v1.", "visual": "Six numbered pins land in 1–6 order on the belt, clamp, shield, gate, clipboard and v1 tag.", "evidence": ["ev-ci", "ev-engine", "ev-safety", "ev-prompt"] }
     ]
   },
   "concepts": [
@@ -83,7 +83,7 @@ still name the band's slides in order (`automation-ci-cd`, `agents-on-actions`, 
     ],
     "mechanics": [
       "transition: the loose drill swings into the clamp and bolts appear",
-      "animation: the belt starts and PRs turn green after the station",
+      "animation: the belt starts and PRs turn green after the exit gate",
       "composition: numbered pins attach the band's slides to station parts"
     ]
   },

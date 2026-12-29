@@ -1,8 +1,9 @@
 // Band opener for "Agents are Power Tools". One sketchable image: a Copilot power drill that starts loose (held by
 // hand, wobbling, sparks flying) and is bolted into a station on a conveyor of pull requests. Step 0 shows the empty
-// station and asks the band's question; step 1 swings the drill into the clamp and starts the belt (raw PRs leave the
-// station green); step 2 pins the band's six slides onto the parts of the station. Conceptual picture, no data.
-// The drill and belt retain their procedural motion; the second presenter step scores the six map pins together.
+// station and asks the band's question; step 1 swings the drill into the clamp and starts the belt (raw PRs turn
+// amber under the bit and green only once past the exit gate); step 2 pins the band's six slides onto the parts of the
+// station. Conceptual picture, no data. The drill and belt keep their procedural motion; the graph's reveal track lands
+// the six map pins one after another, 1 to 6.
 window.CracktroDeck.slide({
   id: "process",
   scope: true,
@@ -29,6 +30,8 @@ window.CracktroDeck.slide({
     .s-pr-bolt { fill: var(--u-blue); stroke: var(--u-ink); stroke-width: 3; }
     .s-pr-tile rect { stroke: var(--u-ink); stroke-width: 3; fill: var(--u-canvas); }
     .s-pr-tile g { fill: var(--u-ink-3); }
+    .s-pr-tile .s-pr-wait rect { fill: color-mix(in srgb, var(--u-mustard) 45%, var(--u-canvas)); }
+    .s-pr-tile .s-pr-wait g { fill: var(--u-ink); }
     .s-pr-tile .s-pr-ok rect { fill: var(--u-green-1); }
     .s-pr-tile .s-pr-ok g { fill: var(--u-green-ink); }
     .s-pr-k { font: 400 22px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; fill: var(--u-ink-3); }
@@ -42,7 +45,7 @@ window.CracktroDeck.slide({
     .s-pr-map { visibility: hidden; }
     .s-pr-mapon .s-pr-map {
       visibility: visible;
-      opacity: clamp(0, calc(2 * var(--reveal-2, 1) - var(--i) / 5), 1);
+      opacity: clamp(0, calc((6 * var(--reveal-2, 1) - var(--i)) / .6), 1);
     }
     .s-pr-instant .s-pr-map { opacity: 1; }
     .s-pr-on .s-pr-free { opacity: 0; }
@@ -80,7 +83,7 @@ window.CracktroDeck.slide({
     const drillG = s("g", {}, drill);
 
     // Station, centred on the bit at x 960; tiles ride the belt top at y 852.
-    const SX = 960, TIP = 846, BELT = 900;
+    const SX = 960, TIP = 846, BELT = 900, GATE = 1570;
     const ghost = s("path", { class: "s-pr-ghost",
       d: `M${SX - 74} ${TIP - 336} q0 -44 44 -44 h60 q44 0 44 44 v112 q0 44 -44 44 h-60 q-44 0 -44 -44 Z M${SX} ${TIP - 180} V${TIP}` });
     const clamp = s("g", { class: "s-pr-clamp" },
@@ -89,13 +92,15 @@ window.CracktroDeck.slide({
         s("rect", { x: SX - 96, y, width: 192, height: 26, rx: 6, class: "s-pr-ink" }),
         s("circle", { cx: SX - 80, cy: y + 13, r: 10, class: "s-pr-bolt" }),
         s("circle", { cx: SX + 80, cy: y + 13, r: 10, class: "s-pr-bolt" }))));
-    const N = 6, PITCH = 280, X0 = 120, RUN = N * PITCH;
+    const N = 6, PITCH = 280, X0 = 120, RUN = N * PITCH, PHASE = 180;
     const tiles = Array.from({ length: N }, () => {
       const ok = s("g", { class: "s-pr-ok", opacity: 0 },
         s("rect", { x: 0, y: 0, width: 44, height: 40, rx: 6 }), aw.icon("check", 22, 20, 24, null));
+      const wait = s("g", { class: "s-pr-wait", opacity: 0 },
+        s("rect", { x: 0, y: 0, width: 44, height: 40, rx: 6 }), aw.icon("pr", 22, 20, 24, null));
       const g = s("g", { class: "s-pr-tile" },
-        s("rect", { x: 0, y: 0, width: 44, height: 40, rx: 6 }), aw.icon("pr", 22, 20, 24, null), ok);
-      return { g, ok };
+        s("rect", { x: 0, y: 0, width: 44, height: 40, rx: 6 }), aw.icon("pr", 22, 20, 24, null), wait, ok);
+      return { g, wait, ok };
     });
     const belt = s("line", { x1: 150, y1: BELT + 18, x2: 1770, y2: BELT + 18, class: "s-pr-belt" });
     const station = s("g", {},
@@ -104,47 +109,45 @@ window.CracktroDeck.slide({
       s("rect", { x: 750, y: 440, width: 36, height: BELT - 440, class: "s-pr-ink" }),
       s("rect", { x: 1134, y: 440, width: 36, height: BELT - 440, class: "s-pr-ink" }),
       s("rect", { x: 720, y: 430, width: 480, height: 44, rx: 8, class: "s-pr-ink" }),
-      // work order clipped to the left post
-      s("line", { x1: 750, y1: 560, x2: 712, y2: 580, class: "s-pr-ground" }),
-      s("rect", { x: 640, y: 576, width: 96, height: 124, rx: 8, class: "s-pr-ink" }),
-      s("rect", { x: 666, y: 566, width: 44, height: 18, rx: 4, class: "s-pr-dk" }),
-      ...[610, 634, 658, 682].map((y, i) => s("line", { x1: 656, y1: y, x2: i === 3 ? 690 : 720, y2: y, class: "s-pr-ground" })),
-      // v1 tag hanging from the crossbeam
-      s("line", { x1: 1090, y1: 474, x2: 1090, y2: 512, class: "s-pr-ground" }),
-      s("rect", { x: 1056, y: 512, width: 68, height: 44, rx: 8, class: "s-pr-ink" }),
-      s("text", { x: 1090, y: 543, "text-anchor": "middle", class: "s-pr-k", style: "fill: var(--u-ink); text-transform: none" }, "v1"),
+      // work order clipped to the right post, with the v1 tag hanging under it
+      s("line", { x1: 1170, y1: 520, x2: 1192, y2: 532, class: "s-pr-ground" }),
+      s("rect", { x: 1184, y: 510, width: 96, height: 124, rx: 8, class: "s-pr-ink" }),
+      s("rect", { x: 1210, y: 500, width: 44, height: 18, rx: 4, class: "s-pr-dk" }),
+      ...[544, 568, 592, 616].map((y, i) => s("line", { x1: 1200, y1: y, x2: i === 3 ? 1234 : 1264, y2: y, class: "s-pr-ground" })),
+      s("line", { x1: 1232, y1: 634, x2: 1232, y2: 664, class: "s-pr-ground" }),
+      s("rect", { x: 1198, y: 664, width: 68, height: 44, rx: 8, class: "s-pr-ink" }),
+      s("text", { x: 1232, y: 695, "text-anchor": "middle", class: "s-pr-k", style: "fill: var(--u-ink); text-transform: none" }, "v1"),
       // blast shield around the bit
       s("rect", { x: SX - 92, y: 660, width: 184, height: 200, rx: 22, class: "s-pr-shield" }),
       // exit gate: only declared outputs pass
-      s("rect", { x: 1330, y: 740, width: 22, height: BELT - 740, class: "s-pr-dk" }),
-      s("rect", { x: 1488, y: 740, width: 22, height: BELT - 740, class: "s-pr-dk" }),
-      s("rect", { x: 1316, y: 724, width: 208, height: 40, rx: 8, class: "s-pr-ink" }),
-      icon("shieldCheck", 1420, 744, 30, "s-pr-ico"),
+      s("rect", { x: GATE - 90, y: 740, width: 22, height: BELT - 740, class: "s-pr-dk" }),
+      s("rect", { x: GATE + 68, y: 740, width: 22, height: BELT - 740, class: "s-pr-dk" }),
+      s("rect", { x: GATE - 104, y: 724, width: 208, height: 40, rx: 8, class: "s-pr-ink" }),
+      icon("shieldCheck", GATE, 744, 30, "s-pr-ico"),
       // belt
       s("rect", { x: 130, y: BELT, width: 1660, height: 36, rx: 18, class: "s-pr-ink" }),
       belt,
       s("svg", { x: 120, y: 840, width: 1690, height: 60, overflow: "hidden", viewBox: "120 840 1690 60" },
         ...tiles.map(t => t.g)));
 
-    // left labels end at xe with the pin after the text; right labels start with the pin at x
-    const lab = (i, n, text, [x, y], [tx, ty], left) => {
-      const px = left ? x + 34 : x + 18, py = y - 10, d = Math.hypot(tx - px, ty - py) || 1;
-      const ex = px + (tx - px) * 22 / d, ey = py + (ty - py) * 22 / d;
+    // Pins read 1-3 down the left, 4-6 down the right. Each lead runs from the pin (or the label's near end) to its part.
+    const lab = (i, n, text, y, px, tx, anchor, lead) => {
+      const py = y - 10, end = lead[lead.length - 1];
       return s("g", { class: "s-pr-map", style: `--i: ${i}` },
-        s("path", { class: "s-pr-lead", d: `M${ex.toFixed(1)} ${ey.toFixed(1)} L${tx} ${ty}` }),
-        s("circle", { cx: tx, cy: ty, r: 7, class: "s-pr-dot" }),
+        s("path", { class: "s-pr-lead", d: `M${lead.map(p => p.join(" ")).join("L")}` }),
+        s("circle", { cx: end[0], cy: end[1], r: 7, class: "s-pr-dot" }),
         s("g", { class: "s-pr-pin" },
           s("rect", { x: px - 22, y: py - 22, width: 44, height: 44, rx: 22 }),
           s("text", { x: px, y: y - 2, "text-anchor": "middle" }, n)),
-        s("text", { x: left ? x : x + 52, y, "text-anchor": left ? "end" : "start", class: "s-pr-t" }, text));
+        s("text", { x: tx, y, "text-anchor": anchor, class: "s-pr-t" }, text));
     };
     const MAP = [
-      ["1", "Rails: the CI/CD you run", [560, 800], [600, BELT + 18], true],
-      ["2", "Clamp: swap the engine", [560, 520], [SX - 96, TIP - 337], true],
-      ["3", "Blast shield: contain it", [1230, 590], [SX + 92, 700], false],
-      ["4", "Exit gate: declared outputs", [1230, 670], [1330, 730], false],
-      ["5", "Work order: a prompt", [560, 660], [640, 640], true],
-      ["6", "v1: a spark to tune", [1230, 500], [1124, 534], false],
+      ["1", "Rails: the CI/CD you run", 500, 215, 249, "start", [[215, 512], [215, BELT + 18]]],
+      ["2", "Clamp: swap the engine", 620, 315, 349, "start", [[676, 610], [SX - 96, 623]]],
+      ["3", "Blast shield: contain it", 740, 315, 349, "start", [[676, 730], [SX - 92, 740]]],
+      ["4", "Exit gate: declared outputs", 500, 1328, 1362, "start", [[1664, 512], [1664, 724]]],
+      ["5", "Work order: a prompt", 590, 1328, 1362, "start", [[1306, 580], [1280, 580]]],
+      ["6", "v1: a spark to tune", 696, 1328, 1362, "start", [[1306, 686], [1266, 686]]],
     ];
     const map = MAP.map((m, i) => lab(i, ...m));
     const tagFree = s("g", { class: "s-pr-tag s-pr-free" },
@@ -183,9 +186,10 @@ window.CracktroDeck.slide({
       const on = step > 0;
       const el = on && !quiet() ? Math.min(Math.max(0, now - belt0), HOLD) : 0;
       tiles.forEach((t, i) => {
-        const x = X0 + ((i * PITCH + el * RUN / T) % RUN);
+        const x = X0 + ((PHASE + i * PITCH + el * RUN / T) % RUN);
         t.g.setAttribute("transform", `translate(${x} 852)`);
-        t.ok.setAttribute("opacity", on && x + 22 > SX + 4 ? 1 : 0);
+        t.wait.setAttribute("opacity", on && x + 22 > SX + 4 ? 1 : 0);
+        t.ok.setAttribute("opacity", on && x > GATE + 88 ? 1 : 0);
       });
     };
     const show = (k, instant) => {
@@ -203,8 +207,8 @@ window.CracktroDeck.slide({
 
     const SAY = [
       "A Copilot power drill hangs loose at the left, tilted and wobbling with sparks at its bit: one agent, held by hand. To its right a conveyor of grey pull request tiles runs under a gantry with an empty, dashed drill outline. The second heading line asks how agents join a production line.",
-      "The drill swings into the gantry and is bolted in by two blue clamps, bit down inside a blast shield. The belt starts: pull requests pass under the bit and leave the station green, through an exit gate. The heading's second line becomes: Workflows bolt them to the line.",
-      "Six numbered blue pins map the band onto the station: 1 the belt, rails of the CI/CD you run; 2 the clamp, swap the engine; 3 the blast shield, contain it; 4 the exit gate, declared outputs only; 5 the work order clipped to the post, a prompt; 6 the v1 tag, a spark to tune.",
+      "The drill swings into the gantry and is bolted in by two blue clamps, bit down inside a blast shield. The belt starts: pull requests turn amber under the bit, wait at an exit gate, and turn green only once they are through it. The heading's second line becomes: Workflows bolt them to the line.",
+      "Six numbered blue pins land one after another, 1 to 3 down the left and 4 to 6 down the right, and map the band onto the station: 1 the belt, rails of the CI/CD you run; 2 the clamp, swap the engine; 3 the blast shield, contain it; 4 the exit gate, declared outputs only; 5 the work order clipped to the post, a prompt; 6 the v1 tag hanging under it, a spark to tune.",
     ];
     const st = stepper(2, {
       el: root,
@@ -219,9 +223,9 @@ window.CracktroDeck.slide({
       ...(window.location.protocol !== "file:" ? { graph: {
         operators: { pins: { op: "StepRise", params: { count: 2 } } },
         tracks: { version: 1, bpm: 60, rowsPerBeat: 1000, tracks: {
-          reveal: [{ row: 0, value: 0, interp: "linear" }, { row: 900, value: 1 }],
+          reveal: [{ row: 0, value: 0, interp: "linear" }, { row: 2700, value: 1 }],
         } },
-        stepMs: 900,
+        stepMs: 2700,
         stillMs: 0,
       } } : {}),
       remaining() { return settled ? 0 : Math.max(0, DUR - (now - t0)); },

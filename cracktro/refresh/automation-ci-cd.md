@@ -41,8 +41,8 @@ automate, and that the empty stations still lead into `#agents-on-actions`.
     "limits": ["Illustrative picture, not data: parcel counts, heap size and belt speed are drawing choices", "Pull requests from any future station still go to human review"],
     "beats": [
       { "assertion": "CI/CD runs every scripted step on each push, with nobody typing them.", "visual": "Parcels ride the belt under Build, Test and Deploy presses, turn green and drop into a Shipped bin.", "evidence": ["ev-ci"] },
-      { "assertion": "Judgment work passes the stations unstamped and piles up for a person to carry.", "visual": "Pink '?' parcels ride through raised presses; a labelled heap drops in and a hunched figure carries more on their back.", "evidence": ["ev-ci"] },
-      { "assertion": "The same rails have empty stations whose output would be a reviewed pull request.", "visual": "Two dashed stations turn blue under 'Same rails · triggers, runners, permissions' with a 'PR · you review' tag.", "evidence": ["ev-rails"] }
+      { "assertion": "Judgment work has no station and piles up for a person to carry.", "visual": "A towering labelled heap drops in beside the belt and a figure bent double carries more on their back; nothing pink rides the scripted belt.", "evidence": ["ev-ci"] },
+      { "assertion": "The same rails have empty stations whose output would be a reviewed pull request.", "visual": "Two dashed stations turn blue and the Cleanup box slides from the heap into one of them, under 'Same triggers, runners, permissions. Nothing runs there yet.' The reviewed-PR output is in notes and reading.", "evidence": ["ev-rails"] }
     ]
   },
   "concepts": [
@@ -55,7 +55,7 @@ automate, and that the empty stations still lead into `#agents-on-actions`.
     },
     {
       "stars": 9, "selected": true, "name": "Conveyor and the heap on your back", "metaphor": "factory conveyor with stamping stations",
-      "mechanics": "Presses stamp scripted parcels green into a Shipped bin; judgment parcels pass unstamped and pile into a heap a person hauls by hand; empty stations light up on the same belt",
+      "mechanics": "Presses stamp scripted parcels green into a Shipped bin; judgment boxes pile into a heap a person hauls by hand; one box slides into an empty station on the same belt",
       "rationale": "It turns the abstract limit of CI/CD into one sketchable contrast (tidy green bin versus a pink heap on someone's back) and continues the band opener's belt, so the empty stations hand off to the next slide; the dot pipeline was generic and the 11-star avalanche hid the empty stations.",
       "scores": { "intent": 3, "mapping": 3, "evidence": 2, "surprise": 2, "comprehension": 3, "originality": 3, "feasibility": 3 },
       "visual": { "techniques": ["illustration", "custom:conveyor-pile"], "composition": "custom:belt-and-heap", "animation": "progressive-reveal",
@@ -75,17 +75,17 @@ automate, and that the empty stations still lead into `#agents-on-actions`.
       { "source": "conveyor belt fed by a hopper", "target": "GitHub Actions triggered by a push to main" },
       { "source": "stamping stations", "target": "scripted build, test and deploy jobs" },
       { "source": "Shipped bin", "target": "deployed changes" },
-      { "source": "unstamped parcels heaped by hand", "target": "triage, docs drift, flaky tests, cleanup and review prep that need judgment" },
+      { "source": "pink boxes heaped by hand", "target": "triage, docs drift, flaky tests, cleanup and review prep that need judgment" },
       { "source": "empty stations on the same belt", "target": "room on the same triggers, runners and permissions" }
     ],
     "mechanics": [
       "animation: presses dip on scripted parcels, which turn green and drop into the bin",
       "transition: judgment parcels drop into a heap and a person carrying them appears",
-      "composition: empty stations sit on the same belt and light up with a reviewed-PR output tag"
+      "composition: empty stations sit on the same belt; one heap box slides into the last of them"
     ]
   },
   "layout": "Physical metaphor on canvas: contrast of a shipping belt and a judgment heap carried by hand",
-  "interaction": "None beyond Next and Back, which drop the heap and light the empty stations.",
+  "interaction": "None beyond Next and Back, which drop the heap and move one box into an empty station.",
   "band": { "id": "process", "role": "first slide of the Agents are Power Tools band: grounds the opener's rails in the CI/CD viewers run and shows the gap agents fill" },
   "reconsider": ["Reopen if the band's next slide stops mounting an agent on Actions, or the judgment jobs named change."],
   "spatial": {

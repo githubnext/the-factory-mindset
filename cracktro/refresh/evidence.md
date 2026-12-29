@@ -55,7 +55,7 @@ If the adopted share stops rounding to 3 in 100, update the heading's last line 
     "beats": [
       { "assertion": "gh-aw is both the factory and its product: each build feeds the next.", "visual": "Repo boxes loop through the gh-aw factory, leave purple and return grey as raw material; three unlit signposts and one large adoption dial, reading a question mark, stand over the belt.", "evidence": ["ev-ship", "ev-run"] },
       { "assertion": "The line ships, runs and keeps evolving.", "visual": "The Ships, Runs and Evolves lamps light green; no numbers.", "evidence": ["ev-ship", "ev-run", "ev-evolve"] },
-      { "assertion": "Yet people adopt only 3 in 100 delivered outputs.", "visual": "The signposts dim; the needle barely leaves zero on its 0–100 scale: 3 in 100, 164 of 5,250 outputs in 17 days, beside one person.", "evidence": ["ev-adopt"] }
+      { "assertion": "Yet people adopt only 3 in 100 delivered outputs.", "visual": "The signposts step back with their lamps still green; the needle barely leaves zero on its 0–100 scale: 3 in 100, 164 of 5,250 outputs in 17 days, most never put to a person (3,825 of 5,250), beside one person.", "evidence": ["ev-adopt"] }
     ]
   },
   "concepts": [
@@ -96,7 +96,7 @@ If the adopted share stops rounding to 3 in 100, update the heading's last line 
     "mechanics": [
       "animation: the belt loops boxes through the factory and recolours them as the next build",
       "visualization: the only gauge is a share; the adopt needle sweeps a true 0–100 scale",
-      "revelation: the signposts dim so the near-empty dial is the peak"
+      "revelation: the signposts step back, lamps still green, so the near-empty dial is the peak"
     ]
   },
   "layout": "Physical metaphor on canvas",

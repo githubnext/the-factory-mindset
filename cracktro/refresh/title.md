@@ -42,7 +42,7 @@ Conceptual title slide. It shows no data values, so there is nothing to recomput
     "limits": ["Conceptual picture, not data: one card in and one card out is a drawing choice, not a ratio", "A person still reviews and merges at the gate"],
     "beats": [
       { "assertion": "The talk is the factory mindset: turn intent into reviewed changes by building the factory.", "visual": "Wordmark assembles letter by letter; the action line rises under it.", "evidence": ["ev-social"] },
-      { "assertion": "Intent goes through a pull-request gate and comes out as a merged change.", "visual": "A ragged Intent card rides the belt through the door of a black factory silhouette. A purple pull-request gate that fills most of the building lights checks, review and merge in order; each light straightens the card, then it leaves on the right as one crisp green Merged card; the hold shows the next intent in the doorway.", "evidence": ["ev-review", "ev-social"] }
+      { "assertion": "Intent goes through a pull-request gate and comes out as a merged change.", "visual": "A ragged Intent card rides the belt through the door of a black factory silhouette. A person stands in the pull-request gate that fills most of the building. Checks light, the person raises a green approval, and only then does the card go crisp; it leaves on the right as one green Merged card; the hold shows the next intent in the doorway.", "evidence": ["ev-review", "ev-social"] }
     ]
   },
   "concepts": [
@@ -55,7 +55,7 @@ Conceptual title slide. It shows no data values, so there is nothing to recomput
     },
     {
       "stars": 9, "selected": true, "name": "One factory, one gate", "metaphor": "factory with a review gate",
-      "mechanics": "One ragged intent card enters a factory; each of the checks, review and merge lamps on a large pull-request gate straightens it; one crisp merged change leaves on the same belt",
+      "mechanics": "One ragged intent card enters a factory and stops at a person in a large pull-request gate; checks pass, the person raises an approval, the card goes crisp; one merged change leaves on the same belt",
       "rationale": "A single oversized shape reads from the back row and in a photograph; the gate is the only saturated part of the building, so the trust step the audience already knows is what they remember.",
       "scores": { "intent": 3, "mapping": 3, "evidence": 2, "surprise": 2, "comprehension": 3, "originality": 3, "feasibility": 3 },
       "visual": { "techniques": ["illustration"], "composition": "single", "animation": "staged-transition",
@@ -73,12 +73,12 @@ Conceptual title slide. It shows no data values, so there is nothing to recomput
     "world": "factory with a review gate",
     "mapping": [
       { "source": "ragged card on the belt", "target": "a rough stated intent such as an issue or request" },
-      { "source": "gate with checks, review and merge lamps", "target": "the pull request with CI checks, review and merge" },
+      { "source": "gate with a checks light and a person holding up an approval", "target": "the pull request with CI checks and human review before merge" },
       { "source": "crisp green card leaving the building", "target": "a merged change shipped by the process" },
       { "source": "moving belt", "target": "a repeatable process that keeps running without hand-typing" }
     ],
     "mechanics": [
-      "animation: the card rides the belt through the building and loses its ragged edge as the gate lamps light in turn",
+      "animation: the card rides the belt through the building and loses its ragged edge when the reviewer raises the approval",
       "composition: door on the left, a gate that fills most of the building, merged change outside on the right, all on one belt",
       "typography: the action line sits under the talk-title wordmark"
     ]

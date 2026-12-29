@@ -6,9 +6,9 @@ illustrative
 
 #### Summary
 
-Engineer processes that create trusted features: the code tiles you place one at a time by hand become the plate of a
-press, your process. Each intent rebuilds the plate and prints a pull request; you tune the press and review what it
-prints, so reviewed PRs pile up while rejected ones go back to intent.
+Engineer processes that create trusted features: the code tiles you set one at a time by hand become the plate of a
+press, your process. Each intent prints a crisp copy on a pull request; you tune the press and review what it prints, so
+reviewed PRs stack up. One that is sent back is reprinted after the process is tuned.
 
 #### Keywords
 
@@ -24,12 +24,12 @@ factory mindset, intent, process, trusted features, reviewed pull requests, agen
 #### Steps
 
 - "Build the process that turns intent into reviewed PRs." The same tiles snap into the plate of a press labelled your
-  process. Each intent drops in, the plate rebuilds row by row and the press prints a pull request carrying that mosaic.
-  You review each one: checked PRs pile into a tall tower beside the press; rejected ones go back to the intent lane.
+  process. Each intent drops in and the press prints one large, crisp copy on a pull request. A person beside the tower
+  reviews each sheet: four checked PRs stack up; one was sent back, the dial turned, and its reprint passed.
 
 #### Reading
 
-[{"type": "text", "text": "Illustrative. Two statements: \"Stop placing code by hand.\" and \"Build the process that turns intent into reviewed PRs.\" Beside them, a pixel mosaic of coloured tiles, some holding code glyphs. First only the first statement shows; loose, faded tiles lie around a dashed frame and a person places them in by hand, one at a time and slightly crooked. On the next step the second statement appears and the same tiles shrink into the plate of a dark press labelled \"your process\", with a \"you tune it\" tag. Intent labels drop into its top one at a time; a scan line rebuilds the plate row by row into a new mosaic, and the press prints a pull request card carrying that mosaic and the intent's name. Under a \"you review\" tag the cards pile into a tall tower, each with a green check; two get an orange send-back arrow and return to the lane above the press."}]
+[{"type":"text","text":"Illustrative. Two statements: \"Stop placing code by hand.\" and \"Build the process that turns intent into reviewed PRs.\" Beside them, tiles of one character each spell six lines of code: if(ok){ ship() }else{ fix() test() }. First only the first statement shows; a person sets the tiles into a dashed frame by hand, one at a time and slightly crooked, while the rest lie loose and faded. On the next step the second statement appears and the same tiles shrink into the plate of a black press labelled \"Your process\", with a dial marked \"You tune it\". Intents drop into its top one at a time and each prints a large, crisp copy of the code on a pull request sheet. A person labelled \"You review\" reaches out to each sheet. The update docs sheet gets an orange send-back arrow and returns to the press, the dial turns, and its reprint passes. Four checked sheets end up stacked in a tower: add dark mode, fix flaky test, update docs, bump deps."}]
 
 #### Visualization
 

@@ -4,9 +4,9 @@
 
 Opens the Transform your process band with its claim: move from replacing to weaving. The processes a team already
 runs (chat prompts, review, triage, docs, releases) are the warp on a loom and stay put; an agent is a new thread
-woven over and under them into the same cloth, not a new loom. Start from where you are, with the prompt you already
+woven over and under them, not a new loom. Start from where you are, with the prompt you already
 type in chat, and weave it into review, a process most teams run and this band's worked example. The same weave
-then reaches triage, docs and releases. Band question: where do agents fit into the processes you already run?
+then runs on across triage, docs and releases until it spans the whole loom. Band question: where do agents fit into the processes you already run?
 
 #### Keywords
 
@@ -21,7 +21,7 @@ shuttle, mindset shift, pull requests
 
 #### Reading
 
-[{"type":"text","text":"Concept picture, not data. A loom: the processes a team already runs (chat prompts, review, triage, docs, releases) are the fixed warp threads. An agent is a new thread woven over and under them into the same cloth, not a new loom. The weave starts at the prompt you already type in chat, goes through review (this band's worked example), then reaches triage, docs and releases. Band question: where do agents fit into the processes you already run?"}]
+[{"type":"text","text":"Concept picture, not data. A loom: the processes a team already runs (chat prompts, review, triage, docs, releases) are the fixed warp threads. An agent is a new thread woven over and under them, not a new loom. The weave starts at the prompt you already type in chat, goes through review (this band's worked example), then runs on across triage, docs and releases until it spans the whole loom. Band question: where do agents fit into the processes you already run?"}]
 
 #### Visualization
 

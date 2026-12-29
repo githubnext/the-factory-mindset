@@ -5,6 +5,7 @@
 gh-aw builds itself with its own agentic workflows, so its repository is both the factory and the product. Does a
 factory of agentic workflows actually ship, run and get adopted? Three signposts say it ships, runs and keeps evolving; the
 one gauge on the slide, a 0–100 adoption dial, barely moves: people adopted 164 of 5,250 outputs delivered in 17 days, 3 in 100.
+Most were never put to a person at all (3,825 of 5,250).
 
 #### Keywords
 
@@ -19,7 +20,7 @@ evidence, gh-aw, measured, dogfooding, pull requests, workflow runs, adoption, o
 
 #### Reading
 
-[{"type":"text","text":"gh-aw is built by its own factory: repository boxes ride a loop belt through the gh-aw factory and return as the next build's raw material. Three signposts (Ships, Runs, Evolves) light up without numbers, because each number belongs to its own slide and period. The one gauge on the slide is the adoption dial: 3 in 100, 164 of 5,250 outputs delivered 17 Nov – 3 Dec 2026 (17 days)."},{"type":"table","caption":"Readings from the band's slides, each with its own period (only Adopted is on this slide)","columns":["Gauge","Reading","Period","Slide"],"rows":[["Ships","55 min","Median time to merge, workflow PRs opened 12 Aug 2025 – 28 Oct 2026; median 34 lines","#how-prs-land"],["Runs","144","Workflows on a daily schedule, snapshot 17 Nov 2026","#week-of-daily-runs"],["Evolves","42","Commits to one workflow (Go Fan), 29 Nov 2025 – 17 Nov 2026","#workflows-evolve"],["Adopted","3.1 in 100","164 of 5,250 outputs delivered 17 Nov – 3 Dec 2026","#delivered-is-not-adopted"]]},{"type":"text","text":"Takeaway: it ships, runs and keeps evolving, yet people adopt about 3 outputs in 100."}]
+[{"type":"text","text":"gh-aw is built by its own factory: repository boxes ride a loop belt through the gh-aw factory and return as the next build's raw material. Three signposts (Ships, Runs, Evolves) light up without numbers, because each number belongs to its own slide and period. The one gauge on the slide is the adoption dial: 3 in 100, 164 of 5,250 outputs delivered 17 Nov – 3 Dec 2026 (17 days). The three lamps stay green beside it. Under the dial: most were never put to a person (3,825 of 5,250, 72.9%, had no person asked)."},{"type":"table","caption":"Readings from the band's slides, each with its own period (only Adopted is on this slide)","columns":["Gauge","Reading","Period","Slide"],"rows":[["Ships","55 min","Median time to merge, workflow PRs opened 12 Aug 2025 – 28 Oct 2026; median 34 lines","#how-prs-land"],["Runs","144","Workflows on a daily schedule, snapshot 17 Nov 2026","#week-of-daily-runs"],["Evolves","42","Commits to one workflow (Go Fan), 29 Nov 2025 – 17 Nov 2026","#workflows-evolve"],["Adopted","3.1 in 100","164 of 5,250 outputs delivered 17 Nov – 3 Dec 2026","#delivered-is-not-adopted"]]},{"type":"text","text":"Takeaway: it ships, runs and keeps evolving, yet people adopt about 3 outputs in 100."}]
 
 #### Visualization
 

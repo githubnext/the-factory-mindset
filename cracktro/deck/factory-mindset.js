@@ -1,6 +1,6 @@
-// Thesis: the same code tiles, placed one at a time by hand, are pulled into a process (a press whose plate holds the
-// mosaic). Each intent dropped into the hopper rebuilds the plate row by row and prints one pull request carrying that
-// mosaic; you review it. Checked PRs pile into a tower beside the press; a rejected one goes back up to the intent lane.
+// Thesis: six lines of code set as tiles, one at a time and crooked, by hand; then the same tiles become the plate of a
+// press, your process. Each intent dropped in prints one large, crisp copy on a pull request, a person reviews it, and the
+// checked sheets stack into a tower. One sheet is sent back, the process is tuned, and its reprint passes.
 // Illustrative only: no counts are data. Everything is driven by the deck clock; stills show the held final frame.
 window.CracktroDeck.slide({
   id: "factory-mindset",
@@ -13,133 +13,106 @@ window.CracktroDeck.slide({
       .${P}-h > span { display: block; }
       .${P}-h > span + span { margin-top: 36px; transition: opacity .6s .35s; }
       .${P}:not(.is-built) .${P}-h > .u-em { opacity: 0; }
-      .${P}-box { position: absolute; left: 1104px; top: 136px; width: 752px; height: 800px; }
-      .${P}-frame { position: absolute; left: 112px; top: 120px; width: 528px; height: 528px; box-sizing: border-box;
-        border: 2px dashed var(--u-muted); transition: opacity .5s; }
+      .${P}-box { position: absolute; left: 930px; top: 136px; width: 926px; height: 850px; }
+      .${P}-frame { position: absolute; left: 60px; top: 60px; width: 800px; height: 600px; box-sizing: border-box;
+        border: 3px dashed var(--u-muted); transition: opacity .5s; }
       .${P}.is-built .${P}-frame { opacity: 0; }
-      .${P}-t { position: absolute; left: 0; top: 0; width: 66px; height: 66px; background: var(--u-c); transform-origin: 0 0; z-index: 3;
-        transition: transform .6s cubic-bezier(.2,.9,.2,1), opacity .4s, filter .4s; will-change: transform; }
-      .${P}-t.is-loose { filter: saturate(.3) brightness(1.2); }
-      .${P}-w { --u-c: #ffffff; box-sizing: border-box; border: 2px solid var(--u-rule); display: grid; place-items: center;
-        font: 400 36px/1 var(--mono); color: #000000; z-index: 5; }
-      .${P}-pk { --u-c: var(--u-pink); } .${P}-mg { --u-c: var(--u-pink-br); }
-      .${P}-gd { --u-c: var(--u-green); } .${P}-gb { --u-c: var(--u-green-2); }
-      .${P}-pu { --u-c: var(--u-purple); } .${P}-bk { --u-c: var(--u-purple-dk); }
-      .${P}-or { --u-c: var(--u-orange); } .${P}-br { --u-c: var(--u-orange-dk); } .${P}-mu { --u-c: var(--u-mustard); }
-      .${P}-you { position: absolute; left: 0; top: 0; gap: 6px; background: var(--u-canvas); z-index: 4;
-        transition: transform .55s cubic-bezier(.2,.9,.2,1), opacity .3s; }
+      .${P}-t { position: absolute; left: 0; top: 0; width: 96px; height: 96px; transform-origin: 0 0; z-index: 5; font-size: 66px;
+        transition: transform .6s cubic-bezier(.2,.9,.2,1), opacity .4s; will-change: transform; }
+      .${P}-c { display: grid; place-items: center; box-sizing: border-box; background: var(--u-c); color: var(--u-canvas);
+        font-family: var(--mono); font-style: normal; font-weight: 600; line-height: 1; }
+      .${P}-c.is-punct { background: var(--u-canvas); color: var(--u-ink); box-shadow: inset 0 0 0 .05em var(--u-ink); }
+      .${P}-t.is-loose { background: color-mix(in srgb, var(--u-c) 42%, var(--u-canvas)); }
+      .${P}-t.is-loose.is-punct { background: var(--u-canvas); color: var(--u-ink-3); box-shadow: inset 0 0 0 .05em var(--u-muted); }
+      .${P}-you { position: absolute; left: 0; top: 0; gap: 6px; background: var(--u-canvas); z-index: 6;
+        transition: transform .4s cubic-bezier(.2,.9,.2,1), opacity .3s; }
       .${P}-caret { width: 3px; height: 20px; background: var(--u-ink); animation: ${P}-blink 1s steps(2, jump-none) 8; }
       .${P}.is-built .${P}-you { opacity: 0; }
       @keyframes ${P}-blink { from { transform: scaleY(1); } to { transform: scaleY(.3); } }
-      .${P}-press { position: absolute; left: 0; top: 130px; width: 320px; height: 510px; box-sizing: border-box; border-radius: 16px;
-        background: var(--u-ink); z-index: 2; transform-origin: 50% 100%; opacity: 0; transition: opacity .4s .65s; }
-      .${P}.is-built .${P}-press { opacity: 1; }
-      .${P}-press > b { position: absolute; left: 28px; top: 26px; font: 400 22px/1 var(--mono); letter-spacing: .14em;
-        text-transform: uppercase; color: var(--u-canvas); font-weight: 400; }
-      .${P}-plate { position: absolute; left: 22px; top: 64px; width: 276px; height: 276px; box-sizing: border-box; border-radius: 6px;
-        background: var(--u-canvas); }
-      .${P}-tune { position: absolute; left: 28px; top: 372px; background: var(--u-canvas); }
-      .${P}-slot { position: absolute; right: -2px; top: 428px; width: 16px; height: 60px; border-radius: 4px 0 0 4px; background: var(--u-canvas); }
-      .${P}-hop { position: absolute; left: 24px; top: 0; z-index: 1; background: var(--u-canvas); opacity: 0; }
-      .${P}-scan { position: absolute; left: 14px; top: 0; width: 292px; height: 4px; background: var(--u-blue); opacity: 0; z-index: 4; }
-      .${P}-pr { position: absolute; left: 0; top: 0; width: 360px; height: 52px; box-sizing: border-box; display: flex; align-items: center;
-        gap: 12px; padding: 0 12px 0 6px; border: 2px solid var(--u-muted); border-radius: 8px; background: var(--u-canvas); z-index: 1;
-        font: 400 19px/1 var(--mono); color: var(--u-ink); white-space: nowrap; opacity: 0; transition: border-color .25s, color .25s; }
-      .${P}-pr > span { flex: 1; overflow: hidden; text-overflow: ellipsis; }
-      .${P}-pr > span > em { font-style: normal; letter-spacing: .08em; }
-      .${P}-mini { display: grid; grid-template-columns: repeat(8, 5px); grid-auto-rows: 5px; flex: none; }
-      .${P}-mini > i { background: var(--u-c); }
-      .${P}-mini > i.${P}-w { border: 0; }
-      .${P}-pr svg { width: 22px; height: 22px; flex: none; fill: none; stroke: currentColor; stroke-width: 2.5; stroke-linecap: round;
-        stroke-linejoin: round; visibility: hidden; }
+      .${P}-shop { opacity: 0; transition: opacity .4s .65s; }
+      .${P}.is-built .${P}-shop { opacity: 1; }
+      .${P}-press { position: absolute; left: 0; top: 150px; width: 344px; height: 636px; box-sizing: border-box; border-radius: 16px 16px 0 0;
+        background: var(--u-ink); z-index: 4; color: var(--u-canvas); text-align: center; }
+      .${P}-press > b { position: absolute; left: 0; right: 0; top: 24px; font: 500 38px/1 var(--sans); }
+      .${P}-press > b:last-child { top: 556px; font-size: 32px; }
+      .${P}-plate { position: absolute; left: 20px; top: 88px; width: 304px; height: 232px; border-radius: 6px; background: var(--u-canvas); }
+      .${P}-knob { position: absolute; left: 107px; top: 392px; width: 130px; height: 130px; box-sizing: border-box; border: 6px solid var(--u-canvas);
+        border-radius: 50%; }
+      .${P}-knob::after { content: ""; position: absolute; left: 52px; top: 8px; width: 14px; height: 44px; border-radius: 7px; background: var(--u-green-1); }
+      .${P}-hopper { position: absolute; left: 72px; top: 104px; width: 200px; height: 47px; background: var(--u-ink);
+        clip-path: polygon(0 0, 100% 0, 82% 100%, 18% 100%); z-index: 4; }
+      .${P}-hop { position: absolute; left: 0; top: 0; width: 344px; text-align: center; font: 500 34px/1 var(--sans); color: var(--u-blue-ink); z-index: 3; opacity: 0; }
+      .${P}-pr { position: absolute; left: 0; top: 0; width: 336px; height: 312px; box-sizing: border-box; padding: 6px; border: 3px solid var(--u-ink);
+        border-radius: 8px; background: var(--u-canvas); opacity: 0; }
+      .${P}-sheet { display: grid; grid-template-columns: repeat(8, 40px); grid-auto-rows: 40px; font-size: 27px; }
+      .${P}-sheet > i { width: 38px; height: 38px; }
+      .${P}-lab { position: absolute; left: 12px; right: 58px; bottom: 14px; font: 500 28px/1 var(--sans); color: var(--u-ink); white-space: nowrap; }
+      .${P}-pr svg { position: absolute; right: 8px; bottom: 5px; width: 42px; height: 42px; fill: none; stroke: currentColor; stroke-width: 2.4;
+        stroke-linecap: round; stroke-linejoin: round; visibility: hidden; }
       .${P}-pr.is-ok { border-color: var(--u-green); color: var(--u-green-ink); }
       .${P}-pr.is-back { border-color: var(--u-orange); color: var(--u-orange-ink); }
       .${P}-pr.is-ok .${P}-ok, .${P}-pr.is-back .${P}-bk-i { visibility: visible; }
-      .${P}-pr.is-ok > span, .${P}-pr.is-back > span { color: var(--u-ink); }
-      .${P}-rev { position: absolute; left: 372px; top: 660px; background: var(--u-canvas); opacity: 0; transition: opacity .4s .6s; }
-      .${P}.is-built .${P}-rev { opacity: 1; }
-      .${P}-mode { position: absolute; left: 0; top: 760px; width: 752px; margin: 0; font: 400 22px/1.4 var(--mono); letter-spacing: .12em;
+      .${P}-man { position: absolute; left: 0; top: 0; width: 926px; height: 850px; z-index: 7; overflow: visible; fill: var(--u-ink); }
+      .${P}-man text { font: 500 34px/1 var(--sans); text-anchor: middle; }
+      .${P}-arm { fill: none; stroke: var(--u-ink); stroke-width: 26; stroke-linecap: round; stroke-linejoin: round; }
+      .${P}-mode { position: absolute; left: 0; top: 806px; width: 926px; margin: 0; font: 400 22px/1.4 var(--mono); letter-spacing: .12em;
         text-transform: uppercase; color: var(--u-ink); }
-      .${P}-still .${P}-t, .${P}-still .${P}-you, .${P}-still .${P}-rev, .${P}-still .${P}-pr, .${P}-still .${P}-frame,
-      .${P}-still .${P}-press, .${P}-still .${P}-h > span { transition: none !important; }
+      .${P}:not(.is-built) .${P}-mode { top: 696px; left: 60px; }
+      .${P}-still .${P}-t, .${P}-still .${P}-you, .${P}-still .${P}-frame,
+      .${P}-still .${P}-shop, .${P}-still .${P}-h > span { transition: none !important; }
       .${P}-still .${P}-caret { animation: none; }
       @media (prefers-reduced-motion: reduce) {
-        .${P}-t, .${P}-you, .${P}-rev, .${P}-pr, .${P}-frame, .${P}-press, .${P}-h > span { transition: none !important; }
+        .${P}-t, .${P}-you, .${P}-frame, .${P}-shop, .${P}-h > span { transition: none !important; }
         .${P}-caret { animation: none; }
       }
     `;
     if (!document.getElementById(`${P}-css`)) document.head.append(h("style", { id: `${P}-css` }, CSS));
 
-    // The Universe mosaic from the source slide (pink, greens, purple and black, burnt orange, mustard) with white
-    // code-glyph tiles. It is what you build by hand, and the first thing the process prints.
-    const MAP = ["MPPMPPMP", "PPWPPMPP", "GgGGgWGg", "gGGgGGgG", "UUKUWUUK", "OoOOOoWO", "YOYYoYYY", "YYYWYYYY"];
-    const HUE = { M: "mg", P: "pk", G: "gd", g: "gb", U: "pu", K: "bk", O: "or", o: "br", Y: "mu", W: "w" };
-    const GL = "=()<=;{}";
-    const CELL = 66, MINI = 33;
-    const HX = 112, HY = 120; // hand frame origin
-    const PX = 22 + 0, PY = 130 + 64; // plate origin inside the press (art coordinates)
-    const HAND = 10;
-    const MORPH = 1500, CYC = 1500;
-    const INTENTS = ["add dark mode", "fix flaky test", "update docs", "triage issue", "bump deps", "speed up CI",
-      "add retry", "clarify error", "fix typo", "add a11y labels"];
-    const BACK = new Set([3, 7]); // illustrative: some PRs fail review and go back to intent
-    const TOT = INTENTS.length;
+    // The code mosaic, one character per tile: what you set by hand, and what the press prints.
+    const CODE = ["if(ok){", "  ship()", "}else{", "  fix()", "  test()", "}"];
+    const HUES = { if: "purple", else: "purple", ok: "orange-dk", ship: "green", fix: "green", test: "green" };
+    const CHARS = CODE.flatMap((line, r) => [...line.matchAll(/[a-z]+|[^a-z\s]/g)].flatMap(m =>
+      [...m[0]].map((ch, j) => ({ ch, r, c: m.index + j, hue: HUES[m[0]] }))));
+    const glyph = ({ ch, hue }, cls = "") => h("i", { class: `${P}-c ${hue ? "" : "is-punct"} ${cls}`, style: hue ? `--u-c: var(--u-${hue})` : "" }, ch);
+    const CELL = 100, HX = 62, HY = 62; // hand frame
+    const PX = 28, PY = 150 + 96, PLATE = 36; // press plate, art coordinates
+    const HAND = 13, SET_MS = 700, MORPH = 1500, CYC = 2400;
+    const INTENTS = ["add dark mode", "fix flaky test", "update docs", "bump deps"];
+    // press runs in order: which intent, and whether its first print is sent back (illustrative)
+    const RUNS = [[0], [1], [2, true], [2], [3]];
     let seed = 7;
     const rnd = () => ((seed = (seed * 16807) % 2147483647) - 1) / 2147483646;
-    // Every intent rebuilds the plate into a different mosaic: same parts, new feature.
-    const FAM = [["M", "P"], ["G", "g"], ["U", "K"], ["O", "o"], ["Y", "O"]];
-    const PAT = [MAP.map(r => [...r])];
-    for (let i = 1; i < TOT; i++) {
-      const rows = [];
-      let f = Math.floor(rnd() * FAM.length);
-      for (let r = 0; r < 8; r++) {
-        if (r % 2 === 0 && rnd() < .7) f = (f + 1 + Math.floor(rnd() * 2)) % FAM.length;
-        const [a, b] = FAM[f];
-        const w = rnd() < .6 ? Math.floor(rnd() * 8) : -1;
-        rows.push([...Array(8)].map((_, c) => (c === w ? "W" : rnd() < .7 ? a : b)));
-      }
-      PAT.push(rows);
-    }
-
-    const tiles = [];
-    MAP.forEach((row, r) => [...row].forEach((ch, c) => {
-      const el = h("i", { class: `${P}-t` });
-      tiles.push({
-        el, r, c, ch: "",
-        pile: `translate(${Math.round(HX + 1.2 * c * CELL - 0.2 * 231 + (-8 + rnd() * 16))}px, ${Math.round(HY + 1.2 * r * CELL + (-8 + rnd() * 16))}px) rotate(${Math.round(-22 + rnd() * 44)}deg)`,
-        hand: `translate(${HX + c * CELL + Math.round(-5 + rnd() * 10)}px, ${HY + r * CELL + Math.round(-5 + rnd() * 10)}px) rotate(${Math.round(-5 + rnd() * 10)}deg)`,
-        plate: `translate(${PX + 6 + c * MINI}px, ${PY + 6 + r * MINI}px) scale(.5)`,
-      });
+    const jit = a => Math.round(-a + rnd() * 2 * a);
+    const tiles = CHARS.map(o => ({
+      el: glyph(o, `${P}-t`), ...o,
+      pile: `translate(${HX + o.c * CELL + jit(20)}px, ${HY + o.r * CELL + 14 + jit(22)}px) rotate(${jit(24)}deg)`,
+      hand: `translate(${HX + o.c * CELL + jit(5)}px, ${HY + o.r * CELL + jit(6)}px) rotate(${jit(6)}deg)`,
+      plate: `translate(${PX + o.c * PLATE}px, ${PY + o.r * PLATE}px) scale(.36)`,
     }));
-    const paintTile = (t, ch) => {
-      if (t.ch === ch) return;
-      t.ch = ch;
-      t.el.className = `${P}-t ${P}-${HUE[ch]}`;
-      t.el.textContent = ch === "W" ? GL[(t.r + t.c) % GL.length] : "";
-    };
-    tiles.forEach(t => paintTile(t, MAP[t.r][t.c]));
-    tiles.slice(0, HAND).forEach(t => (t.el.style.zIndex = 4));
 
-    const check = () => s("svg", { class: `${P}-ok`, viewBox: "0 0 16 16", "aria-hidden": "true", focusable: "false" },
-      s("path", { d: "M3 8.5l3.2 3.2L13 4.8", "data-cracktro-arrow": "ignore" }));
-    const back = () => s("svg", { class: `${P}-bk-i`, viewBox: "0 0 16 16", "aria-hidden": "true", focusable: "false" },
-      s("path", { d: "M6 3.5L2.5 7 6 10.5M3 7h6.5a3.5 3.5 0 0 1 0 7H8", "data-cracktro-arrow": "ignore" }));
-    const mini = rows => h("b", { class: `${P}-mini` }, rows.flatMap(row => row.map(ch => h("i", { class: `${P}-${HUE[ch]}` }))));
-    const cards = INTENTS.map((txt, i) => h("div", { class: `${P}-pr` }, mini(PAT[i]), h("span", {}, h("em", {}, "PR "), txt),
-      BACK.has(i) ? back() : check()));
-    const towerK = []; // tower slot of each card: checked PRs before it
-    let k = 0;
-    INTENTS.forEach((_, i) => { towerK.push(k); if (!BACK.has(i)) k++; });
+    tiles.forEach(t => t.el.setAttribute("data-cracktro-overlap", "ignore")); // crooked and loose on purpose
+    const mark = (cls, d) => s("svg", { class: `${P}-${cls}`, viewBox: "0 0 16 16", "aria-hidden": "true", focusable: "false" },
+      s("path", { d, "data-cracktro-arrow": "ignore" }));
+    const cards = INTENTS.map((txt, i) => h("div", { class: `${P}-pr`, style: `z-index: ${i === 3 ? 3 : i}` },
+      h("div", { class: `${P}-sheet`, "data-cracktro-overlap": "ignore" }, CHARS.map(o => { const el = glyph(o); el.style.gridArea = `${o.r + 1} / ${o.c + 1}`; return el; })),
+      h("span", { class: `${P}-lab` }, `PR ${txt}`),
+      mark("ok", "M3 8.5l3.2 3.2L13 4.8"), mark("bk-i", "M6 3.5L2.5 7 6 10.5M3 7h6.5a3.5 3.5 0 0 1 0 7H8")));
 
     const you = h("span", { class: `u-pill ${P}-you` }, "you", h("i", { class: `${P}-caret` }));
-    const hop = h("span", { class: `u-pill u-blue ${P}-hop` }, "intent");
-    const scan = h("i", { class: `${P}-scan` });
-    const press = h("div", { class: `${P}-press` }, h("b", {}, "Your process"), h("i", { class: `${P}-plate` }),
-      h("span", { class: `u-pill ${P}-tune` }, "you tune it"), h("i", { class: `${P}-slot` }));
-    const rev = h("span", { class: `u-pill ${P}-rev` }, "you review");
+    const hop = h("span", { class: `${P}-hop` });
+    const hopper = h("i", { class: `${P}-hopper ${P}-shop` });
+    const knob = h("i", { class: `${P}-knob` });
+    const press = h("div", { class: `${P}-press ${P}-shop` }, h("b", {}, "Your process"), h("i", { class: `${P}-plate` }), knob, h("b", {}, "You tune it"));
+    const SHOULDER = [826, 510], REST = [780, 670];
+    const arm = s("path", { class: `${P}-arm` });
+    const hand = s("circle", { r: 20 });
+    const man = s("svg", { class: `${P}-man ${P}-shop`, viewBox: "0 0 926 850", "aria-hidden": "true", focusable: "false" },
+      s("rect", { x: 0, y: 784, width: 926, height: 4 }),
+      s("text", { x: 846, y: 330 }, "You review"),
+      s("circle", { cx: 860, cy: 402, r: 46 }), s("path", { d: "M800 786V530a62 62 0 0 1 124 0V786Z" }), arm, hand);
     const mode = h("p", { class: `${P}-mode` });
     const art = h("div", { class: `${P}-box`, role: "img" },
-      h("i", { class: `${P}-frame` }), press, hop, cards, tiles.map(t => t.el), scan, you, rev, mode);
+      h("i", { class: `${P}-frame` }), hopper, press, hop, cards, tiles.map(t => t.el), man, you, mode);
     const root = frame(`u-process ${P}`, eyebrow(),
       h("div", { class: `${P}-col` },
         h("h2", { class: `u-h ${P}-h` },
@@ -149,11 +122,14 @@ window.CracktroDeck.slide({
     const slideEl = root.firstChild;
 
     const ease = u => (u <= 0 ? 0 : u >= 1 ? 1 : 1 - (1 - u) ** 3);
-    const at = (el, x, y, o) => { el.style.transform = `translate(${Math.round(x)}px, ${Math.round(y)}px)`; el.style.opacity = String(o); };
-    const TX = 372, TB = 640, PITCH = 58;
-    const tY = i => TB - 52 - towerK[i] * PITCH;
-    const SX = 0, SY = 130 + 432; // card emerges at the slot, from behind the press
-    const LX = 0, LY = 0; // the intent lane above the press, where rejected PRs wait
+    const span = (ms, a, b) => ease((ms - a) / (b - a));
+    // Sheets start hidden behind the press and slide straight out to their level in the tower.
+    const X_IN = 4, X_OUT = 410, topOf = i => 470 - i * 100;
+    const reach = (i, u) => {
+      const x = REST[0] + (X_OUT + 348 - REST[0]) * u, y = REST[1] + (topOf(i) + 290 - REST[1]) * u;
+      arm.setAttribute("d", `M${SHOULDER}L${x.toFixed(1)} ${y.toFixed(1)}`);
+      hand.setAttribute("cx", x.toFixed(1)); hand.setAttribute("cy", y.toFixed(1));
+    };
 
     let step = 0, t0 = 0, placed = -1;
     const reduced = () => window.CracktroDeck.reducedMotion();
@@ -167,54 +143,44 @@ window.CracktroDeck.slide({
         t.el.classList.toggle("is-loose", i >= n);
       });
       const cur = tiles[Math.max(0, Math.min(n, HAND) - 1)];
-      you.style.transform = `translate(${HX + cur.c * CELL - 6}px, ${HY - 64}px)`;
+      you.style.transform = `translate(${HX + cur.c * CELL}px, ${HY + (cur.r + 1) * CELL + 6}px)`;
     };
-    // The process run at time `run` after the morph: one PR per intent, then hold.
+    // The process run at `run` ms after the morph: intent in, press, sheet out, review; then hold on the last approval.
     const run1 = run => {
-      const cur = Math.floor(run / CYC);
-      const f = run / CYC - cur;
-      const live = cur >= 0 && cur < TOT;
-      // plate: rows rebuild to the current intent's mosaic as the scan passes
-      const sweep = live ? Math.max(0, Math.min(1, (f - .2) / .35)) : 0;
-      const row = Math.floor(sweep * 8);
-      tiles.forEach(t => {
-        const p = cur >= TOT ? TOT - 1 : cur < 0 ? 0 : t.r < row || f >= .55 ? cur : Math.max(0, cur - 1);
-        paintTile(t, PAT[p][t.r][t.c]);
-      });
-      scan.style.opacity = live && f > .2 && f < .55 ? "1" : "0";
-      scan.style.transform = `translateY(${PY + 4 + sweep * 266}px)`;
-      press.style.transform = live && f > .55 && f < .65 ? "scaleY(.975)" : "";
-      // intent drops into the hopper, then waits idle at the end
-      if (live && f < .25) { hop.textContent = INTENTS[cur]; at(hop, 24, 40 + ease(f / .25) * 80, f > .18 ? 0 : 1); }
-      else if (!live && cur >= TOT) { hop.textContent = "intent"; at(hop, 24, 72, 1); }
-      else at(hop, 24, 40, 0);
-      let lastBack = -1;
+      const cur = Math.floor(run / CYC), live = cur >= 0 && cur < RUNS.length, ms = live ? run - cur * CYC : 0;
+      const [job, sentBack] = live ? RUNS[cur] : [];
+      hopper.style.transform = live && ms > 450 && ms < 620 ? "translateY(26px)" : "";
+      hop.textContent = live ? INTENTS[job] : "";
+      hop.style.transform = `translateY(${Math.round(20 + span(ms, 150, 450) * 96)}px)`;
+      hop.style.opacity = live && ms < 450 ? "1" : "0";
+      const tuned = cur > 2 ? 1 : cur === 2 ? span(ms, 1900, 2300) : 0;
+      knob.style.transform = `rotate(${(-50 + 100 * tuned).toFixed(1)}deg)`;
       cards.forEach((card, i) => {
-        const u = (run - i * CYC) / CYC;
-        if (BACK.has(i) && u >= 1.25) lastBack = i;
-        card.classList.toggle("is-ok", u >= .85 && !BACK.has(i));
-        card.classList.toggle("is-back", u >= .85 && BACK.has(i));
-        if (u < .6) { at(card, SX, SY, 0); return; }
-        const m = ease((u - .6) / .25);
-        if (!BACK.has(i) || u < 1) { at(card, SX + (TX - SX) * m, SY + (tY(i) - SY) * m, 1); return; }
-        const b = ease((u - 1) / .25);
-        at(card, TX + (LX - TX) * b, tY(i) + (LY - tY(i)) * b, 1);
+        const last = RUNS.findLastIndex(r => r[0] === i), mine = live && job === i;
+        let x = X_IN, ok = cur > last, bad = false;
+        if (ok) x = X_OUT;
+        if (mine) {
+          x = X_IN + (X_OUT - X_IN) * span(ms, 620, 1100);
+          ok = !sentBack && ms >= 1450;
+          bad = !!sentBack && ms >= 1450;
+          if (sentBack) x -= (X_OUT - X_IN) * span(ms, 1800, 2200);
+        }
+        card.style.opacity = ok || (mine && ms > 620 && !(sentBack && ms > 2200)) ? "1" : "0";
+        card.style.transform = `translate(${x.toFixed(1)}px, ${topOf(i)}px)`;
+        card.classList.toggle("is-ok", ok);
+        card.classList.toggle("is-back", bad);
       });
-      // only the latest rejected PR stays in the intent lane
-      BACK.forEach(i => { if (i < lastBack) cards[i].style.opacity = "0"; });
+      if (live) reach(job, span(ms, 1100, 1450) - span(ms, 1600, 1900) * (cur === RUNS.length - 1 ? 0 : 1));
+      else reach(INTENTS.length - 1, cur < 0 ? 0 : 1);
     };
     const paint = jump => {
       slideEl.classList.toggle("is-built", step > 0);
-      scan.style.opacity = "0";
-      press.style.transform = "";
       if (step === 0) {
-        tiles.forEach(t => paintTile(t, MAP[t.r][t.c]));
-        cards.forEach(c => { c.classList.remove("is-ok", "is-back"); at(c, SX, SY, 0); });
-        at(hop, 24, 40, 0);
+        run1(-MORPH);
         placed = -1;
         place(reduced() || jump === "still" ? HAND : 0);
         mode.textContent = "By hand · one tile at a time";
-        art.setAttribute("aria-label", "Illustrative. Loose code tiles lie around a mosaic frame; a person places them into it one at a time, slightly crooked.");
+        art.setAttribute("aria-label", "Illustrative. Tiles, one character each, spell six lines of code inside a dashed frame; a person sets them one at a time, slightly crooked, and the rest still lie loose.");
       } else {
         placed = -1;
         tiles.forEach(t => {
@@ -225,7 +191,7 @@ window.CracktroDeck.slide({
         });
         run1(reduced() || jump === "still" ? Infinity : -MORPH);
         mode.textContent = "Illustrative · intent in, reviewed PRs out";
-        art.setAttribute("aria-label", "Illustrative. The same tiles are pulled into the plate of a press labelled your process. Each intent dropped in rebuilds the plate row by row into a new mosaic and prints a pull request carrying it. You tune the process and review each PR: checked PRs pile into a tall tower beside the press; a rejected one goes back up to the intent lane.");
+        art.setAttribute("aria-label", "Illustrative. The same tiles are pulled into the plate of a press labelled your process, with a dial: you tune it. Each intent dropped in prints one large crisp copy of the code on a pull request. A person beside the tower reaches out and reviews each sheet. Four checked sheets stack up: add dark mode, fix flaky test, update docs, bump deps. Update docs was sent back once and passed after the dial was turned.");
       }
     };
     const go = (n, via) => {
@@ -236,8 +202,8 @@ window.CracktroDeck.slide({
       if (via === "enter" && !reduced()) { void slideEl.offsetWidth; slideEl.classList.remove(`${P}-still`); }
     };
     const SAY = [
-      "Stop placing code by hand. A person places code tiles into the mosaic one at a time; the rest lie loose.",
-      "Build the process that turns intent into reviewed PRs. The same tiles snap into the plate of a press labelled your process. Each intent rebuilds the plate row by row and prints a pull request; you review it. Checked PRs pile into a tall tower; a rejected one goes back to the intent lane.",
+      "Stop placing code by hand. Six lines of code are set by hand, one crooked tile per character; the rest lie loose.",
+      "Build the process that turns intent into reviewed PRs. The same tiles snap into the plate of a press labelled your process. Each intent prints one crisp copy on a pull request and a person reviews it. Four checked sheets stack into a tower; one was sent back, the process was tuned, and its reprint passed.",
     ];
     const st = stepper(1, {
       onStep: (k2, n, o) => {
@@ -250,13 +216,13 @@ window.CracktroDeck.slide({
     return {
       group: "thesis",
       notes:
-        "What: The thesis: stop hand-placing code and build the process that turns intent into reviewed pull requests, which is how features become trusted.\nWhy: Illustrative, not measured: the same tiles you placed one at a time become the plate of a press; each intent prints a new PR, you tune the press and review its output.\nWhen: After trust-your-process, read the first line while the tiles go in by hand, press → to pull them into the press, and let the tower of reviewed PRs grow before advancing.",
+        "What: The thesis: stop hand-placing code and build the process that turns intent into reviewed pull requests, which is how features become trusted.\nWhy: Illustrative, not measured: the same tiles you placed one at a time become the plate of a press; each intent prints a PR, you tune the press and review its output. One sheet goes back, the dial turns, and the reprint passes.\nWhen: After trust-your-process, read the first line while the tiles go in by hand, press → to pull them into the press, and let the tower of reviewed PRs grow before advancing.",
       el: root,
       ...st,
       tick(t) {
         if (reduced() || slideEl.classList.contains(`${P}-still`)) return;
         const dt = t - t0;
-        if (step === 0) { place(Math.max(0, Math.min(HAND, Math.floor((dt - 500) / 1100) + 1))); return; }
+        if (step === 0) { place(Math.max(0, Math.min(HAND, Math.floor((dt - 500) / SET_MS) + 1))); return; }
         run1(dt - MORPH);
       },
     };
