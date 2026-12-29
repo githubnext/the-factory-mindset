@@ -3,7 +3,7 @@
 // generation into a fan of 32, every copy carrying the same green merge door. Then each copy takes a local tint (the
 // engine its repo picked) while every door stays green; a tag hands "how copies differ" to #factory-of-factories.
 // Conceptual picture, no data. Step 0 plants both scenes; step 1 grows the fan; step 2 tints the copies and hands off.
-// Generations reveal with staggered CSS transitions; stills, Back and reduced motion jump to each end state.
+// Each line draws out of its parent and the copy travels along it, so the doubling is visible as motion; stills, Back and reduced motion jump to each end state.
 window.CracktroDeck.slide({
   id: "scale-the-factory",
   scope: true,
@@ -17,8 +17,10 @@ window.CracktroDeck.slide({
     .s-st-local .e1 .s-st-tint { fill: var(--u-orange); } .s-st-local .e2 .s-st-tint { fill: var(--u-purple); }
     .s-st-root .s-st-fac { fill: var(--u-blue); stroke-width: 4; }
     .s-st-edge { fill: none; stroke: var(--u-ink-3); stroke-width: 2; }
-    .s-st-gen, .s-st-edge { opacity: 0; transition: opacity .35s ease; transition-delay: var(--d, 0ms); }
-    .s-st-grow .s-st-gen, .s-st-grow .s-st-edge { opacity: 1; }
+    .s-st-edge { stroke-dasharray: 1; stroke-dashoffset: 1; opacity: 0; }
+    .s-st-gen { opacity: 0; transform: translate(var(--px), var(--py)) scale(.35); transform-origin: var(--ox) var(--oy); }
+    .s-st-grow .s-st-edge { stroke-dashoffset: 0; opacity: 1; transition: stroke-dashoffset .55s ease-out, opacity .05s linear; transition-delay: var(--d, 0ms); }
+    .s-st-grow .s-st-gen { opacity: 1; transform: none; transition: transform .6s cubic-bezier(.2,.8,.2,1), opacity .12s linear; transition-delay: var(--d, 0ms); }
     .s-st-door { fill: var(--u-green); stroke: var(--u-green-ink); stroke-width: 1; }
     .s-st-pi { fill: var(--u-canvas); }
     .s-st-k { font: 400 22px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; fill: var(--u-ink-3); }
@@ -31,12 +33,12 @@ window.CracktroDeck.slide({
     .s-st-brick { fill: var(--u-ink-2); stroke: var(--u-canvas); stroke-width: 2; }
     .s-st-pole { stroke: var(--u-ink-3); stroke-width: 3; stroke-linecap: round; }
     .s-st-hand, .s-st-hand g { fill: var(--u-ink); }
-    .s-st-b2 { opacity: 0; transition: opacity .5s ease 1.4s; }
+    .s-st-b2 { opacity: 0; transition: opacity .5s ease 2.2s; }
     .s-st-grow .s-st-b2 { opacity: 1; }
     .s-st-x0, .s-st-x1, .s-st-x2 { transition: opacity .45s ease; }
     .s-st-x1, .s-st-x2 { opacity: 0; }
     .s-st-grow .s-st-x0 { opacity: 0; }
-    .s-st-grow .s-st-x1 { opacity: 1; transition-delay: 1.4s; }
+    .s-st-grow .s-st-x1 { opacity: 1; transition-delay: .45s; }
     .s-st-local .s-st-x2 { opacity: 1; transition-delay: .5s; }
     .s-st-box { fill: var(--u-canvas); stroke: var(--u-ink); stroke-width: 2; }
     .s-st-sw { stroke: var(--u-ink); stroke-width: 1.5; }
@@ -81,14 +83,14 @@ window.CracktroDeck.slide({
       const span = N >> g, a = (leafA(i * span) + leafA(i * span + span - 1)) / 2 * Math.PI / 180, r = rad(g);
       return [CX + r * Math.cos(a), BASE - 40 - r * Math.sin(a)];
     };
-    const GD = 300, edges = [], nodes = [];
+    const GD = 420, edges = [], nodes = [];
     for (let g = 1; g <= GENS; g++)
       for (let i = 0; i < 1 << g; i++) {
         const [x, y] = pos(g, i), w = size[g], by = y + w * .1;
         const [px, py] = g === 1 ? [CX, BASE - 70] : pos(g - 1, i >> 1);
-        edges.push(s("line", { class: "s-st-edge", x1: px.toFixed(1), y1: py.toFixed(1), x2: x.toFixed(1), y2: (y - w * .4).toFixed(1), style: `--d:${(g - 1) * GD}ms` }));
+        edges.push(s("line", { class: "s-st-edge", pathLength: 1, x1: px.toFixed(1), y1: py.toFixed(1), x2: x.toFixed(1), y2: (y - w * .4).toFixed(1), style: `--d:${(g - 1) * GD}ms` }));
         const e = Math.floor(rnd() * 3);
-        nodes.push(s("g", { class: `s-st-gen e${e}`, style: `--d:${(g - 1) * GD + 120}ms; --m:${g * 120}ms` },
+        nodes.push(s("g", { class: `s-st-gen e${e}`, style: `--d:${(g - 1) * GD}ms; --m:${g * 120}ms; --px:${(px - x).toFixed(1)}px; --py:${(py - y).toFixed(1)}px; --ox:${x.toFixed(1)}px; --oy:${by.toFixed(1)}px` },
           s("path", { class: "s-st-fac", d: facD(x, by, w) }),
           s("path", { class: "s-st-tint", d: facD(x, by, w) }),
           ...door(x, by, w)));

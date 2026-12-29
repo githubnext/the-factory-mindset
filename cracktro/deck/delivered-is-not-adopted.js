@@ -60,13 +60,15 @@ window.CracktroDeck.slide({
       .${P}-bar.k-yes { opacity: 0; transition: opacity .5s; }
       .${P}[data-step="3"] .${P}-bar.k-yes { fill: var(--u-green); opacity: 1; }
       .${P}-r { fill: var(--u-purple); fill-opacity: .16; transform-box: fill-box; transform-origin: left center;
-        transition: fill .5s, fill-opacity .5s, opacity .5s; }
+        transition: opacity .5s; }
+      .${P}-f { clip-path: inset(0 100% 0 0); transition: clip-path .9s cubic-bezier(.4,0,.2,1), opacity .5s; }
+      .${P}-f.on { clip-path: inset(0 0 0 0); }
       .${P}-go .${P}-r { animation: ${P}-grow 1.1s cubic-bezier(.2,.9,.2,1) both; animation-delay: var(--d, 0s); }
       @keyframes ${P}-grow { from { transform: scaleX(0); } to { transform: none; } }
-      .${P}-r.on.k-sys { fill: var(--u-muted); fill-opacity: .7; }
-      .${P}-r.on.k-wait { fill: url(#${P}-hatch); fill-opacity: 1; }
-      .${P}-r.on.k-no { fill: var(--u-ink-3); fill-opacity: .5; }
-      .${P}-r.on.k-yes { fill: var(--u-green); fill-opacity: 1; }
+      .${P}-f.k-sys { fill: var(--u-muted); fill-opacity: .7; }
+      .${P}-f.k-wait { fill: url(#${P}-hatch); fill-opacity: 1; }
+      .${P}-f.k-no { fill: var(--u-ink-3); fill-opacity: .5; }
+      .${P}-f.k-yes { fill: var(--u-green); fill-opacity: 1; }
       .${P}-hb { fill: var(--u-canvas); } .${P}-hs { fill: var(--u-ink-3); }
       .${P}-node, .${P}-lab { opacity: 0; transition: opacity .45s .15s; }
       .${P}-node.on, .${P}-lab.on { opacity: 1; }
@@ -79,7 +81,7 @@ window.CracktroDeck.slide({
       .${P}-lab .w { font: 400 22px/1 var(--sans); }
       .${P}-lab .t { font: 400 18px/1 var(--mono); fill: var(--u-ink-2); }
       .${P}-lab.k-yes .g, .${P}-lab.k-yes .n, .${P}-lab.k-yes .w { fill: var(--u-green-ink); }
-      .${P}[data-step="3"] .${P}-r:not(.k-yes), .${P}[data-step="3"] .${P}-node:not(.k-yes),
+      .${P}[data-step="3"] .${P}-r, .${P}[data-step="3"] .${P}-f:not(.k-yes), .${P}[data-step="3"] .${P}-node:not(.k-yes),
       .${P}[data-step="3"] .${P}-lab:not(.k-yes) { opacity: .5; }
       .${P}-call { position: absolute; left: 1488px; top: 404px; width: 368px; box-sizing: border-box; padding: 24px 28px;
         border: var(--u-stroke) solid var(--u-purple); border-radius: var(--u-r); transition: border-color .4s; }
@@ -104,6 +106,8 @@ window.CracktroDeck.slide({
     if (!document.getElementById(`${P}-css`)) document.head.append(h("style", { id: `${P}-css` }, CSS));
 
     const ribbons = ROWS.map((r, i) => s("path", { d: ribbon(geo[i]), class: `${P}-r k-${r[2]}`, "data-s": r[3], "--d": `${(i % 3) * 0.08}s` }));
+    // Each state's colour wipes along its ribbon from the delivered bar to its node.
+    const fills = ROWS.map((r, i) => s("path", { d: ribbon(geo[i]), class: `${P}-f k-${r[2]}`, "data-s": r[3], "data-cr-chart-mark": "" }));
     const nodes = ROWS.map((r, i) => s("rect", { x: TX, y: geo[i].t0, width: NW, height: geo[i].t1 - geo[i].t0, rx: 2, class: `${P}-node k-${r[2]}`, "data-s": r[3] }));
     const labs = ROWS.map((r, i) => {
       const c = (geo[i].t0 + geo[i].t1) / 2, y = ly[i];
@@ -117,10 +121,10 @@ window.CracktroDeck.slide({
     });
     const bars = [s("rect", { x: SX0, y: TOP, width: SX - SX0, height: H, class: `${P}-bar` }),
       s("rect", { x: SX0, y: geo[0].s0, width: SX - SX0, height: geo[0].s1 - geo[0].s0, class: `${P}-bar k-yes` })];
-    const svg = s("svg", { class: `${P}-svg`, viewBox: "0 0 1920 1080", "aria-hidden": "true", focusable: "false" },
+    const svg = s("svg", { class: `${P}-svg`, "data-cr-chart": "adoption", viewBox: "0 0 1920 1080", "aria-hidden": "true", focusable: "false" },
       s("defs", {}, s("pattern", { id: `${P}-hatch`, width: 10, height: 10, patternUnits: "userSpaceOnUse", patternTransform: "rotate(45)" },
         s("rect", { width: 10, height: 10, class: `${P}-hb` }), s("rect", { width: 3, height: 10, class: `${P}-hs` }))),
-      ribbons, bars, nodes, labs);
+      ribbons, fills, bars, nodes, labs);
 
     const call = h("div", { class: `${P}-call`, "aria-live": "polite" });
     const fact = (big, share) => h("div", {}, h("b", { class: "big" }, big), h("span", { class: "sh" }, share));
@@ -176,7 +180,7 @@ window.CracktroDeck.slide({
         h("b", {}, "Measured"), " \u00b7 github/gh-aw Metrics Collector lifecycle ledger (metrics/lifecycle.json) \u00b7 snapshot 7 Dec 2026",
         h("br"), `${fmt(DELIVERED)} retained deliveries, 17 Nov \u2013 3 Dec 2026 \u00b7 partial coverage: 841 runs unavailable, counted as unknown`));
     const slideEl = root.firstChild;
-    const marked = [...ribbons, ...nodes, ...labs];
+    const marked = [...fills, ...nodes, ...labs];
 
     let step = 0;
     const apply = () => {
