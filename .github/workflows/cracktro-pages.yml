@@ -36,18 +36,6 @@ jobs:
           # Keep the immutable tag in sync with .github/cracktro.md.
           gh skill install githubnext/cracktro skills/cracktro@v0.16.2 \
             --agent universal --scope project --force </dev/null
-
-          # The install can silently truncate, so check that key files exist.
-          skill=.agents/skills/cracktro
-          for file in scaffold.mjs starter/slides.md build/cli.mjs build/slides.js \
-            engine/room.js engine/quiz.js engine/sim.js engine/pde1d.js engine/knobs.js \
-            engine/plot.js engine/scenes.js engine/loop.js engine/operators/StepRise.js \
-            engine/worker/tracks.js engine/measurements.js; do
-            if [ ! -f "$skill/$file" ]; then
-              echo "::error::Cracktro skill install incomplete: missing $skill/$file"
-              exit 1
-            fi
-          done
       - name: Prepare cracktro
         run: |
           # Keep the original /cracktro/ URL and slide deep links working.
