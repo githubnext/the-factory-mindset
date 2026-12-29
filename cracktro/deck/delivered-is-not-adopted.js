@@ -6,15 +6,15 @@ window.CracktroDeck.slide({
     const LAST = 3;
     // measured: github/gh-aw metrics/lifecycle.json totals, 5,250 retained deliveries, snapshot 7 Dec 2026
     const DELIVERED = 5250, PR = [103, 142];
-    // [key, count, kind, step it appears, label, note]; top to bottom
+    // [key, count, kind, step it appears, label]; top to bottom
     const ROWS = [
-      ["human", 164, "yes", 3, "adopted by a person", "the only kind that counts as value"],
-      ["bot", 11, "sys", 1, "bot merge or legacy rule", "3 bot merges, 8 legacy records"],
-      ["delivery", 2972, "sys", 1, "accepted at delivery", "comments, reviews, labels"],
-      ["na", 842, "sys", 1, "not applicable", "ledger, memory, coverage uploads"],
-      ["pending", 65, "wait", 2, "pending", "still open, awaiting a decision"],
-      ["unknown", 717, "wait", 2, "unknown", "no evidence yet: not a zero"],
-      ["rejected", 479, "no", 2, "rejected", "closed, unmerged or reversed"],
+      ["human", 164, "yes", 3, "adopted by a person"],
+      ["bot", 11, "sys", 1, "bot merge or legacy rule"],
+      ["delivery", 2972, "sys", 1, "accepted at delivery"],
+      ["na", 842, "sys", 1, "not applicable"],
+      ["pending", 65, "wait", 2, "pending"],
+      ["unknown", 717, "wait", 2, "unknown"],
+      ["rejected", 479, "no", 2, "rejected"],
     ];
     const fmt = value => window.CracktroMeasurements.format({ value, digits: 0 });
     const pct = n => ((n * 100) / DELIVERED).toFixed(1) + "%";
@@ -77,27 +77,30 @@ window.CracktroDeck.slide({
       .${P}-lab path { fill: none; stroke: var(--u-ink-3); stroke-width: 1.5; }
       .${P}-lab text { font-family: var(--sans); fill: var(--u-ink); }
       .${P}-lab .g { font: 400 20px/1 var(--mono); fill: var(--u-ink-2); }
-      .${P}-lab .n { font: 400 30px/1 var(--display); letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
-      .${P}-lab .w { font: 400 22px/1 var(--sans); }
-      .${P}-lab .t { font: 400 18px/1 var(--mono); fill: var(--u-ink-2); }
-      .${P}-lab.k-yes .g, .${P}-lab.k-yes .n, .${P}-lab.k-yes .w { fill: var(--u-green-ink); }
-      .${P}[data-step="3"] .${P}-r, .${P}[data-step="3"] .${P}-f:not(.k-yes), .${P}[data-step="3"] .${P}-node:not(.k-yes),
-      .${P}[data-step="3"] .${P}-lab:not(.k-yes) { opacity: .5; }
+      .${P}-lab .n { font: 400 36px/1 var(--display); letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+      .${P}-lab .w { font: 400 26px/1 var(--sans); }
+      .${P}[data-step="3"] .${P}-r, .${P}[data-step="3"] .${P}-f:not(.k-yes), .${P}[data-step="3"] .${P}-node:not(.k-yes) { opacity: .4; }
+      .${P}[data-step="3"] .${P}-lab { opacity: 0; visibility: hidden; }
+      .${P}-rest { position: absolute; left: 1052px; top: 740px; margin: 0; font-size: 32px; line-height: 1.3; color: var(--u-ink-2);
+        opacity: 0; transition: opacity .5s .3s; }
+      .${P}[data-step="3"] .${P}-rest { opacity: 1; }
       .${P}-call { position: absolute; left: 1488px; top: 404px; width: 368px; box-sizing: border-box; padding: 24px 28px;
         border: var(--u-stroke) solid var(--u-purple); border-radius: var(--u-r); transition: border-color .4s; }
-      .${P}-call.yes { border-color: var(--u-green); }
-      .${P}-call .k { margin: 0; font: 400 16px/1.3 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--u-ink-3); }
+      .${P}-call.yes { left: 1052px; top: 364px; width: 760px; padding: 0; border-color: transparent; color: var(--u-green-ink);
+        display: grid; grid-template-columns: auto auto; justify-content: start; align-items: baseline; column-gap: 48px; }
+      .${P}-call.yes .big { margin: 0; font-size: 220px; line-height: 1.1; }
+      .${P}-call.yes .pc { font: 400 92px/1 var(--display); letter-spacing: -.01em; font-variant-numeric: tabular-nums; }
+      .${P}-call.yes .by { grid-column: 1 / -1; margin-top: 44px; font-size: 38px; line-height: 1.2; }
+      .${P}-call .k { margin: 0; font: 400 26px/1.3 var(--sans); color: var(--u-ink-2); }
       .${P}-call .big { display: block; margin-top: 10px; font: 400 76px/1.12 var(--display); letter-spacing: -0.04em;
         font-variant-numeric: tabular-nums; color: var(--u-ink); }
-      .${P}-call .sh { display: block; margin-top: 10px; font: 400 20px/1.2 var(--mono); letter-spacing: .06em; color: var(--u-ink-3); }
+      .${P}-call .sh { display: block; margin-top: 6px; font: 400 26px/1.25 var(--sans); color: var(--u-ink-2); }
       .${P}-call .two { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
       .${P}-call .two .big { font-size: 60px; }
       .${P}-call p.l { margin: 14px 0 0; font-size: 24px; line-height: 1.3; color: var(--u-ink); }
-      .${P}-call p.s { margin: 10px 0 0; font: 400 17px/1.4 var(--mono); color: var(--u-ink-2); }
       .${P}-call.yes .big { color: var(--u-green-ink); }
-      .${P}-call code { display: block; margin-top: 16px; padding: 8px 12px; border: 1.5px solid var(--u-rule); border-radius: 8px;
-        font: 400 15px/1.3 var(--mono); color: var(--u-ink); white-space: nowrap; }
-      .${P}-src { position: absolute; left: var(--u-mx); top: 912px; margin: 0; font: 400 16px/1.5 var(--mono);
+      .${P}-rest b { font-weight: 400; color: var(--u-ink); }
+      .${P}-src { position: absolute; left: 200px; top: 912px; margin: 0; font: 400 16px/1.5 var(--mono);
         letter-spacing: .08em; text-transform: uppercase; color: var(--u-ink-3); white-space: nowrap; }
       .${P}-src b { font-weight: 400; color: var(--u-ink); }
       .${P}-inst, .${P}-inst * { transition: none !important; animation: none !important; }
@@ -116,8 +119,7 @@ window.CracktroDeck.slide({
         s("text", { x: LX, y },
           s("tspan", { class: "g" }, GLYPH[r[2]]),
           s("tspan", { class: "n", dx: 10 }, fmt(r[1])),
-          s("tspan", { class: "w", dx: 12 }, r[4])),
-        s("text", { class: "t", x: LX + 26, y: y + 26 }, r[5]));
+          s("tspan", { class: "w", dx: 12 }, r[4])));
     });
     const bars = [s("rect", { x: SX0, y: TOP, width: SX - SX0, height: H, class: `${P}-bar` }),
       s("rect", { x: SX0, y: geo[0].s0, width: SX - SX0, height: geo[0].s1 - geo[0].s0, class: `${P}-bar k-yes` })];
@@ -130,20 +132,11 @@ window.CracktroDeck.slide({
     const fact = (big, share) => h("div", {}, h("b", { class: "big" }, big), h("span", { class: "sh" }, share));
     const CALL = [
       () => ["", [h("p", { class: "k" }, "Where did they go?"), fact(String(ROWS.length), "adoption states"),
-        h("p", { class: "l" }, "each delivered output ends in exactly one"),
-        h("p", { class: "s" }, "requests, staged previews and failed handlers are never counted as delivered")]],
-      () => ["", [h("p", { class: "k" }, "Accepted, no person asked"), fact(fmt(SYS), `${pct(SYS)} of delivered`),
-        h("p", { class: "l" }, "by rule at delivery, by a bot, or bookkeeping"),
-        h("p", { class: "s" }, "delivery itself was the decision")]],
-      () => ["", [h("p", { class: "k" }, "No answer \u00b7 rejected"),
-        h("div", { class: "two" }, fact(fmt(WAIT), `${pct(WAIT)} no answer`), fact(fmt(NO), `${pct(NO)} rejected`)),
-        h("p", { class: "l" }, "missing evidence is unknown, never zero"),
-        h("p", { class: "s" }, "pending or no evidence yet; closed, unmerged or reversed")]],
-      () => ["yes", [h("p", { class: "k" }, "Adopted by a person"), fact(fmt(YES), `${pct(YES)} of delivered`),
-        h("p", { class: "l" }, "the only adoption that counts as value"),
-        h("p", { class: "s" }, `${fmt(YES)} of the ${fmt(OPEN)} not settled by rule: ${((YES * 100) / OPEN).toFixed(1)}%`),
-        h("p", { class: "s" }, `pull requests fared best: ${PR[0]} of ${PR[1]} merged by a person`),
-        h("code", {}, "gh aw logs --adoption --json")]],
+        h("p", { class: "l" }, "Each output ends in exactly one.")]],
+      () => ["", [h("p", { class: "k" }, "Accepted, no person asked"), fact(fmt(SYS), `${pct(SYS)} of delivered`)]],
+      () => ["", [h("div", { class: "two" }, fact(fmt(WAIT), `${pct(WAIT)} no\u00a0answer`), fact(fmt(NO), `${pct(NO)} rejected`)),
+        h("p", { class: "l" }, "Unknown is not zero.")]],
+      () => ["yes", [h("b", { class: "big" }, fmt(YES)), h("span", { class: "pc" }, pct(YES)), h("span", { class: "by" }, "adopted by a person")]],
     ];
 
     const evBtn = window.CracktroDeck.evidence({
@@ -164,7 +157,7 @@ window.CracktroDeck.slide({
         "adoption.",
       ],
       mark: [92, 93],
-      note: "Delivery and adoption are separate facts; of every accepted kind, only a person's explicit decision feeds attributed value.",
+      note: `Delivery and adoption are separate facts; of every accepted kind, only a person's explicit decision feeds attributed value. In the 7 Dec 2026 snapshot that is ${fmt(YES)} of ${fmt(DELIVERED)} outputs, or ${((YES * 100) / OPEN).toFixed(1)}% of the ${fmt(OPEN)} not settled by rule. Pull requests fared best: ${PR[0]} of ${PR[1]} merged by a person. Measure your own fleet with gh aw logs --adoption --json.`,
       href: "https://github.com/github/gh-aw/blob/030f5fbce12609d01383913e50703ca804ef3b7c/docs/src/content/docs/reference/delivery-adoption.md?plain=1#L85-L94",
     });
 
@@ -175,7 +168,7 @@ window.CracktroDeck.slide({
         h("b", {}, "Adopted"), " means a person said yes."),
       h("div", { class: `${P}-ev` }, evBtn),
       h("p", { class: `${P}-src-n` }, h("b", {}, fmt(DELIVERED)), h("span", {}, "outputs delivered by gh-aw's own workflows")),
-      svg, call,
+      svg, call, h("p", { class: `${P}-rest` }, h("b", {}, fmt(DELIVERED - YES)), " others: no person's yes on record"),
       h("p", { class: `${P}-src` },
         h("b", {}, "Measured"), " \u00b7 github/gh-aw Metrics Collector lifecycle ledger (metrics/lifecycle.json) \u00b7 snapshot 7 Dec 2026",
         h("br"), `${fmt(DELIVERED)} retained deliveries, 17 Nov \u2013 3 Dec 2026 \u00b7 partial coverage: 841 runs unavailable, counted as unknown`));
@@ -205,7 +198,7 @@ window.CracktroDeck.slide({
       `Measured on github/gh-aw, snapshot 7 December 2026: one purple bar of ${fmt(DELIVERED)} outputs delivered by gh-aw's own workflows over two weeks splits into seven pale purple ribbons, one per adoption state. Delivered means an agent's output was applied; adopted means a person said yes.`,
       `${fmt(SYS)} outputs, ${pct(SYS)}, turn grey: accepted with no person asked. 2,972 accepted at delivery (comments, reviews, labels), 842 not applicable bookkeeping, 11 bot merges or legacy records.`,
       `${fmt(WAIT)} outputs, ${pct(WAIT)}, are hatched: 65 pending and 717 unknown, with no evidence yet; unknown is not zero. ${fmt(NO)}, ${pct(NO)}, were rejected: closed, unmerged or reversed.`,
-      `Peak: everything else dims; one thin green ribbon remains. ${fmt(YES)} outputs, ${pct(YES)}, about 3 in 100, were adopted by a person, the only adoption that counts as value; that is ${fmt(YES)} of the ${fmt(OPEN)} outputs not settled by rule. Pull requests fared best: ${PR[0]} of ${PR[1]} merged by a person. Measure it with gh aw logs --adoption --json.`,
+      `Peak: everything else dims to one grey mass; one thin green ribbon remains, leading to ${fmt(YES)} and ${pct(YES)}. About 3 in 100 outputs were adopted by a person, the only adoption that counts as value. The other ${fmt(DELIVERED - YES)} have no person's yes on record.`,
     ];
     const st = stepper(LAST, {
       onStep: (k, n, o) => show(k, o.direction < 0 || o.instant || window.CracktroDeck.reducedMotion(), o.instant || how(k, n, o) === "enter"),
@@ -214,7 +207,7 @@ window.CracktroDeck.slide({
     return {
       group: "evidence",
       notes:
-        `What: Every output gh-aw's own workflows delivered and still retain, ${fmt(DELIVERED)} between 17 Nov and 3 Dec 2026, followed to its adoption state in the Metrics Collector's lifecycle ledger (measured, snapshot 7 Dec 2026). Delivered means a safe output was actually applied; adoption is a separate decision.\nWhy: 2,972 were accepted at delivery (comments, reviews, labels), 842 are bookkeeping, 11 bot merges or legacy records, 782 pending or with no evidence yet, 479 rejected and ${YES} (${pct(YES)}) adopted by a person; pull requests did best, ${PR[0]} of ${PR[1]} merged by a person. Only that human yes counts toward value.\nWhen: Closes the evidence band before the closing factory metaphor. Build delivered, then automatic acceptance, unknown and rejected, and land the Peak on the green ribbon. Coverage is partial (841 runs unavailable): unknown is not zero.`,
+        `What: Every output gh-aw's own workflows delivered and still retain, ${fmt(DELIVERED)} between 17 Nov and 3 Dec 2026, followed to its adoption state in the Metrics Collector's lifecycle ledger (measured, snapshot 7 Dec 2026). Delivered means a safe output was actually applied; adoption is a separate decision.\nWhy: 2,972 were accepted at delivery (comments, reviews, labels), 842 are bookkeeping (ledger, memory, coverage uploads), 11 are 3 bot merges and 8 legacy records, 65 are pending and 717 have no evidence yet, 479 were rejected (closed, unmerged or reversed) and ${YES} (${pct(YES)}) adopted by a person: ${((YES * 100) / OPEN).toFixed(1)}% of the ${fmt(OPEN)} not settled by rule. Pull requests did best, ${PR[0]} of ${PR[1]} merged by a person. Only that human yes counts toward value. Requests, staged previews and failed handlers are never counted as delivered. Measure your own fleet with gh aw logs --adoption --json.\nWhen: Closes the evidence band before the closing factory metaphor. Build delivered, then automatic acceptance, unknown and rejected, and land the Peak on the green ribbon. Coverage is partial (841 runs unavailable): unknown is not zero.`,
       el: root,
       ...st,
     };

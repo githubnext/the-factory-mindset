@@ -26,10 +26,11 @@ Every other gh-aw workflow that delivers safe outputs is counted, not mined indi
 - CSS prefix `s-dna-`; group `evidence`; root `frame("u-evidence s-dna", ...)`; last slide of the evidence band, before `#factory-metaphor`.
 - Measured data lives in that block only (grep each):
   1. `DELIVERED` and `PR` (`[merged by a person, pull requests delivered]`).
-  2. `ROWS`: `[key, count, kind, step, label, note]` for human, bot (automation + legacy lifecycle), delivery
+  2. `ROWS`: `[key, count, kind, step, label]` for human, bot (automation + legacy lifecycle), delivery
      (fallback), na, pending, unknown, rejected. Callout totals and percentages derive from `ROWS`.
   3. Literals: the title and lede ("Of 5,250 delivered outputs", "only 3 in 100"), the `s-dna-src` source lines
-     (window, snapshot, unavailable runs), the `SAY` and `notes` strings (bucket counts are spelled out there).
+     (window, snapshot, unavailable runs), the `SAY` and `notes` strings (bucket counts are spelled out there), and the evidence
+     note (164 of 1,425, 103 of 142 and the `gh aw logs` command, which are not on stage).
   4. The `evidence({...})` literal quotes `docs/src/content/docs/reference/delivery-adoption.md` L85–L94 at 030f5fb.
 - Also in `cracktro/slides.md` section `{#delivered-is-not-adopted}`: heading, Summary, Steps and Reading table.
   Captions avoid exact counts on purpose; touch them only if a ratio changes ("about three in a hundred", "more than
@@ -98,7 +99,7 @@ node .agents/skills/cracktro/verify/shoot.mjs <url> delivered-is-not-adopted --t
 ```
 
 - Buckets sum to `DELIVERED`; the helper prints no warning.
-- Every step: right labels keep ≥ 60 px apart and clear the callout card; the two source lines clear the deck chrome.
+- Every step: right labels keep ≥ 60 px apart and clear the callout card; at the Peak only the green 164 is labelled; the two source lines clear the deck chrome.
   Stop the preview server afterwards.
 
 ## 7. Pitfalls
@@ -224,7 +225,7 @@ Dossier for `#delivered-is-not-adopted` (`.cracktro-work/` is gitignored, so it 
      "e4",
      "e1"
     ],
-    "visual": "Peak: everything dims, one thin green ribbon remains; callout 164 above 3.1% and the gh aw logs command"
+    "visual": "Peak: the other ribbons fade and lose their labels; one thin green ribbon runs to a large green 164 · 3.1%, with one line for the 5,086 others"
    }
   ],
   "limits": [
@@ -238,7 +239,7 @@ Dossier for `#delivered-is-not-adopted` (`.cracktro-work/` is gitignored, so it 
    "stars": 5,
    "name": "Adoption sankey with a thin green ribbon",
    "metaphor": "none",
-   "mechanics": "a purple delivered bar splits into seven ribbons to adoption states; steps grey out automatic acceptance, hatch unknown, mark rejected, and the Peak dims all but the green human ribbon while a callout states count and share on separate lines",
+   "mechanics": "a purple delivered bar splits into seven ribbons to adoption states; steps grey out automatic acceptance, hatch unknown, mark rejected, and the Peak fades all but the green human ribbon, which runs into its own large count and share",
    "scores": {
     "intent": 3,
     "mapping": 3,
@@ -351,7 +352,7 @@ Dossier for `#delivered-is-not-adopted` (`.cracktro-work/` is gitignored, so it 
    "reveal",
    "contrast"
   ],
-  "inventory": "The deck's only sankey; #workflows-evolve uses a timeline and #week-of-daily-runs a heat map."
+  "inventory": "The deck's only sankey; #workflows-evolve draws a patched prompt sheet and #week-of-daily-runs a calendar-like chart."
  },
  "review": {
   "stage": "slide",

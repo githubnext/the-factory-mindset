@@ -5,8 +5,8 @@
 Opens the Scale the factory band with its move: once one repository's factory works, copy it to the next repositories
 instead of hand-building each one. Hand-building finishes one factory at a time; copying a working factory doubles
 each generation, and every copy carries the same merge door. Copies are then tuned locally, for example the engine each
-repository picks; #factory-of-factories shows how they differ. Conceptual picture, no data; the 32 copies are a
-picture, not a count.
+repository picks; #factory-of-factories shows how they differ. Conceptual picture, no data; the 62 copies
+(2, 4, 8, 16 and 32) are a drawing choice, not a fleet count.
 
 #### Keywords
 
@@ -19,12 +19,12 @@ scale the factory, one repo to many, copy a working factory, hand-built, factory
 
 #### Steps
 
-- The working factory buds, doubling each generation into 32 identical copies with green merge doors; the hand-builder is still on the second one.
-- Each copy takes a local tint (the engine its repo picks) while every door stays green; a legend hands off to how the copies differ.
+- The working factory buds, doubling each generation (2, 4, 8, 16, 32) into 62 identical copies with green merge doors that fill the stage; in the same time the hand-builder lays one more row of bricks.
+- Each copy takes a local tint (the engine its repo picks) while every door stays green; one label by the tree says what the tint means. The hand-builder lays another row, still on the second factory.
 
 #### Reading
 
-[{"type":"text","text":"Concept picture, not data; the 32 copies are a picture, not a count. On the left a person hand-builds a second factory brick by brick: one factory at a time. At centre one blue working factory buds into copies, doubling each generation into a fan of 32, each with the same green merge door; the hand-builder is still on the second one. Then each copy takes a local tint for the engine its repo picks while every door stays green, and a legend hands off to how the copies differ."}]
+[{"type":"text","text":"Concept picture, not data; the 62 copies are a drawing choice, not a fleet count. On the left a person hand-builds a second factory brick by brick: one factory at a time. At centre one blue working factory buds into copies, doubling each generation (2, 4, 8, 16, 32) into a fan of 62 that fills the stage, each with the same green merge door; in the same time the hand-builder lays one more row of bricks. Then each copy takes a local tint for the engine its repo picks while every door stays green, and the hand-builder, one row further, is still on the second factory."}]
 
 #### Visualization
 

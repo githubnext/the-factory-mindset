@@ -6,7 +6,7 @@ description: Story dossier for the "Copy a working factory. Don't hand-build the
 # Refresh "Copy a working factory. Don't hand-build the next hundred."
 
 Conceptual band opener. It shows no data values, so there is nothing to recompute. The doubling generations and the
-32 copies are drawing choices, not counts. Recheck only that the band still argues copying a working factory instead of
+62 copies (2 + 4 + 8 + 16 + 32) are drawing choices, not counts. Recheck only that the band still argues copying a working factory instead of
 hand-building each one (`factory-of-factories`, `enterprise-campaigns`).
 
 ## Story
@@ -27,7 +27,8 @@ hand-building each one (`factory-of-factories`, `enterprise-campaigns`).
     "questions": ["How does one factory become many without building each by hand?"],
     "evolution": [
       { "when": "2026-12-21", "change": "Runtime band header with a two-card grid remade as an authored budding-fan illustration" },
-      { "when": "2026-12-21", "change": "Refocused on establishing copy-not-hand-build: added a hand-builder, engine tints per copy, and a handoff to #factory-of-factories for how copies differ" }
+      { "when": "2026-12-21", "change": "Refocused on establishing copy-not-hand-build: added a hand-builder, engine tints per copy, and a handoff to #factory-of-factories for how copies differ" },
+      { "when": "2026-12-21", "change": "Removed the legend box, enlarged the tree and made the hand-builder lay one row of bricks per step; corrected the copy count from 32 (the last generation) to 62" }
     ]
   },
   "evidence": [
@@ -39,11 +40,11 @@ hand-building each one (`factory-of-factories`, `enterprise-campaigns`).
     "thesis": "Once one factory works, copy it: copies double each generation while hand-building is still on the second factory; each copy is then tuned locally.",
     "structure": "parallel",
     "techniques": ["extended-metaphor", "foreshadowing"],
-    "limits": ["Conceptual picture, not data: 32 copies and doubling generations are drawing choices", "Copies vary only by an engine tint; real per-repo differences are shown on #factory-of-factories", "The hand-builder pace is a picture, not a measured build time"],
+    "limits": ["Conceptual picture, not data: 62 copies and doubling generations are drawing choices", "Copies vary only by an engine tint; real per-repo differences are shown on #factory-of-factories", "The hand-builder pace is a picture, not a measured build time"],
     "beats": [
       { "assertion": "Hand-building gives one factory at a time.", "visual": "A person on scaffolding lays bricks on a dashed outline of a second factory, beside one blue working factory under an empty arc of the next hundred repos.", "evidence": ["ev-fof"] },
-      { "assertion": "Copy the working factory instead.", "visual": "Branches double generation by generation into a fan of 32 identical copies with the same green door; the hand-builder is still on the second one.", "evidence": ["ev-fof", "ev-camp"] },
-      { "assertion": "Each copy is tuned locally; the next slide shows how.", "visual": "Copies take an engine tint (blue, orange, purple) while every door stays green; a legend hands off to how the copies differ.", "evidence": ["ev-fof"] }
+      { "assertion": "Copy the working factory instead.", "visual": "Branches double generation by generation into a fan of 62 identical copies with the same green door that fills the stage; in the same time the hand-builder lays one more row of bricks.", "evidence": ["ev-fof", "ev-camp"] },
+      { "assertion": "Each copy is tuned locally; the next slide shows how.", "visual": "Copies take an engine tint (blue, orange, purple) while every door stays green; one label by the tree names the tint, and the hand-builder, one row further, is still on the second factory.", "evidence": ["ev-fof"] }
     ]
   },
   "concepts": [
@@ -63,7 +64,7 @@ hand-building each one (`factory-of-factories`, `enterprise-campaigns`).
     },
     {
       "stars": 9, "selected": true, "name": "Hand-built versus budding fan", "metaphor": "one factory budding into generations of copies",
-      "mechanics": "A person lays bricks on one factory while a working factory branches, doubling each generation into an arc of copies; then copies take local engine tints under the same green door",
+      "mechanics": "A person lays bricks on one factory while a working factory branches, doubling each generation into an arc of copies; each step the person has laid one more row; then copies take local engine tints under the same green door",
       "rationale": "Beats the stamping press because stamping implies identical, rigid copies, while budding says each copy grows from a working parent and can adapt; the hand-builder beside the fan makes the contrast sketchable, and the fan differs from the grid of #factory-of-factories, which owns how copies differ.",
       "scores": { "intent": 3, "mapping": 3, "evidence": 2, "surprise": 2, "comprehension": 3, "originality": 3, "feasibility": 3 },
       "visual": { "techniques": ["illustration", "tree-diagram"], "composition": "custom:radial-fan", "animation": "progressive-reveal",
