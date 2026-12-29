@@ -122,7 +122,7 @@ window.CracktroDeck.slide({
       chart);
 
     const root = frame(`u-process ${P}`, eyebrow("Feedback loops"),
-      h("h2", { class: `u-h u-h-s ${P}-h` }, h("span", {}, "An agent without a sensor drifts."), h("span", { class: "u-em" }, "Wire CI and reviewers back in and it lands.")),
+      h("h2", { class: `u-h u-h-s ${P}-h` }, h("span", {}, "An agent without a sensor drifts."), " ", h("span", { class: "u-em" }, "Wire CI and reviewers back in and it lands.")),
       svg);
     const slideEl = root.firstChild;
     const rvEls = [...root.querySelectorAll(`.${P}-rv`)];

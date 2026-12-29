@@ -1,4 +1,4 @@
-### Stop placing code by hand: build the process that turns intent into reviewed PRs. {#factory-mindset}
+### Stop placing code by hand. Build the process that turns intent into reviewed PRs. {#factory-mindset}
 
 #### Notes
 

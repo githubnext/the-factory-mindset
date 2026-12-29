@@ -206,7 +206,7 @@ window.CracktroDeck.slide({
     };
 
     const root = frame("s-fm", eyebrow("The metaphor"),
-      h("h2", { class: "u-h s-fm-h" }, h("span", {}, "Stop hand-holding power tools."),
+      h("h2", { class: "u-h s-fm-h" }, h("span", {}, "Stop hand-holding power tools."), " ",
         h("span", { class: "u-em" }, "Build the factory that ships reviewed PRs.")),
       svg);
     const slideEl = root.firstChild || root;

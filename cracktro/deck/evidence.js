@@ -11,9 +11,10 @@ window.CracktroDeck.slide({
   css: `
     .s-ev-h { position: absolute; left: var(--u-mx); right: var(--u-mx); top: 104px; margin: 0; font-size: 76px; line-height: 1.04; }
     .s-ev-h > span { display: block; line-height: 1.12; }
-    .s-ev-l2 > span { display: none; }
-    .s-ev-l2 > .s-ev-q { color: var(--u-ink-2); }
-    .s-ev-s0 .s-ev-l2 > :nth-child(1), .s-ev-s1 .s-ev-l2 > :nth-child(2), .s-ev-s2 .s-ev-l2 > :nth-child(3) { display: inline; }
+    .s-ev-hl { top: calc(104px + 76px * 1.12); line-height: 1.12; }
+    .s-ev-q { color: var(--u-ink-2); }
+    .s-ev-l0, .s-ev-l1, .s-ev-l2 { visibility: hidden; }
+    .s-ev-s0 .s-ev-l0, .s-ev-s1 .s-ev-l1, .s-ev-s2 .s-ev-l2 { visibility: visible; }
     .s-ev-evb { position: absolute; left: 1536px; top: 752px; z-index: 5; visibility: hidden; }
     .s-ev-s2 .s-ev-evb { visibility: visible; }
     .s-ev-svg { position: absolute; inset: 0; width: 1920px; height: 1080px; overflow: visible; }
@@ -196,11 +197,10 @@ window.CracktroDeck.slide({
     const svg = s("svg", { class: "s-ev-svg", viewBox: "0 0 1920 1080", "aria-hidden": "true" },
       s("g", { transform: "translate(0 -20)" }, belt, factory, loopNote, ...meters, adopt), src);
     const root = frame("u-evidence s-ev", eyebrow("Evidence"),
-      h("h2", { class: "u-h s-ev-h" }, h("span", {}, "gh-aw is built by its own factory."),
-        h("span", { class: "s-ev-l2" },
-          h("span", { class: "s-ev-q" }, "Let's read its gauges."),
-          h("span", { class: "u-em" }, "It ships, runs and keeps evolving."),
-          h("span", { class: "u-em" }, `Yet people adopt 3 outputs in 100.`))),
+      h("h2", { class: "u-h s-ev-h" }, h("span", {}, "gh-aw is built by its own factory."), " ",
+        h("span", { class: "u-em s-ev-l2" }, "Yet people adopt 3 outputs in 100.")),
+      h("p", { class: "u-h s-ev-h s-ev-hl s-ev-q s-ev-l0" }, "Let's read its gauges."),
+      h("p", { class: "u-h s-ev-h s-ev-hl s-ev-l1" }, h("span", { class: "u-em" }, "It ships, runs and keeps evolving.")),
       svg, h("div", { class: "s-ev-evb" }, evBtn));
     const slideEl = root.firstChild || root;
 

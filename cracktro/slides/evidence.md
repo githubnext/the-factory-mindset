@@ -1,4 +1,4 @@
-### gh-aw is built by its own factory, and its adoption gauge reads 3 in 100 {#evidence}
+### gh-aw is built by its own factory. Yet people adopt 3 outputs in 100. {#evidence}
 
 #### Summary
 

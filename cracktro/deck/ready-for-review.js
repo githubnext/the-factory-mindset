@@ -158,7 +158,7 @@ window.CracktroDeck.slide({
     const evSlot = h("div", { class: `${P}-ev ${P}-rv`, "data-k": 2, "data-at": FLIP_AT }, evBtn);
 
     const root = frame(`u-process ${P}`, eyebrow("Ready for review"),
-      h("h2", { class: `u-h u-h-s ${P}-h` }, h("span", {}, "Agents play the review rounds,"), h("span", { class: "u-em" }, "so a person steps in once.")),
+      h("h2", { class: `u-h u-h-s ${P}-h` }, h("span", {}, "Agents play the review rounds,"), " ", h("span", { class: "u-em" }, "so a person steps in once.")),
       svg, evSlot);
     const slideEl = root.firstChild;
     const rvEls = [...root.querySelectorAll(`.${P}-rv`)];

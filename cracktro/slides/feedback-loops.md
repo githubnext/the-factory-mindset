@@ -1,4 +1,4 @@
-### An agent without a sensor drifts; wire CI and reviewers back in and it lands. {#feedback-loops}
+### An agent without a sensor drifts. Wire CI and reviewers back in and it lands. {#feedback-loops}
 
 #### Notes
 

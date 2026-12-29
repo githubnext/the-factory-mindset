@@ -147,7 +147,7 @@ window.CracktroDeck.slide({
       legend);
 
     const root = frame("u-process s-st", eyebrow("One repo to many"),
-      h("h2", { class: "u-h s-st-h" }, h("span", {}, "Copy a working factory."), h("span", { class: "u-em" }, "Don't hand-build the next hundred.")),
+      h("h2", { class: "u-h s-st-h" }, h("span", {}, "Copy a working factory."), " ", h("span", { class: "u-em" }, "Don't hand-build the next hundred.")),
       svg);
 
     let inst = 0;

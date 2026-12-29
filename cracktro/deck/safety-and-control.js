@@ -177,7 +177,7 @@ window.CracktroDeck.slide({
       markdown, actions, sandbox, sources, pills, out, ways, verdicts, pkEls, before);
 
     const root = frame(`u-process ${P}`, eyebrow("GitHub Agentic Workflows"),
-      h("h2", { class: `u-h u-h-s ${P}-h` }, h("span", {}, "Assume the agent is hijacked."), h("span", { class: "u-em" }, "It still cannot write.")),
+      h("h2", { class: `u-h u-h-s ${P}-h` }, h("span", {}, "Assume the agent is hijacked."), " ", h("span", { class: "u-em" }, "It still cannot write.")),
       h("ul", { class: `${P}-key ${P}-rv`, "data-w": 1, "aria-hidden": "true" },
         h("li", { class: `${P}-kb` }, h("i"), "Injected instruction"),
         h("li", {}, h("i"), "Trusted work")),

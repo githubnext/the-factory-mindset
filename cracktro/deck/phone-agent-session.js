@@ -197,7 +197,7 @@ window.CracktroDeck.slide({
       s("text", { class: `${P}-arcl ${P}-arcl-down`, x: 935, y: 636, "text-anchor": "middle" }, "PR"));
 
     const title = h("h2", { class: `u-h ${P}-title` },
-      h("span", {}, "With my laptop dead, the agent wrote the code —"),
+      h("span", {}, "With my laptop dead, the agent wrote the code —"), " ",
       h("span", { class: "u-em" }, "and I still decided what shipped."));
     const root = h("div", { class: "slide" },
       h("div", { class: `u-slide ${P}` }, eyebrow(), title,

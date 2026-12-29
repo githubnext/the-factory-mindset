@@ -9,8 +9,8 @@ window.CracktroDeck.slide({
   css: `
     .s-pr-h { position: absolute; left: var(--u-mx); right: var(--u-mx); top: 104px; margin: 0; font-size: 76px; line-height: 1.04; }
     .s-pr-h > span { display: block; line-height: 1.12; }
-    .s-pr-l2 { display: grid !important; }
-    .s-pr-l2 > span { grid-area: 1 / 1; transition: opacity .5s ease; }
+    .s-pr-hq { top: calc(104px + 76px * 1.12); line-height: 1.12; }
+    .s-pr-q, .s-pr-em { transition: opacity .5s ease; }
     .s-pr-q { color: var(--u-ink-2); }
     .s-pr-em { opacity: 0; }
     .s-pr-on .s-pr-q { opacity: 0; } .s-pr-on .s-pr-em { opacity: 1; }
@@ -48,11 +48,11 @@ window.CracktroDeck.slide({
     .s-pr-on .s-pr-free { opacity: 0; }
     .active .s-pr-spark { animation: s-pr-blink .3s steps(2) var(--s-pr-n, infinite); }
     .active .s-pr-belt.s-pr-run { animation: s-pr-belt 1s linear var(--s-pr-nb, infinite); }
-    .still .s-pr-l2 > span, .still .s-pr-ghost, .still .s-pr-clamp, .still .s-pr-tag,
-    .motion-off .s-pr-l2 > span, .motion-off .s-pr-ghost, .motion-off .s-pr-clamp, .motion-off .s-pr-tag { transition: none !important; }
+    .still .s-pr-q, .still .s-pr-em, .still .s-pr-ghost, .still .s-pr-clamp, .still .s-pr-tag,
+    .motion-off .s-pr-q, .motion-off .s-pr-em, .motion-off .s-pr-ghost, .motion-off .s-pr-clamp, .motion-off .s-pr-tag { transition: none !important; }
     .still .s-pr-svg *, .motion-off .s-pr-svg * { animation: none !important; }
     @media (prefers-reduced-motion: reduce) {
-      .s-pr-l2 > span, .s-pr-ghost, .s-pr-clamp, .s-pr-tag { transition: none !important; }
+      .s-pr-q, .s-pr-em, .s-pr-ghost, .s-pr-clamp, .s-pr-tag { transition: none !important; }
       .active .s-pr-spark, .active .s-pr-belt.s-pr-run { animation: none; }
     }
     @keyframes s-pr-blink { 50% { opacity: 0; } }
@@ -156,11 +156,10 @@ window.CracktroDeck.slide({
 
     const svg = s("svg", { class: "s-pr-svg", viewBox: "0 0 1920 1080", "aria-hidden": "true" },
       station, ghost, drillG, clamp, tagFree, tagLine, ...map);
-    const l2 = h("span", { class: "s-pr-l2" },
-      h("span", { class: "s-pr-q" }, "How do agents become part of a production line?"),
-      h("span", { class: "u-em s-pr-em" }, "Workflows bolt them to the line."));
     const root = frame("u-process s-pr", eyebrow("Coding to designing"),
-      h("h2", { class: "u-h s-pr-h" }, h("span", {}, "Agents are power tools."), l2),
+      h("h2", { class: "u-h s-pr-h" }, h("span", {}, "Agents are power tools."), " ",
+        h("span", { class: "u-em s-pr-em" }, "Workflows bolt them to the line.")),
+      h("p", { class: "u-h s-pr-h s-pr-hq s-pr-q" }, "How do agents become part of a production line?"),
       svg);
     const slideEl = root.firstChild || root;
     const loops = D.animationLoops();
