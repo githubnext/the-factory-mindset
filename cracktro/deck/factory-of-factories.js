@@ -103,17 +103,18 @@ window.CracktroDeck.slide({
     const NAME = e => aw.name(e);
     const labels = (g, bx, by, K, delta) => {
       const L = layout(g), X = o => bx + o.x * K, Y = o => by + o.y * K, top = L.by.r0;
+      const MX = X(L.by.merge) - 32; // keeps the label inside the zoomed panel
       const out = [
         tx(X(L.by.intent), Y(L.by.intent) + 11 * K + 36, `${P}-lb ${P}-lbl`, "intent"),
         tx(X(L.by.code), Y(L.by.code) - 18 * K - 22, `${P}-lb ${P}-lp`, `${NAME(g.eng)} codes`),
         tx(X(L.by.pr), Y(L.by.pr) + 11 * K + 36, `${P}-lb`, "pull request"),
-        tx(X(top), Y(top) - 11 * K - 22, `${P}-lb ${P}-lp`, g.rev > 1 ? `${g.rev} agent reviewers` : "1 agent reviewer"),
-        tx(X(L.by.merge), Y(L.by.merge) + 15 * K + 36, `${P}-lb ${P}-lg`, "person merges"),
+        tx(X(top), Y(top) - 11 * K - 16, `${P}-lb ${P}-lp`, g.rev > 1 ? `${g.rev} agent reviewers` : "1 agent reviewer"),
+        tx(MX, Y(L.by.merge) + 15 * K + 36, `${P}-lb ${P}-lg`, "person merges"),
       ];
       if (delta) out.push(
         tx(X(L.by.code), Y(L.by.code) - 18 * K - 52, `${P}-dl`, "swapped engine"),
-        tx(X(top), Y(top) - 11 * K - 52, `${P}-dl`, "+1 reviewer"),
-        tx(X(L.by.merge), Y(L.by.merge) + 15 * K + 66, `${P}-dl ${P}-dlg`, "unchanged"));
+        tx(X(top), Y(top) - 11 * K - 44, `${P}-dl`, "+1 reviewer"),
+        tx(MX, Y(L.by.merge) + 15 * K + 66, `${P}-dl ${P}-dlg`, "unchanged"));
       return out;
     };
 

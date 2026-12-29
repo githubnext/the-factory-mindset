@@ -42,7 +42,7 @@ that the review gate remains the shared bottleneck in `the-steady-factory` and `
     "beats": [
       { "assertion": "The swarm bursts far ahead.", "visual": "Twelve pink agents sprint toward the review gate while one blue agent has barely left the start.", "evidence": ["ev-band"] },
       { "assertion": "At review the swarm stalls behind its own pull requests.", "visual": "PR cards stack two wide into a tower against the dashed gate; the swarm jitters in place behind it.", "evidence": ["ev-band", "ev-traffic"] },
-      { "assertion": "The steady agent merges on a beat and finishes first.", "visual": "A blue trail with evenly spaced merges passes the gate with a check and crosses the finish.", "evidence": ["ev-traffic"] }
+      { "assertion": "The steady agent's small PRs are reviewed, then merged, on a beat, and it finishes first.", "visual": "One small PR at a time leaves the blue agent, is checked at the gate and lands beyond it as a merge; the blue trail then crosses the finish.", "evidence": ["ev-traffic"] }
     ]
   },
   "concepts": [
@@ -76,11 +76,11 @@ that the review gate remains the shared bottleneck in `the-steady-factory` and `
       { "source": "twelve pink runners", "target": "many agents opening pull requests at once" },
       { "source": "the tower of cards at the gate", "target": "the review queue of unread agent pull requests" },
       { "source": "one blue runner at a constant pace", "target": "one scheduled agent opening small pull requests" },
-      { "source": "merge marks dropped on a beat", "target": "predictable, steady merged throughput" }
+      { "source": "PRs that turn into merges past the gate, on a beat", "target": "predictable, steady merged throughput" }
     ],
     "mechanics": [
       "animation: the swarm bursts, then the tower grows card by card while the swarm jitters in place",
-      "animation: the blue trail advances at a constant rate and drops a merge every beat",
+      "animation: the blue trail advances at a constant rate and opens a PR every beat; each merges only after its check at the gate",
       "composition: both lanes share one gate and one finish line so only the strategy differs"
     ]
   },

@@ -42,7 +42,7 @@ window.CracktroDeck.slide({
     .s-ev-tick { stroke: var(--u-ink); stroke-width: 3; }
     .s-ev-arc { fill: none; stroke: var(--u-ink); stroke-width: 4; }
     .s-ev-arc-on { fill: none; stroke: var(--u-purple); stroke-width: 14; }
-    .s-ev-needle { stroke: var(--u-purple); stroke-width: 7; stroke-linecap: round; }
+    .s-ev-needle { stroke: var(--u-purple); stroke-width: 7; stroke-linecap: round; transform-origin: 1560px 440px; transition: transform 1.4s cubic-bezier(.22,.8,.3,1); }
     .s-ev-hub { fill: var(--u-ink); }
     .s-ev-big { font: 400 36px/1 var(--sans); fill: var(--u-purple-ink); }
     .s-ev-st { transition: opacity .5s ease; }
@@ -57,10 +57,10 @@ window.CracktroDeck.slide({
     .s-ev-s1 .s-ev-c1, .s-ev-s2 .s-ev-c1, .s-ev-s2 .s-ev-c2 { opacity: 1; }
     .s-ev-ring { fill: none; stroke: var(--u-purple); stroke-width: 6; opacity: 0; transition: opacity .5s ease; }
     .s-ev-s2 .s-ev-ring { opacity: 1; }
-    .still .s-ev-dim *, .still .s-ev-st, .still .s-ev-cap, .still .s-ev-ring, .still .s-ev-lamp,
-    .motion-off .s-ev-dim *, .motion-off .s-ev-st, .motion-off .s-ev-cap, .motion-off .s-ev-ring, .motion-off .s-ev-lamp { transition: none !important; }
+    .still .s-ev-dim *, .still .s-ev-st, .still .s-ev-cap, .still .s-ev-ring, .still .s-ev-lamp, .still .s-ev-needle,
+    .motion-off .s-ev-dim *, .motion-off .s-ev-st, .motion-off .s-ev-cap, .motion-off .s-ev-ring, .motion-off .s-ev-lamp, .motion-off .s-ev-needle { transition: none !important; }
     @media (prefers-reduced-motion: reduce) {
-      .s-ev-dim *, .s-ev-st, .s-ev-cap, .s-ev-ring, .s-ev-lamp { transition: none !important; }
+      .s-ev-dim *, .s-ev-st, .s-ev-cap, .s-ev-ring, .s-ev-lamp, .s-ev-needle { transition: none !important; }
     }
   `,
   build: ({ h, s, stepper, eyebrow, frame }) => {
@@ -116,9 +116,9 @@ window.CracktroDeck.slide({
     // Three counter meters: a readout window, not a scale, so their units never share an axis.
     const rolls = [];
     const meter = (cx, kick, value, unit, sub, l1, l2) => {
-      const val = tx(cx, 462, "s-ev-val", "—", { "text-anchor": "middle", "data-cr-chart-mark": "" });
+      const val = tx(cx, 462, "s-ev-val", "—", { "text-anchor": "middle" });
       rolls.push({ el: val, value, unit });
-      const g = s("g", { class: "s-ev-st s-ev-dim", "data-cr-chart": "" },
+      const g = s("g", { class: "s-ev-st s-ev-dim" },
         s("line", { x1: cx, y1: 528, x2: cx, y2: 568, class: "s-ev-arm" }),
         s("rect", { x: cx - 96, y: 344, width: 192, height: 192, rx: 96, class: "s-ev-ink" }),
         tx(cx, 392, "s-ev-k", kick, { "text-anchor": "middle" }),
@@ -132,7 +132,7 @@ window.CracktroDeck.slide({
     };
     const meters = [
       meter(830, "Ship", SHIP, " min", "median merge", "workflow PRs,", `median ${LINES} lines`),
-      meter(1070, "Run", DAILY, "", "daily workflows", "on a schedule,", `at most ${PEAK} an hour`),
+      meter(1070, "Run", DAILY, "", "workflows", "on a daily schedule,", `at most ${PEAK} an hour`),
       meter(1310, "Evolve", COMMITS, "", "commits", "to one workflow,", "Go Fan, in a year"),
     ];
 
@@ -144,8 +144,8 @@ window.CracktroDeck.slide({
       return `M${a.toFixed(1)} ${b.toFixed(1)} A${r} ${r} 0 0 1 ${c.toFixed(1)} ${d.toFixed(1)}`; };
     const ticks = Array.from({ length: 11 }, (_, i) => { const [a, b] = pt(i * 10, AR - 30), [c, d] = pt(i * 10, AR - (i % 5 ? 20 : 12));
       return s("line", { x1: a.toFixed(1), y1: b.toFixed(1), x2: c.toFixed(1), y2: d.toFixed(1), class: "s-ev-tick" }); });
-    const needle = s("line", { x1: AX, y1: AY, x2: AX, y2: AY - AR + 22, class: "s-ev-needle", "data-cr-chart-mark": "" });
-    const fill = s("path", { d: arc(0, 0.01, AR - 40), class: "s-ev-arc-on", "data-cr-chart-mark": "" });
+    const needle = s("line", { x1: AX, y1: AY, x2: AX - AR + 22, y2: AY, class: "s-ev-needle", "data-cr-chart-mark": "" });
+    const fill = s("path", { d: arc(0, 0.01, AR - 40), class: "s-ev-arc-on" });
     const [l0x, l0y] = pt(0, AR - 26), [l1x, l1y] = pt(100, AR - 26);
     const adoptVal = tx(AX, AY + 78, "s-ev-big", "—", { "text-anchor": "middle" });
     const adopt = s("g", { class: "s-ev-st", "data-cr-chart": "" },
@@ -168,8 +168,7 @@ window.CracktroDeck.slide({
         tx(AX, 754, "s-ev-t", "in 17 days", { "text-anchor": "middle" })));
 
     const src = s("g", { class: "s-ev-cap s-ev-c1" },
-      tx(64, 920, "s-ev-src", "Measured on github/gh-aw · ship: 2,724 merged workflow PRs, GitHub API, opened 12 Aug 2025 – 28 Oct 2026, snapshot 13 Nov 2026 · run: daily schedules in .github/workflows, snapshot 17 Nov 2026"),
-      tx(64, 948, "s-ev-src", "evolve: git history of go-fan.md, 29 Nov 2025 – 17 Nov 2026, snapshot 2 Dec 2026 · adopt: metrics/lifecycle.json, 17 Nov – 3 Dec 2026, snapshot 7 Dec 2026 · details on the next four slides"));
+      tx(200, 936, "s-ev-t", "Measured on github/gh-aw, 12 Aug 2025 – 3 Dec 2026. The next four slides detail each gauge."));
 
     // Show evidence on the adopt dial: the gh-aw rule that only a person's adoption counts as value.
     const evBtn = D.evidence({
@@ -220,8 +219,6 @@ window.CracktroDeck.slide({
       const r1 = step === 1 ? e : step > 1 ? 1 : 0, r2 = step === 2 ? e : 0;
       rolls.forEach(r => { r.el.textContent = step ? `${Math.round(r.value * r1)}${r.unit}` : "—"; });
       const v = SHARE * r2;
-      const [nx, ny] = pt(v, AR - 22);
-      needle.setAttribute("x2", nx.toFixed(1)); needle.setAttribute("y2", ny.toFixed(1));
       fill.setAttribute("d", arc(0, Math.max(v, 0.01), AR - 40));
       fill.style.opacity = r2 ? 1 : 0;
       needle.style.opacity = step === 2 ? 1 : 0;
@@ -235,12 +232,15 @@ window.CracktroDeck.slide({
       slideEl.classList.add(`s-ev-s${k}`);
       meters.forEach(m => m.classList.toggle("s-ev-lit", k > 0));
       if (k < was) calm = true;
+      // the needle rests at 0 and sweeps to the share: 1.8 degrees per point on the 0–100 dial
+      needle.style.transitionDuration = calm ? "0s" : "";
+      needle.style.transform = `rotate(${k === 2 ? SHARE * 1.8 : 0}deg)`;
       draw();
     };
 
     const SAY = [
       "A conveyor loop fills the stage. Repo boxes marked gh-aw ride clockwise through a sawtooth factory labelled gh-aw, leave it purple as the next build, and turn grey on the way back round to re-enter as raw material: gh-aw builds gh-aw. Four station meters stand over the belt, Ship, Run, Evolve and Adopt, all reading a dash. The heading: gh-aw is built by its own factory. Let's read its gauges.",
-      `Measured on github/gh-aw. Three counter meters roll up and light green: Ship ${SHIP} min, the median merge time of workflow pull requests, median ${LINES} lines; Run ${DAILY} daily workflows on a schedule, at most ${PEAK} an hour; Evolve ${COMMITS} commits to one workflow, Go Fan, in a year. Sources and snapshots appear along the bottom. The heading's second line: It ships, runs and keeps evolving.`,
+      `Measured on github/gh-aw. Three counter meters roll up and light green: Ship ${SHIP} min, the median merge time of workflow pull requests, median ${LINES} lines; Run ${DAILY} daily workflows on a schedule, at most ${PEAK} an hour; Evolve ${COMMITS} commits to one workflow, Go Fan, in a year. A source line appears along the bottom: measured on github/gh-aw, 12 Aug 2025 – 3 Dec 2026. The heading's second line: It ships, runs and keeps evolving.`,
       `Peak: the other meters dim and the Adopt dial, a scale from 0 to 100, is ringed in purple. Past the station the belt's boxes now turn grey at once, flowing back unadopted, while a person beside the dial holds one green, checked box. The needle barely leaves zero: ${fmt(ADOPTED)} of ${fmt(DELIVERED)} delivered outputs, 3 in 100, were adopted by a person over 17 days (metrics/lifecycle.json, 17 Nov – 3 Dec 2026, snapshot 7 Dec 2026). The heading's second line: Yet people adopt 3 outputs in 100.`,
     ];
     const st = stepper(2, {
@@ -250,11 +250,11 @@ window.CracktroDeck.slide({
     });
     return {
       group: "evidence",
-      notes: `What: gh-aw is built by its own agentic workflows, so the repository is both the factory and its product. Four meters read that line, all measured on github/gh-aw: workflow PRs merge in a median ${SHIP} min at a median ${LINES} lines; ${DAILY} workflows run daily, at most ${PEAK} an hour; one workflow, Go Fan, took ${COMMITS} commits in a year; of ${fmt(DELIVERED)} delivered outputs only ${fmt(ADOPTED)}, 3 in 100, were adopted by a person.\nWhy: Open the evidence band with its question, does a factory of agentic workflows actually ship, run and get adopted, and show up front that three gauges are busy while adoption reads nearly empty.\nWhen: Opens the gh-aw builds gh-aw band, before how PRs land. Press Next twice: the three counters, then the adopt dial.`,
+      notes: `What: gh-aw is built by its own agentic workflows, so the repository is both the factory and its product. Four meters read that line, all measured on github/gh-aw: workflow PRs merge in a median ${SHIP} min at a median ${LINES} lines; ${DAILY} workflows run daily, at most ${PEAK} an hour; one workflow, Go Fan, took ${COMMITS} commits in a year; of ${fmt(DELIVERED)} delivered outputs only ${fmt(ADOPTED)}, 3 in 100, were adopted by a person.\nSources: ship: 2,724 merged workflow PRs, GitHub API, opened 12 Aug 2025 – 28 Oct 2026, snapshot 13 Nov 2026; run: daily schedules in .github/workflows, snapshot 17 Nov 2026; evolve: git history of go-fan.md, 29 Nov 2025 – 17 Nov 2026, snapshot 2 Dec 2026; adopt: metrics/lifecycle.json, 17 Nov – 3 Dec 2026, snapshot 7 Dec 2026.\nWhy: Open the evidence band with its question, does a factory of agentic workflows actually ship, run and get adopted, and show up front that three gauges are busy while adoption reads nearly empty.\nWhen: Opens the gh-aw builds gh-aw band, before how PRs land. Press Next twice: the three counters, then the adopt dial.`,
       reading: { blocks: [
         { type: "text", text: "Every value is measured on github/gh-aw and detailed on the next four slides, each with its own Show evidence." },
         { type: "table", caption: "Station readings", columns: ["Gauge", "Reading", "Source"], rows: [
-          ["Ship", `${SHIP} min median merge, median ${LINES} lines (workflow PRs)`, "GitHub API, PRs opened 12 Aug 2025 – 28 Oct 2026, snapshot 13 Nov 2026"],
+          ["Ship", `${SHIP} min median merge, median ${LINES} lines (workflow PRs)`, "GitHub API, 2,724 merged workflow PRs opened 12 Aug 2025 – 28 Oct 2026, snapshot 13 Nov 2026"],
           ["Run", `${DAILY} daily workflows, at most ${PEAK} in one UTC hour`, ".github/workflows schedules, snapshot 17 Nov 2026"],
           ["Evolve", `${COMMITS} commits to Go Fan's workflow file`, "git history of .github/workflows/go-fan.md, 29 Nov 2025 – 17 Nov 2026, snapshot 2 Dec 2026"],
           ["Adopt", `${fmt(ADOPTED)} of ${fmt(DELIVERED)} delivered outputs adopted by a person (3 in 100)`, "metrics/lifecycle.json, 17 Nov – 3 Dec 2026, snapshot 7 Dec 2026"],

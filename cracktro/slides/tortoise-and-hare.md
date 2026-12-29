@@ -3,8 +3,8 @@
 #### Summary
 
 An illustrative race, not a measurement: a swarm of twelve agents bursts ahead, then stalls at the review gate behind a
-tower of its own pull requests, while one steady agent keeps a single pace, merges on every beat, clears review with small
-pull requests and finishes first. Review capacity, not agent count, sets throughput, so a factory pays off by being
+tower of its own pull requests, while one steady agent keeps a single pace, opening one small
+pull request per beat; each is reviewed at the gate, then merges beyond it, and the agent finishes first. Review capacity, not agent count, sets throughput, so a factory pays off by being
 reliable, predictable and manageable.
 
 #### Keywords
@@ -25,7 +25,7 @@ constant pace, small pull requests, throughput, reliability, predictability, man
 
 #### Reading
 
-[{"type": "text", "text": "Illustrative race, not a measurement, that plays by itself in about eleven seconds. Heading: A swarm stalls at review. One steady agent finishes first."}, {"type": "text", "text": "Self-running, about eleven seconds, no presses (reduced motion and stills show the final frame). 0–2 s, the burst: twelve swarm agents launch at once and race ahead toward the Review gate; one steady agent sets off at a constant pace. 2–9 s, the pile-up: pull request cards stack two wide into a tower against the gate (Review queue piles up: 12 agents, one human reviewer) while the swarm jitters in place behind it; the steady agent drops a merge on every beat and passes review with a check. 11 s, the finish: the steady agent crosses the finish line (Finished first: small PRs, one at a time) with ten evenly spaced merges; the swarm is still stuck behind its pile."}, {"type": "table", "caption": "Two lanes in the same race (illustrative)", "columns": ["Lane", "Start", "At review", "Merges", "Finish"], "rows": [["Swarm (pink): 12 agents at once", "Bursts far ahead", "A tower of 20 waiting pull requests", "None through the gate", "Still stuck behind the pile"], ["Steady (blue): 1 agent, one pace", "Constant pace", "Small PR, quick skim", "Ten, evenly spaced", "Finished first"]]}]
+[{"type": "text", "text": "Illustrative race, not a measurement, that plays by itself in about eleven seconds. Heading: A swarm stalls at review. One steady agent finishes first."}, {"type": "text", "text": "Self-running, about eleven seconds, no presses (reduced motion and stills show the final frame). 0–2 s, the burst: twelve swarm agents launch at once and race ahead toward the Review gate; one steady agent sets off at a constant pace. 2–9 s, the pile-up: pull request cards stack two wide into a tower against the gate (Review queue piles up: 12 agents, one human reviewer) while the swarm jitters in place behind it; the steady agent opens a small pull request on every beat; each runs to the gate, is reviewed there (a check) and only then lands past it as a merge. 11 s, the finish: the steady agent crosses the finish line (Finished first: small PRs, reviewed one at a time) with ten merges past the gate; the swarm is still stuck behind its pile."}, {"type": "table", "caption": "Two lanes in the same race (illustrative)", "columns": ["Lane", "Start", "At review", "Merges", "Finish"], "rows": [["Swarm (pink): 12 agents at once", "Bursts far ahead", "A tower of 20 waiting pull requests", "None through the gate", "Still stuck behind the pile"], ["Steady (blue): 1 agent, one pace", "Constant pace", "Small PR, quick skim", "Ten, each after its review", "Finished first"]]}]
 
 #### Visualization
 

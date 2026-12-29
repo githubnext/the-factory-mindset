@@ -80,11 +80,12 @@ window.CracktroDeck.slide({
     }
     for (const [y, n] of [[RIM - 48, 8]])
       for (let i = 0; i < n; i++) LT.push({ x: L - (n - 1) * 26 + i * 52, y: y + (rnd() - .5) * 8, r: (rnd() - .5) * 40 });
+    // the overflow heaps on the floor between the slots and the divider, so it stays on the burst side
     for (const side of [-1, 1])
-      for (const [dy, n] of [[0, 5], [-40, 3]])
+      for (const [row, n] of [[0, 3], [1, 3], [2, 2]])
         for (let i = 0; i < n; i++) {
-          const x = L + side * (RW + 30 + i * 50 + (dy ? 25 : 0)) + (rnd() - .5) * 10;
-          LT.push({ x, y: SLOT_Y + dy + (rnd() - .5) * 6, r: (rnd() - .5) * 70, kind: "bad", via: [L + side * (RW - 10), RIM - 30] });
+          const x = L + side * (RW - 6 + i * 54 + (row === 2 ? 27 : 0)) + (rnd() - .5) * 10;
+          LT.push({ x, y: FLOOR - 24 - row * 42 + (rnd() - .5) * 6, r: (rnd() - .5) * 50, kind: "bad", via: [L + side * (RW - 10), RIM - 30] });
         }
     const left = LT.map((t, i) => ({ ...t, ...tile(), from: swarmAt[i % swarmAt.length], delay: i * 32 }));
 

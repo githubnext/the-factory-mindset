@@ -21,7 +21,7 @@ the steady factory, bursts to subscriptions, steady throughput, burst vs steady,
 
 slide-type: concept
 narrative-pattern: contrast
-techniques: illustration, funnel
+techniques: illustration, custom:funnel-metaphor
 composition: juxtaposed
 animation: staged-transition, progressive-reveal
 devices: direct-labels, pictograms

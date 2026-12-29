@@ -44,7 +44,7 @@ the original "The Factory Mindset.pptx" closing slide.
     "beats": [
       { "assertion": "One agent is a power tool: powerful, but only while someone holds it.", "visual": "A full lens with a Copilot drill boring into one pull request tile.", "evidence": ["ev-thesis"] },
       { "assertion": "An agentic workflow sets agents as stations on a line, so nobody holds them.", "visual": "Camera pulls back; the drill lens shrinks and its cone points at the Code station between Triage and Review on a belt of ripening PRs.", "evidence": ["ev-definition", "ev-review"] },
-      { "assertion": "Many workflows make a factory that ships reviewed pull requests.", "visual": "Camera pulls back again; the belt is one lit window of a large factory whose door ships green reviewed PRs to a stack.", "evidence": ["ev-definition", "ev-review"] }
+      { "assertion": "Many workflows make a factory that ships reviewed pull requests.", "visual": "Camera pulls back again; the belt is the first lit window of a factory that fills the stage, the other windows light in turn, and a person merges the reviewed PRs leaving the door onto a tall stack.", "evidence": ["ev-definition", "ev-review"] }
     ]
   },
   "concepts": [
@@ -77,12 +77,12 @@ the original "The Factory Mindset.pptx" closing slide.
       { "source": "hand-held power drill", "target": "one agent used interactively" },
       { "source": "machine-tool station on a belt", "target": "an agent step inside an agentic workflow" },
       { "source": "lit factory window", "target": "one running workflow among many" },
-      { "source": "goods leaving the factory door", "target": "reviewed pull requests waiting for a person to merge" }
+      { "source": "goods leaving the factory door", "target": "reviewed pull requests handed to a person, who merges them" }
     ],
     "mechanics": [
       "transition: each step zooms out and shrinks the last scene into a lens",
       "composition: zoom cones tie each lens to its exact place in the next scene",
-      "animation: windows light row by row and PRs ripen on the belt as ambient loops"
+      "animation: windows light one workflow at a time from the belt's window outwards and stay lit; PRs ripen on the belt as an ambient loop"
     ]
   },
   "layout": "custom: nested zoom lenses with one large focal factory",

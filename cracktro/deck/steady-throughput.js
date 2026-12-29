@@ -13,44 +13,44 @@
       const LAST = 1;
       // stage geometry (1920 x 1080 px). The canvas covers the road area; every coordinate below is in stage px.
       const CV = { x: 380, y: 262, w: 1520, h: 700 };
-      const X0 = 400, LPX = 1480, LANE = 16;
+      const X0 = 400, LPX = 1480, LANE = 22;
       const YC = [404, 764];
       const RAMPS = [0.22, 0.5, 0.78], W_CELLS = 8, N = 300;
+      // cars are drawn CAR_L long, inside the model's GAP_PX bumper spacing, so a jam still shows separate cars
+      const CAR_L = 12, CAR_W = 11;
       const K = 475, GAP = 14 / LPX, GAP_PX = 14;
       // HOLD_T per animation loop: with the default 8 loops the live model holds at time 40. Both exits converge by
       // time ~15, so stills, reduced motion and the takeaway fast-forward to STEADY_T (cheap enough to settle quickly).
       const MS_PER_UNIT = 2000, HOLD_T = 5, STEADY_T = 24, SETTLED_T = 15, EARLY_T = 12;
       // veh/h at the exit: capacity of the equilibrium curve (q_max = 0.1394) is shown as 2,000 veh/h/lane x 3 lanes
-      const VEH_H = 6000 / 0.1394, KMH = 120;
+      const VEH_H = 6000 / 0.1394;
       const CSS = `
         .${P}-h { position: absolute; left: var(--u-mx); top: 104px; }
         .${P}-lede { position: absolute; left: var(--u-mx); top: 206px; margin: 0; max-width: 1700px; font-size: 30px; color: var(--u-ink-2); }
         .${P}-cv { position: absolute; left: ${CV.x}px; top: ${CV.y}px; width: ${CV.w}px; height: ${CV.h}px; pointer-events: none; }
         .${P}-side { position: absolute; left: var(--u-mx); width: 300px; transition: opacity .5s; }
-        .${P}-side .u-pill { font-size: 17px; background: var(--surface); }
-        .${P}-lede, .${P}-tag, .${P}-ovf, .${P}-stamp, .${P}-take { background: var(--surface); }
-        .${P}-big { display: inline-block; margin-top: 18px; font: 400 92px/1 var(--display); letter-spacing: -0.04em; font-variant-numeric: tabular-nums; }
+        .${P}-side .u-pill { font-size: 19px; background: var(--surface); }
+        .${P}-big { display: inline-block; margin-top: 14px; font: 400 92px/1 var(--display); letter-spacing: -0.04em; font-variant-numeric: tabular-nums; }
         .${P}-unit { font: 400 20px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--u-ink-3); margin-left: 8px; }
-        .${P}-cap { margin: 16px 0 0; font: 400 17px/1.35 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--u-ink-3); }
-        .${P}-cap b { font-weight: 400; color: var(--u-ink); }
-        .${P}-bar { position: relative; margin-top: 16px; width: 280px; height: 10px; border: 2px solid var(--u-ink); border-radius: 6px; }
-        .${P}-bar > i { position: absolute; left: 0; top: 0; bottom: 0; width: 0; background: var(--u-c); border-radius: 3px; }
-        .${P}-bar > span { position: absolute; right: -2px; top: 16px; font: 400 14px/1 var(--mono); letter-spacing: .08em; color: var(--u-ink-3); }
+        .${P}-cap { margin: 12px 0 0; font: 400 19px/1.35 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--u-ink-3); }
+        .${P}-bar { position: relative; margin-top: 10px; width: 284px; height: 14px; border: 2px solid var(--u-ink); border-radius: 7px; overflow: hidden; }
+        .${P}-bar > i { position: absolute; left: 0; top: 0; bottom: 0; width: 100%; background: var(--u-c); transform: scaleX(0); transform-origin: left; transition: transform .9s ease-out; }
+        .${P}-on .${P}-bar > i { transform: scaleX(var(--rate, 0)); }
         .${P}-a .${P}-big { color: var(--u-pink-ink); } .${P}-b .${P}-big { color: var(--u-green-ink); }
-        .${P}-tag { position: absolute; font: 400 15px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--u-ink-3); white-space: nowrap; }
+        .${P}-tag { position: absolute; font: 400 20px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--u-ink-3); white-space: nowrap; }
         .${P}-tag.r { transform: translateX(-100%); }
-        .${P}-ovf { position: absolute; font: 400 15px/1 var(--mono); letter-spacing: .06em; color: var(--u-blue-ink); white-space: nowrap; transform: translateX(-50%); }
+        .${P}-ovf { position: absolute; font: 400 18px/1 var(--mono); letter-spacing: .06em; color: var(--u-blue-ink); white-space: nowrap; transform: translateX(-50%); }
         .${P}-ovf.a { color: var(--u-pink-ink); }
-        .${P}-legend { position: absolute; left: var(--u-mx); top: 1002px; display: flex; gap: 28px; align-items: center;
-          font: 400 16px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--u-ink-2); transition: opacity .4s; }
+        .${P}-legend { position: absolute; left: ${X0}px; top: 1000px; display: flex; gap: 28px; align-items: center;
+          font: 400 19px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--u-ink-2); transition: opacity .4s; }
         .${P}-on .${P}-legend { opacity: 0; }
         .${P}-legend i { display: inline-block; width: 18px; height: 10px; border-radius: 3px; margin-right: 10px; vertical-align: 1px; background: var(--u-c); }
         .${P}-lede { transition: opacity .4s; }
         .${P}-on .${P}-lede { opacity: 0; }
-        .${P}-take { position: absolute; left: var(--u-mx); top: 196px; margin: 0; font: 400 44px/1.1 var(--display);
+        .${P}-take { position: absolute; left: var(--u-mx); top: 197px; margin: 0; font: 400 42px/1.1 var(--display);
           letter-spacing: -0.02em; opacity: 0; transform: translateY(12px); transition: opacity .5s, transform .5s; }
-        .${P}-take small { display: block; margin-top: 8px; font: 400 16px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--u-ink-3); }
-        .${P}-stamp { position: absolute; left: 790px; top: 996px; font: 400 15px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase;
+        .${P}-take small { display: block; margin-top: 2px; font: 400 18px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--u-ink-3); }
+        .${P}-stamp { position: absolute; right: var(--u-mx); top: 212px; font: 400 18px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase;
           color: var(--u-ink-3); border: 1.5px dashed var(--u-ink-3); border-radius: 4px; padding: 6px 10px; }
         .${P}-take .u-em { color: var(--u-green-ink); }
         .${P}-on .${P}-take { opacity: 1; transform: none; }
@@ -61,20 +61,19 @@
         .${P}-rate .${P}-q { position: absolute; left: 0; top: 0; opacity: 1; color: var(--u-ink-3); transition: opacity .5s; }
         .${P}-rate .${P}-num { opacity: 0; }
         .${P}-on .${P}-rate .${P}-q { opacity: 0; } .${P}-on .${P}-rate .${P}-num { opacity: 1; }
-        .${P}-bar > i { opacity: 0; transition: opacity .5s; } .${P}-on .${P}-bar > i { opacity: 1; }
         .${P}-exit { position: absolute; transform: translateX(-100%); text-align: right; background: var(--surface);
           border: 2px solid var(--u-ink); border-radius: 8px; padding: 8px 14px 10px; }
         .${P}-exit b { display: block; font: 400 64px/1.2 var(--display); letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
         .${P}-exit.a b { color: var(--u-pink-ink); } .${P}-exit.b b { color: var(--u-green-ink); }
-        .${P}-exit span { display: block; white-space: nowrap; margin-top: 2px; font: 400 14px/1.2 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--u-ink-3); }
-        .${P}-map { position: absolute; font: 400 16px/1.2 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--u-ink);
+        .${P}-exit span { display: block; white-space: nowrap; margin-top: 2px; font: 400 17px/1.2 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--u-ink-3); }
+        .${P}-map { position: absolute; font: 400 18px/1.2 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--u-ink);
           background: var(--surface); border-left: 3px solid var(--u-blue-ink); padding: 4px 8px; white-space: nowrap; }
         .${P}-map b { font-weight: 400; color: var(--u-blue-ink); }
-        .${P}-why { position: absolute; font: 400 16px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--u-green-ink);
-          background: var(--surface); white-space: nowrap; opacity: 0; transition: opacity .5s; }
+        .${P}-why { position: absolute; font: 400 22px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--u-green-ink);
+          white-space: nowrap; opacity: 0; transition: opacity .5s; }
         .${P}-on .${P}-why { opacity: 1; }
         @media (prefers-reduced-motion: reduce) { .${P} * { transition: none !important; } }
-        .motion-off .${P} * { transition: none !important; }
+        .motion-off .${P} *, .still .${P} *, .still.${P} * { transition: none !important; }
       `;
       if (!document.getElementById(`${P}-css`)) document.head.append(h("style", { id: `${P}-css` }, CSS));
 
@@ -244,13 +243,13 @@
           const c = rd.cars;
           for (let i = 0; i < c.length; i += 3) {
             const x = X0 + c[i] * LPX, ly = c[i + 1], y = yc - LANE + ly * LANE;
-            dyn.box(x, y, 0, 11, 7, speedCol(c[i + 2]));
+            dyn.box(x, y, 0, CAR_L, CAR_W, speedCol(c[i + 2]));
           }
           const rc = rd.ramps;
           for (let i = 0; i < rc.length; i += 4) {
             const g = GEOM[r][rc[i]], [x, y, th] = at(g, rc[i + 1]);
             const waiting = rc[i + 3] > 0 && rc[i + 2] < 0.05;
-            dyn.box(x, y, th, 11, 7, waiting ? (r === 1 ? COL.blue : COL.pink) : speedCol(rc[i + 2]));
+            dyn.box(x, y, th, CAR_L, CAR_W, waiting ? (r === 1 ? COL.blue : COL.pink) : speedCol(rc[i + 2]));
           }
           if (r === 1) GEOM[r].forEach((g, k) => {
             const [mx, my, th] = at(g, g.stop + 6), nx = Math.sin(th), ny = -Math.cos(th);
@@ -275,30 +274,25 @@
       const side = (cls, y, pillCls, pill, note) => {
         const big = h("span", { class: `${P}-big ${P}-num` }, "—");
         const fill = h("i", {});
-        const speed = h("b", {}, "—");
-        const waiting = h("b", {}, "—");
-        const cap = h("p", { class: `${P}-cap` },
-          "Mean speed ", speed, " km/h", h("br", {}), "Waiting on ramps ", waiting);
         const el = h("div", { class: `${P}-side ${cls}`, style: `top:${y}px` },
           h("span", { class: `u-pill ${pillCls}` }, pill),
+          h("p", { class: `${P}-cap` }, note),
           h("div", {}, h("span", { class: `${P}-rate` }, big, h("span", { class: `${P}-big ${P}-q`, "aria-hidden": "true" }, "?")),
             h("span", { class: `${P}-unit` }, "veh/h")),
-          h("p", { class: `${P}-cap` }, note),
-          h("div", { class: `${P}-bar ${pillCls}` }, fill),
-          cap);
+          h("div", { class: `${P}-bar ${pillCls}` }, fill));
         el.dataset.crChart = ""; big.dataset.crChartMark = ""; fill.dataset.crChartMark = "";
-        return { el, big, fill, speed, waiting };
+        return { el, big, fill };
       };
-      const A = side(`${P}-a`, YC[0] - 112, "u-pink", "Unmetered on-ramps", "Steady-state exit rate");
-      const B = side(`${P}-b`, YC[1] - 112, "u-green", "Metered on-ramps", "Steady-state exit rate");
+      const A = side(`${P}-a`, YC[0] - 126, "u-pink", "Unmetered on-ramps", "Steady-state exit rate");
+      const B = side(`${P}-b`, YC[1] - 126, "u-green", "Metered on-ramps", "Steady-state exit rate");
       const tags = [];
       YC.forEach((yc, r) => {
-        tags.push(h("span", { class: `${P}-tag r`, style: `left:${X0 + LPX}px;top:${yc - 50}px` }, "Eastbound · 3 lanes · exit →"));
+        tags.push(h("span", { class: `${P}-tag r`, style: `left:${X0 + LPX}px;top:${yc - 3 * LANE / 2 - 32}px` }, "Exit →"));
       });
       // on-road exit counters: cumulative cars that have left each road (drawn-car units, from the model's outflow)
       const exits = YC.map((yc, r) => {
-        const n = h("b", { "data-cr-chart-mark": "" }, "0");
-        tags.push(h("div", { "data-cr-chart": "", class: `${P}-exit ${r === 0 ? "a" : "b"}`, style: `left:${X0 + LPX}px;top:${yc + 36}px` },
+        const n = h("b", {}, "0");
+        tags.push(h("div", { class: `${P}-exit ${r === 0 ? "a" : "b"}`, style: `left:${X0 + LPX}px;top:${yc + 66}px` },
           n, h("span", {}, "cars out since start")));
         return n;
       });
@@ -306,9 +300,9 @@
       const g0 = GEOM[0][0], g1 = GEOM[1][0];
       tags.push(
         h("span", { class: `${P}-map`, style: `left:${g0.crossX + 3 * LANE / 2 + 22}px;top:${g0.bottom - 54}px` }, h("b", {}, "Ramp"), " = agent work queue"),
-        h("span", { class: `${P}-map`, style: `left:${g0.gx + 20}px;top:${YC[0] + 2 * LANE + 26}px` }, h("b", {}, "Merge"), " = review"),
-        h("span", { class: `${P}-map`, style: `left:${g1.gx + 20}px;top:${YC[1] + 2 * LANE + 26}px` }, h("b", {}, "Meter"), " = paced release"),
-        h("span", { class: `${P}-why`, style: "left:var(--u-mx);top:1002px" }, "Emptier road, more cars out: nobody stops"));
+        h("span", { class: `${P}-map`, style: `left:${g0.gx - 30}px;top:${YC[0] + 2 * LANE + 26}px` }, h("b", {}, "Merge"), " = review"),
+        h("span", { class: `${P}-map`, style: `left:${g1.crossX + 3 * LANE / 2 + 22}px;top:${g1.bottom - 54}px` }, h("b", {}, "Meter"), " = paced release"),
+        h("span", { class: `${P}-why`, style: `left:${X0}px;top:998px` }, "Emptier road, more cars out: nobody stops"));
       const ovf = GEOM.map((row, r) => row.map(g => {
         const el = h("span", { class: `${P}-ovf ${r === 0 ? "a" : ""}`, style: `left:${g.crossX + 3 * LANE / 2}px;top:${g.bottom + 6}px` }, "");
         tags.push(el);
@@ -349,11 +343,8 @@
           // the rolling window is empty for a moment after a seek; keep the last reading instead of blinking to zero
           if (rd.thr > 0 && Number.isFinite(vh)) {
             S.big.textContent = window.CracktroMeasurements.format({ value: Math.round(vh / 10) * 10, digits: 0 });
-            S.fill.style.width = `${Math.min(100, vh / 60).toFixed(1)}%`;
+            S.fill.style.setProperty("--rate", Math.min(1, vh / 6000).toFixed(3)); // full bar: the 6,000 veh/h capacity
           }
-          const wait = rd.waiting.reduce((a, b) => a + b, 0);
-          S.speed.textContent = String(Math.round(rd.speed * KMH));
-          S.waiting.textContent = String(wait);
         });
         exits.forEach((n, r) => { if (outs[r] != null) n.textContent = window.CracktroMeasurements.format({ value: Math.round(K * outs[r]), digits: 0 }); });
         // skip the queue tags on intermediate fast-forward frames so they do not blink on and off
@@ -361,7 +352,7 @@
         if (ra.thr && rb.thr) {
           const d = Math.round(100 * (rb.thr / ra.thr - 1));
           takeNum.textContent = `${d >= 0 ? "+" : ""}${d}% more cars out of the exit.`;
-          takeAt.textContent = `Simulated, model time ${Math.round(f.t)}${f.t >= SETTLED_T ? " · steady state" : " · still settling"} · illustrative`;
+          takeAt.textContent = `Simulated, model time ${Math.round(f.t)}${f.t >= SETTLED_T ? " · steady state" : " · still settling"}`;
         }
         draw(f);
       };
@@ -468,14 +459,17 @@
         owed = 0;
         const targetStep = Math.round(target * clock.hz);
         const activeClock = clock;
+        // long hops to get there, then short ones for the last stretch: the worker feeds at most one row of cars per
+        // snapshot, so long hops alone would end on a road without cars
+        const HOP = 500, FINE = Math.round(activeClock.hz / 13), fineFrom = targetStep - Math.round(1.4 * activeClock.hz);
         const seek = async () => {
           await activeClock.pause();
           while (activeClock.position.step !== targetStep) {
             if (clock !== activeClock) return;
             const current = activeClock.position.step;
             const step = current < targetStep
-              ? Math.min(targetStep, current + 500)
-              : Math.max(targetStep, current - 500);
+              ? Math.min(targetStep, current < fineFrom ? Math.min(fineFrom, current + HOP) : current + FINE)
+              : Math.max(targetStep, current - HOP);
             await activeClock.seek(step);
           }
         };

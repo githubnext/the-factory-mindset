@@ -59,7 +59,7 @@ count of repositories. Recheck only that gh-aw still lists Copilot, Claude, Code
       "mechanics": "One factory buds into a 4×4 small-multiples grid of real factory diagrams; semantic zoom labels one cell's changes; every merge dot lights at once",
       "rationale": "Beats the 128-gene grid because 16 cells are readable from a mainstage seat and each cell is a recognisable factory; beats the diff table because the lit merge dots make the constant visible as one image.",
       "scores": { "intent": 3, "mapping": 2, "evidence": 2, "surprise": 2, "comprehension": 3, "originality": 2, "feasibility": 3 },
-      "visual": { "techniques": ["small-multiples", "flow-diagram"], "composition": "panels", "animation": "semantic-zoom",
+      "visual": { "techniques": ["flow-diagram", "custom:factory-grid"], "composition": "panels", "animation": "semantic-zoom",
         "scores": { "perception": 3, "accuracy": 3, "memorability": 3, "accessibility": 2, "originality": 2, "performance": 3 } }
     },
     {

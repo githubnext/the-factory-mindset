@@ -44,7 +44,7 @@ illustrative
 #### Visualization
 
 slide-type: diagram
-techniques: small-multiples, flow-diagram
+techniques: flow-diagram, custom:factory-grid
 composition: panels, sequential
 animation: semantic-zoom, progressive-reveal, morph, custom:budding
 devices: highlight, direct-labels, annotation

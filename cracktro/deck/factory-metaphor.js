@@ -1,8 +1,9 @@
 // Closing metaphor as a Powers-of-Ten pull-back. Step 0 fills a lens with one Copilot power drill working one pull
 // request. Step 1 zooms out: the drill shrinks into a small lens tied to the Code station of a line of machine tools
-// (triage, code, review) that ripen pull requests on a belt. Step 2 zooms out again: that line becomes one lit window of
-// a large factory whose every window is a line and whose door ships reviewed pull requests onto a stack. The camera
-// tween runs on the deck clock (`tick`); ambient loops are capped by animationLoops and stop under reduced motion.
+// (triage, code, review) that ripen pull requests on a belt. Step 2 zooms out again: that line becomes one window of a
+// factory that fills the stage. Its windows light one workflow at a time and stay lit while a person merges the reviewed
+// pull requests its door ships. The camera and the lighting run on the deck clock (`tick`) and end on a stable frame;
+// ambient loops are capped by animationLoops and stop under reduced motion.
 window.CracktroDeck.slide({
   id: "factory-metaphor",
   scope: true,
@@ -18,6 +19,10 @@ window.CracktroDeck.slide({
     .s-fm-spark { stroke: var(--u-mustard); stroke-width: 5; stroke-linecap: round; }
     .s-fm-flute { stroke: var(--u-canvas); stroke-width: 4; stroke-dasharray: 6 8; }
     .s-fm-win { fill: var(--u-canvas); stroke: var(--u-ink); stroke-width: 3; }
+    .s-fm-on rect { fill: var(--u-green-1); stroke: var(--u-ink); stroke-width: 3; }
+    .s-fm-on path { fill: none; stroke: var(--u-green-ink); stroke-width: 4; }
+    .s-fm-on circle { fill: var(--u-green-ink); }
+    .s-fm-arm { fill: none; stroke: var(--u-ink); stroke-width: 24; stroke-linecap: round; stroke-linejoin: round; }
     .s-fm-smoke { fill: var(--u-muted); opacity: .7; transform-box: fill-box; transform-origin: center; }
     .s-fm-tile rect { stroke: var(--u-ink); stroke-width: 3; fill: var(--u-canvas); }
     .s-fm-tile g { fill: var(--u-ink-3); }
@@ -39,16 +44,15 @@ window.CracktroDeck.slide({
     .active .s-fm-press { animation: s-fm-press 1.6s ease-in-out var(--s-fm-l1, infinite) both; animation-delay: calc(var(--d) * -530ms); }
     .active .s-fm-item { animation: s-fm-move 6s linear var(--s-fm-l1, infinite) both; animation-delay: calc(var(--d) * -1.5s); }
     .active .s-fm-item rect { animation: s-fm-ripe 6s linear var(--s-fm-l1, infinite) both; animation-delay: calc(var(--d) * -1.5s); }
-    .active .s-fm-win { animation: s-fm-lit 2.4s linear var(--s-fm-l1, infinite) both; animation-delay: calc(var(--d) * 200ms - var(--r) * 600ms); }
     .active .s-fm-smoke { animation: s-fm-smoke 3.6s ease-out var(--s-fm-l1, infinite) both; animation-delay: calc(var(--d) * -1.2s); }
     .active .s-fm-out { animation: s-fm-ship 4s linear var(--s-fm-l1, infinite) both; animation-delay: calc(var(--d) * -1.33s); }
     .motion-off .active .s-fm-svg *, .still .s-fm-svg * { animation: none !important; }
     @media (prefers-reduced-motion: reduce) {
       .active .s-fm-drill, .active .s-fm-flute, .active .s-fm-spark, .active .s-fm-belt, .active .s-fm-press,
-      .active .s-fm-item, .active .s-fm-item rect, .active .s-fm-win, .active .s-fm-smoke, .active .s-fm-out { animation: none; }
+      .active .s-fm-item, .active .s-fm-item rect, .active .s-fm-smoke, .active .s-fm-out { animation: none; }
     }
     .s-fm-item { transform: translateX(calc(var(--d) * 150px)); }
-    .s-fm-out { transform: translateX(calc(var(--d) * 150px)); }
+    .s-fm-out { transform: translateX(calc(var(--d) * 133px)); }
 
     @keyframes s-fm-flow { to { stroke-dashoffset: -28; } }
     @keyframes s-fm-belt { to { stroke-dashoffset: -24; } }
@@ -57,10 +61,9 @@ window.CracktroDeck.slide({
     @keyframes s-fm-press { 0%, 30% { transform: none; } 50%, 60% { transform: translateY(30px); } 85%, 100% { transform: none; } }
     @keyframes s-fm-move { from { transform: translateX(0); } to { transform: translateX(480px); } }
     @keyframes s-fm-ripe { 0%, 60% { fill: var(--u-canvas); } 68%, 100% { fill: var(--u-green-1); } }
-    @keyframes s-fm-lit { 0%, 100% { fill: var(--u-canvas); } 12%, 40% { fill: var(--u-green-2); } }
     @keyframes s-fm-smoke { 0% { opacity: 0; transform: translateY(0) scale(.5); }
-      20% { opacity: .8; } 100% { opacity: 0; transform: translateY(-120px) translateX(30px) scale(1.6); } }
-    @keyframes s-fm-ship { from { transform: translateX(0); opacity: 1; } 85% { opacity: 1; } to { transform: translateX(450px); opacity: 0; } }
+      20% { opacity: .8; } 100% { opacity: 0; transform: translateY(-80px) translateX(24px) scale(1.4); } }
+    @keyframes s-fm-ship { from { transform: translateX(0); opacity: 1; } 85% { opacity: 1; } to { transform: translateX(400px); opacity: 0; } }
   `,
   build: ({ h, s, stepper, eyebrow, frame, uid, url }) => {
     const aw = window.CracktroDeck.aw;
@@ -110,58 +113,85 @@ window.CracktroDeck.slide({
     // the Code station's box in lens-local units (for the zoom cone from lens A)
     const CODE = [[(884 - 960) * 1.15, (390 - 505) * 1.15], [(1036 - 960) * 1.15, (496 - 505) * 1.15]];
 
-    // Scene C · the factory in stage units: every window is a production line; reviewed PRs leave by the door
-    const FX = 820, FR = 1660, GROUND = 1000, WALL = 640;
-    const WIN = { x: 860, y: 722, w: 80, h: 40 }; // the window lens B came from
-    const windows = [];
-    for (let r = 0; r < 4; r++) for (let c = 0; c < 7; c++)
-      windows.push(s("rect", { x: 860 + c * 110, y: 660 + r * 62, width: 80, height: 40, rx: 4,
-        class: "s-fm-win", style: `--d: ${c}; --r: ${r}` }));
+    // Scene C · the factory in stage units: every window is one workflow; reviewed PRs leave by the door for a person
+    const FX = 500, FR = 1480, GROUND = 985, WALL = 505, PEAK = 400, BAY = (FR - FX) / 3;
+    const COLS = 7, ROWS = 4, WW = 100, WH = 60;
+    const winAt = (c, r) => [FX + 50 + c * 130, WALL + 28 + r * 86];
+    const HOME = [0, 2]; // the window lens B came from; the others light outwards from it
+    const [WX, WY] = winAt(...HOME), WIN = { x: WX, y: WY, w: WW, h: WH };
+    const cells = [];
+    for (let r = 0; r < ROWS; r++) for (let c = 0; c < COLS; c++) cells.push([c, r]);
+    cells.sort(([c, r], [d, q]) => (c + Math.abs(r - HOME[1])) - (d + Math.abs(q - HOME[1])) || c - d || r - q);
+    const lamps = cells.map(([c, r]) => {
+      const [x, y] = winAt(c, r), cx = x + WW / 2, cy = y + WH / 2;
+      return s("g", { class: "s-fm-on" }, s("rect", { x, y, width: WW, height: WH, rx: 6 }),
+        s("path", { d: `M${cx - 28} ${cy}H${cx + 28}` }), ...[-28, 0, 28].map(dx => s("circle", { cx: cx + dx, cy, r: 9 })));
+    });
+    const windows = cells.map(([c, r]) => {
+      const [x, y] = winAt(c, r);
+      return s("rect", { x, y, width: WW, height: WH, rx: 6, class: "s-fm-win" });
+    });
     const smoke = (x, y, d) => s("circle", { cx: x, cy: y, r: 22, class: "s-fm-smoke", style: `--d: ${d}` });
-    const winHit = s("rect", { x: WIN.x - 8, y: WIN.y - 8, width: WIN.w + 16, height: WIN.h + 16, rx: 8, class: "s-fm-hit" });
+    const winHit = s("rect", { x: WX - 10, y: WY - 10, width: WW + 20, height: WH + 20, rx: 12, class: "s-fm-hit" });
+
+    // The stack a person merges: columns rise away from them, and the lowest one is where they set the next PR down.
+    const TW = 62, TH = 56, box = (x, y, name) => s("g", { transform: `translate(${x} ${y}) scale(${TW / 44} ${TH / 40})` },
+      s("g", { class: "s-fm-tile s-fm-done" }, s("rect", { x: 0, y: 0, width: 44, height: 40, rx: 6 }), aw.icon(name, 22, 20, 26, null)));
+    const slots = [];
+    [4, 6, 8].forEach((count, c) => {
+      for (let k = 0; k < count; k++) slots.push({ k, c, x: 1690 + c * (TW + 4), y: GROUND - (k + 1) * (TH + 2) });
+    });
+    slots.sort((p, q) => p.k - q.k || p.c - q.c);
+    const hand = slots.findIndex(p => p.c === 0 && p.k === 3);
+    slots.push(...slots.splice(hand, 1)); // the PR in the person's hand is the last to land
+    const stack = slots.map(p => s("g", {}, box(p.x, p.y, "merge")));
+    const person = s("g", {},
+      s("circle", { cx: 1592, cy: 742, r: 34, class: "s-fm-dk" }),
+      s("path", { d: "M1556 822a36 36 0 0 1 72 0V985H1600V900H1584V985H1556Z", class: "s-fm-dk" }),
+      s("path", { d: "M1612 824L1650 846L1692 790", class: "s-fm-arm" }));
+
     const factory = s("g", {},
-      s("line", { x1: 780, y1: GROUND, x2: 1880, y2: GROUND, class: "s-fm-ground" }),
-      smoke(1480, 410, 0), smoke(1480, 410, 1), smoke(1480, 410, 2), smoke(1560, 440, .5), smoke(1560, 440, 1.5), smoke(1560, 440, 2.5),
-      s("rect", { x: 1460, y: 430, width: 40, height: 200, class: "s-fm-ink" }),
-      s("rect", { x: 1540, y: 460, width: 40, height: 170, class: "s-fm-ink" }),
-      s("path", { d: `M${FX} ${GROUND} L${FX} 540 L1100 ${WALL} L1100 540 L1380 ${WALL} L1380 540 L${FR} ${WALL} L${FR} ${GROUND} Z`,
+      s("line", { x1: 460, y1: GROUND, x2: 1900, y2: GROUND, class: "s-fm-ground" }),
+      ...[0, 1, 2].map(d => smoke(1372, 316, d)), ...[.5, 1.5, 2.5].map(d => smoke(1442, 346, d)),
+      s("rect", { x: 1348, y: 336, width: 48, height: 160, class: "s-fm-ink" }),
+      s("rect", { x: 1418, y: 366, width: 48, height: 140, class: "s-fm-ink" }),
+      s("path", { d: `M${FX} ${GROUND}V${PEAK}L${FX + BAY} ${WALL}V${PEAK}L${FX + 2 * BAY} ${WALL}V${PEAK}L${FR} ${WALL}V${GROUND}Z`,
         class: "s-fm-ink" }),
       s("line", { x1: FX, y1: WALL, x2: FR, y2: WALL, class: "s-fm-ground" }),
-      ...windows, winHit,
-      s("rect", { x: 1180, y: 912, width: 120, height: 88, rx: 6, class: "s-fm-dk" }),
-      icon("copilot", 1240, 950, 40, "s-fm-g"),
-      s("svg", { x: 1300, y: 950, width: 470, height: 50, overflow: "hidden", viewBox: "1300 950 470 50" },
-        ...[0, 1, 2].map(d => tile(1300, 958, true, "s-fm-out", `--d: ${d}`))),
-      tile(1790, 958, true), tile(1790, 914, true), tile(1790, 870, true), tile(1836, 958, true),
-      s("text", { x: 1790, y: 846, "text-anchor": "middle", class: "s-fm-k" }, "Reviewed PRs"));
+      ...windows, ...lamps, winHit,
+      s("path", { d: `M940 ${GROUND}V890a8 8 0 0 1 8 -8H1092a8 8 0 0 1 8 8V${GROUND}Z`, class: "s-fm-dk" }),
+      icon("copilot", 1020, 932, 60, "s-fm-g"),
+      s("svg", { x: 1100, y: 900, width: 440, height: 90, overflow: "hidden", viewBox: "1100 900 440 90" },
+        ...[0, 1, 2].map(d => s("g", { class: "s-fm-out", style: `--d: ${d}` }, box(1100, GROUND - TH - 2, "check")))),
+      ...stack, person);
 
     const clipId = uid("lens");
     const lensScene = art => s("g", {},
       s("rect", { x: -RL, y: -RL, width: 2 * RL, height: 2 * RL, rx: RL, class: "s-fm-lensbg" }),
-      s("g", { "clip-path": url("lens") }, art),
-      s("path", { d: `M${-RL} 0A${RL} ${RL} 0 1 0 ${RL} 0A${RL} ${RL} 0 1 0 ${-RL} 0`, class: "s-fm-ring" }));
+      s("g", { "clip-path": url("lens"), class: "s-fm-dim" }, art),
+      s("path", { d: `M${-RL} 0A${RL} ${RL} 0 1 0 ${RL} 0A${RL} ${RL} 0 1 0 ${-RL} 0`, class: "s-fm-ring s-fm-dim" }));
     const gA = lensScene(drillArt), gB = lensScene(beltArt), gC = s("g", {}, factory);
     const label = (k, v) => s("g", {}, s("text", { x: 0, y: -56, "text-anchor": "middle", class: "s-fm-k" }, k),
       s("text", { x: 0, y: 0, "text-anchor": "middle", class: "s-fm-v" }, v));
     const lA = label("One agent", "a power tool"), lB = label("One agentic workflow", "a line of machine tools"),
-      lC = label("Many workflows", "a factory");
+      lC = label("Many workflows", "a factory"), lP = label("Reviewed PRs", "a person merges");
     const coneA = s("path", { class: "s-fm-cone" }), coneB = s("path", { class: "s-fm-cone" });
     const svg = s("svg", { class: "s-fm-svg", viewBox: "0 0 1920 1080", "aria-hidden": "true" },
       s("defs", {}, s("clipPath", { id: clipId }, s("circle", { cx: 0, cy: 0, r: RL }))),
-      gC, coneB, coneA, gB, gA, lA, lB, lC);
+      gC, coneB, coneA, gB, gA, lA, lB, lC, lP);
 
     // camera states per step: lens centre (cx, cy) and radius r on stage, opacity o; the factory's anchor is its
-    // highlighted window, and r 400 means actual size
+    // highlighted window, and r 400 means actual size; l scales the two lens captions, which end faded
     const WC = [WIN.x + WIN.w / 2, WIN.y + WIN.h / 2];
     const STATES = [
-      { A: [960, 690, 300, 1], B: [960, 690, 1800, 0], C: [WC[0], WC[1], 2400, 0], ca: 0, cb: 0 },
-      { A: [400, 620, 140, 1], B: [1110, 690, 300, 1], C: [WC[0], WC[1], 1600, 0], ca: 1, cb: 0 },
-      { A: [200, 520, 100, 1], B: [520, 770, 200, 1], C: [WC[0], WC[1], 400, 1], ca: 1, cb: 1 },
+      { A: [960, 712, 280, 1], B: [960, 712, 1680, 0], C: [WC[0], WC[1], 2400, 0], ca: 0, cb: 0, l: 1 },
+      { A: [400, 620, 140, 1], B: [1110, 712, 280, 1], C: [WC[0], WC[1], 1600, 0], ca: 1, cb: 0, l: 1 },
+      { A: [156, 440, 72, 1], B: [330, 690, 124, 1], C: [WC[0], WC[1], 400, 1], ca: 1, cb: 1, l: .7 },
     ];
     const lerp = (a, b, u) => a + (b - a) * u;
     const mix = (P, Q, u) => {
       const v = x => [lerp(P[x][0], Q[x][0], u), lerp(P[x][1], Q[x][1], u), Math.exp(lerp(Math.log(P[x][2]), Math.log(Q[x][2]), u)), lerp(P[x][3], Q[x][3], u)];
-      return { A: v("A"), B: v("B"), C: v("C"), ca: lerp(P.ca, Q.ca, u), cb: lerp(P.cb, Q.cb, u) };
+      return { A: v("A"), B: v("B"), C: v("C"), ca: lerp(P.ca, Q.ca, u), cb: lerp(P.cb, Q.cb, u), l: lerp(P.l, Q.l, u) };
     };
     const map = ([cx, cy, r], x, y, ax = 0, ay = 0) => [cx + (x - ax) * r / RL, cy + (y - ay) * r / RL];
     const cone = ([cx, cy, r], [x0, y0], [x1, y1]) =>
@@ -170,15 +200,23 @@ window.CracktroDeck.slide({
       g.setAttribute("transform", `translate(${cx} ${cy}) scale(${r / RL}) translate(${-ax} ${-ay})`);
       g.style.opacity = o;
     };
-    const tag = (g, [cx, cy, r, o], dy, show) => {
-      g.setAttribute("transform", `translate(${cx} ${cy - r - dy})`);
+    const tag = (g, [cx, cy, r, o], dy, show, k = 1) => {
+      g.setAttribute("transform", `translate(${cx} ${cy - r - dy}) scale(${k})`);
       g.style.opacity = show * o;
     };
+    const dims = [...gA.querySelectorAll(".s-fm-dim"), ...gB.querySelectorAll(".s-fm-dim")];
+    const kickers = [lA.firstChild, lB.firstChild];
     const paint = st => {
       place(gA, st.A); place(gB, st.B); place(gC, st.C, WC[0], WC[1]);
-      tag(lA, st.A, 24, 1);
-      tag(lB, st.B, 24, st.B[2] < 900 ? 1 : 0);
-      tag(lC, [1040, 520, 0, st.C[3]], 0, st.C[2] < 600 ? 1 : 0);
+      // w is 1 once the factory leads: both lenses fade, and the belt's caption drops below it, clear of cone A
+      const w = (1 - st.l) / .3, [bx, by, br, bo] = st.B;
+      dims.forEach(g => { g.style.opacity = 1 - .4 * w; });
+      kickers.forEach(g => { g.style.opacity = 1 - w; });
+      tag(lA, st.A, 24 * st.l, 1, st.l);
+      tag(lB, [bx, lerp(by - br - 24, by + br + 38, w), 0, bo], 0, br < 900 ? Math.max(0, 5 * Math.abs(2 * w - 1) - 4) : 0, st.l);
+      const near = Math.max(0, Math.min(1, (460 - st.C[2]) / 50));
+      tag(lC, [990, 370, 0, st.C[3]], 0, near);
+      tag(lP, [1738, 486, 0, st.C[3]], 0, near);
       // cone A: lens A to the Code station inside lens B
       const p0 = map(st.B, CODE[0][0], CODE[0][1]), p1 = map(st.B, CODE[1][0], CODE[1][1]);
       coneA.setAttribute("d", cone(st.A, p0, p1)); coneA.style.opacity = st.ca * st.B[3];
@@ -189,17 +227,27 @@ window.CracktroDeck.slide({
       winHit.style.opacity = st.cb;
     };
 
-    const DUR = 1500;
+    const DUR = 1500, LIGHT = 1100, EACH = 80, FADE = 260, END = LIGHT + EACH * (lamps.length - 1) + FADE;
     const ease = u => (u < .5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2);
-    let from = STATES[0], to = STATES[0], cur = STATES[0], now = 0, t0 = 0, settled = true;
+    const at = (ms, i, n) => Math.max(0, Math.min(1, (ms - LIGHT - i * EACH * (lamps.length - 1) / (n - 1)) / FADE));
+    let from = STATES[0], to = STATES[0], cur = STATES[0], now = 0, t0 = 0, last = DUR, settled = true;
     const draw = () => {
-      const u = settled ? 1 : Math.min(1, (now - t0) / DUR);
-      cur = mix(from, to, ease(u));
+      const ms = settled ? END : now - t0;
+      cur = mix(from, to, ease(Math.min(1, ms / DUR)));
       paint(cur);
-      if (u >= 1) settled = true;
+      if (to === STATES[2]) {
+        lamps.forEach((g, i) => { g.style.opacity = at(ms, i, lamps.length); });
+        stack.forEach((g, i) => {
+          const u = at(ms, i, stack.length);
+          g.style.opacity = u;
+          g.setAttribute("transform", `translate(0 ${-40 * (1 - u) ** 2})`);
+        });
+      }
+      if (ms >= last) settled = true;
     };
     const show = (k, instant) => {
       from = cur; to = STATES[k];
+      last = k === 2 ? END : DUR;
       t0 = now = window.CracktroDeck.now();
       settled = !!instant;
       draw();
@@ -217,7 +265,7 @@ window.CracktroDeck.slide({
     const SAY = [
       "Inside a round lens, one Copilot power drill, held level on its handle, bores into a single pull request tile while sparks fly. Label: One agent, a power tool.",
       "The camera pulls back. The drill shrinks into a small lens at upper left, joined by a green dashed zoom cone to the Code station of a larger lens: three Copilot machine tools, triage, code and review, stamp pull requests that ripen to green on a moving belt. Label: One agentic workflow, a line of machine tools.",
-      "The camera pulls back again. The belt lens shrinks and its cone points into one highlighted window of a large sawtooth-roofed factory with smoking chimneys. All 28 windows light row by row like production lines, and green reviewed pull requests roll out of the door onto a stack labelled Reviewed PRs. Label: Many workflows, a factory. Drill, belt and factory now read left to right as one zoom.",
+      "The camera pulls back again. Drill and belt shrink into two faded lenses at the left, and the belt's cone points into one highlighted window of a sawtooth-roofed factory that fills the stage. Starting there, all 28 windows light in turn, each a small line of three stations, and stay lit. Reviewed pull requests roll out of the door to a person, who merges them onto a tall green stack. Labels: Many workflows, a factory. Reviewed PRs, a person merges.",
     ];
     const st = stepper(2, {
       onStep: (k, n, o) => show(k, o.instant || window.CracktroDeck.reducedMotion() || (k === 0 && o.direction > 0) || (k === n && o.direction < 0)),
@@ -225,10 +273,10 @@ window.CracktroDeck.slide({
     });
     return {
       group: "metaphor",
-      notes: "What: One Powers-of-Ten pull-back. A Copilot drill on one pull request (an agent is a power tool) becomes one station on a line of machine tools (an agentic workflow), and that line becomes one lit window of a factory that ships reviewed pull requests (many workflows make a factory). Conceptual picture, no data.\nWhy: End the talk on a single image the audience can sketch: stop holding the tool yourself and build the place that runs it, with a person still merging what comes out.\nWhen: The very last slide, right after the evidence band. Press Next twice to pull the camera back, then close with the question: can I automate a part of this?",
+      notes: "What: One Powers-of-Ten pull-back. A Copilot drill on one pull request (an agent is a power tool) becomes one station on a line of machine tools (an agentic workflow), and that line becomes the first lit window of a factory (many workflows make a factory). The other windows light one workflow at a time while a person merges the reviewed pull requests that come out. Conceptual picture, no data.\nWhy: End the talk on a single image the audience can sketch: stop holding the tool yourself and build the place that runs it, with a person still merging what comes out.\nWhen: The very last slide, right after the evidence band. Press Next twice to pull the camera back, wait about three seconds until every window is lit, hold that frame for photographs, then close with the question: can I automate a part of this?",
       el: root,
       ...st,
-      remaining() { return settled ? 0 : Math.max(0, DUR - (now - t0)); },
+      remaining() { return settled ? 0 : Math.max(0, last - (now - t0)); },
       tick(t) { now = t; if (!settled) draw(); },
     };
   },

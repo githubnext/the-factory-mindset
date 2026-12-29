@@ -6,9 +6,10 @@ The closing slide pulls the camera back twice, Powers-of-Ten style, under the ti
 Build the factory that ships reviewed PRs." First a round lens holds one Copilot power drill boring into a single pull
 request: one agent, a power tool. Next the drill shrinks into a small lens whose green zoom cone points at the Code
 station of a larger lens, where triage, code and review machine tools ripen pull requests on a belt: one agentic
-workflow, a line of machine tools. Last that belt lens shrinks too, its cone pointing into one highlighted window of a
-large factory whose 28 windows light like production lines while reviewed pull requests roll out of the door onto a
-stack: many workflows, a factory. The picture is conceptual, not data. Ambient motion stops under motion-off and
+workflow, a line of machine tools. Last, drill and belt shrink into two faded lenses at the left, the belt's cone
+pointing into one window of a factory that fills the stage. From that window outwards all 28 windows light in turn, one
+workflow per window, and stay lit, while a person merges the reviewed pull requests that roll out of the door onto a
+tall stack: many workflows, a factory. The picture is conceptual, not data. Ambient motion stops under motion-off and
 reduced motion; the zoom steps remain.
 
 #### Keywords
@@ -27,7 +28,7 @@ triage, code, review, reviewed pull requests, closing
 
 #### Reading
 
-[{"type":"text","text":"Concept picture, not data. The camera pulls back twice."},{"type":"table","caption":"Three zoom levels","columns":["Zoom","What the lens shows","Meaning"],"rows":[["1","One Copilot power drill boring into a single pull request","One agent is a power tool"],["2","A belt where triage, code and review machine tools ripen pull requests","One agentic workflow is a line of machine tools"],["3","A factory of 28 lit windows; reviewed pull requests roll out of the door onto a stack","Many workflows make a factory"]]},{"type":"text","text":"Close: stop hand-holding power tools. Build the factory that ships reviewed PRs."}]
+[{"type":"text","text":"Concept picture, not data. The camera pulls back twice."},{"type":"table","caption":"Three zoom levels","columns":["Zoom","What the lens shows","Meaning"],"rows":[["1","One Copilot power drill boring into a single pull request","One agent is a power tool"],["2","A belt where triage, code and review machine tools ripen pull requests","One agentic workflow is a line of machine tools"],["3","A factory whose 28 windows light one workflow at a time; a person merges the reviewed pull requests that roll out of the door onto a tall stack","Many workflows make a factory"]]},{"type":"text","text":"Close: stop hand-holding power tools. Build the factory that ships reviewed PRs."}]
 
 #### Visualization
 
@@ -35,7 +36,7 @@ slide-type: concept
 narrative-pattern: journey
 techniques: illustration, custom:zoom-lens
 composition: nested
-animation: semantic-zoom, ambient
+animation: semantic-zoom, staged-transition, ambient
 devices: pictograms, direct-labels, highlight
 continuity: follows #delivered-is-not-adopted and ends the deck by zooming out from one agent to a factory, echoing the power-tool band and the factory definition
 

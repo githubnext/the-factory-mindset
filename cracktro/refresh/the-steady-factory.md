@@ -66,7 +66,7 @@ timing are drawing choices. Recheck only that the band still argues steady, sche
       "mechanics": "A swarm dumps a burst into one funnel that jams and spills; a scheduled tap drips into an identical funnel that ships one a day",
       "rationale": "Beats the on-ramp because #steady-throughput already shows ramp metering in traffic; the funnel names the real bottleneck (the same reviewers), reads at thumbnail size as jam versus flow, and the dripping tap sets up subscriptions.",
       "scores": { "intent": 3, "mapping": 3, "evidence": 2, "surprise": 2, "comprehension": 3, "originality": 3, "feasibility": 3 },
-      "visual": { "techniques": ["illustration", "funnel"], "composition": "juxtaposed", "animation": "staged-transition",
+      "visual": { "techniques": ["illustration", "custom:funnel-metaphor"], "composition": "juxtaposed", "animation": "staged-transition",
         "scores": { "perception": 3, "accuracy": 3, "memorability": 3, "accessibility": 2, "originality": 3, "performance": 3 } }
     },
     {
