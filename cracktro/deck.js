@@ -219,7 +219,7 @@
     short: {
       title: "Five-minute tour",
       summary: "Phone-first agent work, how a workflow runs safely and gets reviewed, how agent pull requests land, whether they are adopted and the closing factory metaphor",
-      slides: ["title", "phone-agent-session", "factory-mindset", "safety-and-control", "factory-definition", "ready-for-review", "how-prs-land", "delivered-is-not-adopted", "factory-metaphor"],
+      slides: ["title", "phone-agent-session", "safety-and-control", "factory-definition", "ready-for-review", "factory-mindset", "how-prs-land", "delivered-is-not-adopted", "factory-metaphor"],
     },
     full: {
       title: "Full talk",

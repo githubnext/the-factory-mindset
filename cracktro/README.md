@@ -10,8 +10,8 @@ slide order.
 
 The opening slide uses worker-backed cues to synchronize the title and conveyor.
 The “Agents are power tools” slide uses a `StepRise` graph to reveal its station
-callouts on the second presenter step. Preview over HTTP to run the graphs;
-the slides retain readable stills with reduced motion or when opened from disk.
+callouts on the second presenter step. Preview over HTTP to run the graphs; the slides retain readable stills with
+reduced motion. Stage the deck before serving it as static files.
 
 ## Update Cracktro
 

@@ -3,7 +3,7 @@
 // A slide worker advances the drawn cars from its snapshots; WebGL renders them. Interchanges are diamond on-ramps laid
 // out with highway geometry: clothoid (Euler spiral) transitions into circular arcs, a tangent, an acceleration lane and a taper.
 (() => {
-  const WORKER_URL = new URL("./workers/steady-throughput.js", document.currentScript?.src || location.href).href;
+  const WORKER_URL = new URL("./workers/steady-throughput.js", import.meta.url).href;
   // ---------- slide ----------
   window.CracktroDeck.slide({
     id: "steady-throughput",

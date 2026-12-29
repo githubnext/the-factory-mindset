@@ -22,7 +22,7 @@ const identities = [
 ];
 
 function insertBefore(file, tags) {
-  const script = `<script defer src="./${file}"></script>`;
+  const script = `<script type="module" src="./${file}"></script>`;
   if (!html.includes(script)) throw new Error(`Missing Cracktro script: ${file}`);
   if (!html.includes(tags)) html = html.replace(script, `${tags}\n    ${script}`);
 }
@@ -32,8 +32,8 @@ for (const file of ["room.js", "quiz.js"]) {
 }
 copyFileSync("room/quiz.css", `${out}/quiz.css`);
 insertBefore("deck/title.js", `<link rel="stylesheet" href="./quiz.css">
-    <script defer src="./room.js"></script>
-    <script defer src="./quiz.js"></script>`);
+    <script type="module" src="./room.js"></script>
+    <script type="module" src="./quiz.js"></script>`);
 
 // Cracktro adds the band header before the first registration in each group.
 const checks = Object.entries(firstTopics).map(([group, first], index) => {
@@ -45,11 +45,11 @@ const checks = Object.entries(firstTopics).map(([group, first], index) => {
   };
   const poll = { ...shared, ...polls[group], id: `room-poll-${group}`, kicker: `Room poll / ${number}` };
   writeFileSync(`${out}/${poll.id}.js`, `window.CracktroQuiz.vote(${JSON.stringify(poll)});\n`);
-  insertBefore(`deck/${first}.js`, `<script defer src="./${poll.id}.js"></script>`);
+  insertBefore(`deck/${first}.js`, `<script type="module" src="./${poll.id}.js"></script>`);
 
   const quiz = { ...shared, ...questions[group], id: `quality-check-${group}`, kicker: `Quality check / ${number}` };
   return `window.CracktroQuiz.slide(${JSON.stringify(quiz)});`;
 });
 writeFileSync(`${out}/checks.js`, checks.join("\n") + "\n");
-insertBefore("deck.js", '<script defer src="./checks.js"></script>');
+insertBefore("deck.js", '<script type="module" src="./checks.js"></script>');
 writeFileSync(`${out}/index.html`, html);

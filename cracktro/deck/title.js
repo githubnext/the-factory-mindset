@@ -248,7 +248,7 @@ window.CracktroDeck.slide({
       notes: "What: The factory mindset turns intent into reviewed changes.\nWhy: An agentic workflow proposes a change; checks and human review remain at the pull-request gate. The cards are examples, not measured output.\nWhen: Let the line run and hold on the pending merge, then press → to start.",
       el: titleEl,
       ...(worker ? {
-        loop: { cues: {
+        graph: { signals: {
           "title-kicker": { delay: 800, duration: 700, bezier },
           "title-action": { delay: 1500, duration: 800, bezier },
           "title-cue": { delay: 2400, duration: 800, bezier },

@@ -2,24 +2,24 @@
 
 Ordered slides of the factory mindset talk, linked by stable ID (`#<id>`), never by position. Each
 `slides/<id>.md` file has a `###` heading with its ID and `####` fields for Notes, Summary, Keywords and
-Captions. Keep these files in sync with their rendering in `deck.js` and `deck/<id>.js`. The runtime generates the
-process (design, review, steady, scale) and evidence band headers from `BANDS`; they are listed here too. A docs build
-refreshes `captions.js` after changes to the index or slide files.
+Captions. Keep these files in sync with their rendering in `deck.js` and `deck/<id>.js`. Section openers are
+authored slides, not generated band headers. Run `scaffold.mjs --reading` after changes to refresh `captions.json`;
+staging generates the browser's `captions.js`.
 
-Deliberate deviation from the default deck: this is a focused remake of a mainstage talk, not a repository's default
-deck. It has no product band and no workflow inventory. The talk opens with a phone-first agent-work slide, then uses
-an outside quote to frame how agents join the production line and weave into existing processes. It returns to the
-factory-mindset thesis before showing steady throughput and scale, tests the idea against gh-aw's own measured
-factory in an evidence band, and closes. The title, phone-first story, quote, factory-mindset thesis and closing
-factory metaphor are header-less solo rows. Four process bands show how it works: Agents are Power Tools (from coding
-to designing: CI/CD, agent choice, safety,
-the sandbox, a prompt becomes a workflow, learning from traces; six main-line slides), a separate factory-definition band, Transform your process
-(from replacing to weaving: start from where you are and weave agents into review as the worked example: agent review,
-feedback loops, Aspire DevOps QA, checks; four main-line slides), The Steady Factory (from bursts to subscriptions: steady throughput, the tortoise and
-the hare, freight trains not race cars, subscriptions to goodness, eating the maintenance toil as worked examples; five
-main-line slides) and Scale the factory (from one repo to many: a factory per repo,
-enterprise campaigns; two main-line slides). Slides marked `illustrative` are placeholders
-until their producers replace them.
+This mainstage talk follows one arc:
+
+- **Opening:** phone-first agent work and a quote frame the shift from augmentation to reconstruction.
+- **Agents are Power Tools:** define when agents run, their boundaries and how workflows evolve.
+- **Factory definition:** connect human intent, agent work and human review.
+- **Transform your process:** weave agents into PR review and feedback loops.
+- **Factory mindset:** state the thesis before moving from individual workflows to sustained production.
+- **The Steady Factory:** pace work, subscribe to improvements and reduce maintenance toil.
+- **Scale the factory:** reuse the factory design across repositories and campaigns.
+- **Evidence:** test the thesis against gh-aw's measured factory, then close with the factory metaphor.
+
+The five activity sections (power tools, process, steady, scale and evidence) each have a room poll and a
+quality check inserted during staging. Solo rows are deliberate transitions, not missing band headers.
+The short tour follows the same order as the full talk. Slides marked `illustrative` are placeholders.
 
 <!-- cracktro:slides -->
 - [title](slides/title.md)

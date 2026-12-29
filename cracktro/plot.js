@@ -10,6 +10,7 @@
     return values;
   }
 
+  /** @param {readonly [number, number]} [range] */
   function linear(domain, range = [0, 1]) {
     const [start, end] = pair(domain, "domain");
     const [from, to] = pair(range, "range");
@@ -33,6 +34,7 @@
     return { position, reference, ticks };
   }
 
-  if (typeof module === "object" && module.exports) module.exports = { linear };
-  else globalThis.CracktroPlot = { linear };
+  globalThis.CracktroPlot = { linear };
 })();
+
+export default globalThis.CracktroPlot;
