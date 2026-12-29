@@ -105,7 +105,7 @@ window.CracktroDeck.slide({
         s("line", { x1: colX(CROSS), y1: yOf(steady), x2: GX1 + 4, y2: yOf(steady), class: `${P}-plat` }),
         tx(GX1 + 20, yOf(steady) + 8, `${P}-lab ${P}-bl`, "Holds steady"),
         tx(GX1 + 20, yOf(steady) + 40, `${P}-sub`, "refilled every day"),
-        tx(GX1 + 20, YB - 40, `${P}-lab ${P}-or`, "Melts to zero"),
+        tx(GX1 + 20, YB - 40, `${P}-lab ${P}-or`, "Melts toward zero"),
         tx(GX1 + 20, YB - 8, `${P}-sub`, "nothing refills it")));
 
     const ph = s("line", { x1: 0, x2: 0, y1: 380, y2: YB, class: `${P}-ph` });
@@ -141,7 +141,7 @@ window.CracktroDeck.slide({
       ],
       first: 12,
       mark: [14],
-      note: "A gh-aw workflow that says `schedule: daily` runs every day on its own. Count: 144 workflows in github/gh-aw .github/workflows have a daily schedule (snapshot 17 Nov 2026, the count on the No midnight, no stampede slide; a 15 Dec 2026 re-measure found 146; recount with cracktro/refresh/week-of-daily-runs.md). It counts schedules, not merged pull requests. The month chart above it is illustrative, not measured.",
+      note: "A gh-aw workflow that says `schedule: daily` runs every day on its own. Count: 144 workflows in github/gh-aw .github/workflows have a daily schedule (snapshot 17 Nov 2026, the count on the Fuzzy schedules slide; a 15 Dec 2026 re-measure found 146; recount with cracktro/refresh/week-of-daily-runs.md). It counts schedules, not merged pull requests. The month chart above it is illustrative, not measured.",
       href: "https://github.com/github/gh-aw/blob/030f5fbce12609d01383913e50703ca804ef3b7c/docs/src/content/docs/reference/schedule-syntax.md?plain=1#L12-L15",
     });
     const evSlot = h("div", { class: `${P}-ev ${P}-rv ${P}-rd` }, evBtn);

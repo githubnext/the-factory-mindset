@@ -8,8 +8,8 @@ description: Story dossier for "Change one campaign; eleven factories follow. Th
 Illustrative, simulated rollout. The twelve repos, the 1 / 3 / 11 gate stages and the campaigns are drawing choices,
 labelled on stage as illustrative; nothing is measured, so there is nothing to recompute. Recheck only that gh cao
 (Central Agentic Ops) is still described as a GitHub Next research prototype and that its campaign, dispatcher/worker
-and staged-promotion (review, limited live, scheduled live) concepts still match the gh-aw cracktro
-#centralized-campaigns and #dispatcher-and-worker slides.
+and staged-promotion (review, limited live, scheduled live) concepts still match the gh-cao docs pinned in the
+evidence below (`README.md`, `docs/rollout-and-routing.md`, `docs/orchestrators-and-workers.md`).
 
 ## Story
 
@@ -32,7 +32,9 @@ and staged-promotion (review, limited live, scheduled live) concepts still match
     ]
   },
   "evidence": [
-    { "id": "ev-camp", "level": "mechanism", "claim": "Centralized campaigns live in one control repo and are promoted from review to limited live to scheduled live; gh cao is a GitHub Next research prototype.", "source": "cracktro/slides/enterprise-campaigns.md:1" },
+    { "id": "ev-camp", "level": "mechanism", "claim": "Each campaign is promoted from review to limited live to scheduled live; review output goes to a review repository, not the target, and scheduled live starts with max_repos kept small.", "source": "https://github.com/githubnext/gh-cao/blob/4a2f286e8fe306aa959054086a99cd3d52702c9a/docs/rollout-and-routing.md?plain=1#L12-L27" },
+    { "id": "ev-enrol", "level": "mechanism", "claim": "CAO operates from a control repository across explicitly enrolled repositories; it is a research prototype whose features and interfaces may change.", "source": "https://github.com/githubnext/gh-cao/blob/4a2f286e8fe306aa959054086a99cd3d52702c9a/README.md?plain=1#L5-L16" },
+    { "id": "ev-worker", "level": "mechanism", "claim": "The orchestrator dispatches workers installed in the control-plane repository; each worker receives one target and performs one bounded mission.", "source": "https://github.com/githubnext/gh-cao/blob/4a2f286e8fe306aa959054086a99cd3d52702c9a/docs/orchestrators-and-workers.md?plain=1#L33-L37 and L72-L74" },
     { "id": "ev-fof", "level": "context", "claim": "Every repository has its own, differing factory.", "source": "cracktro/slides/factory-of-factories.md:1" }
   ],
   "narrative": {
@@ -40,11 +42,11 @@ and staged-promotion (review, limited live, scheduled live) concepts still match
     "thesis": "Change one campaign in a control repo and it reaches every enrolled factory through gates that widen in stages; a repo that never enrolled is never touched.",
     "structure": "aristotelian",
     "techniques": ["extended-metaphor", "foreshadowing"],
-    "limits": ["Illustrative: repos, counts (1, 3, 11) and campaigns are invented, not operational data", "gh cao is a research prototype; interfaces may change", "The single gate per campaign simplifies how promotion is configured"],
+    "limits": ["Illustrative: repos, counts (1, 3, 11) and campaigns are invented, not operational data", "gh cao is a research prototype; interfaces may change", "The single gate per campaign simplifies how promotion is configured", "Review and live also differ in where outputs are written; scheduled live normally starts with a small max_repos rather than every enrolled repo."],
     "beats": [
-      { "assertion": "Enterprise concerns live once, in a control repo.", "visual": "Hub inside a closed gate wall; three campaigns listed on the left; repo L padlocked outside.", "evidence": ["ev-camp", "ev-fof"] },
-      { "assertion": "Rollout risk is staged by a widening gate.", "visual": "The wall opens a slot to one repo (review), widens to three (limited live), then retracts to a padlocked stub (scheduled live) as workers turn repos green.", "evidence": ["ev-camp"] },
-      { "assertion": "Change it once and every enrolled factory follows; the unenrolled repo never connects.", "visual": "Compliance and Quality replay the gates; every pip of eleven repos fills; L stays dark behind the weld.", "evidence": ["ev-camp"] }
+      { "assertion": "Enterprise concerns live once, in a control repo.", "visual": "Hub inside a closed gate wall; three campaigns listed on the left; repo L padlocked outside.", "evidence": ["ev-enrol", "ev-fof"] },
+      { "assertion": "Rollout risk is staged by a widening gate.", "visual": "The wall opens a slot to one repo (review), widens to three (limited live), then retracts to a padlocked stub (scheduled live) as workers turn repos green.", "evidence": ["ev-camp", "ev-worker"] },
+      { "assertion": "Change it once and every enrolled factory follows; the unenrolled repo never connects.", "visual": "Compliance and Quality replay the gates; every pip of eleven repos fills; L stays dark behind the weld.", "evidence": ["ev-camp", "ev-enrol"] }
     ]
   },
   "concepts": [

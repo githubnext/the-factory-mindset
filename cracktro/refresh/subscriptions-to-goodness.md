@@ -96,6 +96,7 @@ node .agents/skills/cracktro/card/finish.mjs subscriptions-to-goodness --shared 
     ],
     "limits": [
       "The month chart is illustrative: decay rate (e^(-age/7)), one-off size (16 small PRs) and the day-nine crossover are not measured.",
+      "The crossover depends on the chosen size: under the same decay a giant PR worth 30, 60 or 100 small PRs is overtaken on day 13, 17 or 20; cumulative value breaks even on day 22 in the drawn case.",
       "The count is workflows with a daily schedule, not pull requests merged.",
       "One repository's fleet."
     ],
@@ -105,7 +106,7 @@ node .agents/skills/cracktro/card/finish.mjs subscriptions-to-goodness --shared 
         "evidence": [
           "sched"
         ],
-        "visual": "tall dashed orange bar on day one, each later bar shorter, Melts to zero"
+        "visual": "tall dashed orange bar on day one, each later bar shorter, Melts toward zero"
       },
       {
         "assertion": "Small daily PRs decay at the same rate, but the schedule refills them, so they overtake and hold steady.",
@@ -310,7 +311,7 @@ node .agents/skills/cracktro/card/finish.mjs subscriptions-to-goodness --shared 
       "contrast",
       "accumulation"
     ],
-    "inventory": "#the-steady-factory uses two funnels (burst vs drip tap), so tanks/taps were rejected; #week-of-daily-runs uses a weekday x hour heat map. This slide is the only same-decay spike-vs-plateau chart."
+    "inventory": "#the-steady-factory uses two funnels (burst vs drip tap), so tanks/taps were rejected; #week-of-daily-runs uses a midnight tower that scatters into an hourly skyline. This slide is the only same-decay spike-vs-plateau chart."
   },
   "review": {
     "stage": "plan",

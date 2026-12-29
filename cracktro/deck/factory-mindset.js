@@ -224,7 +224,7 @@ window.CracktroDeck.slide({
           t.el.classList.remove("is-loose");
         });
         run1(reduced() || jump === "still" ? Infinity : -MORPH);
-        mode.textContent = "By process · intent in, reviewed PRs out";
+        mode.textContent = "Illustrative · intent in, reviewed PRs out";
         art.setAttribute("aria-label", "Illustrative. The same tiles are pulled into the plate of a press labelled your process. Each intent dropped in rebuilds the plate row by row into a new mosaic and prints a pull request carrying it. You tune the process and review each PR: checked PRs pile into a tall tower beside the press; a rejected one goes back up to the intent lane.");
       }
     };

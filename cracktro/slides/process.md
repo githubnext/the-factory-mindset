@@ -6,7 +6,7 @@ Band opener for Agents are Power Tools, asking how agents become part of a produ
 picture: a Copilot power drill starts loose, held by hand and wobbling, beside a conveyor of pull requests with an
 empty station. Next the drill is bolted into the station, bit down inside a blast shield, and the belt starts: pull
 requests leave the station green through an exit gate. Last, six numbered pins map the band onto the station: the
-rails are the CI/CD you already run, the clamp takes any engine, the shield contains the run, the exit gate lets only
+rails are the CI/CD you already run, the clamp takes a choice of engines, the shield contains the run, the exit gate lets only
 declared outputs out, the work order is a prompt, and the v1 tag says the first version is a spark to tune. The
 picture is conceptual, not data. Ambient motion stops under motion-off and reduced motion; the steps remain.
 
@@ -23,7 +23,7 @@ process, how the factory works, factory mindset, mindset shift, power tools, age
 
 #### Reading
 
-[{"type":"text","text":"Concept picture, not data. Step 1: a loose Copilot power drill wobbles in a hand beside a belt of pull requests with an empty station. Step 2: the drill is clamped into the station under a blast shield; the belt starts and pull requests leave green through an exit gate. Step 3: six numbered pins name the band's slides."},{"type":"table","caption":"What each pin on the station stands for","columns":["Pin","Part of the station","Meaning"],"rows":[["1","Rails","The CI/CD you already run"],["2","Clamp","Takes any agent engine"],["3","Blast shield","Contains the run"],["4","Exit gate","Only declared outputs leave"],["5","Work order","A prompt"],["6","v1 tag","The first version is a spark to tune"]]}]
+[{"type":"text","text":"Concept picture, not data. Step 1: a loose Copilot power drill wobbles in a hand beside a belt of pull requests with an empty station. Step 2: the drill is clamped into the station under a blast shield; the belt starts and pull requests leave green through an exit gate. Step 3: six numbered pins name the band's slides."},{"type":"table","caption":"What each pin on the station stands for","columns":["Pin","Part of the station","Meaning"],"rows":[["1","Rails","The CI/CD you already run"],["2","Clamp","Takes a choice of agent engines"],["3","Blast shield","Contains the run"],["4","Exit gate","Only declared outputs leave"],["5","Work order","A prompt"],["6","v1 tag","The first version is a spark to tune"]]}]
 
 #### Visualization
 

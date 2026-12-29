@@ -121,7 +121,7 @@ window.CracktroDeck.slide({
       const xa = xOf(c.all), xw = xOf(c.wf);
       const head = s("g", {},
         tx(PX[ci], 392, `${P}-k`, c.label.toUpperCase()),
-        tx(PX[ci] + PW, 392, `${P}-p90`, c.p90, "end"),
+        tx(PX[ci] + PW, 392, `${P}-p90`, `all PRs: ${c.p90}`, "end"),
         s("line", { x1: x0 - 8, x2: PX[ci] + PW, y1: SPINE - 22, y2: SPINE - 22, class: `${P}-spine` }),
         s("line", { x1: x0 - 8, x2: PX[ci] + PW, y1: SPINE + 12, y2: SPINE + 12, class: `${P}-spine` }),
         c.bins.map((b, i) => tx(center(i), SPINE + 6, `${P}-ax`, b, "middle")),
@@ -137,10 +137,10 @@ window.CracktroDeck.slide({
       const wfG = stage(wfStep, s("g", {}, tileSet(wfT, true, `${P}-wf`)));
       const allMed = stage(0, s("g", { class: `${P}-st` },
         s("line", { x1: xa, x2: xa, y1: SPINE + 12, y2: 842, class: `${P}-tk` }),
-        tx(xa + 10, 868, `${P}-ml`, `all PRs ${median(c, "all")}`, "start")));
+        tx(xa + 10, 868, `${P}-ml`, `all PRs median ${median(c, "all")}`, "start")));
       const wfMed = stage(wfStep, s("g", { class: `${P}-st` },
         s("line", { x1: xw, x2: xw, y1: SPINE - 22, y2: 440, class: `${P}-tw` }),
-        tx(xw - 10, 450, `${P}-ml ${P}-mw`, `workflow ${median(c, "wf")}`, "end")));
+        tx(xw - 10, 450, `${P}-ml ${P}-mw`, `workflow median ${median(c, "wf")}`, "end")));
       const call = stage(wfStep, s("g", { class: `${P}-st` },
         tx(PX[ci] + PW, 520, `${P}-call`, ci === 0 ? "same hour" : "under a third the size", "end")));
       return s("g", { "data-cr-chart": "" }, hour, head, allG, wfG, allMed, wfMed, call);
@@ -166,7 +166,7 @@ window.CracktroDeck.slide({
       ],
       evidence: {
         kind: "markdown",
-        title: "Every workflow PR carries a hidden marker",
+        title: "How to find workflow PRs by marker",
         file: "docs/src/content/docs/reference/footers.md",
         lines: [
           "### Searching for Workflow-Created Items",
@@ -180,7 +180,7 @@ window.CracktroDeck.slide({
         ],
         first: 61,
         mark: [63],
-        note: "Pull requests a gh-aw workflow opens keep a <!-- gh-aw-workflow-id --> comment in their body; the slide counts a merged PR as a workflow PR when its body carries that marker (or the tracker or expiry marker).",
+        note: "gh-aw documents this marker for finding workflow-created items. The slide does not count by it: it uses the gh-aw history slide's broader, unpublished classification (2,724). Counting by body marker alone (re-measured 15 Dec 2026) finds 1,995, with medians of 50 min and 39 lines; the conclusion holds.",
         href: "https://github.com/github/gh-aw/blob/030f5fbce12609d01383913e50703ca804ef3b7c/docs/src/content/docs/reference/footers.md?plain=1#L61-L68",
       },
     });
@@ -219,7 +219,7 @@ window.CracktroDeck.slide({
       id: "how-prs-land",
       group: "evidence",
       notes:
-        `What: Measured on gh-aw (GitHub API, snapshot ${SNAPSHOT}): ${fmt(TOTAL)} PRs ${WINDOW}, each group scaled to 100 tiles. Median time to merge ${median(CHARTS[0], "all")} (${CHARTS[0].p90}); median size ${median(CHARTS[1], "all")} added + removed (${CHARTS[1].p90}). The ${fmt(WF_N)} PRs opened by agentic workflows: median ${median(CHARTS[0], "wf")} and ${median(CHARTS[1], "wf")}. Copilot PRs from workflow-written issues 58 min / 102 lines, from human-written issues 2.2 h / 257 lines.\nWhy: A factory has to ship: small, scoped agent work reaches main about as fast as everything else, at under a third of the size. Correlation, not causation; issues drafted in the Copilot app or CLI count as human-written; size includes lock files.\nWhen: Right after the evidence opener; show all PRs, raise the purple time pile (same hour), then the purple size pile leaning left (under a third), then hand to a week of daily runs.`,
+        `What: Measured on gh-aw (GitHub API, snapshot ${SNAPSHOT}): ${fmt(TOTAL)} PRs ${WINDOW}, each group scaled to 100 tiles. Median time to merge ${median(CHARTS[0], "all")} (${CHARTS[0].p90}); median size ${median(CHARTS[1], "all")} added + removed (${CHARTS[1].p90}). The ${fmt(WF_N)} PRs opened by agentic workflows: median ${median(CHARTS[0], "wf")} and ${median(CHARTS[1], "wf")}. Copilot PRs from workflow-written issues 58 min / 102 lines, from human-written issues 2.2 h / 257 lines.\nWhy: A factory has to ship: small, scoped agent work reaches main about as fast as everything else, at under a third of the size. Correlation, not causation; issues drafted in the Copilot app or CLI count as human-written; size includes lock files; merged PRs only. The workflow split uses the gh-aw history slide's unpublished rules; counting by body marker alone finds 1,995 (50 min, 39 lines), and the conclusion holds.\nWhen: Right after the evidence opener; show all PRs, raise the purple time pile (same hour), then the purple size pile leaning left (under a third), then hand to a week of daily runs.`,
       reading: {
         blocks: [
           { type: "text", text: "Source: GitHub API, gh-aw. Time to merge is merged minus opened; size is lines added plus removed, lock files included. On stage each group is scaled to 100 tiles (1 tile = 1% of its pull requests)." },
@@ -230,7 +230,7 @@ window.CracktroDeck.slide({
             columns: ["Bin", "Workflow PRs", "All PRs"],
             rows: c.bins.map((bin, i) => [bin, fmt(c.data[0][i]), fmt(c.totals[i])]),
           })),
-          { type: "text", text: `${CHARTS[0].p90} to merge; ${CHARTS[1].p90} lines changed. Other origins: Copilot coding agent from a workflow-written issue 58 min and 102 lines, from a human-written issue 2.2 h and 257 lines, with no linked issue 39 min and 176 lines; other authors 35 min and 187 lines. Workflow PRs are under a third of the median PR's size, merged within the hour. Correlation, not causation: workflows scope their own PRs; issues drafted in the Copilot app or CLI count as human-written.` },
+          { type: "text", text: `${CHARTS[0].p90} to merge; ${CHARTS[1].p90} lines changed. Other origins: Copilot coding agent from a workflow-written issue 58 min and 102 lines, from a human-written issue 2.2 h and 257 lines, with no linked issue 39 min and 176 lines; other authors 35 min and 187 lines. Workflow PRs are under a third of the median PR's size, merged within the hour. Correlation, not causation: workflows scope their own PRs; issues drafted in the Copilot app or CLI count as human-written. Merged PRs only: closed and still-open PRs are not counted.` },
         ],
       },
       el: root,

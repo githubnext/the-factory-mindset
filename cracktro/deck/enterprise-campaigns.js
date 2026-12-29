@@ -195,7 +195,7 @@ window.CracktroDeck.slide({
     const PEAK_AT = stepEnd(4) - 200;
 
     const peak = rv(4, PEAK_AT,
-      s("text", { x: 64, y: 800, class: `${P}-peak` }, "One edit in one repo. ", s("tspan", { class: `${P}-pe` }, "No per-repo setup.")));
+      s("text", { x: 64, y: 800, class: `${P}-peak` }, "One edit in one repo. ", s("tspan", { class: `${P}-pe` }, "No per-repo copies.")));
     const src = s("g", {},
       tx(64, 880, `${P}-src`, "Illustrative: simulated rollout, not operational data;"),
       tx(64, 904, `${P}-src`, "campaigns, repos and counts are invented."),
@@ -282,7 +282,7 @@ window.CracktroDeck.slide({
       "Security enters review. The gate wall opens a narrow slot toward repo A; a purple wedge shines through it. One worker dot travels the spoke to A, which turns green. A worker prompt card reads: one repo, one mission. Audit this repo. File one issue. Tally: 1 of 11.",
       "Limited live: the slot widens to the second detent, letting workers reach B and C as well; they turn green. Tally: 3 of 11.",
       "Scheduled live: the wall retracts to a short padlocked stub at the bottom. Workers fan out to D through K; every enrolled repo is green. L stays outside, unconnected. Tally: 11 of 11.",
-      `Compliance and Quality replay the same gates: the wall swings shut, then reopens through review, limited live and scheduled live while two workers reach each enrolled repo. All three pips in all ${ENROLLED} enrolled repos fill; L stays dark. Peak line: One edit in one repo. No per-repo setup.`,
+      `Compliance and Quality replay the same gates: the wall swings shut, then reopens through review, limited live and scheduled live while two workers reach each enrolled repo. All three pips in all ${ENROLLED} enrolled repos fill; L stays dark. Peak line: One edit in one repo. No per-repo copies.`,
     ];
     const st = stepper(LAST, {
       onStep: (k, n, o) => show(k, o.direction < 0 || o.instant || window.CracktroDeck.reducedMotion(), how(k, n, o) === "enter"),
@@ -292,7 +292,7 @@ window.CracktroDeck.slide({
       id: "enterprise-campaigns",
       group: "scale",
       notes:
-        `What: Illustrative, simulated rollout: one control repo (gh cao, Central Agentic Ops, a GitHub Next research prototype whose interfaces may change) holds centralized campaigns for compliance, security and quality. A dispatcher sends one worker per repo with a one-mission prompt through a gate that widens from review (one repo) to limited live (three) to scheduled live (all ${ENROLLED} enrolled); Compliance and Quality replay the same gates. Repo L is not enrolled and never connects.\nWhy: Enterprise concerns should not be set up by hand in each repo's factory; a campaign changed once reaches every enrolled factory, with risk staged by the gates.\nWhen: Close the Scale the factory band: point at the padlock as the wall retracts, say "change it once", then ask whether gh-aw's own factory measurably ships.`,
+        `What: Illustrative, simulated rollout: one control repo (gh cao, Central Agentic Ops, a GitHub Next research prototype whose interfaces may change) holds centralized campaigns for compliance, security and quality. A dispatcher sends one worker per repo with a one-mission prompt through a gate that widens from review (one repo) to limited live (three) to scheduled live (all ${ENROLLED} enrolled); Compliance and Quality replay the same gates. Repo L is not enrolled and never connects. The picture simplifies: in CAO, review also routes output to a review repository instead of the target, and scheduled live normally starts with a small max_repos.\nWhy: Enterprise concerns should not be set up by hand in each repo's factory; a campaign changed once reaches every enrolled factory, with risk staged by the gates.\nWhen: Close the Scale the factory band: point at the padlock as the wall retracts, say "change it once", then ask whether gh-aw's own factory measurably ships.`,
       el: root,
       ...st,
       remaining() { return settled ? 0 : Math.max(0, STEP_END[step] - (now - t0)); },

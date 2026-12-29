@@ -218,7 +218,7 @@ window.CracktroDeck.slide({
     show(0); place(U_END[0]);
     return {
       group: "definition",
-      notes: "What: A software factory is made of human agent processes: humans set intent and sign off, agents do the work in between.\nWhy: The factory is the process people and agents share, not a single tool; keeping intent and review human is what makes the output trusted.\nWhen: After the Agents are Power Tools band: let the intent drop, press → for the agent arms, → again for the review stamp and shipped stack, then advance to Transform your process.",
+      notes: "What: A software factory is made of human agent processes: humans set intent and sign off, agents do the work in between. Illustrative line: real reviews also send work back.\nWhy: The factory is the process people and agents share, not a single tool; people stay accountable for intent and review.\nWhen: After the Agents are Power Tools band: let the intent drop, press → for the agent arms, → again for the review stamp and shipped stack, then advance to Transform your process.",
       el: root,
       ...st,
       tick() {

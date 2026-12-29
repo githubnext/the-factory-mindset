@@ -164,7 +164,7 @@ window.CracktroDeck.slide({
     const root = frame("u-process s-rp", eyebrow("Replacing to weaving"),
       h("h2", { class: "u-h s-rp-h" }, h("span", {}, "Don't replace your process."),
         h("span", { class: "u-em" }, "Weave agents into it.")),
-      h("p", { class: "s-rp-lede" }, "Start from where you are. Weave agents into your existing process."),
+      h("p", { class: "s-rp-lede" }, "Start from where you are."),
       svg, sWarp, sWeft, sQ);
 
     const SAY = [
@@ -178,7 +178,7 @@ window.CracktroDeck.slide({
     });
     return {
       group: "review",
-      notes: "What: A loom. Your existing processes (chat prompts, review, triage, docs, releases) are the warp and stay put; a Copilot shuttle weaves one agent thread through chat and review into the same cloth, then the same weave reaches the rest. Conceptual picture, no data.\nWhy: The shift in this band is from replacing to weaving: start from where you are, keep the process, and add agents where they fit. Review is the worked example because every team runs it.\nWhen: Opens the Transform your process band, after the factory definition. Press Next twice, ask the question, then go to ready for review.",
+      notes: "What: A loom. Your existing processes (chat prompts, review, triage, docs, releases) are the warp and stay put; a Copilot shuttle weaves one agent thread through chat and review into the same cloth, then the same weave reaches the rest. Conceptual picture, no data.\nWhy: The shift in this band is from replacing to weaving: start from where you are, keep the process, and add agents where they fit. Review is the worked example because most teams already run it.\nWhen: Opens the Transform your process band, after the factory definition. Press Next twice, ask the question, then go to ready for review.",
       el: root,
       ...st,
       remaining() { return settled ? 0 : Math.max(0, dur() - (now - t0)); },

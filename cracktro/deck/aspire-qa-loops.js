@@ -68,10 +68,12 @@ window.CracktroDeck.slide({
     const arrow = (ax) => s("path", { class: "arrow", d: "M-10 -8 L8 0 L-10 8 Z", transform: `translate(${ax} 276)` });
     const hotTrace = railSeg(560, "read trace");
     const hotFix = railSeg(780, "fix SQL · restart · replay");
-    const hotPr = railSeg(1310, "draft PR #22229 → review & merge");
+    // only the draft is the agent's work; people review and merge
+    const hotPr = s("tspan", {}, "draft PR #22229");
+    const prSeg = s("text", { x: 1310, y: 284 }, hotPr, " → review & merge");
     const rail = s("g", { class: "rail" },
       railSeg(X0, "GitHub schedules QA"), arrow(415),
-      railSeg(440, "Agent:", "hot"), hotTrace, text(738, 284, "→", ""), hotFix, arrow(1285), hotPr);
+      railSeg(440, "Agent:", "hot"), hotTrace, text(738, 284, "→", ""), hotFix, arrow(1285), prSeg);
 
     const gridX = [0, 2, 4, 6, 8, 10, 12, 14];
     const grid = s("g", {}, ...gridX.map((t) => s("line", { x1: x(t), x2: x(t), y1: 360, y2: 820, class: "grid" })));
@@ -173,7 +175,7 @@ window.CracktroDeck.slide({
     return {
       group: "review",
       notes:
-        "What: One Value-tab API call took 13.4–14.5 s and succeeded. The agent opened the trace: for one captured statement, EXPLAIN ANALYZE showed PostgreSQL spent about 7.9 s deciding how to run it (planning) and 8 ms running it. On the shared seconds scale 8 ms is under one pixel, so the loupe magnifies it 250 times. Then the agent's fix collapses both bars: about 2.0–2.2 s per call on replay, planning 8,028 → 659 ms by telemetry. Local Aspire stack, synthetic GitHub data, not Azure or production.\nWhy: Nothing failed, so only the trace could explain the wait. GitHub schedules QA every 30 minutes unless a QA PR is open; in githubnext/gh-cao run 47544624442 on 5 Dec 2026 the agent limited SQL inlining to depth six, restarted the stack and replayed only the Value tab before opening the draft.\nWhen: Let the 14-second bar sit, open the trace and pause on the loupe, then press once to collapse it. The run started at 16:53 UTC, opened draft PR #22229 at 17:34 and merged with a regression test at 18:01. Ask what the reviewer still needs to check.",
+        "What: One Value-tab API call took 13.4–14.5 s and succeeded. The agent opened the trace: for one captured statement, EXPLAIN ANALYZE showed PostgreSQL spent about 7.9 s deciding how to run it (planning) and about 8 ms running it. On the shared seconds scale 8 ms is under one pixel, so the loupe magnifies it 250 times. Then the agent's fix collapses both bars: about 2.0–2.2 s per call on replay, planning 8,028 → 659 ms by telemetry. Local Aspire stack, synthetic GitHub data, not Azure or production.\nWhy: Nothing failed, so only the trace could explain the wait. GitHub schedules QA every 30 minutes unless a QA PR is open; in githubnext/gh-cao run 47544624442 on 5 Dec 2026 the agent limited SQL inlining to depth six, restarted the stack and replayed only the Value tab before opening the draft.\nWhen: Let the 14-second bar sit, open the trace and pause on the loupe, then press once to collapse it. The run started at 16:53 UTC and opened draft PR #22229 at 17:34; a person merged it with a regression test at 18:01. Ask what the reviewer still needs to check.",
       el,
       ...stepper(2, {
         onStep(k, n, { instant }) {

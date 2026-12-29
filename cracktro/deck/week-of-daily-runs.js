@@ -134,10 +134,10 @@ window.CracktroDeck.slide({
     });
     const evSlot = h("div", { class: `${P}-ev` }, evBtn);
 
-    const root = frame(`u-evidence ${P}`, eyebrow("Evidence · a week of daily runs"),
+    const root = frame(`u-evidence ${P}`, eyebrow("Evidence · daily schedules"),
       h("h2", { class: `u-h u-h-s ${P}-h` }, "Fuzzy schedules flatten a would-be", h("br"),
         h("span", { class: "u-em" }, `${W}-run midnight spike to at most ${MAX} an hour.`)),
-      h("p", { class: `${P}-lede` }, `One block per gh-aw daily workflow, stacked on the UTC hour it fires.`),
+      h("p", { class: `${P}-lede` }, `One block per gh-aw daily workflow, stacked on the UTC hour it is scheduled.`),
       svg, evSlot);
     const rvEls = [...svg.querySelectorAll(`.${P}-rv`)];
 
@@ -185,7 +185,7 @@ window.CracktroDeck.slide({
     };
     const SAY = [
       `Illustrative, hypothetical: if all ${W} of gh-aw's daily workflows shared one fixed midnight cron, 0 0 * * *, their blocks would drop into a single tower of ${W} runs at 00 UTC. One block is one workflow.`,
-      `Measured on gh-aw, snapshot 17 November 2026: the blocks fly from the tower to the UTC hour each workflow's compiled fuzzy cron actually fires, on weekdays. The tallest stack falls from ${W} to ${MAX}; a dashed outline keeps the hypothetical tower's height. Counts label each hour.`,
+      `Measured on gh-aw, snapshot 17 November 2026: the blocks fly from the tower to the UTC hour in each workflow's compiled fuzzy cron, on weekdays. The tallest stack falls from ${W} to ${MAX}; a dashed outline keeps the hypothetical tower's height. Counts label each hour.`,
       `The scheduler's bands: a dashed outline marks 00 and 01 UTC, never chosen and empty. A purple band marks 02 to 05 UTC, weighted three times. The busiest column is outlined: ${MAX} workflows at ${pad(PEAK_H)} UTC.`,
       `Peak: the busiest hour holds under ${Math.ceil(PCT)} percent of the fleet, ${MAX} of ${W}; midnight holds none. Weekends run ${WKND} a day because ${WKD} workflows are weekday-only.`,
     ];

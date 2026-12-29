@@ -20,12 +20,12 @@ counterfactual, load spikes, thundering herd, fleet, GitHub Actions, gh-aw, meas
 - So what does the compiler actually do with "daily"?
 - It hashes the repository and file path into a scattered time. Never 00 or 01 UTC, triple weight on 02 to 05.
 - And the tallest stack after that?
-- Seventeen of a hundred and forty-four, and midnight stays empty. Nobody coordinated anything. So how do the workflows themselves get better?
+- Seventeen of a hundred and forty-four, and midnight stays empty. No author had to coordinate it. So how do the workflows themselves get better?
 
 #### Steps
 
-- Measured on gh-aw: the blocks fly from the hypothetical tower to the UTC hour each workflow's compiled fuzzy cron
-  fires on weekdays; the tallest stack falls from 144 to 17, a dashed outline keeps the tower's height, and each hour
+- Measured on gh-aw: the blocks fly from the hypothetical tower to the UTC hour in each workflow's compiled fuzzy
+  cron on weekdays; the tallest stack falls from 144 to 17, a dashed outline keeps the tower's height, and each hour
   shows its count.
 - The scheduler's bands: a dashed outline marks 00–01 UTC, never chosen and empty; a purple band marks 02–05 UTC,
   weighted ×3; the busiest column is outlined: 17 at 05 UTC.

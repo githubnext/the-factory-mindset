@@ -223,7 +223,7 @@ window.CracktroDeck.slide({
     return {
       group: "process",
       notes:
-        "What: Version one of an agentic workflow is a spark: it runs, but it may break or waste work. In this synthetic weekly deck refresh, the trace shows three charts each fetching the same pull requests. Version two fetches once into a shared snapshot; the counter drops from three to one.\nWhy: A trace is the record of what the agent did. Read it, change one thing, check that the charts still match, then count again. Safety is never part of the experiment: the agent stays read-only and a person reviews the pull request in every version.\nWhen: Close Agents are Power Tools; this is the v1 tag on the opener's station. Press Next twice: read the trace, then ship version two. Move from that partnership to the factory definition.",
+        "What: Version one of an agentic workflow is a spark: it runs, but it may break or waste work. In this synthetic weekly deck refresh, the trace shows three charts each fetching the same pull requests. Version two fetches once into a shared snapshot; the counter drops from three to one.\nWhy: A trace is the record of what the agent did. Read it, change one thing, check that the charts still match, then count again. Safety is never part of the experiment: the agent stays read-only and a person reviews the pull request in every version.\nWhen: Close Agents are Power Tools; this is the v1 tag on the opener's station. Press Next twice: read the trace, then ship version two. Then move to the factory definition.",
       el: root,
       ...st,
       remaining() { return quiet() ? 0 : Math.max(0, DUR - (now - t0)); },

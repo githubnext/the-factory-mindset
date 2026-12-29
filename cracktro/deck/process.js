@@ -140,7 +140,7 @@ window.CracktroDeck.slide({
     };
     const MAP = [
       ["1", "Rails: the CI/CD you run", [560, 800], [600, BELT + 18], true],
-      ["2", "Clamp: swap in any engine", [560, 520], [SX - 96, TIP - 337], true],
+      ["2", "Clamp: swap the engine", [560, 520], [SX - 96, TIP - 337], true],
       ["3", "Blast shield: contain it", [1230, 590], [SX + 92, 700], false],
       ["4", "Exit gate: declared outputs", [1230, 670], [1330, 730], false],
       ["5", "Work order: a prompt", [560, 660], [640, 640], true],
@@ -204,7 +204,7 @@ window.CracktroDeck.slide({
     const SAY = [
       "A Copilot power drill hangs loose at the left, tilted and wobbling with sparks at its bit: one agent, held by hand. To its right a conveyor of grey pull request tiles runs under a gantry with an empty, dashed drill outline. The second heading line asks how agents join a production line.",
       "The drill swings into the gantry and is bolted in by two blue clamps, bit down inside a blast shield. The belt starts: pull requests pass under the bit and leave the station green, through an exit gate. The heading's second line becomes: Workflows bolt them to the line.",
-      "Six numbered blue pins map the band onto the station: 1 the belt, rails of the CI/CD you run; 2 the clamp, swap in any engine; 3 the blast shield, contain it; 4 the exit gate, declared outputs only; 5 the work order clipped to the post, a prompt; 6 the v1 tag, a spark to tune.",
+      "Six numbered blue pins map the band onto the station: 1 the belt, rails of the CI/CD you run; 2 the clamp, swap the engine; 3 the blast shield, contain it; 4 the exit gate, declared outputs only; 5 the work order clipped to the post, a prompt; 6 the v1 tag, a spark to tune.",
     ];
     const st = stepper(2, {
       el: root,

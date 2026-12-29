@@ -30,7 +30,7 @@ automate, and that the empty stations still lead into `#agents-on-actions`.
     ]
   },
   "evidence": [
-    { "id": "ev-ci", "level": "context", "claim": "GitHub Actions runs build, test and deploy workflows on push events with the same scripted steps each run.", "source": "cracktro/slides/automation-ci-cd.md:1" },
+    { "id": "ev-ci", "level": "context", "claim": "GitHub Actions workflows can run when code is pushed to a repository, to build and test it, and can also deploy, package or release the project.", "source": "https://docs.github.com/en/actions/get-started/continuous-integration (About continuous integration using GitHub Actions)" },
     { "id": "ev-rails", "level": "mechanism", "claim": "Agentic workflows run on the same Actions triggers, runners and permissions and end in a pull request a person reviews.", "source": "cracktro/slides/agents-on-actions.md:1" }
   ],
   "narrative": {

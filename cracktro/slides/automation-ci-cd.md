@@ -24,7 +24,7 @@ scripted steps, judgment, triage, docs drift, flaky tests, code cleanup, review 
 - Then why does the team still feel buried in work?
 - Because that line only runs what you can script. Sorting new issues, docs that drift, a flaky test, cleanup, getting a change ready for review: each needs judgment, so it still lands on someone's back.
 - Could that judgment work ride the same line?
-- Same triggers, same runners, same permissions. The stations are empty for now, and what comes out isn't a deploy but a pull request you review. Filling those stations means changing what we build: the process, not each change by hand.
+- Same triggers, same runners, same permission controls. The stations are empty for now, and what comes out isn't a deploy but a pull request you review. Filling those stations means changing what we build: the process, not each change by hand.
 
 #### Steps
 

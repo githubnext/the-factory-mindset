@@ -14,7 +14,7 @@ github/gh-aw@030f5fbce12609d01383913e50703ca804ef3b7c, which ships no refresh pl
 
 | Workflow file | Repo | Role in the slide | Signal mined |
 |---|---|---|---|
-| any `.github/workflows/*.md` with `safe-outputs: create-pull-request` | `github/gh-aw` | workflow PRs (purple) | merged PRs whose body carries `<!-- gh-aw-workflow-id`, `gh-aw-tracker-id` or `gh-aw-expires` |
+| any `.github/workflows/*.md` with `safe-outputs: create-pull-request` | `github/gh-aw` | workflow PRs (purple) | slide: the gh-aw history slide's unpublished rules; helper: merged PRs whose body carries `<!-- gh-aw-workflow-id`, `gh-aw-tracker-id` or `gh-aw-expires` |
 | Copilot coding agent (not a workflow) | `github/gh-aw` | grey: Copilot ← AW issue / ← human issue / no issue | merged PRs by `copilot-swe-agent`, split by the author of the linked closing issue |
 | Maintainers and contributors (not a workflow) | `github/gh-aw` | grey: other | every other merged PR |
 
@@ -45,7 +45,8 @@ github/gh-aw@030f5fbce12609d01383913e50703ca804ef3b7c, which ships no refresh pl
 - GitHub GraphQL `repository.pullRequests(states: MERGED)`: `createdAt`, `mergedAt`, `additions`, `deletions`, `body`,
   `author`, `closingIssuesReferences.author`.
 - Time to merge = `mergedAt − createdAt` (includes draft and CI time). Size = `additions + deletions` (lock files included).
-- Origin rules: body marker → workflow PR; else `copilot-swe-agent` author → Copilot, split by linked-issue author (a Bot
+- Origin rules of the helper (the slide's 2,724 follows the gh-aw history slide's broader, unpublished rules; see section 4):
+  body marker → workflow PR; else `copilot-swe-agent` author → Copilot, split by linked-issue author (a Bot
   author = workflow-written issue; none linked = no issue); else other. The Show evidence panel quotes
   `docs/src/content/docs/reference/footers.md` lines 61–68 at the pinned commit (line 63: the `gh-aw-workflow-id` marker).
 
@@ -115,7 +116,7 @@ Dossier for `#how-prs-land` (`.cracktro-work/` is gitignored, so it lives here).
 {
  "id": "how-prs-land",
  "workflows": [
-  "every gh-aw workflow with a create-pull-request safe output (gh-aw-workflow-id marker)"
+  "every gh-aw workflow with a create-pull-request safe output"
  ],
  "sources": [
   "gh-aw cracktro #how-prs-land @030f5fb",
@@ -130,7 +131,7 @@ Dossier for `#how-prs-land` (`.cracktro-work/` is gitignored, so it lives here).
   ],
   "problem": "Audiences assume agent-authored pull requests are huge diffs that pile up waiting for review.",
   "outcome": "Small, scoped agent work reaches main about as fast as everything else.",
-  "mechanism": "Agentic workflows open pull requests through the create-pull-request safe output, each carrying a gh-aw-workflow-id marker, and a person reviews and merges them like any other pull request.",
+  "mechanism": "Agentic workflows open pull requests through the create-pull-request safe output, and a person reviews and merges them like any other pull request.",
   "beneficiaries": "Maintainers who review and merge agent pull requests; teams deciding whether a factory can ship.",
   "success": [
    "Workflow PRs merge within the hour at the median",
@@ -146,7 +147,7 @@ Dossier for `#how-prs-land` (`.cracktro-work/` is gitignored, so it lives here).
   {
    "id": "e1",
    "level": "mechanism",
-   "claim": "Pull requests a gh-aw workflow opens keep a gh-aw-workflow-id marker in their body, so they can be found and counted.",
+   "claim": "gh-aw documents a gh-aw-workflow-id marker for finding workflow-created items in GitHub search; it does not say every workflow PR carries one.",
    "source": "github/gh-aw docs/src/content/docs/reference/footers.md L61-L68 @030f5fb"
   },
   {
@@ -174,10 +175,10 @@ Dossier for `#how-prs-land` (`.cracktro-work/` is gitignored, so it lives here).
    "level": "outcome",
    "claim": "The 2,724 workflow PRs merged in a median 55 min with a median 34 lines.",
    "value": "55 min / 34 lines",
-   "source": "GitHub API; origin by body marker",
+   "source": "GitHub API; origin by the gh-aw history slide's unpublished rules",
    "window": "same",
    "snapshot": "2026-11-13",
-   "uncertainty": "origin classification by marker; correlation, not causation"
+   "uncertainty": "origin rules are broader than the body marker and unpublished; marker-only re-measure (15 Dec 2026) finds 1,995 PRs, 50 min / 39 lines; correlation, not causation"
   },
   {
    "id": "e5",
@@ -229,7 +230,9 @@ Dossier for `#how-prs-land` (`.cracktro-work/` is gitignored, so it lives here).
    "correlation, not causation: workflows scope their own PRs",
    "lines are not review effort",
    "lock files included in size",
-   "merge time includes CI and draft time"
+   "merge time includes CI and draft time",
+   "merged PRs only: closed and still-open PRs are not counted",
+   "the 2,724 workflow PRs follow the gh-aw history slide's unpublished rules, not the documented marker; marker-only counting finds 1,995"
   ]
  },
  "concepts": [

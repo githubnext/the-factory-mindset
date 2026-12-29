@@ -16,10 +16,10 @@ factory mindset, intent, process, trusted features, reviewed pull requests, agen
 
 #### Captions
 
-- We've made the process safe and woven agents into review. Step back: most of us still place every tile of code by hand, one at a time. Is that really the job?
+- We've made the process safe and woven agents into review. Step back: many of us still place code by hand, one tile at a time. Is that really the job?
 - It's the translation step: read the request, turn it into code, place one piece, then the next. Slow, a bit crooked, and it stops when you stop.
 - So where do your hands go instead, if not on the code?
-- On the press. Each intent prints a pull request; you tune the process and review its output. Most pile up checked, some go back. Fix the press once, and every later PR improves. Next: keeping it running steadily.
+- On the press. Each intent prints a pull request; you tune the process and review its output. Most pile up checked, some go back. Fix the press once, and every later PR runs through the fix. Next: keeping it running steadily.
 
 #### Steps
 
