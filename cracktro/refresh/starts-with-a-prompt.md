@@ -33,20 +33,20 @@ weekly machine are illustrative and labelled so on stage; the example file `.git
     ]
   },
   "evidence": [
-    { "id": "ev-prompt", "level": "context", "claim": "This slide was produced from the chat request 'Add a slide on how the factory is built'.", "source": "cracktro/slides/starts-with-a-prompt.md:1" },
+    { "id": "ev-prompt", "level": "context", "claim": "This slide was produced from the chat request 'Add a slide on how the factory is built'.", "source": "user request, quoted in intent.provenance" },
     { "id": "ev-skill", "level": "mechanism", "claim": "The deck is built by the cracktro agent skill, a SKILL.md with scripts, checks and guides, pinned per release.", "source": ".github/cracktro.md:1" },
     { "id": "ev-skills-fm", "level": "mechanism", "claim": "gh-aw frontmatter skills: installs skills in the activation job before the agent runs.", "source": "github/gh-aw docs/src/content/docs/reference/frontmatter.md L350-L356 @030f5fb" },
-    { "id": "ev-safe", "level": "mechanism", "claim": "The agent cannot write directly; a create-pull-request safe output opens a PR that a person reviews.", "source": "cracktro/slides/safety-and-control.md:1" }
+    { "id": "ev-safe", "level": "mechanism", "claim": "The agent cannot write directly; a create-pull-request safe output opens a PR that a person reviews.", "source": "https://github.github.com/gh-aw/reference/safe-outputs/" }
   ],
   "narrative": {
     "patterns": ["transformation"],
-    "thesis": "A factory starts as a chat prompt you notice you are retyping: harden it into a skill anyone can load, then bolt it to a scheduled workflow that ends in a pull request you review.",
+    "thesis": "A factory starts as a chat prompt you notice you are retyping: harden it into a skill anyone can reuse, then bolt it to a scheduled workflow that ends in a pull request you review.",
     "structure": "tension",
     "techniques": ["extended-metaphor", "foreshadowing"],
     "limits": ["Conceptual picture: retyped copies, weekly cadence and the workflow file are illustrative", "A person still reviews every pull request the workflow opens"],
     "beats": [
       { "assertion": "Every factory starts as a prompt you keep retyping.", "visual": "The same chat bubble drops again and again into a slumping pile; the bottom one is marked the real prompt.", "evidence": ["ev-prompt"] },
-      { "assertion": "Capturing what worked as a skill makes it reusable by anyone or any agent.", "visual": "A press squashes the pile into one bolted SKILL.md plate, with crushed bubbles still under it.", "evidence": ["ev-skill"] },
+      { "assertion": "Capturing what worked as a skill makes it reusable by anyone, including through an agent that supports skills.", "visual": "A press squashes the pile into one bolted SKILL.md plate, with crushed bubbles still under it.", "evidence": ["ev-skill"] },
       { "assertion": "An agentic workflow puts that skill on a schedule and can only hand back a pull request.", "visual": "The plate drops into the skills: slot of a large weekly clock machine; one pull request per full turn, week 1 then week 2, lands on the You review tray and the hand rests on Monday.", "evidence": ["ev-skills-fm", "ev-safe"] }
     ]
   },

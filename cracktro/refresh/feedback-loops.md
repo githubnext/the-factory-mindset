@@ -37,7 +37,7 @@ evals) still match the review loop shown on `cracktro/slides/ready-for-review.md
   ],
   "narrative": {
     "patterns": ["transformation", "prevention"],
-    "thesis": "An agent left open loop can drift off its intent; tie it to CI, tests, reviewers and evals and the measured error pulls it back toward it. Reliability lives in the loop.",
+    "thesis": "An agent left open loop can drift off its intent; tie it to CI, tests, reviewers and evals and the measured error pulls it back toward it. Reliability depends on the loop, not on the agent alone.",
     "structure": "reversal",
     "techniques": ["extended-metaphor", "juxtaposition", "callback"],
     "limits": ["Illustrative shapes, not measured traces", "Real loops can also thrash if the correction is too strong; said in the captions and notes", "The sources show that drift happens in some settings and that validation helps; neither measures the drawn trace, coding agents converging, or how much a sensor helps", "The goal-drift study uses a simulated task, not repository work"],
@@ -57,7 +57,7 @@ evals) still match the review loop shown on `cracktro/slides/ready-for-review.md
     },
     {
       "stars": 9, "selected": true, "name": "Agent on a spring tether", "metaphor": "a drifting cart tethered to a rail",
-      "mechanics": "One agent marker drifts off the intent rail; a sensor trolley and spring snap it back with damped wiggles",
+      "mechanics": "One agent marker drifts off the intent rail; a sensor trolley and spring pull it back with damped wiggles",
       "rationale": "One physical image carries the whole idea (drift, measured gap, pull-back, overshoot, settle) without a second lesson; the runner-up block diagram teaches vocabulary, not the feeling of drift.",
       "scores": { "intent": 3, "mapping": 3, "evidence": 2, "surprise": 3, "comprehension": 3, "originality": 3, "feasibility": 3 },
       "visual": { "techniques": ["illustration", "dot-plot", "line-chart"], "composition": "superposed", "animation": "progressive-reveal",

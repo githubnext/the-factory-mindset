@@ -5,7 +5,7 @@ description: Story dossier for the closing "Stop hand-holding power tools. Build
 
 # Refresh "Stop hand-holding power tools. Build the factory that ships reviewed PRs."
 
-Conceptual closing slide. It shows no data values, so there is nothing to recompute. Recheck only that the
+Conceptual closing slide, tagged Illustrative on stage. It shows no data values, so there is nothing to recompute. Recheck only that the
 three-level metaphor (agent = power tool, agentic workflow = line of machine tools, many workflows = factory) still
 matches the talk's own wording in `cracktro/slides/factory-definition.md`, `cracktro/slides/factory-mindset.md` and
 the original "The Factory Mindset.pptx" closing slide.
@@ -101,7 +101,7 @@ the original "The Factory Mindset.pptx" closing slide.
     "data": "None: conceptual illustration.",
     "intent": ["hierarchy"],
     "patterns": ["journey"],
-    "inventory": "Neighbours: #delivered-is-not-adopted is a measured unit chart; #factory-definition is a conveyor diagram. The zoom differs from both."
+    "inventory": "Neighbours: #delivered-is-not-adopted is a measured sankey; #factory-definition is a conveyor diagram. The zoom differs from both."
   },
   "review": {
     "stage": "plan",

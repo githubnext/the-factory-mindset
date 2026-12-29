@@ -50,11 +50,8 @@ window.CracktroDeck.slide({
       .${P}-s1 .${P}-cop .${P}-blk { fill: var(--u-canvas); stroke: var(--u-ink-3); stroke-width: 4; stroke-dasharray: 12 8; transition: fill .4s 2s, stroke .4s 2s, stroke-width 0s 2s, stroke-dasharray 0s 2s; }
       .${P}-s1 .${P}-cop .${P}-fin { fill: var(--u-canvas); transition-delay: 2s; }
       .${P}-inner { transition: opacity .5s; }
-      .${P}-s1 .${P}-cop .${P}-inner { opacity: .5; transition-delay: 2s; }
+      .${P}-s1 .${P}-cop .${P}-inner { opacity: .75; transition-delay: 2s; }
       /* step 2 is about the output: the engine keeps its place and gives up the highlight */
-      .${P}-card { transition: opacity .5s; }
-      .${P}-s2 .${P}-card { opacity: .4; }
-      .${P}-s2 .${P}-cop .${P}-y { opacity: .4; transition: transform .8s cubic-bezier(.45,0,.3,1), opacity .5s; }
       .${P}-s2 .${P}-cla .${P}-blk { fill: var(--u-canvas); stroke: var(--u-ink); }
       .${P}-s2 .${P}-cla .${P}-fin { fill: var(--u-ink); }
       .${P}-s2 .${P}-cla .${P}-shake { animation: ${P}-shake .14s linear 0s 6; }
@@ -202,12 +199,12 @@ window.CracktroDeck.slide({
     const SAY = [
       "Side view of a car on an assembly-line belt, its engine bay open under an overhead hoist rail labelled GitHub Actions. GitHub Copilot, the default engine, sits in the bay on the hoist chain, in orange, the colour of what changes. In blue, the parts that stay: a firewall bulkhead behind the engine, a locked read-only repo token wired through it, and a safe outputs gate on the exhaust. Above the gate a dashed pull request box waits. A card shows the workflow line engine: copilot.",
       "The line flips to engine: claude. The hoist lifts Copilot out of the bay and parks it to the right as a dashed ghost; Claude Code rolls in from the left and drops into the same bay. The firewall, the repo token and the safe outputs gate never move. A note on the card: credentials, models and network allow-list may change too.",
-      "Claude Code runs. The workflow card and the parked Copilot engine dim. Output flows green along the exhaust to the large safe outputs gate, which turns green and reads checked, and the pull request above it lights up: the only way out.",
+      "Claude Code runs. Output flows green along the exhaust to the large safe outputs gate, which turns green and reads checked, and the pull request above it lights up: the output this workflow declares.",
     ];
     return {
       group: "process",
       notes:
-        "What: The engine is one line in the workflow file. Copilot is the default; change engine: copilot to engine: claude and the same Actions run hoists in Claude Code. Codex and Pi work the same way. Credentials, models and network allow-list entries can change with the engine.\nWhy: The guardrails belong to the workflow, not the engine: the agent runs behind a firewall, reads the repository with a read-only token, and a separate safe-outputs job checks every write. So trying a new agent is not a new platform or a new security review. Billing: Actions minutes pay for the runner; inference bills with the engine (Copilot AI Credits, or the provider's own account).\nWhen: Right after the empty CI/CD stations. Press once to flip the line and watch the swap; point at the blue parts that stay in place. Press again to show the output leaving only as a pull request, then ask what goes on inside that engine.",
+        "What: The engine is one line in the workflow file. Copilot is the default; change engine: copilot to engine: claude and the same Actions run hoists in Claude Code. Codex and Pi work the same way. Credentials, models and network allow-list entries can change with the engine.\nWhy: The guardrails belong to the workflow, not the engine: the agent runs behind a firewall, reads the repository with a read-only token, and a separate safe-outputs job checks every write. So trying a new agent is not a new platform; still review the new provider, its credentials and its network rules. Billing: Actions minutes pay for the runner; inference bills with the engine (Copilot AI Credits, or the provider's own account).\nWhen: Right after the empty CI/CD stations. Press once to flip the line and watch the swap; point at the blue parts that stay in place. Press again to show the one output this workflow declares, a pull request, passing the gate, then ask what goes on inside that engine.",
       el: root,
       ...stepper(2, {
         onStep(k, n, o) {

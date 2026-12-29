@@ -137,7 +137,7 @@ window.CracktroDeck.slide({
       s("g", { class: "s-st-root" }, s("path", { class: "s-st-fac", d: facD(CX, BASE, size[0]) }), ...door(CX, BASE, size[0])),
       s("g", { class: "s-st-x0" }, tx(CX + 108, BASE - 22, "s-st-t s-st-bl", "A working factory"), tx(1836, 880, "s-st-n", "\u2191 the next hundred repos", "end")),
       count("s-st-x1", total(NEAR)), count("s-st-x2", total(GENS)),
-      s("rect", { class: "s-st-tag", x: 1642, y: 120, width: 214, height: 44, rx: 6 }), tx(1749, 150, "s-st-k", "Illustrative", "middle"));
+      s("rect", { class: "s-st-tag", x: 1412, y: 120, width: 444, height: 44, rx: 6 }), tx(1634, 150, "s-st-k", "Illustrative · not a count", "middle"));
 
     const root = frame("u-process s-st", eyebrow("One repo to many"),
       h("h2", { class: "u-h s-st-h" }, h("span", {}, "Copy a working factory."), " ", h("span", { class: "u-em" }, "Don't hand-build the next hundred.")),
@@ -152,7 +152,7 @@ window.CracktroDeck.slide({
     };
 
     const SAY = [
-      "Two scenes on one floor, tagged Illustrative. On the left, labelled By hand, one factory at a time: a finished brick factory, and beside it a person on scaffolding laying bricks on the dashed outline of a second, two rows up. At centre right stands one blue working factory with a green merge door and a person in it, under a fan of empty dots marked the next hundred repos.",
+      "Two scenes on one floor, tagged Illustrative, not a count. On the left, labelled By hand, one factory at a time: a finished brick factory, and beside it a person on scaffolding laying bricks on the dashed outline of a second, two rows up. At centre right stands one blue working factory with a green merge door and a person in it, under a fan of empty dots marked the next hundred repos.",
       "The working factory buds. Lines branch out, doubling each generation: two, four and eight copies, fourteen in all, each the same shape with the same green door. In the same time the hand-builder has laid one more row of bricks.",
       "Three more doublings, sixteen, thirty-two and sixty-four: 126 copies fill the fan, past the next hundred. The hand-builder has laid another row and is still on the second one.",
     ];

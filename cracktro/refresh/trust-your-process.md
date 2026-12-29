@@ -22,7 +22,7 @@ Illustrative arithmetic, labelled on stage ("Illustrative arithmetic · not meas
     "provenance": ["The Factory Mindset talk: 'If every PR needs deep human review, you don't trust your process' and 'Improve your process. Accelerate your factory.'", "cracktro/slides/trust-your-process.md"],
     "problem": "Teams adopting agents still give every agent pull request an hour of line-by-line review, so human attention caps throughput.",
     "outcome": "Viewers see that trusted checks could turn the same hour of attention from one deep review into many skims that still involve a human look.",
-    "mechanism": "CI, tests, an agent code reviewer, an agent security reviewer and safe outputs do the deep work before a human looks at intent, summary and evidence.",
+    "mechanism": "CI, tests, an agent code reviewer and an agent security reviewer do the deep work, and safe outputs limit what the agent can write, before a human looks at intent, summary and evidence.",
     "beneficiaries": "Developers and engineering leaders who review pull requests and are weighing agent throughput.",
     "success": ["A viewer can sketch one blue slab breaking into 120 green tiles", "A viewer can name a check that would let them skim their next PR"],
     "questions": ["What has to be true before a thirty-second look at a pull request is enough?"],
@@ -39,8 +39,7 @@ Illustrative arithmetic, labelled on stage ("Illustrative arithmetic · not meas
       "source": "cracktro/slides/aspire-qa-loops.md; cracktro/slides/safety-and-control.md"
     },
     {
-      "id": "ev-arithmetic",
-      "level": "outcome",
+      "id": "ev-arithmetic", "level": "context",
       "claim": "Illustrative arithmetic only: 60 minutes ÷ 30 seconds = 120 skims versus 1 deep review, assuming small PRs.",
       "source": "conceptual premise from the talk; not measured"
     }
@@ -50,10 +49,10 @@ Illustrative arithmetic, labelled on stage ("Illustrative arithmetic · not meas
     "thesis": "If trusted checks cut review to 30 seconds, one hour covers 120 small PRs: the same human attention, spent on a skim the checks have earned.",
     "structure": "recognition",
     "techniques": ["juxtaposition", "specificity"],
-    "limits": ["Illustrative arithmetic, not a measurement", "Assumes small PRs and no context switches", "The human still looks; checks do not replace review"],
+    "limits": ["Illustrative arithmetic, not a measurement", "Assumes small PRs and no context switches", "The human still looks, and goes deep when evidence is thin; checks do not replace review", "Safe outputs limit what the agent can write; they do not review the change"],
     "beats": [
       { "assertion": "Reading every line spends a whole hour of attention on one pull request.", "visual": "120 thirty-second squares fill blue across the full width and set into one slab: 1 PR, 60 min.", "evidence": ["ev-arithmetic"] },
-      { "assertion": "Named checks do the deep work first.", "visual": "One thin row of five checks ticks green; each tick opens a crack in the slab below it.", "evidence": ["ev-checks"] },
+      { "assertion": "Named checks do the deep work first, and safe outputs limit the writes.", "visual": "One thin row of five checks ticks green; each tick opens a crack in the slab below it.", "evidence": ["ev-checks"] },
       { "assertion": "If thirty seconds is then enough, the same hour covers 120 small PRs, and you still look at each.", "visual": "The slab shatters in place into 120 green tiles; counter 1 to 120; '60 min ÷ 30 s = 120'.", "evidence": ["ev-arithmetic"] },
       { "assertion": "Improve your process, accelerate your factory.", "visual": "The close appears on its own line under the tiles.", "evidence": ["ev-checks"] }
     ]

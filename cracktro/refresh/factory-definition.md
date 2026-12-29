@@ -47,7 +47,7 @@ node .agents/skills/cracktro/card/finish.mjs factory-definition --shared --story
   },
   "evidence": [
     {"id": "definition", "level": "context", "claim": "The talk defines a software factory as made of human agent processes.", "source": "The Factory Mindset.pptx definition slide (user-supplied brief)"},
-    {"id": "review", "level": "mechanism", "claim": "gh-aw agents run read-only; a separate safe-outputs job opens the pull request that people review and merge.", "source": "https://github.github.com/gh-aw/reference/safe-outputs/"}
+    {"id": "review", "level": "mechanism", "claim": "gh-aw agents run read-only; a separate safe-outputs job opens the pull request; human sign-off is this factory definition's rule, since safe outputs can also be configured to merge.", "source": "https://github.github.com/gh-aw/reference/safe-outputs/"}
   ],
   "narrative": {
     "patterns": ["transformation"],

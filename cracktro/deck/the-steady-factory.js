@@ -116,7 +116,7 @@ window.CracktroDeck.slide({
 
     const root = frame("u-process s-sf", eyebrow("Bursts to subscriptions"),
       h("span", { class: "u-pill s-sf-tag" }, "Conceptual, not measured"),
-      h("h2", { class: "u-h s-sf-h" }, h("span", {}, "Bursts jam the review queue."), " ",
+      h("h2", { class: "u-h s-sf-h" }, h("span", {}, "Bursts can jam the review queue."), " ",
         h("span", { class: "u-em s-sf-em" }, "A steady tap ships every day.")),
       // the opening question sits over the second heading line, outside the h2, so the heading itself stays the claim
       h("p", { class: "u-h s-sf-h s-sf-q" }, "Why run agents slow and steady?"),
@@ -179,7 +179,7 @@ window.CracktroDeck.slide({
     const SAY = [
       "Tagged conceptual, not measured. Two sides start the same: three Copilot agents, a tank of 21 pull requests, a funnel whose narrow neck is the same reviewers, and seven empty slots. Left is labelled Burst: 21 pull requests at once; right, Steady: 21 pull requests, one a day. Only the release rate differs. The heading asks why run agents slow and steady.",
       "The floor of the left tank slides open and all 21 pull requests fall at once. Tiles wedge crosswise in the neck, marked Jammed; more heap up behind them, and six spill onto the floor as pink tiles: stale, conflicting, unread. One pull request got through and sits merged in the first slot.",
-      "The blue tap on the right tank opens and lets one pull request through at a time. Each slides through the neck, marked Keeping up, and lands green in the next slot, Monday through Sunday: seven merged. The other fourteen wait in the tank. The heading answers: a steady tap ships every day.",
+      "The blue tap on the right tank opens and lets one pull request through at a time. Each slides through the neck, marked Keeping up, and lands green in the next slot, Monday through Sunday: seven merged. The other fourteen wait in the tank. The heading answers: bursts can jam the review queue; a steady tap ships every day.",
     ];
     const st = stepper(2, {
       el: root,
@@ -188,7 +188,7 @@ window.CracktroDeck.slide({
     });
     return {
       group: "steady",
-      notes: "What: Same agents, same 21 pull requests, same reviewers at the neck; only the release rate differs. Released at once, the neck jams, some spill and one ships. Released one a day, seven land merged in a week and fourteen wait their turn in the tank. Conceptual picture, not measured: the counts are drawing choices.\nWhy: Open the band with its claim: the factory pays off by being predictable and manageable, so meter agents to what the team can absorb instead of unleashing a swarm.\nWhen: Opens The Steady Factory band, before steady throughput. Press Next twice: drop the burst, then open the tap.",
+      notes: "What: Same agents, same 21 pull requests, same reviewers at the neck; only the release rate differs. In this picture, released at once, the neck jams, some spill and one ships. Released one a day, seven land merged in a week and fourteen wait their turn in the tank. Conceptual picture, not measured: the counts are drawing choices, and one against seven assumes conflicts and rework slow the burst.\nWhy: Open the band with its claim: a burst can overload review, so meter agents to what the team can absorb instead of unleashing a swarm.\nWhen: Opens The Steady Factory band, before steady throughput. Press Next twice: drop the burst, then open the tap.",
       el: root,
       ...st,
       remaining() {

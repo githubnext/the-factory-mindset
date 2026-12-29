@@ -35,6 +35,7 @@ window.CracktroDeck.slide({
     .s-fm-k { font: 400 22px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; fill: var(--u-ink-3); }
     .s-fm-v { font: 400 38px/1 var(--display); letter-spacing: -0.02em; fill: var(--u-ink); }
     .s-fm-st { font: 400 26px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; fill: var(--u-ink-3); }
+    .s-fm-tag { fill: var(--u-canvas); stroke: var(--u-ink-3); stroke-width: 2; }
     .s-fm-k, .s-fm-v, .s-fm-st { paint-order: stroke; stroke: var(--u-canvas); stroke-width: 8px; stroke-linejoin: round; }
 
     .active .s-fm-drill { animation: s-fm-buzz .12s linear var(--s-fm-l12, infinite); }
@@ -178,7 +179,9 @@ window.CracktroDeck.slide({
     const coneA = s("path", { class: "s-fm-cone" }), coneB = s("path", { class: "s-fm-cone" });
     const svg = s("svg", { class: "s-fm-svg", viewBox: "0 0 1920 1080", "aria-hidden": "true" },
       s("defs", {}, s("clipPath", { id: clipId }, s("circle", { cx: 0, cy: 0, r: RL }))),
-      gC, coneB, coneA, gB, gA, lA, lB, lC, lP);
+      gC, coneB, coneA, gB, gA, lA, lB, lC, lP,
+      s("rect", { x: 1642, y: 40, width: 214, height: 44, rx: 6, class: "s-fm-tag" }),
+      s("text", { x: 1749, y: 70, "text-anchor": "middle", class: "s-fm-k" }, "Illustrative"));
 
     // camera states per step: lens centre (cx, cy) and radius r on stage, opacity o; the factory's anchor is its
     // highlighted window, and r 400 means actual size; l scales the two lens captions, which end faded
@@ -265,7 +268,7 @@ window.CracktroDeck.slide({
     [["l12", .12], ["l25", .25], ["l30", .3], ["l1", 6]].forEach(([k, c]) => slideEl.style.setProperty(`--s-fm-${k}`, n(c)));
 
     const SAY = [
-      "Inside a round lens, one Copilot power drill, held level on its handle, bores into a single pull request tile while sparks fly. Label: One agent, a power tool.",
+      "Tagged Illustrative. Inside a round lens, one Copilot power drill, held level on its handle, bores into a single pull request tile while sparks fly. Label: One agent, a power tool.",
       "The camera pulls back. The drill shrinks into a small lens at upper left, joined by a green dashed zoom cone to the Code station of a larger lens: three Copilot machine tools, triage, code and review, stamp pull requests that ripen to green on a moving belt. Label: One agentic workflow, a line of machine tools.",
       "The camera pulls back again. Drill and belt shrink into two quiet outlined lenses at the left, without station names, and the belt's cone points into one highlighted window of a sawtooth-roofed factory that fills the stage. Starting there, all 28 windows light in turn, each a small line of three stations, and stay lit. Reviewed pull requests roll out of the door to a person, who merges them onto a tall green stack. Labels: Many workflows, a factory. Reviewed PRs, a person merges.",
     ];

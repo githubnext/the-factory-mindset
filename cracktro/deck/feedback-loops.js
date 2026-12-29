@@ -81,7 +81,7 @@ window.CracktroDeck.slide({
       s("circle", { cx: 0, cy: 0, r: 34, class: `${P}-mk` }),
       s("g", { class: `${P}-mki` }, aw.icon("copilot", 0, 0, 36, null)));
 
-    const kicker = ["Open loop · no sensor · fire and forget", "Sensor wired in · it measures the gap", "Closed loop · snapped back · corrected"];
+    const kicker = ["Open loop · no sensor · fire and forget", "Sensor wired in · it measures the gap", "Closed loop · pulled back · corrected"];
     const kickEl = tx(64, 392, `${P}-k ${P}-ko`, kicker[0]);
 
     const chart = s("g", { "data-cr-chart": "" },
@@ -100,14 +100,14 @@ window.CracktroDeck.slide({
       // outside the ghost group, so the label keeps full contrast when the drift fades
       rv(0, RUN_MS, null, tx(XE + 50, YE - 64, `${P}-k ${P}-mo`, "Drifted off intent", "end")),
       rv(1, 300, 1,
-        s("path", { d: `M${XE + 62} ${YE} L${XE + 74} ${YE} L${XE + 74} ${RY - 50} L${XE + 62} ${RY - 50}`, class: `${P}-brk` }),
+        s("path", { d: `M${XE + 62} ${YE} L${XE + 74} ${YE} L${XE + 74} ${RY} L${XE + 62} ${RY}`, class: `${P}-brk` }),
         tx(XE - 50, (YE + RY) / 2 - 10, `${P}-k ${P}-mo`, "Error", "end"),
         tx(XE - 50, (YE + RY) / 2 + 22, `${P}-m ${P}-mo`, "intent − output", "end")),
       rv(1, 0, null,
         tx(X1 + 60, RY + 92, `${P}-m ${P}-mg`, "Sensor · CI · tests · agent reviewers · evals", "end")),
       trolleyG,
       s("path", { d: line(closedF), class: `${P}-trail ${P}-tg`, "clip-path": `url(#${P}-cc)` }),
-      // the spring left behind where the sensor pulled hardest: the snap back and the damped overshoot
+      // the spring left behind where the sensor pulled hardest: the pull back and the damped overshoot
       SNAPS.map(([t, label], i) => rv(2, Math.round(t * RUN_MS), null,
         s("path", { d: springD(xOf(t), yOf(closedF, t)), class: `${P}-spring ${P}-snap` }),
         tx(xOf(t), i ? yOf(closedF, t) + 50 : RY + 44, `${P}-m ${P}-mg`, label, "middle"))),
@@ -173,7 +173,7 @@ window.CracktroDeck.slide({
     const SAY = [
       "Illustrative, not measured. A blue dotted rail is the intent, the spec in the issue. An agent marker sets off along it with no sensor, fire and forget; each orange dot is one agent round, and the dots wander further and further above the rail until the marker ends far off, labelled drifted off intent.",
       "Sensor wired in. A green trolley appears on the rail under the drifted agent, tied to it by a stretched green spring; below the rail it is labelled sensor: CI, tests, agent reviewers, evals. An orange bracket marks the gap as the error, intent minus output.",
-      "Closed loop. The orange drift fades to a ghost, still labelled drifted off intent, and the agent runs again, the trolley riding the rail beneath it on its spring. It starts to drift, the spring snaps it back, it overshoots below the rail, wiggles smaller and smaller, leaving thin green springs labelled pulled back and overshoot, damped, and a trail of green dots reaches the target ring with a check: corrected toward intent. The trolley parks beside the landed agent. A rotated label on the left reads plus or minus off intent: above or below the rail are both off target.",
+      "Closed loop. The orange drift fades to a ghost, still labelled drifted off intent, and the agent runs again, the trolley riding the rail beneath it on its spring. It starts to drift, the spring pulls it back, it overshoots below the rail, wiggles smaller and smaller, leaving thin green springs labelled pulled back and overshoot, damped, and a trail of green dots reaches the target ring with a check: corrected toward intent. The trolley parks beside the landed agent. A rotated label on the left reads plus or minus off intent: above or below the rail are both off target.",
     ];
     const st = stepper(LAST, {
       onStep: (k, n, o) => {
@@ -193,7 +193,7 @@ window.CracktroDeck.slide({
     return {
       group: "review",
       notes:
-        "What: Illustrative, not measured. With no sensor an agent can drift off its intent round after round; tie it to CI, tests, agent reviewers and evals and the measured gap, the error, pulls the next round back toward it. Published tests found some goal drift in every model they evaluated, though the best agent held its goal almost perfectly; GitHub's docs say Copilot is more likely to produce good pull requests when it can build, test and validate its changes. Neither measures the curve drawn here. If someone asks for control theory: intent is the setpoint, the agent the plant, mostly proportional correction does the work, a little integral clears lingering drift, a little derivative damps overshoot; too much gain thrashes, too little never arrives.\nWhy: Reliability is a property of the loop you build, not of the agent or a longer prompt.\nWhen: After ready for review's review loop; press once to wire the sensor, once to let it snap back, then hand over to the loop inside a single agent run.",
+        "What: Illustrative, not measured. With no sensor an agent can drift off its intent round after round; tie it to CI, tests, agent reviewers and evals and the measured gap, the error, pulls the next round back toward it. Published tests found some goal drift in every model they evaluated, though the best agent held its goal almost perfectly; GitHub's docs say Copilot is more likely to produce good pull requests when it can build, test and validate its changes. Neither measures the curve drawn here. If someone asks for control theory: intent is the setpoint, the agent the plant, mostly proportional correction does the work, a little integral clears lingering drift, a little derivative damps overshoot; too much gain thrashes, too little never arrives.\nWhy: Reliability depends on the loop you build, not on the agent alone or a longer prompt.\nWhen: After ready for review's review loop; press once to wire the sensor, once to watch it get pulled back, then hand over to the loop inside a single agent run.",
       el: root,
       ...st,
       remaining() { return settled ? 0 : Math.max(0, (step === 1 ? 750 : RUN_MS + 450) - (now - t0)); },

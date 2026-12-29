@@ -23,21 +23,21 @@ schedule, weekly, trigger, safe outputs, pull request, review, cracktro, how a f
 - Designing a factory sounds like a big platform project. Where does it actually start?
 - With a prompt you keep retyping. This slide began as one in chat: "Add a slide on how the factory is built." Typing it a third time is the signal.
 - But a chat is gone once you close it. How does that become repeatable?
-- Harden what worked into a skill: SKILL.md plus scripts, checks and guides that an agent loads when needed. Now anyone, or any agent, can rerun it.
+- Harden what worked into a skill: SKILL.md plus scripts, checks and guides that an agent loads when needed. Now anyone can rerun it, or hand it to an agent that supports skills.
 - And the factory part? Somebody still has to type the prompt.
 - Not anymore. An agentic workflow lists that same skill, runs it on a schedule and may only open a pull request you review. Let's see how that first run goes.
 
 #### Steps
 
 - A press comes down on the slumped pile of identical bubbles and squashes it into one bolted blue plate: SKILL.md,
-  + scripts, checks, guides. A few crushed bubbles stick out under it. Caption: Reusable, anyone, any agent loads it.
+  + scripts, checks, guides. A few crushed bubbles stick out under it. Caption: Reusable, anyone can reuse it.
 - The plate drops into the skills: slot of a large weekly clock machine marked on: schedule: weekly. The hand makes
   one full turn per week and stops on Monday, when one green pull request drops onto a tray marked You review: week 1, then
   week 2. The hand rests on Monday. Caption: Automated, nobody types it.
 
 #### Reading
 
-[{"type":"text","text":"Illustrative picture in three steps. One-off, you retype it every time: the same chat bubble, \"Add a slide on how the factory is built\", drops again and again into a pile that slumps, and one copy slides off the side. The bottom bubble is this slide's real prompt. Reusable, anyone, any agent loads it: a press squashes the pile into one bolted plate, SKILL.md plus scripts, checks and guides, with a few crushed bubbles still visible under it. Automated, nobody types it: the plate drops into the skills: slot of a large weekly clock machine marked on: schedule: weekly, and each time the hand comes round to Monday the machine puts out a pull request, week 1 then week 2, onto a tray marked You review."}]
+[{"type":"text","text":"Illustrative picture in three steps. One-off, you retype it every time: the same chat bubble, \"Add a slide on how the factory is built\", drops again and again into a pile that slumps, and one copy slides off the side. The bottom bubble is this slide's real prompt. Reusable, anyone can reuse it: a press squashes the pile into one bolted plate, SKILL.md plus scripts, checks and guides, with a few crushed bubbles still visible under it. Automated, nobody types it: the plate drops into the skills: slot of a large weekly clock machine marked on: schedule: weekly, and each time the hand comes round to Monday the machine puts out a pull request, week 1 then week 2, onto a tray marked You review."}]
 
 #### Visualization
 

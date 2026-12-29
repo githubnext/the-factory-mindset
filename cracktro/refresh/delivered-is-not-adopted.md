@@ -169,7 +169,7 @@ Dossier for `#delivered-is-not-adopted` (`.cracktro-work/` is gitignored, so it 
   {
    "id": "e3",
    "level": "outcome",
-   "claim": "3,825 (72.9%) were accepted with no person asked (2,972 at delivery, 842 not applicable, 11 bot or legacy); 782 (14.9%) pending or unknown; 479 (9.1%) rejected.",
+   "claim": "3,825 (72.9%) were accepted with no person asked (2,972 at delivery, 842 not applicable, 11 bot or legacy); 782 (14.9%) pending or unknown; 479 (9.1%) marked rejected.",
    "value": "72.9% · 14.9% · 9.1%",
    "source": "metrics/lifecycle.json totals",
    "window": "17 Nov – 3 Dec 2026",
@@ -215,7 +215,7 @@ Dossier for `#delivered-is-not-adopted` (`.cracktro-work/` is gitignored, so it 
     "visual": "the widest ribbon turns grey, labelled 3,825 no person asked · 72.9% with its three parts"
    },
    {
-    "assertion": "Hundreds have no answer yet and some were rejected; unknown is not zero.",
+    "assertion": "Hundreds have no answer yet and some are marked rejected, by people or automation; unknown is not zero.",
     "evidence": [
      "e3"
     ],
@@ -233,7 +233,9 @@ Dossier for `#delivered-is-not-adopted` (`.cracktro-work/` is gitignored, so it 
   "limits": [
    "one repository's own fleet, two weeks",
    "partial coverage: 841 runs unavailable",
-   "one snapshot; states keep moving after it"
+   "one snapshot; states keep moving after it",
+   "the 7 Dec snapshot does not separate people from automation among the 479 marked rejected",
+   "later live read, not the snapshot: lifecycle.jsonl on memory/output-lifecycle, read 29 Dec 2026, has 636 records with coverage available and state rejected; counting adoption.actor gives 403 github-actions[bot], 57 people and 176 with no actor (152 dismissed reviews, 24 replaced states)"
   ]
  },
  "concepts": [

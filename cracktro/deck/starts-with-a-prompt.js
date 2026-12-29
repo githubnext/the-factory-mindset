@@ -151,7 +151,7 @@ window.CracktroDeck.slide({
       avatar(1538, 520, 40),
       text("s-swp-you", 1596, 537, "You review"));
 
-    const caps = [["One-off", "You retype it every time"], ["Reusable", "Anyone, any agent loads it"], ["Automated", "Nobody types it"]]
+    const caps = [["One-off", "You retype it every time"], ["Reusable", "Anyone can reuse it"], ["Automated", "Nobody types it"]]
       .map(([name, say]) => s("g", { class: "s-swp-cap" }, text("s-swp-name", 62, 590, name), text("s-swp-say", 66, 658, say)));
     const ill = s("g", { class: "s-swp-ill" },
       s("rect", { x: 1668, y: 44, width: 188, height: 40, rx: 20 }),
@@ -199,7 +199,7 @@ window.CracktroDeck.slide({
     };
     const SAY = [
       "The same chat bubble, \"Add a slide on how the factory is built\", drops again and again into a pile that slumps; one copy has slid off the side. The bottom one, tinted blue, is this slide's real prompt; the copies are illustrative. Caption: One-off, you retype it every time.",
-      "A press comes down on the pile and squashes it into one blue steel plate with four bolts, stamped SKILL.md, plus scripts, checks and guides; a few crushed bubbles stick out underneath. It stands for the githubnext/cracktro skill that builds this deck. Caption: Reusable, anyone, any agent loads it.",
+      "A press comes down on the pile and squashes it into one blue steel plate with four bolts, stamped SKILL.md, plus scripts, checks and guides; a few crushed bubbles stick out underneath. It stands for the githubnext/cracktro skill that builds this deck. Caption: Reusable, anyone can reuse it.",
       "The SKILL.md plate drops into the slot, labelled skills:, of a large black machine with a weekly clock, Monday to Sunday, labelled on: schedule: weekly. The hand makes one full turn per week; each time it reaches Monday the machine puts out one green pull request, week 1 then week 2, onto a tray marked You review. The hand rests on Monday. The machine is illustrative. Caption: Automated, nobody types it.",
     ];
     const st = stepper(2, {

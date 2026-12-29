@@ -14,12 +14,12 @@ window.CracktroDeck.slide({
       [N.delivery + N.na + N.bot, "sys", 1, "no person asked",
         ["2,972 accepted at delivery, by rule", "842 not applicable: bookkeeping", "11 bot merges or legacy records"]],
       [N.pending + N.unknown, "wait", 2, "no answer yet", ["717 unknown, 65 pending. Unknown is not zero."]],
-      [N.rejected, "no", 2, "rejected", []],
+      [N.rejected, "no", 2, "marked rejected", []],
     ];
     const fmt = value => window.CracktroMeasurements.format({ value, digits: 0 });
     const pct = n => ((n * 100) / DELIVERED).toFixed(1) + "%";
     const [YES, SYS, WAIT, NO] = ROWS.map(r => r[0]);
-    const OPEN = DELIVERED - SYS; // outputs not settled by rule, bot or bookkeeping
+    const OPEN = DELIVERED - SYS; // outputs left after delivery-rule, bookkeeping, bot-merge and legacy records
     // geometry (stage px): one scale for both ends, so a ribbon keeps its width from the delivered bar to its node
     const TOP = 384, H = 400, GAP = 36, SX0 = 320, SX = 360, TX = 1000, NW = 24, LX = 1060;
     const k = H / DELIVERED, STOP = TOP + GAP * (ROWS.length - 1) / 2;
@@ -131,7 +131,7 @@ window.CracktroDeck.slide({
         "adoption.",
       ],
       mark: [92, 93],
-      note: `Delivery and adoption are separate facts; of every accepted kind, only a person's explicit decision feeds attributed value. In the 7 Dec 2026 snapshot that is ${fmt(YES)} of ${fmt(DELIVERED)} outputs, or ${((YES * 100) / OPEN).toFixed(1)}% of the ${fmt(OPEN)} not settled by rule. Pull requests fared best: ${PR[0]} of ${PR[1]} merged by a person. Measure your own fleet with gh aw logs --adoption --json.`,
+      note: `Delivery and adoption are separate facts; of every accepted kind, only a person's explicit decision feeds attributed value. In the 7 Dec 2026 snapshot that is ${fmt(YES)} of ${fmt(DELIVERED)} outputs, or ${((YES * 100) / OPEN).toFixed(1)}% of the ${fmt(OPEN)} left after delivery-rule, bookkeeping, bot-merge and legacy records. Pull requests fared best: ${PR[0]} of ${PR[1]} merged by a person. Marked rejected does not mean a person said no: the snapshot does not separate people from automation. In a later live read of the public ledger (29 Dec 2026, 636 marked rejected, not this snapshot), adoption.actor was github-actions[bot] for 403, a person for 57 and blank for 176. Measure your own fleet with gh aw logs --adoption --json.`,
       href: "https://github.com/github/gh-aw/blob/030f5fbce12609d01383913e50703ca804ef3b7c/docs/src/content/docs/reference/delivery-adoption.md?plain=1#L85-L94",
     });
 
@@ -168,7 +168,7 @@ window.CracktroDeck.slide({
     const SAY = [
       `Measured on github/gh-aw, snapshot 7 December 2026: one purple bar of ${fmt(DELIVERED)} outputs delivered by gh-aw's own workflows over two weeks splits into four pale purple ribbons, each as wide at its end as at the bar. Where did they go? Delivered means an agent's output was applied; adopted means a person said yes.`,
       `${fmt(SYS)} outputs, ${pct(SYS)}, turn grey: no person asked. 2,972 accepted by rule at delivery (comments, reviews, labels), 842 not applicable (bookkeeping), 11 bot merges or legacy records.`,
-      `${fmt(WAIT)} outputs, ${pct(WAIT)}, are hatched: 65 pending and 717 unknown, with no evidence yet; unknown is not zero. The grey ribbon keeps only its total. ${fmt(NO)}, ${pct(NO)}, were rejected: closed, unmerged or reversed.`,
+      `${fmt(WAIT)} outputs, ${pct(WAIT)}, are hatched: 65 pending and 717 unknown, with no evidence yet; unknown is not zero. The grey ribbon keeps only its total. ${fmt(NO)}, ${pct(NO)}, are marked rejected: closed, unmerged or reversed. The snapshot does not separate people from automation.`,
       `Peak: everything else dims to one grey mass; one thin green ribbon remains, leading to ${fmt(YES)} and ${pct(YES)}. About 3 in 100 outputs were adopted by a person, the only adoption that counts as value. The other ${fmt(DELIVERED - YES)} have no person's yes on record.`,
     ];
     const st = stepper(LAST, {
@@ -178,7 +178,7 @@ window.CracktroDeck.slide({
     return {
       group: "evidence",
       notes:
-        `What: Every output gh-aw's own workflows delivered and still retain, ${fmt(DELIVERED)} between 17 Nov and 3 Dec 2026, followed to its adoption state in the Metrics Collector's lifecycle ledger (measured, snapshot 7 Dec 2026). Delivered means a safe output was actually applied; adoption is a separate decision.\nWhy: 2,972 were accepted at delivery (comments, reviews, labels), 842 are bookkeeping (ledger, memory, coverage uploads), 11 are 3 bot merges and 8 legacy records, 65 are pending and 717 have no evidence yet, 479 were rejected (closed, unmerged or reversed) and ${YES} (${pct(YES)}) adopted by a person: ${((YES * 100) / OPEN).toFixed(1)}% of the ${fmt(OPEN)} not settled by rule. Pull requests did best, ${PR[0]} of ${PR[1]} merged by a person. Only that human yes counts toward value. Requests, staged previews and failed handlers are never counted as delivered. Measure your own fleet with gh aw logs --adoption --json.\nWhen: Closes the evidence band before the closing factory metaphor. Build delivered, then automatic acceptance, unknown and rejected, and land the Peak on the green ribbon. Coverage is partial: 841 workflow runs were unavailable. That counts runs, a different unit from the 717 outputs whose adoption is unknown; how many outputs those runs hold is not known. Unknown is not zero.`,
+        `What: Every output gh-aw's own workflows delivered and still retain, ${fmt(DELIVERED)} between 17 Nov and 3 Dec 2026, followed to its adoption state in the Metrics Collector's lifecycle ledger (measured, snapshot 7 Dec 2026). Delivered means a safe output was actually applied; adoption is a separate decision.\nWhy: 2,972 were accepted at delivery (comments, reviews, labels), 842 are bookkeeping (ledger, memory, coverage uploads), 11 are 3 bot merges and 8 legacy records, 65 are pending and 717 have no evidence yet, 479 are marked rejected (closed, unmerged or reversed, by people or automation; the snapshot does not separate them) and ${YES} (${pct(YES)}) adopted by a person: ${((YES * 100) / OPEN).toFixed(1)}% of the ${fmt(OPEN)} left after delivery-rule, bookkeeping, bot-merge and legacy records. Pull requests did best, ${PR[0]} of ${PR[1]} merged by a person. Only that human yes counts toward value. Requests, staged previews and failed handlers are never counted as delivered. Measure your own fleet with gh aw logs --adoption --json.\nWhen: Closes the evidence band before the closing factory metaphor. Build delivered, then automatic acceptance, unknown and rejected, and land the Peak on the green ribbon. Coverage is partial: 841 workflow runs were unavailable. That counts runs, a different unit from the 717 outputs whose adoption is unknown; how many outputs those runs hold is not known. Unknown is not zero. If someone asks who rejected them: in a later live read of the public ledger (29 Dec 2026, 636 marked rejected, not this snapshot), adoption.actor was github-actions[bot] for 403, a person for 57 and blank for 176.`,
       el: root,
       ...st,
     };

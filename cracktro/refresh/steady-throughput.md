@@ -22,7 +22,7 @@ unmetered and 5,430 veh/h metered (+54%, about half again); Summary, Captions an
     "source": "prompt",
     "provenance": ["cracktro/slides/steady-throughput.md", "cracktro/refresh/the-steady-factory.md", "Rank review 2026-12-21: captions claimed about 50% more throughput while the captured frame showed about +19%"],
     "problem": "Once checks are trusted, teams are tempted to let every agent push work in at once, and do not see that a burst of merges lowers what the shared bottleneck delivers.",
-    "outcome": "Viewers see two identical roads with identical demand diverge: the flooded one jams end to end, the metered one carries about half again as many cars out of the exit.",
+    "outcome": "Viewers see two identical roads with identical demand diverge: the flooded one jams end to end, the metered one has an exit rate about half again as high.",
     "mechanism": "A second-order macroscopic traffic model; ramp meters use integral feedback on downstream density to hold each merge below critical density, so the road stays near capacity instead of collapsing into stop-and-go waves.",
     "beneficiaries": "Developers and engineering leaders deciding how fast to release agent pull requests into review.",
     "success": ["A viewer can sketch the pink jammed road above the green metered road", "A viewer can say why metering wins: a flooded merge breaks down and discharges below capacity"],
@@ -39,13 +39,13 @@ unmetered and 5,430 veh/h metered (+54%, about half again); Summary, Captions an
   ],
   "narrative": {
     "patterns": ["trade-off"],
-    "thesis": "Metering intake moves more cars through the same road: flooded merges break down, metered merges keep the road near capacity. Release agent work at the rate review can absorb.",
+    "thesis": "In this model metering intake moves more cars through the same road: flooded merges break down, metered merges keep the road near capacity. By analogy, release agent work at the rate review can absorb.",
     "structure": "parallel",
     "techniques": ["juxtaposition", "extended-metaphor", "specificity"],
-    "limits": ["Illustrative simulation, not calibrated to a real freeway or to any measured review queue", "The +54% gain belongs to this parameter set; the direction, not the size, carries to factories"],
+    "limits": ["Illustrative simulation, not calibrated to a real freeway or to any measured review queue", "The +54% gain belongs to this parameter set; the factory link is an analogy, not a result", "The +54% compares exit rates at steady state; the cumulative counters include the warm-up, so they differ less", "The effect is shown only by this model; no independent traffic source is cited"],
     "beats": [
       { "assertion": "Same road, same demand: flooded on-ramps collapse the whole road into stop-and-go traffic.", "visual": "Top road turns pink from the merges back; both exit rates show as question marks", "evidence": ["ev-model"] },
-      { "assertion": "Metered ramps keep the road near capacity and about half again as many cars leave the exit.", "visual": "Model fast-forwards to its steady state; exit rates and counters appear; the takeaway with the simulated delta replaces the lede", "evidence": ["ev-sim"] }
+      { "assertion": "Metered ramps keep the road near capacity and the exit rate is about half again as high.", "visual": "Model fast-forwards to its steady state; exit rates and counters appear; the takeaway with the simulated delta replaces the lede", "evidence": ["ev-sim"] }
     ]
   },
   "concepts": [
@@ -96,7 +96,7 @@ unmetered and 5,430 veh/h metered (+54%, about half again); Summary, Captions an
   },
   "visualization": {
     "engines": { "considered": ["dynamics", "plot"], "reason": "The question is how a queue evolves, which suits dynamics, but its models are planar flows or stocks rather than cars on 300 discrete cells. A cellular traffic simulation produces the outflow, and a time plot would hide the jam that explains it." },
-    "takeaway": "Same road, same demand: metered intake carries about half again as many cars out of the exit.",
+    "takeaway": "Same road, same demand: metered intake has an exit rate about half again as high.",
     "audience": "GitHub Universe mainstage; knows pull requests and Actions, not traffic engineering.",
     "data": "Two simulated roads, 300 cells each; exit throughput is a rolling average of outflow, shown in veh/h, fast-forwarded and held at model time 24 for the takeaway and stills.",
     "intent": ["comparison", "temporal"],

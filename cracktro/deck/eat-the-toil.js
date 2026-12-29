@@ -86,8 +86,8 @@ window.CracktroDeck.slide({
       s("rect", { x: 700, y: 302, width: 24, height: 24, rx: 4, class: `${P}-sw ${P}-r` }),
       s("path", { d: tick(700, 302, 24), class: `${P}-rk on`, style: "stroke-width: 2.5px" }),
       tx(736, 322, `${P}-lab`, "Reclaimed from chores (projection)"),
-      s("rect", { x: 1300, y: 302, width: 24, height: 24, rx: 4, class: `${P}-sw` }),
-      tx(1336, 322, `${P}-lab`, "Everything else"));
+      s("rect", { x: 1324, y: 302, width: 24, height: 24, rx: 4, class: `${P}-sw` }),
+      tx(1360, 322, `${P}-lab`, "Everything else"));
     // past the ideal week, the next column is outlined: the agent can keep eating
     const next = rv(IDEAL_AT, Array.from({ length: ROWS }, (_, k) => {
       const [x, y] = pos(IDEAL + k);
@@ -114,8 +114,8 @@ window.CracktroDeck.slide({
       tx(XI + 28, SY, `${P}-sub`, "coding ≈20% + design ≈15%"),
       tx(1290, BY, `${P}-x2 ${P}-acc`, "≈2×"),
       tx(1296, LY, `${P}-lab`, "Creative time"),
-      s("rect", { x: 1296, y: SY - 28, width: 524, height: 46, rx: 23, class: `${P}-pjb` }),
-      tx(1558, SY + 2, `${P}-pj`, "Projection · illustrative", "middle"));
+      s("rect", { x: 1296, y: SY - 28, width: 552, height: 46, rx: 23, class: `${P}-pjb` }),
+      tx(1572, SY + 2, `${P}-pj`, "Projection · not a measured saving", "middle"));
     const tag = tx(1856, 66, `${P}-m`, "External study · one tile = 1% of a workweek", "end");
 
     const chart = s("g", { "data-cr-chart": "" }, tiles, ticks);

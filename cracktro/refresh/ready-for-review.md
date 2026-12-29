@@ -1,9 +1,9 @@
 ---
 name: cracktro-refresh-ready-for-review
-description: Recompute the measured data on the cracktro "Agents play the review rounds, so a person steps in once." slide and update its deck file.
+description: Recompute the measured data on the cracktro "Let agents play the review rounds. Aim for one human step." slide and update its deck file.
 ---
 
-# Refresh "Agents play the review rounds, so a person steps in once."
+# Refresh "Let agents play the review rounds. Aim for one human step."
 
 Host plan for slide `#ready-for-review` in `cracktro/`. It reuses the skill's read-only helper
 `.agents/skills/cracktro/refresh/pr-review-squared.mjs` (same signals as the gh-aw slide `#pull-request-review-squared`
@@ -17,8 +17,8 @@ it was remade from). Load `.agents/skills/cracktro/SKILL.md` first. Edit `crackt
 | `.github/workflows/pr-code-quality-reviewer.md` | `github/gh-aw` | agent reviewer on ready for review | reviews with footer `🔎 *Code quality review by` |
 | `.github/workflows/mattpocock-skills-reviewer.md` | `github/gh-aw` | agent reviewer on ready for review | reviews with footer `🧠 *Reviewed using Matt Pocock` |
 | `.github/workflows/test-quality-sentinel.md` | `github/gh-aw` | agent reviewer on ready for review | reviews with footer `🧪 *Test quality analysis by` |
-| `.github/workflows/pr-sous-chef.md` | `github/gh-aw` | PR Sous Chef node and its feedback loop (nudges Copilot to apply the reviews) | `@copilot` comments with marker `gh-aw-workflow-call-id: github/gh-aw/pr-sous-chef` |
-| Copilot coding agent (not a workflow) | `github/gh-aw` | applies the reviews | PR commits with first author `Copilot` after the first nudge |
+| `.github/workflows/pr-sous-chef.md` | `github/gh-aw` | PR Sous Chef node and its feedback loop (asks Copilot to address the reviews; the loop is illustrative) | `@copilot` comments with marker `gh-aw-workflow-call-id: github/gh-aw/pr-sous-chef` |
+| Copilot coding agent (not a workflow) | `github/gh-aw` | addresses the reviews | PR commits with first author `Copilot` after the first nudge |
 
 ## 1. Slide
 
@@ -130,7 +130,7 @@ node .agents/skills/cracktro/verify/shoot.mjs <url> ready-for-review --theme lig
     ],
     "problem": "Human reviewers spend their attention on drafts that still have nits, missing tests and unaddressed comments.",
     "outcome": "A person reviews a pull request that agents have already reviewed and fixed, with the evidence attached.",
-    "mechanism": "Marking a draft pull request ready for review changes its state to ready and triggers agentic reviewer workflows in parallel; PR Sous Chef takes their reviews and gets them applied (in gh-aw it nudges the Copilot coding agent), then sends the pull request back to the reviewers for another pass until it converges, before a person merges.",
+    "mechanism": "Marking a draft pull request ready for review changes its state to ready and triggers agentic reviewer workflows in parallel; PR Sous Chef asks the Copilot coding agent to address their reviews; in the picture agents then recheck the fixes until the pull request converges, before a person merges.",
     "beneficiaries": "Maintainers and reviewers who merge pull requests; contributors whose pull requests merge sooner.",
     "success": [
       "Most merged pull requests are checked by agents before a person merges them",
@@ -196,7 +196,7 @@ node .agents/skills/cracktro/verify/shoot.mjs <url> ready-for-review --theme lig
       "transformation",
       "prevention"
     ],
-    "thesis": "Agents play the review rounds between reviewers and PR Sous Chef, so a person steps in once, on a clean PR; on gh-aw, ready for review to merge took a median 1.8 h (no baseline without agents).",
+    "thesis": "Let agents play the review rounds between reviewers and PR Sous Chef, and aim for one human step on a clean PR; on gh-aw, ready for review to merge took a median 1.8 h (no baseline without agents).",
     "structure": "tension",
     "techniques": [
       "juxtaposition",
@@ -219,7 +219,7 @@ node .agents/skills/cracktro/verify/shoot.mjs <url> ready-for-review --theme lig
         "visual": "bottom lane: the same PR pill flips from dashed grey Draft to solid green Ready; Show evidence opens the ready_for_review trigger"
       },
       {
-        "assertion": "Agents play the rounds: reviewers and PR Sous Chef trade the PR until it converges.",
+        "assertion": "In this picture agents play the rounds: reviewers and PR Sous Chef trade the PR until it converges.",
         "evidence": [
           "e1",
           "e5",
@@ -228,7 +228,7 @@ node .agents/skills/cracktro/verify/shoot.mjs <url> ready-for-review --theme lig
         "visual": "purple rally between 5 agent reviewers and PR Sous Chef rails, three passes, converged tick; human counter stays 0"
       },
       {
-        "assertion": "A person steps in once, on a clean pull request.",
+        "assertion": "The goal: a person steps in once, on a clean pull request.",
         "evidence": [
           "e5"
         ],
@@ -248,6 +248,8 @@ node .agents/skills/cracktro/verify/shoot.mjs <url> ready-for-review --theme lig
       "no measured baseline without agent review: the before lane and its four human rounds are illustrative, not a measured comparison",
       "the five reviewer lanes are illustrative; gh-aw runs three reviewer workflows at the pinned commit",
       "the three review passes are illustrative; in gh-aw PR Sous Chef nudges the Copilot coding agent rather than editing the PR itself",
+      "the recheck loop is illustrative: at 030f5fb the code quality reviewer runs on ready_for_review or a slash command, not after each fix",
+      "human touches were not counted; one human step is the goal, not a finding",
       "the x axis counts review rounds, not time"
     ]
   },
@@ -410,7 +412,7 @@ node .agents/skills/cracktro/verify/shoot.mjs <url> ready-for-review --theme lig
   "interaction": "press once per stage; Show evidence by the agent reviewers opens the ready_for_review trigger of gh-aw's code quality reviewer",
   "band": {
     "id": "review",
-    "role": "How the factory reviews its own output: the pull request from #safety-and-control flips to ready, agents play the review rounds through PR Sous Chef and a person steps in once; hands off to #feedback-loops"
+    "role": "How the factory reviews its own output: the pull request from #safety-and-control flips to ready, agents play the review rounds through PR Sous Chef, aiming for one human step; hands off to #feedback-loops"
   },
   "spatial": {
     "candidate": false,
@@ -418,7 +420,7 @@ node .agents/skills/cracktro/verify/shoot.mjs <url> ready-for-review --theme lig
   },
   "visualization": {
     "engines": { "considered": ["plot", "flow"], "reason": "Only one median was measured, so there is no distribution for plot, and the rally's rounds are illustrative, so flow widths would be false precision. The median stays a labelled number beside the rally." },
-    "takeaway": "Agents play the review rounds, so a person steps in once on a clean pull request: median 1.8 h from ready for review to merge on gh-aw, with no baseline without agents.",
+    "takeaway": "Let agents play the review rounds and aim for one human step on a clean pull request: median 1.8 h from ready for review to merge on gh-aw, with no baseline without agents.",
     "audience": "Universe mainstage developers and engineering leaders who know pull requests and Actions, not gh-aw internals.",
     "data": "One measured median (1.8 h, n = 678) and three secondary counts (notes and reading only) for github/gh-aw PRs merged 15 Oct - 13 Nov 2026; both rallies and their round counts are illustrative.",
     "intent": [

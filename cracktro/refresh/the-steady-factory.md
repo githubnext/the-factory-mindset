@@ -1,9 +1,9 @@
 ---
 name: cracktro-refresh-the-steady-factory
-description: Story dossier for the "Bursts jam the review queue. A steady tap ships every day." band opener; conceptual, no measured data to refresh.
+description: Story dossier for the "Bursts can jam the review queue. A steady tap ships every day." band opener; conceptual, no measured data to refresh.
 ---
 
-# Refresh "Bursts jam the review queue. A steady tap ships every day."
+# Refresh "Bursts can jam the review queue. A steady tap ships every day."
 
 Conceptual band opener. It shows no data values, so there is nothing to recompute. Tile counts, slot counts and drip
 timing are drawing choices. Recheck only that the band still argues steady, scheduled agents over bursts
@@ -19,7 +19,7 @@ timing are drawing choices. Recheck only that the band still argues steady, sche
   "intent": {
     "source": "prompt",
     "provenance": ["Band header 'The Steady Factory' (kicker 'Bursts to subscriptions', subtitle 'Stop chasing bursts. Run slow, steady agents you can predict and manage.', question 'Why do steady, manageable agents beat an uncontrolled swarm?')", "cracktro/slides/steady-throughput.md", "cracktro/slides/tortoise-and-hare.md", "cracktro/slides/subscriptions-to-goodness.md"],
-    "problem": "Once checks are trusted, the tempting move is to unleash many agents at once, and viewers do not see that human review is the fixed bottleneck a burst overwhelms.",
+    "problem": "Once checks are trusted, the tempting move is to unleash many agents at once, and viewers do not see that human review is a bottleneck a burst can overwhelm.",
     "outcome": "Viewers hold one image for the band: the same reviewers at the neck of two funnels, jammed by a burst and kept flowing by a steady daily tap.",
     "mechanism": "Scheduled agentic workflows on GitHub Actions run a few agents on a timetable, so pull requests arrive at the rate the team can review instead of all at once.",
     "beneficiaries": "Developers and engineering leaders who review agent pull requests and decide how many agents to run.",
@@ -31,20 +31,20 @@ timing are drawing choices. Recheck only that the band still argues steady, sche
     ]
   },
   "evidence": [
-    { "id": "ev-traffic", "level": "context", "claim": "In the band's traffic simulation, metered flow sustains more throughput than unmetered platoons that break down.", "source": "cracktro/slides/steady-throughput.md:1" },
-    { "id": "ev-race", "level": "context", "claim": "A conceptual race: a swarm stalls at review as pull requests pile up and conflict; a steady agent finishes first.", "source": "cracktro/slides/tortoise-and-hare.md:1" },
+    { "id": "ev-traffic", "level": "context", "claim": "In this deck's own traffic simulation (a model, not field data), metered flow sustains more throughput than unmetered platoons that break down.", "source": "cracktro/slides/steady-throughput.md:1" },
+    { "id": "ev-wip", "level": "context", "claim": "DORA guidance: with too much work and too few people, spreading people over many tasks makes tasks take longer; it advises work-in-process limits set by team capacity.", "source": "https://github.com/dora-team/dora.dev/blob/8c9e06600f83981adb75c72e532b9a232f2421fd/hugo/content/capabilities/wip-limits/index.md", "uncertainty": "general guidance on team work; it does not measure pull request review queues" },
     { "id": "ev-subs", "level": "mechanism", "claim": "Scheduled agentic workflows deliver small, regular improvements instead of one giant pull request.", "source": "cracktro/slides/subscriptions-to-goodness.md:1" }
   ],
   "narrative": {
     "patterns": ["trade-off"],
-    "thesis": "Review is a fixed neck: a burst of agent pull requests jams it and spills stale work, while a steady scheduled tap keeps the same reviewers merging every day.",
+    "thesis": "Review capacity is limited: a burst of agent pull requests can jam it, while a daily flow sized to the reviewers is easier to keep up with. In this picture the burst ships one and the tap ships seven.",
     "structure": "parallel",
     "techniques": ["extended-metaphor", "juxtaposition", "foreshadowing"],
-    "limits": ["Conceptual picture, not data: tile counts, slots and drip rate are drawing choices", "Real review capacity varies by team and pull request size"],
+    "limits": ["Conceptual picture, not data: tile counts, slots and drip rate are drawing choices", "Real review capacity varies by team and pull request size", "Illustration with stated assumptions. The 1 versus 7 merged assumes conflicts and rework slow the burst; review capacity alone would not produce that gap", "ev-wip is guidance about team work in process; it does not measure agent pull requests or review queues"],
     "beats": [
-      { "assertion": "Burst or tap, the same pull requests reach the same reviewers.", "visual": "Two identical funnels whose necks are flanked by the same reviewer icons; above each, the same three agents and the same tank of 21 pull requests.", "evidence": ["ev-race"] },
-      { "assertion": "A burst wedges the neck and the overflow goes stale.", "visual": "The left tank floor slides open; tiles jam crosswise in the neck, heap up and spill pink onto the floor; one ships.", "evidence": ["ev-traffic", "ev-race"] },
-      { "assertion": "A steady tap ships one a day, predictably.", "visual": "The tap opens; seven tiles pass the right neck one at a time and land green Monday to Sunday; fourteen wait in the tank.", "evidence": ["ev-subs", "ev-traffic"] }
+      { "assertion": "Burst or tap, the same pull requests reach the same reviewers.", "visual": "Two identical funnels whose necks are flanked by the same reviewer icons; above each, the same three agents and the same tank of 21 pull requests.", "evidence": ["ev-wip"] },
+      { "assertion": "In this picture a burst wedges the neck and the overflow goes stale.", "visual": "The left tank floor slides open; tiles jam crosswise in the neck, heap up and spill pink onto the floor; one ships.", "evidence": ["ev-traffic", "ev-wip"] },
+      { "assertion": "In this picture a steady tap ships one a day.", "visual": "The tap opens; seven tiles pass the right neck one at a time and land green Monday to Sunday; fourteen wait in the tank.", "evidence": ["ev-subs", "ev-traffic"] }
     ]
   },
   "concepts": [
@@ -105,7 +105,7 @@ timing are drawing choices. Recheck only that the band still argues steady, sche
   },
   "visualization": {
     "engines": { "considered": ["flow", "dynamics"], "reason": "Arrival against capacity could be simulated or drawn as ribbons, but this opener is conceptual and the band's later slides carry the simulation. Computed rates here would look measured, so two matching necks show the mechanism." },
-    "takeaway": "The review neck is fixed; a burst jams it, a steady tap keeps it merging.",
+    "takeaway": "Review capacity is limited; a burst can jam it, a flow sized to it is easier to keep up with.",
     "audience": "Universe mainstage developers and leaders who know PRs and Actions but not gh-aw internals.",
     "data": "None: conceptual illustration.",
     "intent": ["flow", "comparison"],

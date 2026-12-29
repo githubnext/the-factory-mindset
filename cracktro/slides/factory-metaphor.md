@@ -9,7 +9,7 @@ station of a larger lens, where triage, code and review machine tools ripen pull
 workflow, a line of machine tools. Last, drill and belt shrink into two quiet outlines at the left, the belt's cone
 pointing into one window of a factory that fills the stage. From that window outwards all 28 windows light in turn, one
 workflow per window, and stay lit, while a person merges the reviewed pull requests that roll out of the door onto a
-tall stack: many workflows, a factory. The picture is conceptual, not data. Ambient motion stops under motion-off and
+tall stack: many workflows, a factory. The picture is conceptual, not data, and tagged Illustrative. Ambient motion stops under motion-off and
 reduced motion; the zoom steps remain.
 
 #### Keywords
@@ -28,7 +28,7 @@ triage, code, review, reviewed pull requests, closing
 
 #### Reading
 
-[{"type":"text","text":"Concept picture, not data. The camera pulls back twice."},{"type":"table","caption":"Three zoom levels","columns":["Zoom","What the lens shows","Meaning"],"rows":[["1","One Copilot power drill boring into a single pull request","One agent is a power tool"],["2","A belt where triage, code and review machine tools ripen pull requests","One agentic workflow is a line of machine tools"],["3","A factory whose 28 windows light one workflow at a time; a person merges the reviewed pull requests that roll out of the door onto a tall stack","Many workflows make a factory"]]},{"type":"text","text":"Close: stop hand-holding power tools. Build the factory that ships reviewed PRs."}]
+[{"type":"text","text":"Concept picture, tagged Illustrative, not data. The camera pulls back twice."},{"type":"table","caption":"Three zoom levels","columns":["Zoom","What the lens shows","Meaning"],"rows":[["1","One Copilot power drill boring into a single pull request","One agent is a power tool"],["2","A belt where triage, code and review machine tools ripen pull requests","One agentic workflow is a line of machine tools"],["3","A factory whose 28 windows light one workflow at a time; a person merges the reviewed pull requests that roll out of the door onto a tall stack","Many workflows make a factory"]]},{"type":"text","text":"Close: stop hand-holding power tools. Build the factory that ships reviewed PRs."}]
 
 #### Visualization
 
@@ -38,7 +38,7 @@ techniques: illustration, custom:zoom-lens
 composition: nested
 animation: semantic-zoom, staged-transition, ambient
 devices: pictograms, direct-labels, highlight
-continuity: follows #delivered-is-not-adopted and ends the deck by zooming out from one agent to a factory, echoing the power-tool band and the factory definition
+continuity: follows #delivered-is-not-adopted and ends the deck by zooming out from one agent to a factory, echoing the factory definition
 
 #### Rank
 

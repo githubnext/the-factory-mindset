@@ -15,7 +15,7 @@ scale the factory, one repo to many, copy a working factory, hand-built, factory
 #### Captions
 
 - One repository's factory now runs steadily. What about the next hundred repositories: does each team build its own from scratch?
-- That's the slow path, brick by brick. Copy the factory that already works instead; each repo then tunes its copy, and the next slide shows how much they differ.
+- That's the slow path, brick by brick. Start from the factory that already works instead: carry its workflows and its merge rule over, and let each repo tune its own. Next: how much they differ.
 
 #### Steps
 
@@ -26,7 +26,7 @@ scale the factory, one repo to many, copy a working factory, hand-built, factory
 
 #### Reading
 
-[{"type":"text","text":"Concept picture, tagged Illustrative, not data; the 126 copies are a drawing choice, not a fleet count. On the left, by hand: one finished brick factory, and a person laying bricks on a second. At centre one blue working factory buds into copies, doubling each generation: first 2, 4 and 8, 14 copies, while the hand-builder lays one more row of bricks; then 16, 32 and 64, for 126 copies in a fan that fills the stage, each with the same green merge door. The hand-builder, one row further, is still on the second one."}]
+[{"type":"text","text":"Concept picture, tagged Illustrative · not a count, not data; the 126 copies are a drawing choice, not a fleet count. On the left, by hand: one finished brick factory, and a person laying bricks on a second. At centre one blue working factory buds into copies, doubling each generation: first 2, 4 and 8, 14 copies, while the hand-builder lays one more row of bricks; then 16, 32 and 64, for 126 copies in a fan that fills the stage, each with the same green merge door. The hand-builder, one row further, is still on the second one."}]
 
 #### Visualization
 

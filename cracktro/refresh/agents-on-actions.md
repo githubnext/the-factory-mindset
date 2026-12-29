@@ -49,7 +49,7 @@ node .agents/skills/cracktro/card/finish.mjs agents-on-actions --shared --story 
       "https://github.github.com/gh-aw/reference/safe-outputs/",
       "https://github.github.com/gh-aw/reference/billing/"
     ],
-    "problem": "Teams fear each new coding agent means a new platform, new security review and new bill.",
+    "problem": "Teams fear each new coding agent means a new platform with its guardrails rebuilt from scratch.",
     "outcome": "They can try another engine inside the Actions workflow and guardrails they already trust.",
     "mechanism": "gh-aw compiles a workflow to GitHub Actions; the engine frontmatter field selects the coding agent, while the firewall, read-only token and safe-outputs job belong to the workflow and wrap every engine.",
     "beneficiaries": "Engineering leaders choosing agents and the developers who run them.",
@@ -80,7 +80,11 @@ node .agents/skills/cracktro/card/finish.mjs agents-on-actions --shared --story 
       },
       {
         "when": "2026-12-29",
-        "change": "Last step dims the workflow card and the parked engine; the safe-outputs gate and pull request are larger and stacked beside the car, clear of the toolbar."
+        "change": "The safe-outputs gate and pull request are larger and stacked beside the car, clear of the toolbar."
+      },
+      {
+        "when": "2026-12-29",
+        "change": "The workflow card no longer dims at the last step, and the pull request is described as the output this workflow declares."
       }
     ]
   },
@@ -114,7 +118,7 @@ node .agents/skills/cracktro/card/finish.mjs agents-on-actions --shared --story 
     "patterns": [
       "trade-off"
     ],
-    "thesis": "Change one engine: line and a different coding agent drops into the same Actions run; the firewall, read-only token and safe-outputs gate are bolted to the workflow, so its work still leaves only as a pull request.",
+    "thesis": "Change one engine: line and another coding agent drops into the same Actions run. The firewall, read-only token and safe-outputs gate stay, so only declared outputs leave: here, a pull request.",
     "structure": "recognition",
     "techniques": [
       "extended-metaphor",
@@ -125,7 +129,9 @@ node .agents/skills/cracktro/card/finish.mjs agents-on-actions --shared --story 
       "Switching engines can need different credentials, models, tools and network allow-list entries.",
       "Model choice depends on engine, account access and policy.",
       "Claude Code stands in for any alternative; Codex and Pi are in Show evidence and notes.",
-      "Billing differs by engine; it is in the notes, not on stage."
+      "Billing differs by engine; it is in the notes, not on stage.",
+      "The pull request is the output this workflow declares; safe outputs can declare others.",
+      "A new engine still needs its provider, credentials and network rules reviewed."
     ],
     "beats": [
       {
@@ -145,11 +151,11 @@ node .agents/skills/cracktro/card/finish.mjs agents-on-actions --shared --story 
         "visual": "The line flips to engine: claude; the hoist lifts Copilot out and rolls it away, Claude Code rolls in and drops into the same bay; the blue firewall bulkhead, read-only repo token and safe-outputs gate do not move. The card adds: Credentials, models and network allow-list may change too."
       },
       {
-        "assertion": "Whatever engine runs, its work leaves only through the checked gate as a pull request.",
+        "assertion": "Whatever engine runs, only the outputs this workflow declares pass the checked gate: here, a pull request.",
         "evidence": [
           "guards"
         ],
-        "visual": "The workflow card and the parked engine dim. Claude Code fires, output runs along the exhaust, the gate turns green and checked, and the pull request lights."
+        "visual": "Claude Code fires, output runs along the exhaust, the gate turns green and checked, and the pull request lights."
       }
     ]
   },
@@ -219,7 +225,7 @@ node .agents/skills/cracktro/card/finish.mjs agents-on-actions --shared --story 
       "stars": 9,
       "name": "Engine hoist swap",
       "metaphor": "car engine bay with an overhead engine hoist",
-      "mechanics": "One frontmatter line drives an overhead hoist: Copilot lifts out of the open bay and parks, Claude Code rolls along the rail and drops into the same bay; the bolted firewall bulkhead, read-only repo line and rear safe-outputs gate never move; then the engine fires and its exhaust leaves only through the gate as a pull request.",
+      "mechanics": "One frontmatter line drives an overhead hoist: Copilot lifts out of the open bay and parks, Claude Code rolls along the rail and drops into the same bay; the bolted firewall bulkhead, read-only repo line and rear safe-outputs gate never move; then the engine fires and its exhaust passes the gate as the pull request this workflow declares.",
       "selected": true,
       "rationale": "Beats the top-down car because one physical lift-out/drop-in is the single focal moment, every part is a real car part (the firewall is literally the bulkhead behind the engine bay), and colour separates the one part that changes (orange) from the parts that stay (blue). The close-up bay with a hoist leads into #controlled-explosions, which cuts into the engine itself.",
       "scores": {

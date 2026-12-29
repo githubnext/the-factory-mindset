@@ -148,7 +148,7 @@ window.CracktroDeck.slide({
       num.setAttribute("class", broken ? `${P}-ng` : `${P}-nb`);
       unit.textContent = broken ? "small PRs" : "PR";
       clock.textContent = broken ? "60 min ÷ 30 s = 120" : `${Math.round(60 * lu)} min on one PR`;
-      look.textContent = broken ? "You still look: intent, summary, evidence" : "You read every line";
+      look.textContent = broken ? "You still look, and go deep when evidence is thin" : "You read every line";
     };
     // snap: paint without transitions so a fresh entry keeps no state from a previous visit
     const show = (k, still, snap) => {
@@ -161,7 +161,7 @@ window.CracktroDeck.slide({
     };
     const SAY = [
       "Illustrative arithmetic. One thin row of checks ticks green above the blue slab: CI build, tests, an agent code review and an agent security review in purple, and safe outputs. Each tick opens a crack in the slab below it.",
-      "The slab shatters in place: the same hour becomes 120 green tiles across the full width, one small pull request each, and the count runs from 1 to 120. 60 minutes divided by 30 seconds is 120. You still look at each one: intent, summary and evidence.",
+      "The slab shatters in place: the same hour becomes 120 green tiles across the full width, one small pull request each, and the count runs from 1 to 120. 60 minutes divided by 30 seconds is 120. You still look at each one, and go deep when evidence is thin.",
       "The close, on its own line under the tiles: Improve your process. Accelerate your factory.",
     ];
     const st = stepper(LAST, {
@@ -172,7 +172,7 @@ window.CracktroDeck.slide({
       id: "trust-your-process",
       group: "review",
       notes:
-        "What: Illustrative arithmetic, labelled on stage, not a measurement. One hour of your attention is 120 thirty-second squares. Deep review: you read every line of one pull request and the whole hour sets into one slab. If trusted checks (CI, tests, an agent code reviewer, an agent security reviewer, safe outputs) have already done the deep work, and a thirty-second look at intent, summary and evidence is then enough, the same hour covers 120 small PRs (60 min / 30 s). That thirty seconds is enough is the assumption, not a finding; it ignores context switches.\nWhy: If every PR needs deep human review, you don't trust your process, and more reviewers don't scale. The skim is earned by the checks, not by carelessness: the human still looks.\nWhen: After Aspire QA's replay; let the blue hour set into one slab, press for the checks and watch it crack, press again to shatter it, then close: improve your process, accelerate your factory. Ask which check would let you skim your next PR, then hand off to the factory mindset.",
+        "What: Illustrative arithmetic, labelled on stage, not a measurement. One hour of your attention is 120 thirty-second squares. Deep review: you read every line of one pull request and the whole hour sets into one slab. If trusted checks (CI, tests, an agent code reviewer, an agent security reviewer) have already done the deep work, safe outputs have limited what the agent could write, and a thirty-second look at intent, summary and evidence is then enough, the same hour covers 120 small PRs (60 min / 30 s). That thirty seconds is enough is the assumption, not a finding; it ignores context switches.\nWhy: If every PR needs deep human review, you don't trust your process, and more reviewers don't scale. The skim is earned by the checks, not by carelessness: the human still looks, and goes deep when the evidence is thin.\nWhen: After Aspire QA's replay; let the blue hour set into one slab, press for the checks and watch it crack, press again to shatter it, then close: improve your process, accelerate your factory. Ask which check would let you skim your next PR, then hand off to the factory mindset.",
       el: root,
       ...st,
       remaining() { return settled ? 0 : Math.max(0, STEP_END[step] - (now - t0)); },

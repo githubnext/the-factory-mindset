@@ -10,7 +10,7 @@ An agent run open loop, with no sensor, can drift further from its intent round 
 agent reviewers and evals, and the measured gap between intent and output, the error, pulls the next round back: in
 this picture it overshoots, then wiggles less each time toward the intent. That is a control loop, mostly proportional
 correction; a real loop can also thrash if it overcorrects.
-Reliability is a property of the loop you build, not of the agent. The drift and correction traces are illustrative,
+Reliability depends on the loop you build, not on the agent alone. The drift and correction traces are illustrative,
 not measured.
 
 #### Keywords
@@ -25,14 +25,14 @@ agent reviewers, evals, overshoot, damped, corrected, thrash, proportional contr
 - So what actually pulls it back?
 - A sensor: CI, tests, agent reviewers, evals. It measures the gap between intent and output. That gap, the error, is what the next round fixes.
 - And it snaps straight onto the target?
-- Not straight away. In this picture it overshoots, then wiggles less each round. A real loop can also thrash if it overcorrects. Review was one loop; triage, docs and releases close the same way. Reliability lives in the loop, not the agent.
+- Not straight away. In this picture it overshoots, then wiggles less each round. A real loop can also thrash if it overcorrects. Review was one loop; triage, docs and releases close the same way. Reliability comes from the loop, not from the agent alone.
 
 #### Steps
 
 - Sensor wired in. On entry, illustrative, an agent marker has drifted off the blue dotted intent rail with no sensor,
   orange dots for each round ending labelled drifted off intent. Now a green trolley on the rail ties to the drifted
-  agent with a stretched green spring, labelled CI, tests, agent reviewers, evals; an orange bracket marks the error.
-- Closed loop: the drift fades to a ghost, its label still readable; the agent runs again on its spring, starts to drift, snaps back, overshoots,
+  agent with a stretched green spring, labelled CI, tests, agent reviewers, evals; an orange bracket from agent to rail marks the error.
+- Closed loop: the drift fades to a ghost, its label still readable; the agent runs again on its spring, starts to drift, is pulled back, overshoots,
   wiggles smaller and reaches the target ring: corrected toward intent. Thin green springs stay where it was pulled back
   and where the overshoot was damped; the sensor trolley parks beside the landed agent.
 

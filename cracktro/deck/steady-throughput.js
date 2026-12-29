@@ -354,7 +354,7 @@
         if (!finalFrame || Math.abs(f.t - finalFrame.target) < 1e-6) f.roads.forEach((rd, r) => rd.hidden.forEach((n, k) => { ovf[r][k].textContent = n > 0 ? `+${n} queued` : ""; }));
         if (ra.thr && rb.thr) {
           const d = Math.round(100 * (rb.thr / ra.thr - 1));
-          takeNum.textContent = `${d >= 0 ? "+" : ""}${d}% more cars out of the exit.`;
+          takeNum.textContent = `${d >= 0 ? "+" : ""}${d}% higher exit rate.`;
           takeAt.textContent = `Simulated, model time ${Math.round(f.t)}${f.t >= SETTLED_T ? " · steady state" : " · still settling"}`;
         }
         draw(f);
@@ -362,7 +362,7 @@
 
       const SAY = [
         "Illustrative simulation. Two highways, three lanes eastbound, with three diamond interchanges each. Labels map the road to the factory: ramp = agent work queue, merge = review, meter = paced release. Identical demand: the cross-street signals release platoons onto each on-ramp. Top, unmetered: platoons merge at once, the merges break down and the jam spills back over the whole road; pink cars are stopped. Bottom, metered: a signal at each ramp releases one car at a time, blue cars wait at the meter, and the freeway stays green. The exit rates show as question marks: which road lets more cars out?",
-        "The simulation fast-forwards to its steady state, the question marks resolve to about 3,500 and 5,400 vehicles an hour, a counter at each exit shows the cars out since the start, a note says the metered road costs a short wait at the ramp but has no jam, and the takeaway replaces the lede: same road, same demand, +54% more cars out of the exit. Factories work the same way: release agent work at the rate review can absorb.",
+        "The simulation fast-forwards to its steady state, the question marks resolve to about 3,500 and 5,400 vehicles an hour, a counter at each exit shows the cars out since the start, a note says the metered road costs a short wait at the ramp but has no jam, and the takeaway replaces the lede: same road, same demand, +54% higher exit rate. The counters include the warm-up, so their gap is smaller. The analogy for a factory: release agent work at the rate review can absorb.",
       ];
       const st = stepper(LAST, {
         el: slideEl,
@@ -482,13 +482,13 @@
       const slide = {
         group: "steady",
         notes:
-          "What: Two simulated highways, same road and same demand from three on-ramps fed in platoons by cross-street signals. A second-order macroscopic traffic model (Saint-Venant/Payne–Whitham form with a Kerner–Konhäuser equilibrium speed) runs in Cracktro's built-in 1D PDE engine. Unmetered, platoons merge at once and the merges break down into stop-and-go waves that discharge below capacity. Metered (ALINEA-style feedback on downstream density), cars wait briefly at the ramp signal and the freeway holds near capacity, so more cars leave the exit. Interchanges are drawn with clothoid spiral–arc–spiral ramps, a parallel acceleration lane and a taper. Illustrative, not calibrated.\nWhy: Throughput comes from steady intake, not from pushing more work in at once. A factory that floods review with agent pull requests jams the same way.\nWhen: Opens The Steady Factory band, right after its header; point at the labels (ramp = agent work queue, merge = review), let the top road jam end to end and ask which road lets more cars out, then press: the model fast-forwards to steady state, the question marks and exit counters resolve and the takeaway shows the simulated +54%, before the tortoise and the hare.",
+          "What: Two simulated highways, same road and same demand from three on-ramps fed in platoons by cross-street signals. A second-order macroscopic traffic model (Saint-Venant/Payne–Whitham form with a Kerner–Konhäuser equilibrium speed) runs in Cracktro's built-in 1D PDE engine. Unmetered, platoons merge at once and the merges break down into stop-and-go waves that discharge below capacity. Metered (ALINEA-style feedback on downstream density), cars wait briefly at the ramp signal and the freeway holds near capacity, so more cars leave the exit. Interchanges are drawn with clothoid spiral–arc–spiral ramps, a parallel acceleration lane and a taper. Illustrative, not calibrated.\nWhy: Throughput comes from steady intake, not from pushing more work in at once. That is this model. The factory link is an analogy: flooding review with agent pull requests could jam it in a similar way.\nWhen: Opens The Steady Factory band, right after its header; point at the labels (ramp = agent work queue, merge = review), let the top road jam end to end and ask which road lets more cars out, then press: the model fast-forwards to steady state, the question marks and exit counters resolve and the takeaway shows the simulated +54% exit rate (the cumulative counters differ less because they include the warm-up), before the tortoise and the hare.",
         reading: {
           summary: "Illustrative simulation: ramp metering keeps a freeway near capacity; unmetered platoons trigger stop-and-go waves and lower throughput.",
           blocks: [
             { type: "text", text: "Heading: Meter the ramps and more cars leave the same road. Ramp = agent work queue, merge = review, meter = paced release. Two simulated three-lane highways share the same road and demand: three diamond-interchange on-ramps fed in platoons by cross-street signals. Top, unmetered: platoons merge at once, the merges break down and the jam spills back over the whole road. Bottom, metered: ramp signals release one car at a time, holding density just downstream of each merge below critical, so the freeway flows near capacity." },
             { type: "text", text: "Model: Cracktro's built-in declarative 1D PDE engine solves a second-order macroscopic traffic model in Saint-Venant form, rho_t + q_x = S and q_t + (q v + c0^2 rho)_x = nu q_xx + rho (Ve(rho) - v) / tau. At the converged state the takeaway step fast-forwards to, the metered road leaves about half again as many vehicles per hour at the exit (about 5,400 against 3,500). Illustrative, not calibrated to a real freeway." },
-            { type: "text", text: "Takeaway: same road, same demand, more throughput when the intake is steady. Release agent work at the rate review can absorb." },
+            { type: "text", text: "Takeaway: same road, same demand, a higher exit rate when the intake is steady. The analogy for a factory: release agent work at the rate review can absorb." },
           ],
         },
         el: root,

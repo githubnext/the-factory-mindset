@@ -136,7 +136,7 @@ Dossier for `#week-of-daily-runs` (`.cracktro-work/` is gitignored, so it lives 
   ],
   "problem": "A fleet of scheduled agents that all fire at midnight would stampede shared runners, APIs and rate limits.",
   "outcome": "The factory runs every day at fleet scale without any hour carrying the fleet.",
-  "mechanism": "Workflows say schedule: daily; the compiler turns that into a scattered cron derived from the repository and file path, never 00–01 UTC, preferring 02–05 UTC.",
+  "mechanism": "Workflows say schedule: daily; the compiler turns that into a scattered cron derived from the repository and file path, never 00–01 UTC, preferring 02–05 UTC. With daily around HH:MM it scatters near the hour the author chose.",
   "beneficiaries": "Maintainers running many scheduled workflows; the shared infrastructure those workflows call.",
   "success": [
    "No daily workflow fires at midnight UTC",
@@ -214,7 +214,7 @@ Dossier for `#week-of-daily-runs` (`.cracktro-work/` is gitignored, so it lives 
     "visual": "blocks fly from the tower to their measured hour and turn purple; a dashed ghost keeps the tower height; readout falls 144 → 17"
    },
    {
-    "assertion": "The scheduler never picks midnight and prefers 02–05 UTC.",
+    "assertion": "For plain daily, the scheduler never picks midnight and prefers 02–05 UTC.",
     "evidence": [
      "e1",
      "e3"
@@ -235,7 +235,8 @@ Dossier for `#week-of-daily-runs` (`.cracktro-work/` is gitignored, so it lives 
    "an hour bucket is not concurrency; run durations are not shown",
    "the midnight tower is a hypothetical counterfactual, not a measurement",
    "skyline shows Mon–Fri; weekends run 111 a day",
-   "one repository's fleet"
+   "one repository's fleet",
+   "At 030f5fb, 32 of 146 daily workflows use daily around HH:MM; the never and x3 bands apply only to the 114 plain daily ones"
   ]
  },
  "concepts": [

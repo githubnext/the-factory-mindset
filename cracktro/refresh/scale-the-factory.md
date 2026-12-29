@@ -6,7 +6,7 @@ description: Story dossier for the "Copy a working factory. Don't hand-build the
 # Refresh "Copy a working factory. Don't hand-build the next hundred."
 
 Conceptual band opener. It shows no data values, so there is nothing to recompute. The doubling generations and the
-126 copies (2 + 4 + 8 + 16 + 32 + 64) are drawing choices, not counts; the stage carries an Illustrative tag. Recheck only that the band still argues copying a working factory instead of
+126 copies (2 + 4 + 8 + 16 + 32 + 64) are drawing choices, not counts; the stage carries an \"Illustrative · not a count\" tag. Recheck only that the band still argues copying a working factory instead of
 hand-building each one (`factory-of-factories`, `enterprise-campaigns`).
 
 ## Story
