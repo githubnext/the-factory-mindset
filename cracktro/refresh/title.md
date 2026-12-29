@@ -86,7 +86,12 @@ Conceptual title slide. It shows no data values, so there is nothing to recomput
   "interaction": "None; Next goes to the next slide.",
   "band": { "id": "intro", "role": "opens the talk with its title and point of view" },
   "reconsider": ["Reopen if the talk title, event branding or the human review step changes."],
+  "spatial": {
+    "candidate": false,
+    "reason": "Large type and the line behind it must read immediately from the back of the room. A 3D scene would compete with the title and hides nothing worth revealing."
+  },
   "visualization": {
+    "engines": { "considered": ["flow"], "reason": "The title states a direction, intent in and merged features out, with no quantity to lay out. A flow engine would add data semantics to an opening image." },
     "takeaway": "Build the factory that turns intent into reviewed, merged features instead of hand-typing changes.",
     "audience": "Universe mainstage developers and leaders who know PRs and Actions but not gh-aw internals.",
     "data": "None: conceptual illustration.",

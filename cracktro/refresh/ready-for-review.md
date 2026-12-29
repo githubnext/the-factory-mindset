@@ -408,7 +408,12 @@ node .agents/skills/cracktro/verify/shoot.mjs <url> ready-for-review --theme lig
     "id": "review",
     "role": "How the factory reviews its own output: the pull request from #safety-and-control flips to ready, agents play the review rounds through PR Sous Chef and a person steps in once; hands off to #feedback-loops"
   },
+  "spatial": {
+    "candidate": false,
+    "reason": "The rally is back-and-forth between two sides, followed by one human touch. A side view shows each return; depth would make rounds harder to count."
+  },
   "visualization": {
+    "engines": { "considered": ["plot", "flow"], "reason": "Only one median was measured, so there is no distribution for plot, and the rally's rounds are illustrative, so flow widths would be false precision. The median stays a labelled number beside the rally." },
     "takeaway": "Agents play the review rounds, so a person steps in once on a clean pull request: median 1.8 h from ready for review to merge on gh-aw, with no baseline without agents.",
     "audience": "Universe mainstage developers and engineering leaders who know pull requests and Actions, not gh-aw internals.",
     "data": "One measured median (1.8 h, n = 678) and three secondary counts (notes and reading only) for github/gh-aw PRs merged 15 Oct - 13 Nov 2026; both rallies and their round counts are illustrative.",

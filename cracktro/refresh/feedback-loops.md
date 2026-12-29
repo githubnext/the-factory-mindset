@@ -87,7 +87,12 @@ evals) still match the review loop shown on `cracktro/slides/ready-for-review.md
   "interaction": "None beyond Next and Back.",
   "band": { "id": "review", "role": "generalises the review loop into a control loop" },
   "reconsider": ["Reopen if measured drift or convergence data for agent runs becomes available."],
+  "spatial": {
+    "candidate": false,
+    "reason": "Drift is distance from one rail in one direction. A flat view shows that deviation as height; adding depth would make it ambiguous."
+  },
   "visualization": {
+    "engines": { "considered": ["dynamics"], "reason": "Dynamics could integrate a controlled system, and drift with correction is its question. The shapes on stage are illustrative though, and a solved model would suggest calibration, so the tether makes only the qualitative contrast." },
     "takeaway": "Without a sensor the agent drifts; with one it snaps back and lands.",
     "audience": "Universe mainstage developers and leaders who know CI and PR review.",
     "data": "None: illustrative shapes labelled on stage.",

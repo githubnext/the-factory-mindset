@@ -105,7 +105,12 @@ Illustrative arithmetic, labelled on stage ("Illustrative arithmetic · not meas
   "interaction": "None; Next and Back step through the hour, the checks, the skim hour and the close.",
   "band": { "id": "review", "role": "closes the review band by answering what makes a short human look enough" },
   "reconsider": ["Reopen if measured review-time data for gh-aw pull requests becomes available; then replace the arithmetic with measured values and a source."],
+  "spatial": {
+    "candidate": false,
+    "reason": "The two charts must show the same hour with equal-size units. Tilting either one would undermine that equality."
+  },
   "visualization": {
+    "engines": { "considered": ["plot", "matrix"], "reason": "One hour cut into 120 slices has no distribution for plot, and a matrix would give rows and columns a meaning they do not have. A unit chart keeps every half minute countable in both cases." },
     "takeaway": "The same hour of human attention lands one deep-reviewed PR or 120 skimmed PRs once checks are trusted.",
     "audience": "GitHub Universe mainstage developers and leaders who review PRs daily; gh-aw internals not assumed.",
     "data": "Illustrative: 120 thirty-second slices in one hour; 1 versus 120 merged; no measured window.",

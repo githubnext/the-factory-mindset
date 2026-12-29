@@ -366,7 +366,12 @@ Dossier for `#how-prs-land` (`.cracktro-work/` is gitignored, so it lives here).
   "id": "evidence",
   "role": "First evidence slide: does the factory ship?"
  },
+ "spatial": {
+  "candidate": false,
+  "reason": "Pile heights are compared within and across groups on log-binned axes. Perspective would break the one-tile-is-one-percent reading."
+ },
  "visualization": {
+  "engines": { "considered": ["plot", "decision"], "reason": "Two groups over binned time and size are a distribution question, so plot fits. Decision would scatter size against speed and imply a trade-off that was not tested. The published bins are kept, drawn as mirrored 100-tile histograms." },
   "takeaway": "Workflow PRs are under a third the size and still merge within the hour.",
   "audience": "Universe mainstage developers and engineering leaders who know pull requests, not gh-aw internals.",
   "data": "18,137 merged PRs binned by time to merge (7 bins) and lines changed (6 bins); workflow PRs (2,724) and all PRs each scaled to 100 tiles; medians per group.",

@@ -102,7 +102,12 @@ If the adopted share stops rounding to 3 in 100, update the heading's third line
   "interaction": "None beyond Next and Back: counters, then the adopt dial.",
   "band": { "id": "evidence", "role": "opens the gh-aw builds gh-aw band with its question and previews each slide's measured reading" },
   "reconsider": ["Reopen when any of the four source slides is refreshed or the adopted share no longer rounds to 3 in 100."],
+  "spatial": {
+    "candidate": false,
+    "reason": "The viewer reads three numeric displays and one needle. They must face the audience, and no gauge has an inside that matters to the claim."
+  },
   "visualization": {
+    "engines": { "considered": ["flow", "plot"], "reason": "The opener previews four measured values with different units, so a shared plot axis or one flow total would be meaningless. Separate meters keep each unit, and the measured slides that follow carry the distributions." },
     "takeaway": "gh-aw's own factory ships, runs and evolves, yet people adopt only 3 in 100 delivered outputs.",
     "audience": "Universe mainstage developers and leaders who know PRs and Actions but not gh-aw internals.",
     "data": "Four values copied from the band's measured slides; see the table above.",

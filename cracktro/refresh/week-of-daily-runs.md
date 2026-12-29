@@ -340,7 +340,12 @@ Dossier for `#week-of-daily-runs` (`.cracktro-work/` is gitignored, so it lives 
   "id": "evidence",
   "role": "Second evidence slide: does the factory keep running without stampeding shared infrastructure?"
  },
+ "spatial": {
+  "candidate": false,
+  "reason": "The claim compares the busiest hour with a single tower, so block heights need one flat baseline. A 3D skyline would let front bars cover the hours behind them."
+ },
  "visualization": {
+  "engines": { "considered": ["matrix", "plot"], "reason": "A weekday by hour matrix was considered but its rows are nearly identical. Counts by hour are a plot question, so 144 unit blocks form a histogram that can also collapse into the midnight tower." },
   "takeaway": "The busiest hour holds under 12% of the fleet. Midnight holds none.",
   "audience": "Universe mainstage developers and engineering leaders who know GitHub Actions cron, not gh-aw internals.",
   "data": "144 daily workflows as unit blocks placed by compiled UTC hour (Mon–Fri row), against a hypothetical tower of all 144 at 00 UTC; weekend total in the source line.",

@@ -89,7 +89,12 @@ unmetered and 5,430 veh/h metered (+54%, about half again); Summary, Captions an
   "interaction": "The Σ explainer opens the model equations; no interaction is needed for the point.",
   "band": { "id": "steady", "role": "answers the band question with a flow lesson before the tortoise-and-hare race" },
   "reconsider": ["Reopen if the model parameters, seed or hold time change the quoted exit numbers."],
+  "spatial": {
+    "candidate": false,
+    "reason": "Both roads need equal lengths and visible gaps between cars, plus comparable exit counts. A perspective road would compress the far cars, where the jam forms."
+  },
   "visualization": {
+    "engines": { "considered": ["dynamics", "plot"], "reason": "The question is how a queue evolves, which suits dynamics, but its models are planar flows or stocks rather than cars on 300 discrete cells. A cellular traffic simulation produces the outflow, and a time plot would hide the jam that explains it." },
     "takeaway": "Same road, same demand: metered intake carries about half again as many cars out of the exit.",
     "audience": "GitHub Universe mainstage; knows pull requests and Actions, not traffic engineering.",
     "data": "Two simulated roads, 300 cells each; exit throughput is a rolling average of outflow, shown in veh/h, fast-forwarded and held at model time 24 for the takeaway and stills.",

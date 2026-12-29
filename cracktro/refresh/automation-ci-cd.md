@@ -88,7 +88,12 @@ automate, and that the empty stations still lead into `#agents-on-actions`.
   "interaction": "None beyond Next and Back, which drop the heap and light the empty stations.",
   "band": { "id": "process", "role": "first slide of the Agents are Power Tools band: grounds the opener's rails in the CI/CD viewers run and shows the gap agents fill" },
   "reconsider": ["Reopen if the band's next slide stops mounting an agent on Actions, or the judgment jobs named change."],
+  "spatial": {
+    "candidate": false,
+    "reason": "The empty stations and the heap sit side by side on one belt. Seen from the side, all of them are visible at once; a camera move would only delay the comparison."
+  },
   "visualization": {
+    "engines": { "considered": ["flow"], "reason": "A flow layout needs counts for scripted and judgment work. None were measured, so ribbon widths would be made up. The belt and the growing heap show the direction of work without a number." },
     "takeaway": "CI/CD runs every script; judgment work still lands on people.",
     "audience": "Universe mainstage developers and leaders who know PRs and Actions but not gh-aw internals.",
     "data": "None: illustrative scene.",

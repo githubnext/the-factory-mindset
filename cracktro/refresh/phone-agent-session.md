@@ -86,7 +86,12 @@ speaker's account in `cracktro/slides/phone-agent-session.md`, and that the on-s
   "interaction": "None beyond Next and Back.",
   "band": { "id": "phone", "role": "opens the talk with a personal example of asynchronous agent work that keeps human review" },
   "reconsider": ["Reopen if the speaker's account changes or the story no longer ends with a human review of the pull request."],
+  "spatial": {
+    "candidate": false,
+    "reason": "The phone and the agent's desk must be seen at once to show the split. Both carry text on screens, which must face the viewer to be read."
+  },
   "visualization": {
+    "engines": { "considered": ["flow"], "reason": "One anecdote with a handoff has no volume or repeated path, so a flow layout would turn a single story into apparent data. The split scene shows who did what." },
     "takeaway": "The agent wrote the code; the person still decided what shipped.",
     "audience": "Universe mainstage developers and leaders who know pull requests and Actions but not gh-aw internals.",
     "data": "None: illustrative mock-up of one anecdote.",

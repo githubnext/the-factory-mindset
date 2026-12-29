@@ -91,7 +91,12 @@ workflow file `.github/workflows/refresh-deck.md` and its weekly cadence are ill
   "interaction": "None beyond Next and Back, which harden the bubble and then bolt it to the clock.",
   "band": { "id": "process", "role": "the work-order pin of the band: shows where a workflow's prompt comes from" },
   "reconsider": ["Reopen if gh-aw renames skills: frontmatter or safe outputs, or if the deck refresh workflow ships for real (then cite it instead of the illustrative file)."],
+  "spatial": {
+    "candidate": false,
+    "reason": "The same object keeps its place while its outline and label change. Its text must stay readable throughout, which favours a flat front view."
+  },
   "visualization": {
+    "engines": { "considered": ["flow"], "reason": "One prompt changes form over time; there is no split, merge or quantity. A flow diagram would show three separate nodes and lose the identity of the object that hardens." },
     "takeaway": "A factory is a prompt you stopped retyping: skill first, then schedule, ending in a reviewed PR.",
     "audience": "Universe mainstage developers and leaders who know PRs, Actions and Copilot chat but not gh-aw internals.",
     "data": "None: conceptual illustration with real prompt and skill names.",

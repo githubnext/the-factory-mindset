@@ -91,7 +91,12 @@ still name the band's slides in order (`automation-ci-cd`, `agents-on-actions`, 
   "interaction": "None beyond Next and Back, which clamp the drill and pin the band map.",
   "band": { "id": "process", "role": "opens the Agents are Power Tools band with its question and a map of its slides" },
   "reconsider": ["Reopen if the band's slides change order or the safe-outputs model changes."],
+  "spatial": {
+    "candidate": false,
+    "reason": "A mount could be shown by orbiting the station, but the clamp, drill and belt already sit in one side-on plane with nothing concealed, so 3D would cost time without revealing a part."
+  },
   "visualization": {
+    "engines": { "considered": ["hierarchy", "flow"], "reason": "The idea is one tool mounted in a line. There are no weights or volumes, so a tree or ribbon would replace the physical act of clamping with boxes. The mounted drill is drawn directly." },
     "takeaway": "Workflows turn a hand-held agent into a guarded station on the line you already run.",
     "audience": "Universe mainstage developers and leaders who know PRs and Actions but not gh-aw internals.",
     "data": "None: conceptual illustration.",

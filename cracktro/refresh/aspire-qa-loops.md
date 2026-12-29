@@ -371,7 +371,12 @@ diagnosis and replay and that the source clears the navigation controls.
     "id": "review",
     "role": "Apply the control loop from #feedback-loops before asking how a reviewer can trust the evidence."
   },
+  "spatial": {
+    "candidate": false,
+    "reason": "The audience compares interval lengths on a shared time axis, including a hairline. Depth would foreshorten the measured lengths."
+  },
   "visualization": {
+    "engines": { "considered": ["plot", "dynamics"], "reason": "Plot fits distributions, but the source reports only two duration ranges for four calls from one local run. A distribution or trajectory would invent samples, so the slide draws the reported intervals on one time axis." },
     "takeaway": "Have the agent repeat the same user task before asking for review.",
     "audience": "Universe developers and engineering leaders familiar with GitHub and PRs.",
     "data": "Two reported duration ranges for four concurrent API calls in one local QA run.",

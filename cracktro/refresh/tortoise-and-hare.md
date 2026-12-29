@@ -88,7 +88,12 @@ that the review gate remains the shared bottleneck in `the-steady-factory` and `
   "interaction": "None: the race runs by itself; Next advances to the next slide.",
   "band": { "id": "steady", "role": "second slide of The Steady Factory: dramatizes why a burst loses to a steady agent" },
   "reconsider": ["Reopen if the band opener stops using the review gate as the bottleneck or if measured review-queue data becomes available."],
+  "spatial": {
+    "candidate": false,
+    "reason": "Progress is horizontal position in parallel lanes. A flat view keeps the lanes comparable; perspective would favour the nearer runner."
+  },
   "visualization": {
+    "engines": { "considered": ["plot", "dynamics"], "reason": "Finish order against review capacity could be a cumulative plot or a queue model. The race is illustrative, so lanes with a pile at the shared gate show the blockage without implying measured rates." },
     "takeaway": "Review capacity, not agent count, sets throughput: the swarm stalls, the steady agent finishes first.",
     "audience": "Universe mainstage developers and leaders who know PRs and Actions but not gh-aw internals.",
     "data": "None: illustrative race, labelled on stage.",

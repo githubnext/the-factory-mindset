@@ -89,7 +89,12 @@ and staged-promotion (review, limited live, scheduled live) concepts still match
   "interaction": "None beyond Next and Back, which widen the gate one stage per step and replay it for the other campaigns.",
   "band": { "id": "scale", "role": "closes the Scale the factory band by answering how many factories stay consistent" },
   "reconsider": ["Reopen if gh cao changes its promotion stages or enrolment model, or if #scale-the-factory adopts a radial hub image."],
+  "spatial": {
+    "candidate": false,
+    "reason": "The gate ring and the repos outside it must be visible together at every stage. A plan view shows who is inside; an oblique one would hide repos behind the ring."
+  },
   "visualization": {
+    "engines": { "considered": ["flow", "sets"], "reason": "Enrolled versus unenrolled is set membership and dispatch is a flow, but the counts are illustrative. Proportional ribbons or exact intersections would overstate them; the gate opening shows staged reach directly." },
     "takeaway": "One campaign change reaches every enrolled repo in staged widening steps; unenrolled repos are never touched.",
     "audience": "Universe mainstage developers and leaders who know PRs and Actions but not gh-aw internals.",
     "data": "None measured: illustrative counts labelled on stage.",

@@ -96,7 +96,12 @@ hand-building each one (`factory-of-factories`, `enterprise-campaigns`).
   "interaction": "None beyond Next and Back, which grow the fan and then tint the copies.",
   "band": { "id": "scale", "role": "opens the Scale the factory band by establishing copy, not hand-build; hands how copies differ to #factory-of-factories" },
   "reconsider": ["Reopen if #factory-of-factories changes from a grid to a tree or stops owning how copies differ."],
+  "spatial": {
+    "candidate": false,
+    "reason": "The growing fan must remain visible as a whole. Placing generations in depth would hide later copies behind earlier ones, which is the count the audience should see grow."
+  },
   "visualization": {
+    "engines": { "considered": ["hierarchy"], "reason": "Generations of copies form a tree, so hierarchy was the candidate. Its leaves would need weights and would show lineage only; the slide must also contrast slow hand-building with copying, so the fan is drawn beside it." },
     "takeaway": "Copy a working factory instead of hand-building each one.",
     "audience": "Universe mainstage developers and leaders who know PRs and Actions but not gh-aw internals.",
     "data": "None: conceptual illustration.",

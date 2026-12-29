@@ -75,7 +75,12 @@ count of repositories. Recheck only that gh-aw still lists Copilot, Claude, Code
   "interaction": "None beyond Next and Back: assemble, bud, zoom, light the merges.",
   "band": { "id": "scale", "role": "shows how copies differ after the band opener establishes copying" },
   "reconsider": ["Reopen if gh-aw's built-in engines change or the band stops keeping the human merge."],
+  "spatial": {
+    "candidate": false,
+    "reason": "Comparison depends on every factory having the same size and alignment. Perspective would vary cell size across the grid and hide the repeated merge stamp."
+  },
   "visualization": {
+    "engines": { "considered": ["matrix", "multivariate"], "reason": "Reviewer count and engine form a 4 by 4 design, so matrix is the closest fit, but each cell needs a readable little pipeline ending in the same human merge. Multivariate axes would lose that shared ending, so custom small multiples are used." },
     "takeaway": "Each repo's factory differs; the human merge is the same in every one.",
     "audience": "Universe mainstage developers and leaders who know PRs and Actions but not gh-aw internals.",
     "data": "None: illustrative 4×4 combinations of agent reviewers (1–4) and engines (Copilot, Claude, Codex, Pi).",

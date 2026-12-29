@@ -89,7 +89,12 @@ the abstract's four phrases.
   "interaction": "None beyond Next and Back.",
   "band": { "id": "quote", "role": "outside framing before the process band" },
   "reconsider": ["Reopen if the cited abstract changes wording or a newer version changes the three stages."],
+  "spatial": {
+    "candidate": false,
+    "reason": "The contrast is topological: a tangled line against a closed loop. Both are fully legible in plan view, and there is no hidden part or occluded path to reveal."
+  },
   "visualization": {
+    "engines": { "considered": ["flow", "hierarchy"], "reason": "The old line and the rebuilt loop are a conceptual contrast with no quantities. Flow ribbons would imply volumes, and a tree cannot represent the return path of the loop." },
     "takeaway": "Speeding up the old line keeps the old line; rebuild it around delegation, machine-to-machine work, monitoring and auditable limits.",
     "audience": "Universe mainstage developers and leaders who know PRs and Actions, not gh-aw internals.",
     "data": "None: conceptual illustration with a verbatim quote.",

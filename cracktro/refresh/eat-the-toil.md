@@ -100,7 +100,12 @@ moves. The agent eating three tiles per chore is an illustrative projection (lab
   "interaction": "Self-running, no presses; Show the math opens sources and chore counts.",
   "band": { "id": "steady", "role": "closes The Steady Factory: what the subscriptions buy the people" },
   "reconsider": ["Reopen if a newer version of the paper changes the shares or Table IV counts.", "Reopen if gh-aw measures time saved directly; then replace the projection with that measurement."],
+  "spatial": {
+    "candidate": false,
+    "reason": "Each cell is one percent, so cells must stay equal in size and countable. A tilted grid would make near cells look larger than far ones."
+  },
   "visualization": {
+    "engines": { "considered": ["plot", "hierarchy"], "reason": "The question is what share of a week is creative time. A bar plot is accurate but passive, and a hierarchy would add levels the survey shares do not need. A 100-cell waffle keeps percentages countable while the agent eats cells." },
     "takeaway": "Developers get about 17% creative time; agents eating chores could double it toward the 35% they asked for.",
     "audience": "Universe mainstage developers and leaders who know PRs and Actions, not gh-aw internals.",
     "data": "Kumar et al. 2025 survey shares and Table IV counts (snapshot); the eating is an illustrative projection.",

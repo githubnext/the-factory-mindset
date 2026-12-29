@@ -97,7 +97,12 @@ timing are drawing choices. Recheck only that the band still argues steady, sche
   "interaction": "None beyond Next and Back, which drop the burst and then open the tap.",
   "band": { "id": "steady", "role": "opens The Steady Factory band with its claim and question" },
   "reconsider": ["Reopen if the band stops arguing for scheduled, metered agents or if #steady-throughput changes metaphor."],
+  "spatial": {
+    "candidate": false,
+    "reason": "The two necks must look identical for the argument to hold. Viewed side by side and flat they are the same width; perspective would make one look narrower."
+  },
   "visualization": {
+    "engines": { "considered": ["flow", "dynamics"], "reason": "Arrival against capacity could be simulated or drawn as ribbons, but this opener is conceptual and the band's later slides carry the simulation. Computed rates here would look measured, so two matching necks show the mechanism." },
     "takeaway": "The review neck is fixed; a burst jams it, a steady tap keeps it merging.",
     "audience": "Universe mainstage developers and leaders who know PRs and Actions but not gh-aw internals.",
     "data": "None: conceptual illustration.",

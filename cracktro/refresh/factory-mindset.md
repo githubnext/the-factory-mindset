@@ -87,7 +87,12 @@ review verdicts stay labelled as an illustration rather than counts.
   "interaction": "One Next press turns the hand frame into the press; Next again advances.",
   "band": { "id": "thesis", "role": "restates the talk's thesis between the Transform your process and Steady Factory bands" },
   "reconsider": ["Reopen if the talk message, the human review step or the title's conveyor-gate image changes."],
+  "spatial": {
+    "candidate": false,
+    "reason": "The change is crooked hand-placed tiles becoming a regular grid inside a machine that emits labelled pull requests. Crookedness and PR titles are both clearest face-on."
+  },
   "visualization": {
+    "engines": { "considered": ["matrix", "flow"], "reason": "The tile mosaic resembles a matrix, but its cells carry no values, and the machine that emits the pull requests has no measured rate. Both engines would imply data the slide does not have." },
     "takeaway": "Stop placing code by hand; build the process that turns intent into reviewed PRs.",
     "audience": "Universe mainstage developers and leaders who know PRs and Actions but not gh-aw internals.",
     "data": "None: conceptual illustration.",

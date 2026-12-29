@@ -89,7 +89,12 @@ the original "The Factory Mindset.pptx" closing slide.
   "interaction": "None beyond Next and Back, which zoom the camera out and in.",
   "band": { "id": "metaphor", "role": "closes the talk by restating the thesis as one image" },
   "reconsider": ["Reopen if the talk's definition of a software factory changes or the human merge step is removed."],
+  "spatial": {
+    "candidate": false,
+    "reason": "The pull-back reads as scale change in 2D: the tool stays on screen in a shrinking lens while the line and then the factory appear beside it. A 3D camera path was considered but would add occlusion among small machines without changing what contains what."
+  },
   "visualization": {
+    "engines": { "considered": ["hierarchy"], "reason": "The nesting (tool, line, factory) is a hierarchy, but the levels have no additive weights, so an engine would size them arbitrarily. Linked magnifying circles show what sits inside what instead." },
     "takeaway": "An agent is a tool; a workflow is a line of tools; many workflows are a factory that ships reviewed PRs.",
     "audience": "Universe mainstage developers and leaders who know PRs and Actions and have just seen gh-aw's measured factory.",
     "data": "None: conceptual illustration.",

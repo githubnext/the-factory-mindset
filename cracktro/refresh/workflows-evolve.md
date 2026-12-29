@@ -365,7 +365,12 @@ Dossier for `#workflows-evolve` (`.cracktro-work/` is gitignored, so it lives he
   "id": "evidence",
   "role": "Third evidence slide: the factory improves itself; workflows evolve from their own runs."
  },
+ "spatial": {
+  "candidate": false,
+  "reason": "Edits are positions on a calendar axis and the experiment is one branch from its end. Both fit on a plane without crossing, so depth would only blur the dates."
+ },
  "visualization": {
+  "engines": { "considered": ["plot", "hierarchy"], "reason": "Commit days on a date axis suit plot. Hierarchy would suit the variants as branches, but only one fork exists and its runs are not weights. A dated trunk with one fork shows both." },
   "takeaway": "Go Fan was edited 42 times; its own runs will now pick the next prompt.",
   "audience": "Universe mainstage developers and engineering leaders who know GitHub Actions and pull requests, not gh-aw internals.",
   "data": "42 commit days of go-fan.md, eight named behaviour-change days, and the experiment's 20 runs per variant.",

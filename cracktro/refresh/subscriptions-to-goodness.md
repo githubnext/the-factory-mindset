@@ -293,7 +293,12 @@ node .agents/skills/cracktro/card/finish.mjs subscriptions-to-goodness --shared 
     "id": "steady",
     "role": "Answer #freight-not-race-cars (what ships on the timetable) before #eat-the-toil says what subscriptions buy people."
   },
+  "spatial": {
+    "candidate": false,
+    "reason": "The crossover between the spike and the plateau is a height comparison at the same date. Depth would hide one series behind the other."
+  },
   "visualization": {
+    "engines": { "considered": ["dynamics", "plot"], "reason": "Stock with decay and refill is a dynamics question, but one closed-form decay rule applied to every PR is sufficient. Its values are drawn as a time chart so spike and plateau share one scale." },
     "takeaway": "Every PR decays; a daily schedule keeps refilling, so small daily PRs overtake one giant PR and hold steady.",
     "audience": "Universe developers and engineering leaders who know PRs and Actions, not gh-aw internals.",
     "data": "Illustrative month (labelled, one decay rule for every PR) plus one measured anchor: 144 daily schedules, snapshot 2026-11-17.",

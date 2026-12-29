@@ -90,7 +90,12 @@ person reviews the pull request) and that `#starts-with-a-prompt` still introduc
   "interaction": "None beyond Next and Back: read the trace, then ship version two.",
   "band": { "id": "process", "role": "closes the Agents are Power Tools band as the v1 tag pinned on the opener's station" },
   "reconsider": ["Reopen if a measured trace comparison from a real workflow becomes available to replace the synthetic one."],
+  "spatial": {
+    "candidate": false,
+    "reason": "Pipes could overlap in space, but the audience has to count three and then one. Separate flat pipes keep that count immediate."
+  },
   "visualization": {
+    "engines": { "considered": ["flow", "matrix"], "reason": "Three fetches becoming one is a merge, so flow is close, but the run is synthetic and equal ribbon widths add nothing. A matrix of fetches and charts shows reuse but not removal; pipes show the redundant ones going away." },
     "takeaway": "Reading the traces turns three identical fetches into one while the charts and safety stay the same.",
     "audience": "Universe mainstage developers and leaders who know PRs and Actions but not gh-aw internals.",
     "data": "Synthetic run trace of the weekly deck refresh, labelled SYNTHETIC on stage.",

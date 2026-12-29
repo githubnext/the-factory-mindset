@@ -90,7 +90,12 @@ worked example, and that the band's slides (`ready-for-review`, `feedback-loops`
   "interaction": "None beyond Next and Back, which weave the agent thread and then extend it.",
   "band": { "id": "review", "role": "opens the Transform your process band with its claim and question" },
   "reconsider": ["Reopen if the band stops using review as its worked example or its slides change."],
+  "spatial": {
+    "candidate": false,
+    "reason": "Over-under weaving is genuinely three-dimensional, but the message is that the existing threads stay while one new colour joins them. That is clearest looking straight at the cloth."
+  },
   "visualization": {
+    "engines": { "considered": ["matrix", "hierarchy"], "reason": "Warp and weft look like a matrix, but crossings hold no values, and the four processes have no additive hierarchy. An engine would add meaning to cells that are only texture." },
     "takeaway": "Keep your processes; weave an agent thread into them, starting with review.",
     "audience": "Universe mainstage developers and leaders who know PRs and Actions but not gh-aw internals.",
     "data": "None: conceptual illustration.",

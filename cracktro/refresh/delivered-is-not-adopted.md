@@ -334,7 +334,12 @@ Dossier for `#delivered-is-not-adopted` (`.cracktro-work/` is gitignored, so it 
   "id": "evidence",
   "role": "Closing evidence slide: the honesty beat; delivered output is not value until a person adopts it, so measure that ribbon before the closing factory metaphor."
  },
+ "spatial": {
+  "candidate": false,
+  "reason": "Ribbon width carries the count, and the finding is a very thin one. Perspective would distort exactly the widths being compared."
+ },
  "visualization": {
+  "engines": { "considered": ["flow", "hierarchy", "plot"], "reason": "The states partition 5,250 deliveries, so flow answers where the total went and keeps the thin adopted ribbon attached to its source. Hierarchy shows the same parts without the path; a bar plot loses the shared total." },
   "takeaway": "Of 5,250 delivered outputs, only 3 in 100 were adopted by a person.",
   "audience": "Universe mainstage developers and engineering leaders who know GitHub Actions and pull requests, not gh-aw internals.",
   "data": "Seven adoption-state counts summing to 5,250 retained deliveries, plus pull requests merged by a person (103 of 142).",

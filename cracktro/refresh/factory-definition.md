@@ -96,7 +96,12 @@ node .agents/skills/cracktro/card/finish.mjs factory-definition --shared --story
   "layout": "Physical metaphor on canvas",
   "interaction": "none",
   "band": {"id": "definition", "role": "Define the software factory after the Agents are Power Tools band, before #review-the-process transforms an existing process."},
+  "spatial": {
+    "candidate": false,
+    "reason": "The argument is order: person, agents, person. A side-on belt preserves that left-to-right order, while perspective would make one of the two people look less important."
+  },
   "visualization": {
+    "engines": { "considered": ["flow"], "reason": "The definition concerns who holds each station, not how much work passes. A flow layout would need volumes that do not exist and would push the people at both ends into labels." },
     "takeaway": "People own intent and sign-off; agents do the repeatable work between them.",
     "audience": "Universe developers and engineering leaders who know PRs and review, not gh-aw internals.",
     "data": "None; conceptual definition only.",

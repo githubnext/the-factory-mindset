@@ -311,7 +311,12 @@ node .agents/skills/cracktro/card/finish.mjs agents-on-actions --shared --story 
     "id": "process",
     "role": "Follow #automation-ci-cd's empty stations: show that the agent filling them is one swappable line on the same Actions run, before #controlled-explosions explains why containment makes it safe."
   },
+  "spatial": {
+    "candidate": false,
+    "reason": "The point is that one cartridge changes while every other component keeps its position. A fixed side view shows that sameness directly; the bay is already open, so nothing is hidden behind a surface."
+  },
   "visualization": {
+    "engines": { "considered": ["flow", "hierarchy"], "reason": "The question is which part changes when the agent changes. Flow would need transfer amounts and hierarchy additive weights; the documented components have neither. A hand-drawn engine bay shows one part leaving while the rest stays put." },
     "takeaway": "Change the agent, keep the Actions run and its guardrails.",
     "audience": "Universe developers and engineering leaders who know Actions, not gh-aw internals.",
     "data": "None; documented components only.",
