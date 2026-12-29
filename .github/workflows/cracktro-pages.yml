@@ -34,27 +34,20 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           # Keep the immutable tag in sync with .github/cracktro.md.
-          # The install can silently truncate, so retry until key files exist.
+          gh skill install githubnext/cracktro skills/cracktro@v0.16.2 \
+            --agent universal --scope project --force </dev/null
+
+          # The install can silently truncate, so check that key files exist.
           skill=.agents/skills/cracktro
-          for attempt in 1 2 3; do
-            if gh skill install githubnext/cracktro skills/cracktro@v0.16.2 \
-              --agent universal --scope project --force </dev/null \
-              && [ -f "$skill/scaffold.mjs" ] && [ -f "$skill/starter/slides.md" ] \
-              && [ -f "$skill/build/cli.mjs" ] && [ -f "$skill/build/slides.js" ] \
-              && [ -f "$skill/engine/room.js" ] \
-              && [ -f "$skill/engine/quiz.js" ] && [ -f "$skill/engine/sim.js" ] \
-              && [ -f "$skill/engine/pde1d.js" ] && [ -f "$skill/engine/knobs.js" ] \
-              && [ -f "$skill/engine/plot.js" ] && [ -f "$skill/engine/scenes.js" ] \
-              && [ -f "$skill/engine/loop.js" ] && [ -f "$skill/engine/operators/StepRise.js" ] \
-              && [ -f "$skill/engine/worker/tracks.js" ] \
-              && [ -f "$skill/engine/measurements.js" ]; then
-              exit 0
+          for file in scaffold.mjs starter/slides.md build/cli.mjs build/slides.js \
+            engine/room.js engine/quiz.js engine/sim.js engine/pde1d.js engine/knobs.js \
+            engine/plot.js engine/scenes.js engine/loop.js engine/operators/StepRise.js \
+            engine/worker/tracks.js engine/measurements.js; do
+            if [ ! -f "$skill/$file" ]; then
+              echo "::error::Cracktro skill install incomplete: missing $skill/$file"
+              exit 1
             fi
-            echo "::warning::Cracktro skill install incomplete (attempt $attempt); retrying."
-            sleep 5
           done
-          echo "::error::Cracktro skill install incomplete after 3 attempts."
-          exit 1
       - name: Prepare cracktro
         run: |
           # Keep the original /cracktro/ URL and slide deep links working.
