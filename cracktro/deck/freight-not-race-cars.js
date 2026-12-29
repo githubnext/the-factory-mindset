@@ -15,7 +15,7 @@ window.CracktroDeck.slide({
       .${P}-h { position: absolute; left: var(--u-mx); top: 104px; margin: 0; white-space: nowrap; line-height: 1.12; }
       .${P}-h span { display: block; }
       .${P}-svg { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; overflow: visible; }
-      .${P}-svg text { font-family: var(--sans); fill: var(--u-ink); }
+      .${P}-svg text { font-family: var(--sans); fill: var(--u-ink); paint-order: stroke; stroke: var(--u-canvas); stroke-width: 6px; stroke-linejoin: round; }
       .${P} .${P}-m { font: 400 20px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; fill: var(--u-ink-3); }
       .${P} .${P}-lab { font: 500 30px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; }
       .${P} .${P}-sub { font-size: 28px; fill: var(--u-ink-2); }
@@ -32,6 +32,7 @@ window.CracktroDeck.slide({
       .${P}-spd { stroke: var(--u-pink); stroke-width: 3; stroke-linecap: round; opacity: .6; }
       .${P}-icb { fill: var(--u-blue-ink); }
       .${P}-xo { fill: none; stroke: var(--u-ink); stroke-width: 3; }
+      .${P}-lead { stroke: var(--u-ink-3); stroke-width: 2; }
       .${P}-br { stroke: var(--u-blue); stroke-width: 3; fill: none; }
       .${P}-x { opacity: 0; transition: opacity .3s; }
       .${P}-x.on { opacity: 1; }
@@ -55,7 +56,6 @@ window.CracktroDeck.slide({
     const px = u => X0 + u * (X1 - X0);
     const pyCar = u => YB - car(u) * H, pyTrain = u => YB - train(u) * H;
     const XS = px(US);
-    const deg = Math.atan2(-(pyTrain(1) - pyTrain(US)), X1 - XS) * 180 / Math.PI;
     const carDeg = Math.atan2(CAR * H, X1 - X0) * 180 / Math.PI;
 
     // each line is its whole data path; a dash offset (`lines`, below) draws it from the origin up to the vehicle
@@ -67,7 +67,7 @@ window.CracktroDeck.slide({
     const ties = TIES.map(x => s("line", { x1: x, y1: YB - 14, x2: x, y2: YB + 14, class: `${P}-tie ${P}-x` }));
 
     // plain shapes, not mascots: a low race car and a locomotive with three wagons (cargo: PRs and fixes)
-    const BIG_CAR = 1.9, BIG = 1.4;
+    const BIG_CAR = 1.9, BIG = 2;
     const wheels = xs => xs.map(x => s("circle", { cx: x, cy: -6, r: 7, class: `${P}-whl` }));
     const carEl = s("g", {},
       s("line", { x1: -86, y1: -14, x2: -110, y2: -14, class: `${P}-spd ${P}-x` }),
@@ -86,15 +86,17 @@ window.CracktroDeck.slide({
       icon(n, -WAG / 2, -24, 22, `${P}-icb`),
       wheels([-WAG + 14, -14])));
     const trainEl = s("g", { class: `${P}-x` }, wagons, loco);
+    // the wagons roll out from behind the axis instead of standing across it
+    const depot = s("g", { "clip-path": `url(#${P}-depot)` }, trainEl);
     // places a vehicle body at distance d behind the train's tip along the rails (flat, then the climb)
     const along = (tipU, d) => {
       const tipX = px(tipU), tipY = pyTrain(tipU);
       const climb = Math.hypot(tipX - XS, tipY - YB);
       if (d <= climb) {
         const r = climb ? d / climb : 0;
-        return [tipX - (tipX - XS) * r, tipY + (YB - tipY) * r, tipU > US ? deg : 0];
+        return [tipX - (tipX - XS) * r, tipY + (YB - tipY) * r];
       }
-      return [XS - (d - climb), YB, 0];
+      return [XS - (d - climb), YB];
     };
 
     // direct labels ride with each vehicle
@@ -118,13 +120,21 @@ window.CracktroDeck.slide({
       ["Pulls", "far ahead"].map((w, i) => tx(X1 + 62, (pyTrain(1) + pyCar(1)) / 2 - 8 + i * 38, `${P}-lab ${P}-bl`, w)));
 
     const chart = s("g", { class: `${P}-chart`, "data-cr-chart": "" },
+      s("clipPath", { id: `${P}-depot` }, s("rect", { x: X0, y: 0, width: 1920 - X0, height: 1080 })),
       s("path", { d: `M${X0} ${YT - 20} V${YB} H${X1 + 20}`, class: `${P}-axis` }),
       s("text", { x: X0 - 24, y: YB, class: `${P}-m`, transform: `rotate(-90 ${X0 - 24} ${YB})` }, "Work delivered →"),
       tx(1390, YB + 44, `${P}-m`, "Time →", "end"),
       ties, list, carLine, railLine, xo,
       // wait until the train's label has cleared the spot before naming the crossover
-      rv(T_X + 1400, tx(px(U_X) - 30, pyCar(U_X) - 84, `${P}-lab`, "Train passes the car", "end")),
-      ahead, carEl, trainEl, carLab, trLab);
+      rv(T_X + 1400,
+        s("line", { x1: 722, y1: 748, x2: px(U_X) - 20, y2: pyCar(U_X) - 10, class: `${P}-lead` }),
+        tx(710, 726, `${P}-lab`, "Train passes the car", "end"),
+        tx(710, 764, `${P}-sub`, "when the trip repeats", "end")),
+      // the checklist clears for the train; what the rails are made of stays under them
+      rv(T_DEP,
+        tx(X0, YB + 50, `${P}-sub`, "Rails: workflows, checks,"),
+        tx(X0, YB + 86, `${P}-sub`, "permissions, safe outputs")),
+      ahead, carEl, depot, carLab, trLab);
 
     const tag = tx(1856, 66, `${P}-m`, "Conceptual curves, not a measurement", "end");
 
@@ -171,15 +181,17 @@ window.CracktroDeck.slide({
         const parts = [loco, ...wagons];
         parts.forEach((p, i) => {
           const d = i === 0 ? 0 : 76 + GAP + (i - 1) * (WAG + GAP);
-          const [x, y, a] = along(u, d * BIG);
+          // front and rear both sit on the rails, so a wagon tips over the bend instead of sinking through it
+          const [x, y] = along(u, d * BIG), [rx, ry] = along(u, (d + (i === 0 ? 76 : WAG)) * BIG);
+          const a = Math.atan2(ry - y, x - rx) * 180 / Math.PI;
           p.setAttribute("transform", `translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${(-a).toFixed(2)}) scale(${BIG})`);
         });
       }
       const ty = pyTrain(u);
-      trLab.setAttribute("transform", passed ? `translate(${(cx - 150).toFixed(1)} ${(ty - 84).toFixed(1)})` : `translate(${XS} ${YB + 52})`);
-      trLab.setAttribute("text-anchor", passed ? "end" : "middle");
+      trLab.setAttribute("transform", passed ? `translate(${(cx - 215).toFixed(1)} ${(ty - 84).toFixed(1)})` : `translate(${XS - 60} ${YB + 50})`);
+      trLab.setAttribute("text-anchor", passed ? "end" : "start");
       trLab.classList.toggle("on", dep);
-      trSub.textContent = dep ? (g < T_X ? "Departs on the timetable" : "A full load of PRs and fixes, on schedule") : "";
+      trSub.textContent = !dep ? "" : !passed ? "Departs on the timetable" : cx < 1030 ? "" : "A full load of PRs and fixes, on schedule";
       list.classList.toggle("gone", dep);
       xo.classList.toggle("on", g >= T_X);
     };
@@ -195,7 +207,7 @@ window.CracktroDeck.slide({
       id: "freight-not-race-cars",
       group: "steady",
       notes:
-        "What: A conceptual chart, not a measurement: time across, cumulative work delivered up. A race car starts instantly and climbs at one steady slope, one driver and the same effort every trip. A freight train delivers nothing while the rails are laid (workflows, checks, permissions, safe outputs, a timetable), then departs and climbs steeply with PRs and fixes as cargo; it passes the car and pulls far ahead.\nWhy: It answers the tortoise's question: setting up a factory feels slow because the first stretch is rail-laying. That investment is what makes every later trip cheap: invest in the rails, and the payoff is steady, massive efficiency.\nWhen: After Slow and steady wins the race. Ask why steady feels slow to start, let the chart run by itself (about eleven seconds: rails, departure, crossover, pull ahead), then ask: once the train runs on a timetable, what do you ship on it? Advance to Subscribe to goodness.",
+        "What: A conceptual chart, not a measurement: time across, cumulative work delivered up. A race car starts instantly and climbs at one steady slope, one driver and the same effort every trip. A freight train delivers nothing while the rails are laid (workflows, checks, permissions, safe outputs, a timetable), then departs and climbs steeply with PRs and fixes as cargo; it passes the car once the trip repeats, and pulls far ahead.\nWhy: It answers the tortoise's question: setting up a factory feels slow because the first stretch is rail-laying. That investment is what makes every later trip cheap: invest in the rails, and the payoff is steady, massive efficiency.\nWhen: After Slow and steady wins the race. Ask why steady feels slow to start, let the chart run by itself (about eleven seconds: rails, departure, crossover, pull ahead), then ask: once the train runs on a timetable, what do you ship on it? Advance to Subscribe to goodness.",
       el: root,
       enter() {
         if (window.CracktroDeck.reducedMotion()) return finish();

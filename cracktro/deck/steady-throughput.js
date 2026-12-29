@@ -33,7 +33,8 @@
         .${P}-big { display: inline-block; margin-top: 14px; font: 400 92px/1 var(--display); letter-spacing: -0.04em; font-variant-numeric: tabular-nums; }
         .${P}-unit { font: 400 20px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--u-ink-3); margin-left: 8px; }
         .${P}-cap { margin: 12px 0 0; font: 400 19px/1.35 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--u-ink-3); }
-        .${P}-bar { position: relative; margin-top: 10px; width: 284px; height: 14px; border: 2px solid var(--u-ink); border-radius: 7px; overflow: hidden; }
+        .${P}-bar { position: relative; margin-top: 10px; width: 284px; height: 14px; border: 2px solid var(--u-ink); border-radius: 7px; overflow: hidden; visibility: hidden; opacity: 0; transition: opacity .5s; }
+        .${P}-on .${P}-bar { visibility: visible; opacity: 1; }
         .${P}-bar > i { position: absolute; left: 0; top: 0; bottom: 0; width: 100%; background: var(--u-c); transform: scaleX(0); transform-origin: left; transition: transform .9s ease-out; }
         .${P}-on .${P}-bar > i { transform: scaleX(var(--rate, 0)); }
         .${P}-a .${P}-big { color: var(--u-pink-ink); } .${P}-b .${P}-big { color: var(--u-green-ink); }
@@ -62,14 +63,16 @@
         .${P}-rate .${P}-num { opacity: 0; }
         .${P}-on .${P}-rate .${P}-q { opacity: 0; } .${P}-on .${P}-rate .${P}-num { opacity: 1; }
         .${P}-exit { position: absolute; transform: translateX(-100%); text-align: right; background: var(--surface);
-          border: 2px solid var(--u-ink); border-radius: 8px; padding: 8px 14px 10px; }
+          border: 2px solid var(--u-ink); border-radius: 8px; padding: 8px 14px 10px;
+          visibility: hidden; opacity: 0; transition: opacity .5s; } /* a tally before the takeaway would answer the question marks */
+        .${P}-on .${P}-exit { visibility: visible; opacity: 1; }
         .${P}-exit b { display: block; font: 400 64px/1.2 var(--display); letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
         .${P}-exit.a b { color: var(--u-pink-ink); } .${P}-exit.b b { color: var(--u-green-ink); }
         .${P}-exit span { display: block; white-space: nowrap; margin-top: 2px; font: 400 17px/1.2 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--u-ink-3); }
         .${P}-map { position: absolute; font: 400 18px/1.2 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--u-ink);
           background: var(--surface); border-left: 3px solid var(--u-blue-ink); padding: 4px 8px; white-space: nowrap; }
         .${P}-map b { font-weight: 400; color: var(--u-blue-ink); }
-        .${P}-why { position: absolute; font: 400 22px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--u-green-ink);
+        .${P}-why { position: absolute; font: 400 30px/1 var(--sans); color: var(--u-green-ink);
           white-space: nowrap; opacity: 0; transition: opacity .5s; }
         .${P}-on .${P}-why { opacity: 1; }
         @media (prefers-reduced-motion: reduce) { .${P} * { transition: none !important; } }
@@ -302,7 +305,7 @@
         h("span", { class: `${P}-map`, style: `left:${g0.crossX + 3 * LANE / 2 + 22}px;top:${g0.bottom - 54}px` }, h("b", {}, "Ramp"), " = agent work queue"),
         h("span", { class: `${P}-map`, style: `left:${g0.gx - 30}px;top:${YC[0] + 2 * LANE + 26}px` }, h("b", {}, "Merge"), " = review"),
         h("span", { class: `${P}-map`, style: `left:${g1.crossX + 3 * LANE / 2 + 22}px;top:${g1.bottom - 54}px` }, h("b", {}, "Meter"), " = paced release"),
-        h("span", { class: `${P}-why`, style: `left:${X0}px;top:998px` }, "Emptier road, more cars out: nobody stops"));
+        h("span", { class: `${P}-why`, style: `left:${X0}px;top:986px` }, "A short wait at the ramp, no jam on the road."));
       const ovf = GEOM.map((row, r) => row.map(g => {
         const el = h("span", { class: `${P}-ovf ${r === 0 ? "a" : ""}`, style: `left:${g.crossX + 3 * LANE / 2}px;top:${g.bottom + 6}px` }, "");
         tags.push(el);
@@ -358,8 +361,8 @@
       };
 
       const SAY = [
-        "Illustrative simulation. Two highways, three lanes eastbound, with three diamond interchanges each. Labels map the road to the factory: ramp = agent work queue, merge = review, meter = paced release. Identical demand: the cross-street signals release platoons onto each on-ramp. Top, unmetered: platoons merge at once, the merges break down and the jam spills back over the whole road; pink cars are stopped. Bottom, metered: a signal at each ramp releases one car at a time, blue cars wait at the meter, and the freeway stays green. An exit counter on each road tallies cars out so far; the steady-state exit rates stay hidden as question marks.",
-        "The simulation fast-forwards to its steady state, the question marks resolve to about 3,500 and 5,400 vehicles an hour, a note explains that the metered road looks emptier because nobody stops, and the takeaway replaces the lede: same road, same demand, +54% more cars out of the exit. Factories work the same way: release agent work at the rate review can absorb.",
+        "Illustrative simulation. Two highways, three lanes eastbound, with three diamond interchanges each. Labels map the road to the factory: ramp = agent work queue, merge = review, meter = paced release. Identical demand: the cross-street signals release platoons onto each on-ramp. Top, unmetered: platoons merge at once, the merges break down and the jam spills back over the whole road; pink cars are stopped. Bottom, metered: a signal at each ramp releases one car at a time, blue cars wait at the meter, and the freeway stays green. The exit rates show as question marks: which road lets more cars out?",
+        "The simulation fast-forwards to its steady state, the question marks resolve to about 3,500 and 5,400 vehicles an hour, a counter at each exit shows the cars out since the start, a note says the metered road costs a short wait at the ramp but has no jam, and the takeaway replaces the lede: same road, same demand, +54% more cars out of the exit. Factories work the same way: release agent work at the rate review can absorb.",
       ];
       const st = stepper(LAST, {
         el: slideEl,
@@ -479,7 +482,7 @@
       const slide = {
         group: "steady",
         notes:
-          "What: Two simulated highways, same road and same demand from three on-ramps fed in platoons by cross-street signals. A second-order macroscopic traffic model (Saint-Venant/Payne–Whitham form with a Kerner–Konhäuser equilibrium speed) runs in Cracktro's built-in 1D PDE engine. Unmetered, platoons merge at once and the merges break down into stop-and-go waves that discharge below capacity. Metered (ALINEA-style feedback on downstream density), cars wait briefly at the ramp signal and the freeway holds near capacity, so more cars leave the exit. Interchanges are drawn with clothoid spiral–arc–spiral ramps, a parallel acceleration lane and a taper. Illustrative, not calibrated.\nWhy: Throughput comes from steady intake, not from pushing more work in at once. A factory that floods review with agent pull requests jams the same way.\nWhen: Opens The Steady Factory band, right after its header; point at the labels (ramp = agent work queue, merge = review) and the exit counters, let the top road jam end to end, then press: the model fast-forwards to steady state, the question marks resolve and the takeaway shows the simulated +54%, before the tortoise and the hare.",
+          "What: Two simulated highways, same road and same demand from three on-ramps fed in platoons by cross-street signals. A second-order macroscopic traffic model (Saint-Venant/Payne–Whitham form with a Kerner–Konhäuser equilibrium speed) runs in Cracktro's built-in 1D PDE engine. Unmetered, platoons merge at once and the merges break down into stop-and-go waves that discharge below capacity. Metered (ALINEA-style feedback on downstream density), cars wait briefly at the ramp signal and the freeway holds near capacity, so more cars leave the exit. Interchanges are drawn with clothoid spiral–arc–spiral ramps, a parallel acceleration lane and a taper. Illustrative, not calibrated.\nWhy: Throughput comes from steady intake, not from pushing more work in at once. A factory that floods review with agent pull requests jams the same way.\nWhen: Opens The Steady Factory band, right after its header; point at the labels (ramp = agent work queue, merge = review), let the top road jam end to end and ask which road lets more cars out, then press: the model fast-forwards to steady state, the question marks and exit counters resolve and the takeaway shows the simulated +54%, before the tortoise and the hare.",
         reading: {
           summary: "Illustrative simulation: ramp metering keeps a freeway near capacity; unmetered platoons trigger stop-and-go waves and lower throughput.",
           blocks: [

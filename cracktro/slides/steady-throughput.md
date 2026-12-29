@@ -9,9 +9,9 @@ illustrative
 Two simulated three-lane highways share the same road and the same demand (on stage: ramp = agent work queue, merge =
 review, meter = paced release): three diamond-interchange on-ramps fed in
 platoons by cross-street signals. Unmetered, platoons merge at once, the merges break down, the jam spills back over the
-whole road and the exit discharges about 3,500 vehicles an hour. Exit counters tally the cars each road has delivered. Metered, ramp signals release one car at a time, holding the density just
+whole road and the exit discharges about 3,500 vehicles an hour. Metered, ramp signals release one car at a time, holding the density just
 downstream of each merge below critical, and the exit carries about 5,400, roughly half again as many from the same road. The
-rates stay hidden until the takeaway step fast-forwards both roads to their converged state, so the revealed readouts and delta match these figures. A
+rates and the exit counters stay hidden until the takeaway step fast-forwards both roads to their converged state, so the revealed readouts and delta match these figures. A
 second-order macroscopic traffic model in Saint-Venant form runs in Cracktro's built-in 1D PDE engine; a slide worker
 animates the cars and WebGL draws them. Simulated and labelled so on stage; illustrative, not calibrated. The lesson for a factory: release agent work at
 the rate review can absorb.
@@ -38,10 +38,11 @@ clothoid, acceleration lane, simulation, Web Worker, WebGL, intake, backpressure
   in on spiral transitions to an acceleration lane under the cross-street overpass. Identical demand: cross-street
   signals release platoons onto each ramp. Top, unmetered: cars pour in, the merges jam and the queue spills back until
   the whole road is pink, stop-and-go. Bottom, metered: a signal at each ramp releases one car at a time, blue cars wait
-  at the meter, the freeway stays green. A counter at each exit tallies cars out since start, the metered one climbing
-  faster; the steady-state exit rates show as question marks. A dashed stamp marks it simulated, illustrative, not
+  at the meter, the freeway stays green. The steady-state exit rates show as question marks and nothing on stage
+  gives the answer away. A dashed stamp marks it simulated, illustrative, not
   calibrated. The one in-slide step fast-forwards both roads to their converged state at model time 24: the question
-  marks resolve to about 3,500 and 5,400 veh/h, a note says the emptier road delivers more because nobody stops, and the
+  marks resolve to about 3,500 and 5,400 veh/h, a counter at each exit shows cars out since start, a note says A short wait at
+  the ramp, no jam on the road, and the
   takeaway replaces the lede: same road, same demand, +54% more cars out of the exit, labelled simulated steady state.
 
 #### Reading

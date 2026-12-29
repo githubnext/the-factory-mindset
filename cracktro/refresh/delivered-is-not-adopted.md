@@ -26,8 +26,9 @@ Every other gh-aw workflow that delivers safe outputs is counted, not mined indi
 - CSS prefix `s-dna-`; group `evidence`; root `frame("u-evidence s-dna", ...)`; last slide of the evidence band, before `#factory-metaphor`.
 - Measured data lives in that block only (grep each):
   1. `DELIVERED` and `PR` (`[merged by a person, pull requests delivered]`).
-  2. `ROWS`: `[key, count, kind, step, label]` for human, bot (automation + legacy lifecycle), delivery
-     (fallback), na, pending, unknown, rejected. Callout totals and percentages derive from `ROWS`.
+  2. `N`: the seven ledger buckets (bot = automation + legacy lifecycle, delivery = fallback). `ROWS`:
+     `[count, kind, step, label, detail lines]` groups them into four ribbons: human; no person asked (delivery + na +
+     bot); no answer yet (pending + unknown); rejected. The detail lines spell the bucket counts out as literals.
   3. Literals: the title and lede ("Of 5,250 delivered outputs", "only 3 in 100"), the `s-dna-src` source lines
      (window, snapshot, unavailable runs), the `SAY` and `notes` strings (bucket counts are spelled out there), and the evidence
      note (164 of 1,425, 103 of 142 and the `gh aw logs` command, which are not on stage).
@@ -64,7 +65,7 @@ jq '{snapshot, window, slide, pull_requests, coverage, unavailable_runs}' "$TMPD
 Read-only (`gh api` raw contents; needs `gh auth login`; seconds). It warns on stderr when the per-item recount differs
 from the fleet totals.
 
-| Bucket | Count (7 Dec 2026) | Slide row |
+| Bucket | Count (7 Dec 2026) | Key in `N` |
 |---|---|---|
 | delivered | 5,250 | `DELIVERED` |
 | accepted_human | 164 (3.1%) | human (green) |
@@ -76,15 +77,16 @@ from the fleet totals.
 | rejected | 479 | rejected |
 | pull requests merged by a person | 103 of 142 | `PR` |
 
-Coverage `partial`, 841 unavailable runs, 3,749 deferred.
+Coverage `partial`, 841 unavailable runs, 3,749 deferred. `unavailable_runs` counts workflow runs, the buckets count
+outputs: never compare 841 with the 717 unknown, and do not say one contains the other (the ledger does not tell).
 
 ## 5. Update steps
 
-1. Copy `slide` counts into `ROWS` and `DELIVERED`, `pull_requests` into `PR`.
+1. Copy `slide` counts into `N` (and the `ROWS` detail lines) and `DELIVERED`, `pull_requests` into `PR`.
 2. Update the source lines (window, snapshot, unavailable runs), `SAY`, `notes`, and the title if "3 in 100" or
    "5,250" changes.
 3. Update the slides.md section and this plan's baseline and Story block.
-4. If a new bucket appears in `totals`, map it to a row (or add one, keeping green only for the human row) before shipping.
+4. If a new bucket appears in `totals`, map it to a ribbon (or add one, keeping green only for the human row) before shipping.
 
 ## 6. Validation
 
@@ -99,7 +101,7 @@ node .agents/skills/cracktro/verify/shoot.mjs <url> delivered-is-not-adopted --t
 ```
 
 - Buckets sum to `DELIVERED`; the helper prints no warning.
-- Every step: right labels keep ≥ 60 px apart and clear the callout card; at the Peak only the green 164 is labelled; the two source lines clear the deck chrome.
+- Every step: ribbons keep one width from bar to node; right labels clear each other; at the Peak only the green 164 is labelled; the two source lines clear the deck chrome.
   Stop the preview server afterwards.
 
 ## 7. Pitfalls
@@ -202,7 +204,7 @@ Dossier for `#delivered-is-not-adopted` (`.cracktro-work/` is gitignored, so it 
     "evidence": [
      "e2"
     ],
-    "visual": "one purple bar of 5,250 splits into seven pale purple ribbons"
+    "visual": "one purple bar of 5,250 splits into four pale purple ribbons of constant width, beside \"Where did they go?\""
    },
    {
     "assertion": "Most were accepted by rule at delivery or are bookkeeping: no person was asked.",
@@ -210,14 +212,14 @@ Dossier for `#delivered-is-not-adopted` (`.cracktro-work/` is gitignored, so it 
      "e3",
      "e1"
     ],
-    "visual": "the three widest ribbons turn grey; callout 3,825 · 72.9%"
+    "visual": "the widest ribbon turns grey, labelled 3,825 no person asked · 72.9% with its three parts"
    },
    {
     "assertion": "Hundreds have no answer yet and some were rejected; unknown is not zero.",
     "evidence": [
      "e3"
     ],
-    "visual": "pending and unknown hatched, rejected dark grey with ✕; callout 782 and 479 side by side"
+    "visual": "the no-answer ribbon (782) is hatched, the rejected one (479) dark grey, each labelled at its end"
    },
    {
     "assertion": "Only a person's yes counts: about 3 in 100, pull requests did best.",
@@ -239,7 +241,7 @@ Dossier for `#delivered-is-not-adopted` (`.cracktro-work/` is gitignored, so it 
    "stars": 5,
    "name": "Adoption sankey with a thin green ribbon",
    "metaphor": "none",
-   "mechanics": "a purple delivered bar splits into seven ribbons to adoption states; steps grey out automatic acceptance, hatch unknown, mark rejected, and the Peak fades all but the green human ribbon, which runs into its own large count and share",
+   "mechanics": "a purple delivered bar splits into four constant-width ribbons grouping the seven adoption states; steps grey out automatic acceptance, hatch unknown, mark rejected, and the Peak fades all but the green human ribbon, which runs into its own large count and share",
    "scores": {
     "intent": 3,
     "mapping": 3,
@@ -343,7 +345,7 @@ Dossier for `#delivered-is-not-adopted` (`.cracktro-work/` is gitignored, so it 
   "engines": { "considered": ["flow", "hierarchy", "plot"], "reason": "The states partition 5,250 deliveries, so flow answers where the total went and keeps the thin adopted ribbon attached to its source. Hierarchy shows the same parts without the path; a bar plot loses the shared total." },
   "takeaway": "Of 5,250 delivered outputs, only 3 in 100 were adopted by a person.",
   "audience": "Universe mainstage developers and engineering leaders who know GitHub Actions and pull requests, not gh-aw internals.",
-  "data": "Seven adoption-state counts summing to 5,250 retained deliveries, plus pull requests merged by a person (103 of 142).",
+  "data": "Seven adoption-state counts summing to 5,250 retained deliveries, drawn as four groups, plus pull requests merged by a person (103 of 142).",
   "intent": [
    "flow",
    "part-to-whole"

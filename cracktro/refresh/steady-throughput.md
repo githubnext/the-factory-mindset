@@ -29,7 +29,8 @@ unmetered and 5,430 veh/h metered (+54%, about half again); Summary, Captions an
     "questions": ["Why not let every agent push work in at once?"],
     "evolution": [
       { "when": "2026-12-21", "change": "Fast-forward to the converged model state on the takeaway step so captions, readouts and the delta agree; added on-stage SIMULATED label; moved the takeaway off the toolbar; action title" },
-      { "when": "2026-12-21", "change": "Rank round 2: on-road exit counters tally cars out per road; on-stage mapping labels (ramp = agent work queue, merge = review, meter = paced release); steady-state rates hidden as question marks until the takeaway; the opening still holds at model time 12; a note explains the emptier metered road; title Meter the ramps and more cars leave the same road." }
+      { "when": "2026-12-21", "change": "Rank round 2: on-road exit counters tally cars out per road; on-stage mapping labels (ramp = agent work queue, merge = review, meter = paced release); steady-state rates hidden as question marks until the takeaway; the opening still holds at model time 12; a note explains the emptier metered road; title Meter the ramps and more cars leave the same road." },
+      { "when": "2026-12-21", "change": "Exit counters and rate bars hidden until the takeaway so the question marks are a real prediction; the note now says a short wait at the ramp, no jam on the road, because metered cars do stop at the signal." }
     ]
   },
   "evidence": [
@@ -43,8 +44,8 @@ unmetered and 5,430 veh/h metered (+54%, about half again); Summary, Captions an
     "techniques": ["juxtaposition", "extended-metaphor", "specificity"],
     "limits": ["Illustrative simulation, not calibrated to a real freeway or to any measured review queue", "The +54% gain belongs to this parameter set; the direction, not the size, carries to factories"],
     "beats": [
-      { "assertion": "Same road, same demand: flooded on-ramps collapse the whole road into stop-and-go traffic.", "visual": "Top road turns pink from the merges back; its exit readout falls", "evidence": ["ev-model"] },
-      { "assertion": "Metered ramps keep the road near capacity and about half again as many cars leave the exit.", "visual": "Model fast-forwards to its steady state; the takeaway with the simulated delta replaces the lede", "evidence": ["ev-sim"] }
+      { "assertion": "Same road, same demand: flooded on-ramps collapse the whole road into stop-and-go traffic.", "visual": "Top road turns pink from the merges back; both exit rates show as question marks", "evidence": ["ev-model"] },
+      { "assertion": "Metered ramps keep the road near capacity and about half again as many cars leave the exit.", "visual": "Model fast-forwards to its steady state; exit rates and counters appear; the takeaway with the simulated delta replaces the lede", "evidence": ["ev-sim"] }
     ]
   },
   "concepts": [
