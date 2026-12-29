@@ -1,10 +1,10 @@
-### Go Fan took 42 edits. Its next prompt has to win a test. {#workflows-evolve}
+### Go Fan wasn't finished on day one: 42 edits in its first year. {#workflows-evolve}
 
 #### Summary
 
 A workflow does not have to be right on day one. Measured on gh-aw (snapshot 2 Dec 2026): Go Fan, a weekday workflow
 that reviews one Go dependency, changed through 42 commits between 29 Nov 2025 and 17 Nov 2026. Eight are named behaviour
-changes (an editorial pick, listed in the notes); many others were fleet-wide changes. An A/B test added on 15 Oct 2026
+changes (an editorial pick); many others were fleet-wide changes. An A/B test added on 15 Oct 2026
 sets a leaner prompt against the current one. The leaner one wins only with at least 3 fewer steps while review
 completeness stays at or above 0.90 and tool failures at or below 5, after at least 20 runs each. No result is shown.
 
@@ -23,31 +23,29 @@ continuous improvement, gh-aw, measured, show evidence
 
 #### Steps
 
-- Eight of the 42 strips slide out of the sheet, turn purple and show their dates: "8 changed how it behaves" (an
-  editorial pick). A second line says many others were fleet-wide changes.
-- The sheet dims and the 15 Oct strip, where the A/B test was added, splits into two paths: A, the current prompt, loops
-  through open-ended research; B, a leaner prompt, runs straight through a short, capped list. A tag says the paths are a
-  sketch, not results.
-- One closed gate drops in front of both paths: B wins only with 3+ fewer steps and guardrails held. Behind the gate, an
-  empty dashed sheet holds a question mark and "No result yet".
+- Eight of the 42 strips slide out of the sheet, turn purple and show their date and change, from "10 Dec, recent
+  dependencies first" to "3 Nov, economy model routing" (an editorial pick). The line above the sheet reads: 8 changed how
+  it behaves. Many others were fleet-wide changes.
+- The sheet quiets except the 15 Oct strip, the A/B test. Two equal lines leave it and end in open circles, "A: current
+  prompt" and "B: leaner prompt", with "No result yet" below.
 
 #### Reading
 
 [
-  {"type": "text", "text": "Heading: Go Fan took 42 edits. Its next prompt has to win a test. Go Fan reviews one Go dependency every weekday. Measured on github/gh-aw (snapshot 2 Dec 2026): the git history of .github/workflows/go-fan.md holds 42 commits from 29 Nov 2025 to 17 Nov 2026. Each is drawn as a paper strip pasted on one prompt sheet, top to bottom by date; a strip's height on the sheet is its date, not the line it changed."},
-  {"type": "text", "text": "Eight commits are named behaviour changes (editorial pick) and slide out in purple with their dates: 10 Dec, 19 Dec, 2 Apr, 1 May, 8 May, 27 Aug, 15 Oct and 3 Nov. Many others were fleet-wide changes. The 15 Oct strip added an A/B test and splits into two paths, a sketch of scope and not of results: A, the current prompt, loops through open-ended research; B, a leaner prompt, runs straight through a short, capped list. Both lead to one closed gate. B wins only with at least 3 fewer steps (95% confidence) while review completeness stays at or above 0.90 and tool failures at or below 5, after at least 20 runs each. Behind the gate is an empty sheet with a question mark: no result yet."}
+  {"type": "text", "text": "Heading: Go Fan wasn't finished on day one: 42 edits in its first year. Go Fan reviews one Go dependency every weekday. Measured on github/gh-aw (snapshot 2 Dec 2026): the git history of .github/workflows/go-fan.md holds 42 commits from 29 Nov 2025 to 17 Nov 2026. Each is drawn as a paper strip pasted on one large prompt sheet, top to bottom by date; a strip's height on the sheet is its date, not the line it changed."},
+  {"type": "text", "text": "Eight commits are named behaviour changes (editorial pick) and slide out in purple: 10 Dec, recent dependencies first; 19 Dec, strict mode; 2 Apr, shared Go analysis import; 1 May, explicit cache; 8 May, issue output; 27 Aug, network fallback; 15 Oct, A/B test; 3 Nov, economy model routing. Many others were fleet-wide changes. Last, the 15 Oct strip opens into two equal lines that end in open circles: A, the current prompt, and B, a leaner prompt. No result yet. The rule: B wins only with at least 3 fewer steps (95% confidence) while review completeness stays at or above 0.90 and tool failures at or below 5, after at least 20 runs each."}
 ]
 
 #### Visualization
 
 slide-type: data
-analytical-intent: temporal, comparison
+analytical-intent: temporal
 narrative-pattern: journey, transformation
-techniques: illustration, custom:patched-prompt-sheet, big-number
-composition: custom:sheet-forks-to-one-gate
+techniques: illustration, custom:patched-prompt-sheet
+composition: single
 animation: progressive-reveal, staged-transition
 devices: highlight, direct-labels, evidence-drill
-continuity: answers the question #week-of-daily-runs hands off (how do workflows get better?) with Go Fan's measured commit history; hands off to #delivered-is-not-adopted by asking whether anyone uses what the factory delivers
+continuity: answers the question #week-of-daily-runs hands off (how do workflows get better?) with Go Fan's measured commit history; ends on an open A/B fork and hands off to #delivered-is-not-adopted by asking whether anyone uses what the factory delivers
 
 #### Rank
 

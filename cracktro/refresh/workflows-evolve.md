@@ -1,9 +1,9 @@
 ---
 name: cracktro-refresh-workflows-evolve
-description: Recompute the measured data on the cracktro "Go Fan took 42 edits. Its next prompt has to win a test." slide and update deck.js.
+description: Recompute the measured data on the cracktro "Go Fan wasn't finished on day one: 42 edits in its first year." slide and update deck.js.
 ---
 
-# Refresh "Go Fan took 42 edits. Its next prompt has to win a test."
+# Refresh "Go Fan wasn't finished on day one: 42 edits in its first year."
 
 Host plan for slide `#workflows-evolve` in `cracktro/`, adapted from the cracktro skill's
 `.agents/skills/cracktro/refresh/workflows-evolve-runs-select.md`. It uses the read-only helper
@@ -15,7 +15,7 @@ Load `.agents/skills/cracktro/SKILL.md` first. Never read `cracktro/deck.js` who
 
 | Workflow file | Repo | Role in the slide | Signal mined |
 |---|---|---|---|
-| `.github/workflows/go-fan.md` (Go Fan: reviews one Go dependency every weekday) | `github/gh-aw` | the prompt sheet: one pasted strip per commit, eight named behaviour changes sliding out in purple; the 15 Oct strip forks into the current prompt's looping path and the leaner prompt's straight one, both stopped at one gate | git history of the file (commit days) and its first and current front matter |
+| `.github/workflows/go-fan.md` (Go Fan: reviews one Go dependency every weekday) | `github/gh-aw` | the prompt sheet: one pasted strip per commit, eight named behaviour changes sliding out in purple with date and name; the 15 Oct strip opens into two equal lines, the current prompt and the leaner one, with no result yet | git history of the file (commit days) and its first and current front matter |
 
 ## 1. Slide
 
@@ -25,12 +25,12 @@ Load `.agents/skills/cracktro/SKILL.md` first. Never read `cracktro/deck.js` who
   1. `const DATES = [...]`: UTC commit day of every commit touching go-fan.md up to the snapshot, oldest first. `N`
      (the count) derives from it and feeds the strips, the counting numeral, the title, `SAY` and `notes`.
   2. `const MUT = [...]`: the eight named behaviour changes `[commit day, change, side]`; each commit day must also
-     appear in `DATES`. Each strip slides out of the sheet to `side` (-1 left, 1 right) and shows its date; `TEST` is the
-     A/B experiment's day, where the paths fork. Change names and first → now values appear only in `notes`.
-  3. The decision rule: "3+ fewer steps" beside the gate; the rest (0.95 confidence, completeness >=0.90, tool failures
-     <=5, `min_samples` 20) is in `SAY`, `notes` and Show evidence.
-  4. Literals: `D0`/`SNAP` (the dates at the top and bottom of the sheet), the title (`${N}` via `N`), the date range under the numeral
-     ("29 Nov 2025 – 17 Nov 2026"), the `s-wfe-src` source line ("snapshot 2 Dec 2026") and the `notes` sentence ("by 17 Nov 2026").
+     appear in `DATES`. Each strip slides out of the sheet to `side` (-1 left, 1 right) and shows its date and
+     change name; `TEST` is the A/B experiment's day, where the fork opens. First → now values appear only in `notes`.
+  3. The decision rule (minimum effect 3, 0.95 confidence, completeness >=0.90, tool failures <=5, `min_samples` 20) is
+     not on the canvas: it is in `notes`, Show evidence, Summary and Reading.
+  4. Literals: `D0`/`SNAP` (the dates at the top and bottom of the sheet), the title (`${N}` via `N`), the `s-wfe-src` source line
+     ("29 Nov 2025 – 17 Nov 2026", "snapshot 2 Dec 2026") and the `notes` sentence ("by 17 Nov 2026").
   5. The `evidence({...})` literal quotes go-fan.md lines 39–63 at the pinned commit (graders, eval, experiment and its decision rule).
 - Also in `cracktro/slides.md` section `{#workflows-evolve}`: heading, Summary, captions, Steps and Reading table.
 - Also the Story block below (evidence `e2`–`e4`).
@@ -77,8 +77,8 @@ Output: `{ snapshot, file, commits, first, last, dates: [YYYY-MM-DD, ...], log: 
 2. **Named changes:** read new commit subjects in `log`; only name a commit in `MUT` when it changes behaviour a reviewer
    would notice (not formatting or recompiles). Keep at most eight rows; update the list in `notes`.
 3. **Text:** the title count follows `N`, the source lines, `notes` and the slides.md section; check the notes'
-   "now" values against the current front matter. If the experiment reaches a call, open the gate for the winner and
-   fill the empty sheet with the measured result (with source).
+   "now" values against the current front matter. If the experiment reaches a call, extend the winner's line
+   and replace "No result yet" with the measured result (with source).
 4. Rewrite the Story block below.
 
 ## 6. Validation
@@ -92,18 +92,18 @@ node .agents/skills/cracktro/verify/overflow.mjs <url> workflows-evolve
 node .agents/skills/cracktro/verify/shoot.mjs <url> workflows-evolve --theme light --out "$TMPDIR/wfe"
 ```
 
-- Every step: pulled-out strips do not cover each other or a neighbour's date, the two paths and their labels do not
+- Every step: pulled-out strips do not cover each other or a neighbour's date, the two fork lines and their labels do not
   overlap, and the source line clears the deck chrome. Stop the preview server afterwards.
 
 ## 7. Pitfalls
 
 - **Commits are not runs:** each strip is an edit to the file, not a run; many edits are fleet-wide (recompiles, shared
-  imports). The stage says so. The title claims only that the next prompt faces a test, not that past edits were run-driven.
+  imports). The stage says so. The title claims only that the file kept changing, not that edits were run-driven or made it better.
 - **Height is time:** a strip sits at its commit date, not at the line it changed.
 - **Time zone:** the API returns UTC; the gh-aw source used committer-local days. Keep one convention per artefact.
 - **Renames:** the API's `path` filter does not follow renames; if go-fan.md is renamed, query both paths.
-- Colours: purple for named changes and the leaner prompt; plain paper for other commits. A loops and B runs straight, so the paths never rely on colour alone.
-- **No result yet on stage:** the gate stays closed, and behind it a dashed empty sheet reads "? No result yet". The paths are tagged "sketch, not results": loops are not a step count.
+- Colours: purple for named changes; plain paper for other commits. A and B are drawn in the same ink, width and length, and told apart by their labels.
+- **No result yet on stage:** the two fork lines are equal and end in open circles beside "No result yet". Never draw one tidier, shorter or bolder than the other before a measured call.
 
 ## Story
 
@@ -144,6 +144,10 @@ Dossier for `#workflows-evolve` (`.cracktro-work/` is gitignored, so it lives he
    {
     "when": "2026-12-21",
     "change": "Redesigned after two reviewers scored memorability 1: the dated trunk and the three-scale panel became one patched prompt sheet that forks to a single closed gate; thresholds moved to notes and Show evidence"
+   },
+   {
+    "when": "2026-12-29",
+    "change": "Two reviewers found two findings joined, a crowded last frame and a scribble-versus-straight-line fork that prejudged the test; the sheet became the whole slide with named strips, and the A/B test closes as one small fork of two equal lines; three steps became two"
    }
   ]
  },
@@ -190,7 +194,7 @@ Dossier for `#workflows-evolve` (`.cracktro-work/` is gitignored, so it lives he
    "evolution",
    "unfinished"
   ],
-  "thesis": "A workflow does not have to be right on day one: Go Fan took 42 edits in a year, and its next prompt has to win a test before it replaces the current one.",
+  "thesis": "A workflow does not have to be right on day one: Go Fan took 42 edits in its first year, eight of them named behaviour changes, and it is still being tested.",
   "structure": "recognition",
   "techniques": [
    "specificity",
@@ -198,50 +202,43 @@ Dossier for `#workflows-evolve` (`.cracktro-work/` is gitignored, so it lives he
   ],
   "beats": [
    {
-    "assertion": "Go Fan kept changing after it shipped: 42 commits in a year.",
+    "assertion": "Go Fan kept changing after it shipped: 42 commits in its first year.",
     "evidence": [
      "e2"
     ],
-    "visual": "42 paper strips land one by one on a go-fan.md sheet at their true commit dates while a large numeral counts to 42"
+    "visual": "42 paper strips land one by one on a large go-fan.md sheet at their true commit dates while a counter in its corner climbs to 42 edits"
    },
    {
     "assertion": "Eight of those commits changed how it behaves; many others were fleet-wide.",
     "evidence": [
      "e3"
     ],
-    "visual": "eight strips slide out of the sheet, turn purple and show their dates beside a large 8"
+    "visual": "eight strips slide out past the sheet's edges, turn purple and show their date and change"
    },
    {
-    "assertion": "Since 15 Oct a leaner prompt is set to run against the current one.",
+    "assertion": "It is still not finished: an A/B test is set up for its next prompt, with no result yet.",
     "evidence": [
      "e1",
      "e4"
     ],
-    "visual": "the sheet dims and the 15 Oct strip forks: path A loops through open-ended research, path B runs straight; tagged as a sketch, not results"
-   },
-   {
-    "assertion": "The leaner prompt wins only with 3+ fewer steps and guardrails held; there is no result yet.",
-    "evidence": [
-     "e1",
-     "e4"
-    ],
-    "visual": "one closed striped gate drops in front of both paths; behind it an empty dashed sheet holds a question mark"
+    "visual": "the sheet quiets and the 15 Oct strip opens into two equal lines ending in open circles: current prompt and leaner prompt, no result yet"
    }
   ],
   "limits": [
    "one workflow's history",
    "commits, not runs: not every edit is driven by Go Fan's own runs, and many are fleet-wide",
+   "edits are activity: the slide does not claim they made Go Fan better",
    "a strip's height on the sheet is its date, not the line it changed; its width and tilt mean nothing",
-   "the two paths sketch research scope; their loops and lengths are not step counts, and no experiment result is shown",
+   "the two fork lines are equal on purpose; no experiment result is shown",
    "which commits count as named changes is an editorial pick"
   ]
  },
  "concepts": [
   {
    "stars": 11,
-   "name": "Patched prompt sheet that forks to one gate",
+   "name": "Patched prompt sheet with a small open fork",
    "metaphor": "a prompt sheet pasted over with a year of edits",
-   "mechanics": "42 strips land on one sheet by date; eight slide out in purple; the 15 Oct strip forks into a looping path and a straight one, and one closed gate stops both in front of an empty sheet",
+   "mechanics": "42 strips land on one large sheet by date; eight slide out in purple with their names; the 15 Oct strip opens into two equal lines with no result yet",
    "scores": {
     "intent": 3,
     "mapping": 3,
@@ -254,10 +251,9 @@ Dossier for `#workflows-evolve` (`.cracktro-work/` is gitignored, so it lives he
    "visual": {
     "techniques": [
      "illustration",
-     "custom:patched-prompt-sheet",
-     "big-number"
+     "custom:patched-prompt-sheet"
     ],
-    "composition": "custom:sheet-forks-to-one-gate",
+    "composition": "single",
     "animation": "progressive-reveal",
     "scores": {
      "perception": 3,
@@ -269,7 +265,7 @@ Dossier for `#workflows-evolve` (`.cracktro-work/` is gitignored, so it lives he
     }
    },
    "selected": true,
-   "rationale": "One image carries all four beats: the thing being edited is the thing on stage, and the fork grows out of the edit that added the test. The edit tower looks like the stacked days of #week-of-daily-runs, the ship needs translating before it says anything about prompts, and the dated trunk split the slide into two diagrams of small labels."
+   "rationale": "One image carries all three beats: the thing being edited is the thing on stage, and the small fork grows out of the edit that added the test. The edit tower looks like the stacked days of #week-of-daily-runs, the ship needs translating before it says anything about prompts, and the dated trunk split the slide into two diagrams of small labels."
   },
   {
    "stars": 9,
@@ -364,7 +360,7 @@ Dossier for `#workflows-evolve` (`.cracktro-work/` is gitignored, so it lives he
    }
   }
  ],
- "layout": "custom: a patched prompt sheet on the left; the 15 Oct strip forks into two paths that meet one gate on the right",
+ "layout": "custom: one large patched prompt sheet with eight named strips; a small open fork at the 15 Oct strip",
  "interaction": "Show evidence opens go-fan.md L39–L63 (graders, eval, experiment and its decision rule) at the pinned commit; steps advance with Next",
  "band": {
   "id": "evidence",
@@ -372,16 +368,15 @@ Dossier for `#workflows-evolve` (`.cracktro-work/` is gitignored, so it lives he
  },
  "spatial": {
   "candidate": false,
-  "reason": "The strips pile up on one flat sheet, and their order is read from top to bottom. Depth would hide early edits under later ones and add nothing to a fork with two flat paths."
+  "reason": "The strips pile up on one flat sheet, and their order is read from top to bottom. Depth would hide early edits under later ones and add nothing to a small flat fork."
  },
  "visualization": {
-  "engines": { "considered": ["plot", "hierarchy"], "reason": "Plot would put 42 commit days on an axis and hierarchy would draw the fork, which is the two-diagram slide this replaced. A drawn sheet keeps the true dates and lets the fork grow out of the edit that added the test." },
-  "takeaway": "Go Fan took 42 edits. Its next prompt has to win a test.",
+  "engines": { "considered": ["plot", "hierarchy"], "reason": "Plot would put 42 commit days on an axis and hierarchy would draw the fork, which makes two diagrams. A drawn sheet places strips at their true dates in the thing being edited, and the fork is only two short lines." },
+  "takeaway": "Go Fan wasn't finished on day one: 42 edits in its first year.",
   "audience": "Universe mainstage developers and engineering leaders who know GitHub Actions and pull requests, not gh-aw internals.",
   "data": "42 commit days of go-fan.md, eight named behaviour-change days, and the experiment's decision rule.",
   "intent": [
-   "temporal",
-   "comparison"
+   "temporal"
   ],
   "patterns": [
    "journey",
@@ -434,26 +429,18 @@ Dossier for `#workflows-evolve` (`.cracktro-work/` is gitignored, so it lives he
     "target": "a commit named as a behaviour change"
    },
    {
-    "source": "the looping path",
-    "target": "the current prompt's open-ended research"
+    "source": "two equal lines from the 15 Oct strip",
+    "target": "the current and leaner prompts set up in the A/B test"
    },
    {
-    "source": "the straight path",
-    "target": "the leaner prompt's capped research"
-   },
-   {
-    "source": "the closed gate",
-    "target": "the experiment's decision rule"
-   },
-   {
-    "source": "the empty dashed sheet",
-    "target": "the next prompt, not yet decided"
+    "source": "the open circle at each line's end",
+    "target": "no experiment result yet"
    }
   ],
   "mechanics": [
    "animation: strips land in commit order",
-   "transition: the strip that added the test becomes the start of both paths",
-   "composition: one sheet, one fork, one gate"
+   "transition: the strip that added the test becomes the start of both lines",
+   "composition: one large sheet, one small fork"
   ]
  }
 }
