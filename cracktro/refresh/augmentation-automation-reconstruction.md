@@ -28,7 +28,8 @@ the abstract's own.
     "evolution": [
       { "when": "2026-12-21", "change": "Remade from three typeset stage words and a pull quote into a split frame: faster arm on a tangled line versus a rebuilt loop" },
       { "when": "2026-12-29", "change": "The knot now pulls straight into the loop; the last step fades the old line and shows a shorter verbatim excerpt with a short citation, full sentence kept in the notes" },
-      { "when": "2026-12-29", "change": "Split frame and loop replaced by one line: the tangled track itself pulls straight and carries the same nine parcels through Deploy; eye and pulse dropped; the quote is laid along the line with each phrase pinned to a part; a stage strip shows that augmentation and automation share the first picture" }
+      { "when": "2026-12-29", "change": "Split frame and loop replaced by one line: the tangled track itself pulls straight and carries the same nine parcels through Deploy; eye and pulse dropped; the quote is laid along the line with each phrase pinned to a part; a stage strip shows that augmentation and automation share the first picture" },
+      { "when": "2026-12-29", "change": "A hand-held arm and a fixed arm now tell augmentation and automation apart; Review and its person stay on the rebuilt line and tick every parcel; the old tangle stays faintly visible; the four phrases arrive in sequence and only the last keeps the highlight" }
     ]
   },
   "evidence": [
@@ -42,9 +43,9 @@ the abstract's own.
     "techniques": ["extended-metaphor", "juxtaposition", "callback"],
     "limits": ["Conceptual picture, not data: stations, tiles and the pile are drawing choices", "The paper speaks of workflows and markets; the talk applies it to the delivery line"],
     "beats": [
-      { "assertion": "A faster arm on the old line still feeds the same queue at review.", "visual": "Full width: tangled grey track through Ticket, Code, Review, Deploy; an orange arm on Code; nine parcels race then pile at Review; one bar spans stages 1 and 2.", "evidence": ["ev-stages"] },
-      { "assertion": "Reconstruction rebuilds the line itself, and the waiting work gets through.", "visual": "The bar moves to stage 3; the same track pulls straight into a pink line and the same nine parcels run through Deploy and stack up.", "evidence": ["ev-quote"] },
-      { "assertion": "The rebuilt line has four properties, in the paper's own words.", "visual": "A verbatim excerpt is laid along the line, each phrase pinned to a part: person, two agents, lamps, rails with nine logged ticks.", "evidence": ["ev-quote"] }
+      { "assertion": "A faster arm on the old line still feeds the same queue at review.", "visual": "Full width: tangled grey track through Ticket, Code, Review, Deploy; a person holds an orange arm at Ticket, a fixed one sits on Code; nine parcels race then pile at Review; one bar spans stages 1 and 2.", "evidence": ["ev-stages"] },
+      { "assertion": "Reconstruction rebuilds the line itself, and the waiting work gets through.", "visual": "The bar moves to stage 3; the same track pulls straight into a pink line Review slides onto it with a person, and the same nine parcels leave it ticked, run through Deploy and stack up.", "evidence": ["ev-quote"] },
+      { "assertion": "The rebuilt line has four properties, in the paper's own words.", "visual": "A verbatim excerpt arrives along the line one phrase at a time, each pinned to a part: person, two agents, lamps, rails with nine logged ticks.", "evidence": ["ev-quote"] }
     ]
   },
   "concepts": [
@@ -57,7 +58,7 @@ the abstract's own.
     },
     {
       "stars": 9, "selected": true, "name": "Faster arm, then the line pulled straight", "metaphor": "old production line rebuilt straight",
-      "mechanics": "One line: nine parcels rush through a faster arm then stall at review on a tangled track; the same track pulls straight and carries them through Deploy, then the quote is pinned to its parts",
+      "mechanics": "One line: nine parcels rush past a hand-held and a fixed arm then stall at review on a tangled track; the same track pulls straight and carries them through Review and Deploy, then the quote is pinned to its parts",
       "rationale": "It makes the paper's contrast visible and sketchable (arm plus pile, then a straight line and an empty queue), and ties each of the quote's four phrases to a drawn mechanism, which the typeset stage words could not; it beats the 11-star racing concept on accuracy because nothing implies a measured speed-up.",
       "scores": { "intent": 3, "mapping": 3, "evidence": 3, "surprise": 2, "comprehension": 3, "originality": 3, "feasibility": 3 },
       "visual": { "techniques": ["illustration", "custom:straightened-line", "custom:pull-quote"], "composition": "single", "animation": "morph",
@@ -74,7 +75,9 @@ the abstract's own.
   "metaphor": {
     "world": "old production line rebuilt straight",
     "mapping": [
-      { "source": "faster robot arm bolted onto one station", "target": "augmentation and automation of an existing step" },
+      { "source": "arm held by a person at one station", "target": "augmentation of an existing step" },
+      { "source": "arm bolted onto one station", "target": "automation of an existing step" },
+      { "source": "Review gate with a person on the straight line", "target": "human review that stays after the rebuild" },
       { "source": "tangled line with the same stations", "target": "the pre-AI workflow, unchanged" },
       { "source": "pile of tiles waiting at review", "target": "handoffs that still wait for a person" },
       { "source": "two agents passing work along the line", "target": "machine-to-machine interaction" },
@@ -84,7 +87,7 @@ the abstract's own.
     ],
     "mechanics": [
       "composition: one full-width line under a three-stage strip",
-      "animation: nine parcels race then stall on the old track, and run through Deploy on the straight one",
+      "animation: nine parcels race then stall on the old track, and run through Review and Deploy on the straight one",
       "transition: the old track itself straightens, then the quote pins one phrase at a time to a part of it"
     ]
   },

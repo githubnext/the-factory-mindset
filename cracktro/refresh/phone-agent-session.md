@@ -29,7 +29,8 @@ speaker's account in `cracktro/slides/phone-agent-session.md`, and that the on-s
     "evolution": [
       { "when": "2026-12-21", "change": "Remade from an anecdote heading with a three-beat strip into a before/after split whose ledger and stamp land the human ship decision on the phone" },
       { "when": "2026-12-29", "change": "Made the phone the hero: it grows on the last step while the agent panel shrinks and fades; who-did-what labels appear only when each event happens, and the pull request returns on an arrow" },
-      { "when": "2026-12-29", "change": "Replaced the 'I decide what ships' stamp and the 'Decided what shipped' label with a thumb on Approve; one pull request card travels to the phone, is held there and leaves only after the press" }
+      { "when": "2026-12-29", "change": "Replaced the 'I decide what ships' stamp and the 'Decided what shipped' label with a thumb on Approve; one pull request card travels to the phone, is held there and leaves only after the press" },
+      { "when": "2026-12-29", "change": "The last step shows the change being approved: the agent's two added lines move into the phone's empty box, the laptop and agent panel fade nearly out, and the phone and thumb fill the stage" }
     ]
   },
   "evidence": [
@@ -45,7 +46,7 @@ speaker's account in `cracktro/slides/phone-agent-session.md`, and that the on-s
     "beats": [
       { "assertion": "The laptop is dead: the workday looks over.", "visual": "Blacked-out laptop with 0% battery beside a lit phone showing a new task; the laptop is labelled No dev machine.", "evidence": ["ev-anecdote"] },
       { "assertion": "From the phone, the task goes to a cloud agent that writes the code while I move on.", "visual": "Task arrow into the agent panel; code lines fill in; phone slides to another task; then Wrote the code appears under the panel.", "evidence": ["ev-anecdote"] },
-      { "assertion": "The pull request comes back to the phone, and I decide what ships.", "visual": "Agent panel shrinks and fades as the phone grows; the pull request card travels to the phone and is held; review comment, then a thumb presses Approve (not Request changes) and the card leaves the phone as Shipped.", "evidence": ["ev-anecdote", "ev-decision"] }
+      { "assertion": "The pull request comes back to the phone, and I decide what ships.", "visual": "Laptop and agent panel fade nearly out as the phone fills the stage; the agent's two added lines travel into the phone's empty box and are held; review comment, then a large thumb presses Approve (not Request changes) and a card leaves the phone as Shipped.", "evidence": ["ev-anecdote", "ev-decision"] }
     ]
   },
   "concepts": [
@@ -58,7 +59,7 @@ speaker's account in `cracktro/slides/phone-agent-session.md`, and that the on-s
     },
     {
       "stars": 9, "selected": true, "name": "Split job, thumb on Approve", "metaphor": "one job split across two desks",
-      "mechanics": "Before/after split: the dead laptop once held both halves; Next sends the typing to the agent panel, the second Next sends the PR card to the phone, holds it, and a thumb on Approve releases it",
+      "mechanics": "Before/after split: the dead laptop once held both halves; Next sends the typing to the agent panel, the second Next moves the agent's two added lines into the phone, holds them, and a thumb on Approve releases the change",
       "rationale": "Encodes the heading spatially (agent column = wrote the code, phone column = decided what shipped) and ends on one sketchable image, the thumb on Approve, rather than three equal cards.",
       "scores": { "intent": 3, "mapping": 3, "evidence": 2, "surprise": 2, "comprehension": 3, "originality": 2, "feasibility": 3 },
       "visual": { "techniques": ["flow-diagram", "illustration", "custom:human-in-the-loop"], "composition": "juxtaposed", "animation": "progressive-reveal",
@@ -81,7 +82,7 @@ speaker's account in `cracktro/slides/phone-agent-session.md`, and that the on-s
     ],
     "mechanics": [
       "composition: on the last step the phone grows into the hero while the laptop and the agent panel, labelled Wrote the code, shrink back and fade",
-      "animation: the pull request card is held on the phone and leaves, marked Shipped, only after the thumb presses Approve"
+      "animation: the agent's two added lines are held on the phone, and a card marked Shipped leaves only after the thumb presses Approve"
     ]
   },
   "layout": "custom: before/after split with the phone as hero",
@@ -99,7 +100,7 @@ speaker's account in `cracktro/slides/phone-agent-session.md`, and that the on-s
     "data": "None: illustrative mock-up of one anecdote.",
     "intent": ["flow"],
     "patterns": ["contrast", "journey"],
-    "inventory": "Neighbour #augmentation-automation-reconstruction is a staged concept diagram; this split with a held and released card differs from it."
+    "inventory": "Neighbour #augmentation-automation-reconstruction is a staged concept diagram; this split with a held and released change differs from it."
   },
   "review": {
     "stage": "plan",

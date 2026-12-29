@@ -21,11 +21,11 @@ Copilot, background agent, human review, human decides what ships, approve, requ
 #### Steps
 
 - Step 1: a blue "Task" arrow runs from the phone to the cloud agent, whose panel fills with code while the phone moves to another task; once the code is there, "Wrote the code" appears under the panel.
-- Step 2: the agent's panel shrinks and fades, the phone grows, and a pull request card travels from the panel to the phone, where it is held; a review comment appears, a large thumb presses "Approve" rather than "Request changes", and only then does the card leave the phone, turned green and marked "Shipped".
+- Step 2: the laptop and the agent's panel fade nearly out and the phone fills the stage. The agent's two added lines travel from its panel into the phone's empty box and wait there; a review comment appears, a large thumb presses "Approve" rather than "Request changes", and only then does a green card leave the phone, marked "Shipped".
 
 #### Reading
 
-[{"type":"text","text":"Summer 2025: traveling without a development machine, a person starts a coding task on a phone. The cloud agent keeps working while they switch to another task. When the pull request comes back, they review and comment; the agent can respond, but the person decides what ships. The interface is illustrative and makes no completion-time claim."}]
+[{"type":"text","text":"Summer 2025: traveling without a development machine, a person starts a coding task on a phone. The cloud agent keeps working while they switch to another task. When the pull request comes back, the agent's two added lines fill the phone; they review, comment and press Approve with a large thumb, and only then is the change marked Shipped; the agent can respond, but the person decides what ships. The interface is illustrative and makes no completion-time claim."}]
 
 #### Visualization
 

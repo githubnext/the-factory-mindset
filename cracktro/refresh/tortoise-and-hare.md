@@ -28,7 +28,8 @@ that the review gate remains the shared bottleneck in `the-steady-factory` and `
     "questions": ["Why not unleash a swarm of agents once the checks are trusted?"],
     "evolution": [
       { "when": "2026-12-21", "change": "Proverb title, La Fontaine quote, closing line and scattered swarm annotations removed; one PR tower at the gate versus one blue finish, labelled illustrative" },
-      { "when": "2026-12-21", "change": "The same reviewer pace now clears both lanes and is printed at the gate: ten merges each, 110 waiting for the swarm; finishing means nothing left to review; new title" }
+      { "when": "2026-12-21", "change": "The same reviewer pace now clears both lanes and is printed at the gate: ten merges each, 110 waiting for the swarm; finishing means nothing left to review; new title" },
+      { "when": "2026-12-30", "change": "The waiting grid became a crooked heap of exactly 110 cards against the reviewer; each lane's agent, pull requests, reviewer and merges share one line; 'one review per beat, both lanes' is printed at the gate" }
     ]
   },
   "evidence": [
@@ -43,8 +44,8 @@ that the review gate remains the shared bottleneck in `the-steady-factory` and `
     "limits": ["Illustrative race, not a measurement: agent counts, card counts, merges and timing are drawing choices", "Assumes the same reviewer pace in both lanes and review as the constraint; if reviewers have slack, more agents do help", "Real review capacity varies by team and pull request size"],
     "beats": [
       { "assertion": "The swarm bursts far ahead.", "visual": "Twelve pink agents sprint toward the review gate while one blue agent has barely left the start.", "evidence": ["ev-band"] },
-      { "assertion": "At review the swarm's extra pull requests only wait.", "visual": "One card merges per beat; the rest grow into a pile back from the dashed gate that pushes the agents away, with a live waiting count.", "evidence": ["ev-band", "ev-traffic"] },
-      { "assertion": "The steady agent's small PRs are reviewed, then merged, at the same pace, and nothing is left waiting.", "visual": "One small PR at a time leaves the blue agent, is checked at the gate and lands beyond it as a merge; the blue trail then crosses the finish.", "evidence": ["ev-traffic"] }
+      { "assertion": "At review the swarm's extra pull requests only wait.", "visual": "One card merges per beat; the rest heap up against the reviewer in a crooked pile that pushes the agents back, with a live waiting count.", "evidence": ["ev-band", "ev-traffic"] },
+      { "assertion": "The steady agent's small PRs are reviewed, then merged, at the same pace, and nothing is left waiting.", "visual": "One small PR at a time leaves the blue agent along its lane, is checked by the reviewer on that line and lands beyond as a merge; the blue trail then crosses the finish.", "evidence": ["ev-traffic"] }
     ]
   },
   "concepts": [
@@ -81,7 +82,7 @@ that the review gate remains the shared bottleneck in `the-steady-factory` and `
       { "source": "PRs that turn into merges past the gate, on a beat", "target": "predictable, steady merged throughput" }
     ],
     "mechanics": [
-      "animation: the swarm bursts, then the pile grows from the gate and pushes the swarm back while one card per beat merges",
+      "animation: the swarm bursts, then the crooked heap grows from the reviewer and pushes the swarm back while one card per beat merges",
       "animation: the blue trail advances at a constant rate and opens a PR every beat; each merges only after its check at the gate",
       "composition: both lanes share one gate and one finish line and one reviewer pace so only the number of agents differs"
     ]

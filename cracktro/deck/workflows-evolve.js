@@ -11,27 +11,27 @@ window.CracktroDeck.slide({
       "2026-05-01", "2026-05-08", "2026-05-08", "2026-05-14", "2026-05-17", "2026-05-20", "2026-06-18", "2026-06-25",
       "2026-06-28", "2026-07-07", "2026-08-17", "2026-08-22", "2026-08-27", "2026-09-05", "2026-09-21", "2026-10-15",
       "2026-10-21", "2026-11-03", "2026-11-18"];
-    // the eight named behaviour changes (editorial pick): [commit day, change, side its strip slides out to]
+    // the eight named behaviour changes (editorial pick): [commit day, change]
     const MUT = [
-      ["2025-12-10", "recent dependencies first", -1],
-      ["2025-12-19", "strict mode", 1],
-      ["2026-04-02", "shared Go analysis import", 1],
-      ["2026-05-01", "explicit cache", -1],
-      ["2026-05-08", "issue output", 1],
-      ["2026-08-27", "network fallback", -1],
-      ["2026-10-15", "A/B test", 1],
-      ["2026-11-03", "economy model routing", -1],
+      ["2025-12-10", "recent dependencies first"],
+      ["2025-12-19", "strict mode"],
+      ["2026-04-02", "shared Go analysis import"],
+      ["2026-05-01", "explicit cache"],
+      ["2026-05-08", "issue output"],
+      ["2026-08-27", "network fallback"],
+      ["2026-10-15", "A/B test"],
+      ["2026-11-03", "economy model routing"],
     ];
     const N = DATES.length, TEST = "2026-10-15";
     const day = d => Date.UTC(+d.slice(0, 4), +d.slice(5, 7) - 1, +d.slice(8, 10)) / 864e5;
     const D0 = day(DATES[0]), SNAP = day("2026-12-02");
     const stamp = d => `${+d.slice(8, 10)} ${["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"][+d.slice(5, 7) - 1]}`;
-    // the prompt sheet; strips are pasted top to bottom at their true commit day
-    const PX = 340, PW = 940, PY = 356, PB = 962, Y0 = 452, Y1 = 932, SH = 30;
+    // the prompt sheet: 42 slips on a true date scale, and the eight named changes as evenly spaced rows in date order
+    const PX = 200, PW = 1140, PY = 356, PB = 962, Y0 = 476, Y1 = 924;
     const yd = d => Y0 + ((Y1 - Y0) * (day(d) - D0)) / (SNAP - D0);
-    // named strips: width, height, and how far they slide out past the sheet's edge
-    const NW = 520, NH = 48, OUT = 130;
-    const FX = PX + PW + OUT, FY = yd(TEST);
+    const SR = 730, SW = 46, SH = 12, LANE = 52;
+    const NX = 800, NW = 580, NH = 52, row = i => Y0 + (i * (Y1 - Y0)) / (MUT.length - 1);
+    const FX = NX + NW, FY = row(MUT.findIndex(m => m[0] === TEST));
     const CSS = `
       .${P}-h { position: absolute; left: var(--u-mx); top: 96px; width: 1700px; }
       .${P}-lede { position: absolute; left: var(--u-mx); top: 288px; margin: 0; font-size: 36px; line-height: 1.3;
@@ -44,22 +44,28 @@ window.CracktroDeck.slide({
       .${P}-prose { stroke: var(--u-rule); stroke-width: 8; stroke-linecap: round; }
       .${P} .${P}-file { font: 400 34px/1 var(--mono); fill: var(--u-ink-2); }
       .${P} .${P}-num { font: 400 64px/1 var(--display); letter-spacing: -.03em; font-variant-numeric: tabular-nums; fill: var(--u-ink); }
-      .${P}-land { opacity: 0; transform: translate(150px, -70px) rotate(14deg) scale(1.3);
+      .${P} .${P}-mon { font: 400 22px/1 var(--mono); fill: var(--u-ink-2); }
+      .${P}-land { opacity: 0; transform: translate(70px, -36px);
         transition: transform .42s cubic-bezier(.2,.8,.2,1), opacity .12s linear; }
       .${P}-land.on { opacity: 1; transform: none; }
-      .${P}-tape { fill: var(--u-canvas); stroke: var(--u-ink-2); stroke-width: 2; transition: fill .3s, stroke .3s; }
-      .${P}-ink { stroke: var(--u-muted); stroke-width: 6; stroke-linecap: round; transition: opacity .2s; }
-      .${P}-pull { transform: scaleY(.625); transition: transform .6s cubic-bezier(.2,.8,.2,1); transition-delay: var(--d); }
-      .${P} .${P}-name { font: 400 29px/1 var(--sans); fill: var(--u-canvas); }
-      .${P} .${P}-date { font: 400 24px/1 var(--mono); fill: var(--u-canvas); }
-      .${P}-name, .${P}-date { opacity: 0; transition: opacity .3s; transition-delay: var(--d); }
-      .${P}:not([data-step="0"]) .${P}-pull { transform: translateX(var(--x)); }
-      .${P}:not([data-step="0"]) .${P}-pull .${P}-tape { fill: var(--u-purple); stroke: var(--u-canvas); transition-delay: var(--d); }
-      .${P}:not([data-step="0"]) .${P}-pull .${P}-ink { opacity: 0; }
-      .${P}:not([data-step="0"]) .${P}-pull :is(.${P}-name, .${P}-date) { opacity: 1; }
-      .${P}-old { transition: opacity .5s; }
-      .${P}[data-step="2"] .${P}-old { opacity: .4; }
-      .${P}[data-step="2"] .${P}-past .${P}-pull .${P}-tape { fill: var(--u-canvas); stroke: var(--u-purple); transition-delay: 0s; }
+      .${P}-slip { fill: var(--u-ink-2); stroke: var(--u-canvas); stroke-width: 1.5; transition: fill .4s; }
+      .${P}:not([data-step="0"]) .${P}-slip { fill: var(--u-muted); }
+      .${P}:not([data-step="0"]) .${P}-slip.is-named { fill: var(--u-purple); }
+      .${P}-prose { transition: opacity .4s; }
+      .${P}:not([data-step="0"]) .${P}-prose { opacity: .4; }
+      .${P}-lead { fill: none; stroke: var(--u-purple); stroke-width: 3; stroke-dasharray: 1; stroke-dashoffset: 1; opacity: 0; }
+      .${P}:not([data-step="0"]) .${P}-lead { stroke-dashoffset: 0; opacity: 1; }
+      .${P}-patch { opacity: 0; transform: translateX(-70px); }
+      .${P}:not([data-step="0"]) .${P}-patch { opacity: 1; transform: none; }
+      .${P}[data-step="1"] .${P}-lead { transition: stroke-dashoffset .3s ease-out var(--d), opacity .05s var(--d); }
+      .${P}[data-step="1"] .${P}-patch { transition: transform .45s cubic-bezier(.2,.8,.2,1) calc(var(--d) + .2s), opacity .25s calc(var(--d) + .2s); }
+      .${P}-tape { fill: var(--u-purple); stroke: var(--u-purple); stroke-width: 3; }
+      .${P} .${P}-name { font: 400 33px/1 var(--sans); fill: var(--u-canvas); }
+      .${P} .${P}-date { font: 400 28px/1 var(--mono); fill: var(--u-canvas); }
+      .${P}-tape, .${P}-name, .${P}-date, .${P}-old, .${P}-past { transition: fill .4s, opacity .5s; }
+      .${P}[data-step="2"] .${P}-old { opacity: .45; }
+      .${P}[data-step="2"] .${P}-past { opacity: .75; }
+      .${P}[data-step="2"] .${P}-past .${P}-tape { fill: var(--u-canvas); }
       .${P}[data-step="2"] .${P}-past :is(.${P}-name, .${P}-date) { fill: var(--u-purple-ink); }
       .${P}-stage { transform: translateX(150px); transition: transform .7s cubic-bezier(.6,0,.3,1); }
       .${P}[data-step="2"] .${P}-stage { transform: none; }
@@ -78,45 +84,46 @@ window.CracktroDeck.slide({
     if (!document.getElementById(`${P}-css`)) document.head.append(h("style", { id: `${P}-css` }, CSS));
     const tx = (x, y, cls, text, anchor) => s("text", { x, y, class: cls, "text-anchor": anchor || null }, text);
     const f1 = n => n.toFixed(1);
-    let seed = 11;
-    const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
 
-    // one pasted strip per commit; the first commit of a named day carries the named change
-    const named = new Map(MUT.map((m, i) => [m[0], [...m, i]]));
-    const strips = DATES.map(d => {
-      const m = named.get(d);
-      named.delete(d);
-      const w = m ? NW : 260 + rnd() * 330, room = (PW - w) / 2 - 16, hh = m ? NH : SH;
-      const x = PX + PW / 2 + (m ? m[2] * room : (rnd() * 2 - 1) * room), rot = m ? 0 : (rnd() - .5) * 4;
-      const paper = [
-        s("rect", { x: f1(-w / 2), y: -hh / 2, width: f1(w), height: hh, class: `${P}-tape` }),
-        s("line", { x1: f1(18 - w / 2), x2: f1(w / 2 - 18 - rnd() * w * .3), y1: 0, y2: 0, class: `${P}-ink` }),
-      ];
-      const land = s("g", { class: `${P}-land`, "data-cr-chart-mark": "" }, m
-        ? s("g", { class: `${P}-pull`, "data-cr-chart-mark": "", style: `--x:${m[2] * (OUT + 16)}px;--d:${m[3] * 90}ms` }, paper,
-          tx(22 - w / 2, 9, `${P}-date`, stamp(d)), tx(134 - w / 2, 10, `${P}-name`, m[1]))
-        : paper);
-      return { land, d, m, el: s("g", { transform: `translate(${f1(x)} ${f1(yd(d))}) rotate(${f1(rot)})` }, land) };
+    // one slip per commit at its true day. The first commit of a named day keeps the right-hand lane; the rest pack leftwards
+    // into the nearest free lane, so all 42 stay countable.
+    const lanes = [MUT.map(m => yd(m[0]))], left = new Set(MUT.map(m => m[0]));
+    const slips = DATES.map(d => {
+      const y = yd(d), named = left.delete(d);
+      let k = 0;
+      if (!named) {
+        k = 1;
+        while (lanes[k] && lanes[k].some(q => Math.abs(q - y) < SH + 2)) k++;
+        (lanes[k] = lanes[k] || []).push(y);
+      }
+      return s("g", { class: `${P}-land`, "data-cr-chart-mark": "" },
+        s("rect", { x: SR - SW - k * LANE, y: f1(y - SH / 2), width: SW, height: SH, class: `${P}-slip${named ? " is-named" : ""}` }));
     });
-    const FOLD = 60, prose = [];
-    for (let y = Y0 - 4; y < PB - 14; y += 24) prose.push(s("line", { x1: PX + 32, x2: f1(PX + PW - 40 - rnd() * 260), y1: y, y2: y, class: `${P}-prose` }));
+    const patches = MUT.map(([d, change], i) => s("g", { class: d === TEST ? null : `${P}-past`, style: `--d:${i * 380}ms` },
+      s("path", { class: `${P}-lead`, d: `M${SR + 3} ${f1(yd(d))}C${SR + 42} ${f1(yd(d))} ${NX - 42} ${f1(row(i))} ${NX} ${f1(row(i))}`, pathLength: 1 }),
+      s("g", { class: `${P}-patch`, "data-cr-chart-mark": "" },
+        s("rect", { x: NX, y: f1(row(i) - NH / 2), width: NW, height: NH, class: `${P}-tape` }),
+        tx(NX + 20, f1(row(i) + 10), `${P}-date`, stamp(d)), tx(NX + 144, f1(row(i) + 11), `${P}-name`, change))));
+    const FOLD = 60;
+    const prose = MUT.flatMap((_, i) => [-12, 12].map((dy, k) =>
+      s("line", { x1: NX + 10, x2: PX + PW - 44 - ((i * 7 + k * 5) % 6) * 34, y1: f1(row(i) + dy), y2: f1(row(i) + dy), class: `${P}-prose` })));
+    const months = [["2025-12-01", "Dec 25"], ["2026-03-01", "Mar 26"], ["2026-06-01", "Jun 26"], ["2026-09-01", "Sep 26"], ["2026-12-01", "Dec 26"]];
     const num = s("tspan", {}, String(N));
     const sheet = [s("g", { class: `${P}-old` },
       s("path", { class: `${P}-page`, d: `M${PX} ${PY}H${PX + PW - FOLD}L${PX + PW} ${PY + FOLD}V${PB}H${PX}ZM${PX + PW - FOLD} ${PY}V${PY + FOLD}H${PX + PW}` }),
-      tx(PX + 32, PY + 54, `${P}-file`, "go-fan.md"),
-      s("text", { x: PX + PW - FOLD - 28, y: PY + 62, class: `${P}-num`, "text-anchor": "end" }, num, " edits"), prose,
-      strips.filter(c => !c.m).map(c => c.el)),
-      s("g", { class: `${P}-past` }, strips.filter(c => c.m && c.d !== TEST).map(c => c.el))];
+      tx(PX + 28, PY + 60, `${P}-file`, "go-fan.md"),
+      s("text", { x: PX + PW - FOLD - 28, y: PY + 66, class: `${P}-num`, "text-anchor": "end" }, num, " edits"), prose,
+      months.map(([d, m]) => tx(PX + 24, f1(yd(d) + 7), `${P}-mon`, m)), slips), patches];
 
     // the fork: two equal lines from the strip that added the test, both ending open
-    const EX = 1510, SPLIT = 42;
+    const EX = 1510, SPLIT = 44;
     const way = k => s("path", { class: `${P}-way`, d: `M${FX} ${f1(FY)}C${FX + 50} ${f1(FY)} ${EX - 70} ${f1(FY + k * SPLIT)} ${EX - 12} ${f1(FY + k * SPLIT)}`, pathLength: 1, "data-cr-chart-mark": "" });
     const fork = [way(-1), way(1), s("g", { class: `${P}-late` },
       [-1, 1].map(k => s("circle", { cx: EX, cy: f1(FY + k * SPLIT), r: 12, class: `${P}-end` })),
       tx(EX + 28, f1(FY - SPLIT + 12), `${P}-opt`, "A: current prompt"), tx(EX + 28, f1(FY + SPLIT + 12), `${P}-opt`, "B: leaner prompt"),
       tx(EX + 28, f1(FY + SPLIT + 64), `${P}-none`, "No result yet"))];
     const svg = s("svg", { class: `${P}-svg`, viewBox: "0 0 1920 1080", "aria-hidden": "true", focusable: "false", "data-cr-chart": "edits" },
-      s("g", { class: `${P}-stage` }, sheet, fork, strips.filter(c => c.d === TEST).map(c => c.el)));
+      s("g", { class: `${P}-stage` }, sheet, fork));
 
     const evBtn = window.CracktroDeck.evidence({
       kind: "yaml",
@@ -168,12 +175,12 @@ window.CracktroDeck.slide({
     const slideEl = root.firstChild;
 
     const LAND_AT = 250, LAND = 2000;
-    const STEP_END = [LAND_AT + LAND + 450, 1400, 1600];
+    const STEP_END = [LAND_AT + LAND + 450, MUT.length * 380 + 400, 1600];
     let step = 0, now = 0, t0 = 0, settled = true;
     const draw = () => {
       const el = settled || step > 0 ? Infinity : now - t0;
       const n = Math.max(0, Math.min(N, Math.floor(((el - LAND_AT) / LAND) * N)));
-      strips.forEach((c, i) => c.land.classList.toggle("on", i < n));
+      slips.forEach((c, i) => c.classList.toggle("on", i < n));
       if (num.textContent !== String(n)) num.textContent = String(n);
     };
     const show = (k, still, snap) => {
@@ -187,9 +194,9 @@ window.CracktroDeck.slide({
       if (inst) { void slideEl.offsetWidth; slideEl.classList.remove(`${P}-inst`); }
     };
     const SAY = [
-      `One large prompt sheet, go-fan.md, is pasted over with ${N} paper strips, one per commit, placed top to bottom by date from 29 Nov 2025 to 17 Nov 2026. A counter in its corner reads ${N} edits.`,
-      `Eight strips slide out of the sheet, turn purple and show their date and change, an editorial pick: ${MUT.map(m => `${stamp(m[0])}, ${m[1]}`).join("; ")}. Many others were fleet-wide changes.`,
-      "The sheet slides left and quiets, except the 15 Oct strip, the A/B test. Two equal lines leave it and end in open circles: A, the current prompt, and B, a leaner prompt. No result yet.",
+      `One large prompt sheet, go-fan.md, takes ${N} small paper slips, one per commit, placed top to bottom by date from Dec 2025 to Dec 2026. A counter in its corner reads ${N} edits.`,
+      `Eight slips turn purple, and one after another each feeds a dated patch in a single column, top to bottom by date, an editorial pick: ${MUT.map(m => `${stamp(m[0])}, ${m[1]}`).join("; ")}. Many others were fleet-wide changes.`,
+      "The sheet quiets, except the 15 Oct patch near the bottom, the A/B test. Two equal lines leave it and end in open circles: A, the current prompt, and B, a leaner prompt. No result yet.",
     ];
     const st = stepper(LAST, {
       onStep: (k, n, o) => show(k, o.direction < 0 || o.instant || window.CracktroDeck.reducedMotion(), how(k, n, o) === "enter"),
@@ -198,7 +205,7 @@ window.CracktroDeck.slide({
     return {
       group: "evidence",
       notes:
-        `What: Go Fan, a weekday workflow that reviews one Go dependency, began on 29 Nov 2025 and changed through ${N} commits by 17 Nov 2026 (measured, github/gh-aw git history of go-fan.md, snapshot 2 Dec 2026). Each strip is one commit, placed by date (its width and tilt mean nothing), not by the line it changed. Eight are named behaviour changes, an editorial pick: deps any to recent first (10 Dec), strict false to true (19 Dec), imports to shared go-source-analysis (2 Apr), explicit state.json cache (1 May), discussion to issue output (8 May), network fallback (27 Aug), A/B experiment with graders and an eval (15 Oct), economy model routing (3 Nov). Many of the ${N} commits are fleet-wide edits, not prompt edits and not run-driven.\nWhy: The first version only has to run. Since 15 Oct an experiment is set up to run a leaner candidate prompt (Step 3 research bounded to README, latest 3 releases and up to 5 searches) against the current one; graders count steps and tool failures and an eval checks the review. The candidate wins only if step count falls (minimum effect 3, 95% confidence) while the guardrails hold: completeness at or above 0.90 and tool failures at or below 5, after at least 20 runs per variant (rule as of the snapshot pin). No run count or result is claimed.\nWhen: After the week of daily runs. Paste the strips, slide out the eight, then open the fork from the 15 Oct strip and leave it open: the two lines are equal on purpose. Then ask whether people use what the factory delivers.`,
+        `What: Go Fan, a weekday workflow that reviews one Go dependency, began on 29 Nov 2025 and changed through ${N} commits by 17 Nov 2026 (measured, github/gh-aw git history of go-fan.md, snapshot 2 Dec 2026). Each slip is one commit, placed top to bottom by date (slips close in time sit side by side), not by the line it changed. The eight patches are evenly spaced in date order; a thin line ties each to its true date. Eight are named behaviour changes, an editorial pick: deps any to recent first (10 Dec), strict false to true (19 Dec), imports to shared go-source-analysis (2 Apr), explicit state.json cache (1 May), discussion to issue output (8 May), network fallback (27 Aug), A/B experiment with graders and an eval (15 Oct), economy model routing (3 Nov). Many of the ${N} commits are fleet-wide edits, not prompt edits and not run-driven.\nWhy: The first version only has to run. Since 15 Oct an experiment is set up to run a leaner candidate prompt (Step 3 research bounded to README, latest 3 releases and up to 5 searches) against the current one; graders count steps and tool failures and an eval checks the review. The candidate wins only if step count falls (minimum effect 3, 95% confidence) while the guardrails hold: completeness at or above 0.90 and tool failures at or below 5, after at least 20 runs per variant (rule as of the snapshot pin). No run count or result is claimed.\nWhen: After the week of daily runs. Let the slips land, bring in the eight dated patches one after another, then open the fork from the 15 Oct patch and leave it open: the two lines are equal on purpose. Then ask whether people use what the factory delivers.`,
       el: root,
       ...st,
       remaining() { return settled ? 0 : Math.max(0, STEP_END[step] - (now - t0)); },

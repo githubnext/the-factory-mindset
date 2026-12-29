@@ -6,7 +6,7 @@ description: Story dossier for "One prompt, a different factory per repo, the sa
 # Refresh "One prompt, a different factory per repo, the same merge."
 
 Illustrative slide. The 16 factories are drawing choices (`REPOS`: 1–4 agent reviewers × the four built-in gh-aw engines,
-shuffled along two belts), not a count of repositories. The one green door stands for a shared rule, not a shared queue:
+shuffled along two rows), not a count of repositories. The 16 green doors look alike because the rule is the same;
 each repository keeps its own merge. Recheck only that gh-aw still lists Copilot, Claude, Codex and Pi as built-in engines
 (`cracktro/refresh/agents-on-actions.md`, AI Engines reference) and that the band still keeps the human merge.
 
@@ -28,7 +28,8 @@ each repository keeps its own merge. Recheck only that gh-aw still lists Copilot
     "questions": ["How do copies of a factory differ, and what stays the same?"],
     "evolution": [
       { "when": "2026-12-21", "change": "128-cell gene grid with a side zoom panel remade as a 4×4 reviewers × engine grid with semantic zoom and a final all-merges-lit step" },
-      { "when": "2026-12-29", "change": "Grid of near-identical node diagrams (memorability 1 from two reviewers) replaced by sixteen factory buildings on two belts into one large green merge door; the zoom became a two-factory comparison" }
+      { "when": "2026-12-29", "change": "Grid of near-identical node diagrams (memorability 1 from two reviewers) replaced by sixteen factory buildings on two belts into one large green merge door; the zoom became a two-factory comparison" },
+      { "when": "2026-12-30", "change": "One giant shared door read as a central merger; every factory now has its own small green door with a person. Steps reordered to one factory, the pair, the street of 16, then all 16 merges" }
     ]
   },
   "evidence": [
@@ -40,12 +41,12 @@ each repository keeps its own merge. Recheck only that gh-aw still lists Copilot
     "thesis": "One prompt builds a factory per repo; each differs in engine and reviewers, but every one ends with a person merging.",
     "structure": "recognition",
     "techniques": ["juxtaposition", "specificity"],
-    "limits": ["Illustrative: 16 repos and their engine and reviewer mixes are drawing choices, not a fleet count", "The single door stands for one shared rule; each repository keeps its own merge", "Real factories also differ in triggers, tools and improvers, omitted for legibility"],
+    "limits": ["Illustrative: 16 repos and their engine and reviewer mixes are drawing choices, not a fleet count", "The identical doors stand for one shared rule; each repository keeps its own merge", "Real factories also differ in triggers, tools and improvers, omitted for legibility"],
     "beats": [
-      { "assertion": "One prompt builds one repo's factory.", "visual": "The typed prompt shrinks to a bar; one large building rises on a belt: Copilot on the top floor, two reviewer storeys, a pull request, and a large green door with a person in it.", "evidence": ["ev-engines"] },
-      { "assertion": "Each repo's factory differs.", "visual": "The factory shrinks into its place and fifteen more rise on two belts: roof and sign show the engine, storeys count the reviewers; the green door does not move.", "evidence": ["ev-engines", "ev-copy"] },
-      { "assertion": "The engine and reviewers changed; the merge did not.", "visual": "Copilot with 2 reviewers and Claude with 3 stand enlarged side by side, beside the same door.", "evidence": ["ev-engines"] },
-      { "assertion": "The merge is the same everywhere.", "visual": "All 16 return, the belts run, and every pull request turns into a green merge dot on its way to the one door.", "evidence": ["ev-copy"] }
+      { "assertion": "One prompt builds one repo's factory.", "visual": "The typed prompt shrinks to a bar; one large building rises: Copilot on the top floor, two reviewer storeys, a pull request on a short belt, and its own green door with a person in it.", "evidence": ["ev-engines"] },
+      { "assertion": "In another repo the engine and reviewers change; a person still merges.", "visual": "Copilot with 2 reviewers and Claude with 3 stand enlarged side by side, each with its own green door.", "evidence": ["ev-engines"] },
+      { "assertion": "Each repo's factory differs.", "visual": "The pair shrinks into place and fourteen more rise in two rows: roof and sign show the engine, storeys count the reviewers; every one has the same small green door.", "evidence": ["ev-engines", "ev-copy"] },
+      { "assertion": "A person merges in every one.", "visual": "The buildings quiet; one after another, 16 pull requests go through their own doors and a green merge mark appears above each.", "evidence": ["ev-copy"] }
     ]
   },
   "concepts": [
@@ -64,31 +65,31 @@ each repository keeps its own merge. Recheck only that gh-aw still lists Copilot
         "scores": { "perception": 3, "accuracy": 2, "memorability": 2, "accessibility": 2, "originality": 3, "performance": 3 } }
     },
     {
-      "stars": 11, "selected": true, "name": "Factory street into one merge door", "metaphor": "a street of different factories feeding one door",
-      "mechanics": "Sixteen buildings, four roof shapes and one to four reviewer storeys, stand on two belts that both run into one large green door with a person in it; pull requests turn green on the way",
-      "rationale": "Beats the flipping facade because any still shows both halves of the claim, sixteen differences and one constant, while the facade shows one variant at a time. Beats the grid because silhouettes read as different factories from the back of the room, and the door is the largest thing on stage.",
+      "stars": 11, "selected": true, "name": "Factory street, a merge door each", "metaphor": "a street of different factories with identical doors",
+      "mechanics": "Sixteen buildings, four roof shapes and one to four reviewer storeys, stand in two rows; each has a short belt to its own small green door with a person in it, and all sixteen pull requests merge there",
+      "rationale": "Beats the flipping facade because any still shows both halves of the claim, sixteen differences and one constant, while the facade shows one variant at a time. Beats the grid because silhouettes read as different factories from the back of the room, and the last step leaves the sixteen green doors as the strongest thing on stage.",
       "scores": { "intent": 3, "mapping": 3, "evidence": 2, "surprise": 3, "comprehension": 3, "originality": 3, "feasibility": 3 },
-      "visual": { "techniques": ["illustration", "flow-diagram", "custom:factory-street"], "composition": "custom:belts-to-one-door", "animation": "staged-transition",
+      "visual": { "techniques": ["illustration", "flow-diagram", "custom:factory-street"], "composition": "custom:street-with-own-doors", "animation": "staged-transition",
         "scores": { "perception": 3, "accuracy": 3, "memorability": 3, "accessibility": 3, "originality": 3, "performance": 3 } }
     }
   ],
   "metaphor": {
-    "world": "a street of different factories feeding one door",
+    "world": "a street of different factories with identical doors",
     "mapping": [
       { "source": "a factory building", "target": "one repository's agentic workflows" },
       { "source": "the roof and its sign", "target": "the coding engine the repository runs" },
       { "source": "a storey with a shield", "target": "one agent reviewer" },
-      { "source": "a parcel on the belt", "target": "a pull request" },
-      { "source": "the green door with a person", "target": "the human merge every repository keeps" }
+      { "source": "a token on the belt", "target": "a pull request" },
+      { "source": "a factory's own green door with a person", "target": "the human merge every repository keeps" }
     ],
     "mechanics": [
-      "composition: two belts of varied buildings end at one large constant door",
-      "transition: factories shrink, rise and pair up while the door stays still",
-      "animation: the belts run and pull requests turn green"
+      "composition: varied buildings, each ending at an identical small door",
+      "transition: one factory becomes a pair, then takes its place in a street of sixteen",
+      "animation: each pull request goes through its own door and leaves a green merge mark"
     ]
   },
-  "layout": "custom: two belts of buildings into one door",
-  "interaction": "None beyond Next and Back: build one, raise sixteen, compare two, run the belts.",
+  "layout": "custom: two rows of buildings, a door each",
+  "interaction": "None beyond Next and Back: build one, compare two, raise sixteen, merge all.",
   "band": { "id": "scale", "role": "shows how copies differ after the band opener establishes copying" },
   "reconsider": ["Reopen if gh-aw's built-in engines change or the band stops keeping the human merge."],
   "spatial": {
@@ -102,7 +103,7 @@ each repository keeps its own merge. Recheck only that gh-aw still lists Copilot
     "data": "None: illustrative 4×4 combinations of agent reviewers (1–4) and engines (Copilot, Claude, Codex, Pi).",
     "intent": ["comparison", "flow"],
     "patterns": ["contrast"],
-    "inventory": "Neighbours: #scale-the-factory is a radial fan of identical copies growing from one root, #enterprise-campaigns a control repo dispatching to enrolled repos. This is the only street of differing buildings, read left to right into one door."
+    "inventory": "Neighbours: #scale-the-factory is a radial fan of identical copies growing from one root, #enterprise-campaigns a control repo dispatching to enrolled repos. This is the only street of differing buildings, each with its own door."
   },
   "review": {
     "stage": "plan",

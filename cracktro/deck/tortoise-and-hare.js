@@ -32,6 +32,7 @@ window.CracktroDeck.slide({
       .${P} .${P}-h .u-em { color: var(--u-pink-ink); }
       .${P}-pr.sw rect { stroke: var(--u-pink); } .${P}-pr.sw.done rect { fill: var(--u-pink-ink); }
       .${P}-card { fill: var(--u-canvas); stroke: var(--u-pink); stroke-width: 2.5; }
+      .${P}-ln { stroke: var(--u-pink); stroke-width: 3; stroke-linecap: round; opacity: .6; }
       .${P}-rev { fill: var(--u-canvas); stroke: var(--u-ink); stroke-width: 4; }
       .${P}-icr { fill: var(--u-ink); }
       .${P}-tag { fill: var(--u-canvas); stroke: var(--u-ink-3); stroke-width: 2; }
@@ -50,14 +51,22 @@ window.CracktroDeck.slide({
     const lerp = (a, b, u) => a + (b - a) * u;
 
     const X0 = 330, XF = 1780, GATE = 1240;
-    const SW_Y = 543, ST_Y = 780, PR_Y = 895, TOP = 350, BOT = 985;
-    const BEATS = 10, BEAT = 680, OPEN = 500, TO_GATE = 900, TO_SLOT = 450, SZ = 60;
+    const SW_Y = 543, ST_Y = 800, TOP = 350, BOT = 880;
+    const BEATS = 10, BEAT = 680, OPEN = 500, TO_GATE = 900, TO_SLOT = 450, SZ = 38;
     const opened = (g, each) => Math.max(0, Math.min(BEATS * each, Math.floor((g - OPEN) / (BEAT / each)) + 1));
     const reviewed = g => Math.max(0, Math.min(BEATS, Math.floor((g - OPEN - TO_GATE) / BEAT) + 1));
 
     // swarm: twelve agents burst to the review gate, then their own unread pile grows out from it and pushes them back
-    const N = 12, COLS = 10, ROWS = 11, CW = 62, CH = 24, PX = 1190, PY = 691;
-    const pileEdge = n => PX - (n / ROWS) * (CW + 2);
+    const N = 12;
+    // the pile: exactly one card per unread PR, heaped against the gate, uneven like a real stack; it fills from the gate outwards
+    const HEAP = [14, 13, 13, 12, 12, 11, 10, 9, 8, 5, 3], CW = 54, CH = 26;
+    const rnd = k => { const v = Math.sin(k * 127.1 + 11.7) * 43758.5453; return (v - Math.floor(v)) * 2 - 1; };
+    const HEAP_AT = HEAP.flatMap((n, row) => Array.from({ length: n }, (_, j) => {
+      const k = row * 20 + j;
+      return { x: 1164 + row * 2.5 - j * 47 + rnd(k) * 7, y: 697 - row * 29 + rnd(k + 400) * 4.5, a: rnd(k + 800) * 13, w: CW + rnd(k + 1200) * 7, o: j + row * .55 + rnd(k + 1600) * .3 };
+    })).sort((a, b) => a.o - b.o);
+    const PILE_EDGE = HEAP_AT.reduce((all, c) => [...all, Math.min(all[all.length - 1], c.x - CW / 2 - 4)], [1192]);
+    const pileEdge = n => PILE_EDGE[Math.max(0, Math.min(HEAP_AT.length, n))];
     const SW = Array.from({ length: N }, (_, i) => ({ y: SW_Y + (i % 4 - 1.5) * 74, back: 42 + Math.floor(i / 4) * 62, ph: i * 1.7, d: (i * 37) % 11 }));
     const swarmEls = SW.map(() => s("g", { "data-cr-chart-mark": "" },
       s("circle", { cx: 0, cy: 0, r: 27, class: `${P}-ag` }),
@@ -65,49 +74,44 @@ window.CracktroDeck.slide({
     const waiting = g => opened(g, N) - reviewed(g);
     const swarmPos = (i, g, live) => {
       const a = SW[i];
-      const x = lerp(X0, Math.min(PX, pileEdge(waiting(g))) - a.back, ease(g / (BURST - a.d * 40)));
+      const x = lerp(X0, pileEdge(waiting(g)) - a.back, ease(g / (BURST - a.d * 40)));
       const stuck = live && g > BURST + 300 && g < OPEN + BEATS * BEAT;
       return [x + (stuck ? Math.sin(g / 90 + a.ph) * 4 : 0), a.y + (stuck ? Math.cos(g / 110 + a.ph) * 3 : 0)];
     };
-    // the pile: one card per unread PR, filling from the gate outwards
-    const pile = Array.from({ length: COLS * ROWS }, (_, i) => {
-      const x = PX - (Math.floor(i / ROWS) + 1) * (CW + 2), y = PY - (i % ROWS + 1) * (CH + 3);
-      return s("rect", { x, y, width: CW, height: CH, rx: 4, class: `${P}-card ${P}-x`, "data-cr-chart-mark": "" });
-    });
+    const pile = HEAP_AT.map(c => s("g", { transform: `translate(${c.x.toFixed(1)} ${c.y.toFixed(1)}) rotate(${c.a.toFixed(1)})` },
+      s("g", { class: `${P}-x`, "data-cr-chart-mark": "" },
+        s("rect", { x: -c.w / 2, y: -CH / 2, width: c.w, height: CH, rx: 4, class: `${P}-card` }),
+        s("line", { x1: -c.w / 2 + 9, x2: c.w / 2 - 18, y1: 0, y2: 0, class: `${P}-ln` }))));
 
     // steady agent: one constant pace to the finish, opening a small pull request on every beat
     const stX = g => lerp(X0, XF, clamp(g / T_END));
     const trail = s("rect", { x: X0, y: ST_Y - 6, width: 0, height: 12, rx: 5, class: `${P}-trail` });
     const steady = s("g", { "data-cr-chart-mark": "" },
-      s("circle", { cx: 0, cy: 0, r: 40, class: `${P}-agb` }),
-      icon("copilot", 0, 0, 44, `${P}-icb`));
+      s("circle", { cx: 0, cy: 0, r: 36, class: `${P}-agb` }),
+      icon("copilot", 0, 0, 40, `${P}-icb`));
     // each small PR runs ahead to the gate, is reviewed there, and only then merges into its place past the gate
     const prs = Array.from({ length: BEATS }, (_, i) => {
       const at = OPEN + i * BEAT;
       const el = s("g", { class: `${P}-pr`, "data-cr-chart-mark": "" },
-        s("rect", { x: -SZ / 2, y: -SZ / 2, width: SZ, height: SZ, rx: 9 }),
-        icon("pr", 0, 0, 34, `${P}-op`), icon("merge", 0, 0, 34, `${P}-mg`));
-      const slot = [GATE + 86 + (4 - i % 5) * 92, PR_Y + (i < 5 ? 34 : -34)];
+        s("rect", { x: -SZ / 2, y: -SZ / 2, width: SZ, height: SZ, rx: 7 }),
+        icon("pr", 0, 0, 24, `${P}-op`), icon("merge", 0, 0, 24, `${P}-mg`));
+      const slot = GATE + 66 + (BEATS - 1 - i) * 46;
       return { el, at, reviewed: at + TO_GATE, slot };
     });
     const prPos = ({ at, reviewed, slot }, g) => {
-      if (g < reviewed) {
-        const u = clamp((g - at) / TO_GATE);
-        return [lerp(stX(at), GATE, u), lerp(ST_Y, PR_Y, ease(u * 3))];
-      }
-      const u = ease((g - reviewed) / TO_SLOT);
-      return [lerp(GATE, slot[0], u), lerp(PR_Y, slot[1], u)];
+      if (g < reviewed) return lerp(stX(at), GATE, clamp((g - at) / TO_GATE));
+      return lerp(GATE, slot, ease((g - reviewed) / TO_SLOT));
     };
 
     // the swarm's ten merges leave the gate at the same moments as the steady agent's
-    const swPrs = prs.map((r, i) => ({ at: r.reviewed, slot: [r.slot[0], SW_Y + (i < 5 ? 34 : -34)],
+    const swPrs = prs.map(r => ({ at: r.reviewed, slot: r.slot,
       el: s("g", { class: `${P}-pr sw done`, "data-cr-chart-mark": "" },
-        s("rect", { x: -SZ / 2, y: -SZ / 2, width: SZ, height: SZ, rx: 9 }), icon("merge", 0, 0, 34, `${P}-mg`)) }));
-    const swPos = ({ at, slot }, g) => { const u = ease((g - at) / TO_SLOT); return [lerp(GATE, slot[0], u), lerp(SW_Y, slot[1], u)]; };
+        s("rect", { x: -SZ / 2, y: -SZ / 2, width: SZ, height: SZ, rx: 7 }), icon("merge", 0, 0, 24, `${P}-mg`)) }));
+    const swPos = ({ at, slot }, g) => lerp(GATE, slot, ease((g - at) / TO_SLOT));
 
-    const MID = GATE + 86 + 2 * 92;
-    const swWait = tx(0, PY - ROWS * (CH + 3) - 16, `${P}-big ${P}-huge ${P}-pk`, "");
-    const swDone = tx(MID, SW_Y - 86, `${P}-big ${P}-pk`, "", "middle");
+    const MID = GATE + 66 + 4.5 * 46;
+    const swWait = tx(940, 372, `${P}-big ${P}-huge ${P}-pk`, "", "end");
+    const swDone = tx(MID, SW_Y - 52, `${P}-big ${P}-pk`, "", "middle");
     const stDone = tx(MID, ST_Y - 52, `${P}-big ${P}-bl`, "", "middle");
     const reviewer = y => s("g", {}, s("circle", { cx: GATE, cy: y, r: 36, class: `${P}-rev` }), icon("person", GATE, y, 42, `${P}-icr`));
 
@@ -122,11 +126,11 @@ window.CracktroDeck.slide({
       trail,
       s("line", { x1: GATE, y1: TOP, x2: GATE, y2: BOT, class: `${P}-gate` }),
       tx(GATE, TOP - 50, `${P}-lab`, "Review", "middle"),
-      tx(GATE, TOP - 16, `${P}-sub`, "same reviewer pace in both lanes", "middle"),
+      tx(GATE, TOP - 16, `${P}-sub`, "one review per beat, both lanes", "middle"),
       s("line", { x1: XF, y1: TOP, x2: XF, y2: BOT, class: `${P}-fin` }),
       tx(1856, TOP - 50, `${P}-lab`, "Finish", "end"),
       tx(1856, TOP - 16, `${P}-sub`, "nothing left to review", "end"),
-      pile, swarmEls, swPrs.map(r => r.el), prs.map(r => r.el), reviewer(SW_Y), reviewer(PR_Y), steady, swWait, swDone, stDone);
+      pile, swarmEls, swPrs.map(r => r.el), prs.map(r => r.el), reviewer(SW_Y), reviewer(ST_Y), steady, swWait, swDone, stDone);
 
     const tag = s("g", {},
       s("rect", { x: 1520, y: 40, width: 336, height: 40, rx: 6, class: `${P}-tag` }),
@@ -149,20 +153,16 @@ window.CracktroDeck.slide({
         swarmEls[i].setAttribute("transform", `translate(${x.toFixed(1)} ${y.toFixed(1)})`);
       });
       const wait = waiting(g), done = reviewed(g);
-      pile.forEach((c, i) => c.classList.toggle("on", i < wait));
+      pile.forEach((c, i) => c.firstChild.classList.toggle("on", i < wait));
       swWait.textContent = wait > 0 ? `${wait} PRs waiting` : "";
-      // the count rides on the pile's leading edge
-      swWait.setAttribute("x", Math.min(560, pileEdge(wait)).toFixed(1));
       swDone.textContent = done ? `${done} merged` : "";
       stDone.textContent = done ? `${done} merged${done === BEATS ? ", 0 waiting" : ""}` : "";
       swPrs.forEach(r => {
-        const [x, y] = swPos(r, g);
-        r.el.setAttribute("transform", `translate(${x.toFixed(1)} ${y.toFixed(1)})`);
+        r.el.setAttribute("transform", `translate(${swPos(r, g).toFixed(1)} ${SW_Y})`);
         r.el.style.opacity = g >= r.at ? 1 : 0;
       });
       prs.forEach(r => {
-        const [x, y] = prPos(r, g);
-        r.el.setAttribute("transform", `translate(${x.toFixed(1)} ${y.toFixed(1)})`);
+        r.el.setAttribute("transform", `translate(${prPos(r, g).toFixed(1)} ${ST_Y})`);
         r.el.style.opacity = g >= r.at ? 1 : 0;
         r.el.classList.toggle("done", g >= r.reviewed);
       });
@@ -181,7 +181,7 @@ window.CracktroDeck.slide({
       id: "tortoise-and-hare",
       group: "steady",
       notes:
-        "What: An illustrative race, not a measurement, with one printed assumption: the same reviewer pace in both lanes, one pull request per beat. Every agent opens ten small pull requests. One steady agent opens one per beat, each is reviewed as it arrives, and it crosses the finish with ten merged and nothing left to review. Twelve agents open a hundred and twenty in the same time; ten are merged, and the other hundred and ten form a pile that grows out from the gate and pushes the swarm back.\nWhy: The funnel showed the jam and the highway showed the pacing; this one counts what the extra agents bought: the same ten merges plus a queue to babysit. When review is the constraint, more agents add waiting, not output. If reviewers have slack, more agents do help.\nWhen: After Steady achieves throughput, third in The Steady Factory band. Ask who has cleaned up after a burst of agent PRs, let the race run by itself (about eleven seconds: burst, pile-up, ten merges in each lane, finish), then ask: if steady wins, why does setting it up feel so slow? Advance to the freight train.",
+        "What: An illustrative race, not a measurement, with one printed assumption: the same reviewer pace in both lanes, one pull request per beat. Every agent opens ten small pull requests. One steady agent opens one per beat, each is reviewed as it arrives, and it crosses the finish with ten merged and nothing left to review. Twelve agents open a hundred and twenty in the same time; ten are merged, and the other hundred and ten heap up against the reviewer and push the swarm back.\nWhy: The funnel showed the jam and the highway showed the pacing; this one counts what the extra agents bought: the same ten merges plus a queue to babysit. When review is the constraint, more agents add waiting, not output. If reviewers have slack, more agents do help.\nWhen: After Steady achieves throughput, third in The Steady Factory band. Ask who has cleaned up after a burst of agent PRs, let the race run by itself (about eleven seconds: burst, pile-up, ten merges in each lane, finish), then ask: if steady wins, why does setting it up feel so slow? Advance to the freight train.",
       el: root,
       enter() {
         if (window.CracktroDeck.reducedMotion()) return finish();

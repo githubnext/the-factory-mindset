@@ -4,9 +4,9 @@ window.CracktroDeck.slide({
   build: ({ h, s, stepper, how, eyebrow }) => {
     const P = "s-phone-agent-session";
     // Before/after split of one job: the dead laptop used to hold both halves (write the code, decide what ships).
-    // After, the agent's panel takes the writing, the phone keeps the decision: the pull request card travels to the
-    // phone, is held there under review, and only a thumb on Approve lets it out again as shipped.
-    // The phone is the hero: it grows on the last step while the agent's panel shrinks and fades.
+    // After, the agent's panel takes the writing, the phone keeps the decision: the agent's two added lines travel into the
+    // pull request on the phone, wait there under review, and only a thumb on Approve lets the change out as shipped.
+    // The phone is the hero: on the last step it fills the stage (running off the bottom) while everything else fades.
     const CSS = `
       .${P} { --${P}-ink: var(--u-ink); --${P}-mute: var(--u-ink-3); clip-path: inset(0); }
       .${P} .${P}-title { position: absolute; left: var(--u-mx); right: var(--u-mx); top: 96px; margin: 0; font-size: 60px;
@@ -15,7 +15,7 @@ window.CracktroDeck.slide({
       .${P} .${P}-title .u-em { color: var(--u-green); animation-delay: .25s; }
       .${P}-stage { position: absolute; left: var(--u-mx); right: var(--u-mx); top: 268px; height: 752px;
         color: var(--${P}-ink); }
-      .${P}-ctx { position: absolute; left: 0; top: 22px; margin: 0; color: var(--${P}-mute);
+      .${P}-ctx { position: absolute; right: 356px; top: 22px; margin: 0; color: var(--${P}-mute);
         font: 400 22px/1 var(--mono); letter-spacing: .1em; }
       .${P} .${P}-tag { position: absolute; right: 0; top: 12px; --u-c: var(--u-ink-3); color: var(--${P}-mute); font-size: 20px; }
       .${P}-svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
@@ -25,19 +25,18 @@ window.CracktroDeck.slide({
       .${P}-way .${P}-head { fill: currentColor; stroke-width: 6; opacity: 0; }
       .${P}-way text { fill: currentColor; font: 500 34px/1 var(--display); }
       .${P}-task { color: var(--u-blue-ink); }
-      .${P}-back { color: var(--u-ink-3); }
       .${P}-out { color: var(--u-green); }
-      .${P}.is-s1:not(.is-s2) .${P}-task, .${P}.is-s2 .${P}-back, .${P}.is-s2 .${P}-out { opacity: 1; }
+      .${P}.is-s1:not(.is-s2) .${P}-task, .${P}.is-s2 .${P}-out { opacity: 1; }
       .${P}.is-s1 .${P}-task .${P}-line { stroke-dashoffset: 0; transition: stroke-dashoffset .5s ease .1s; }
       .${P}.is-s1 .${P}-task .${P}-head { opacity: 1; transition: opacity .15s ease .5s; }
-      .${P}.is-s2 .${P}-back .${P}-line { stroke-dashoffset: 0; transition: stroke-dashoffset .8s ease .4s; }
-      .${P}.is-s2 .${P}-back .${P}-head { opacity: 1; transition: opacity .15s ease 1.1s; }
-      .${P}.is-s2 .${P}-out .${P}-line { stroke-dashoffset: 0; transition: stroke-dashoffset .4s ease 3.5s; }
-      .${P}.is-s2 .${P}-out .${P}-head { opacity: 1; transition: opacity .15s ease 3.8s; }
+      .${P}.is-s2 .${P}-out .${P}-line { stroke-dashoffset: 0; transition: stroke-dashoffset .4s ease 3.8s; }
+      .${P}.is-s2 .${P}-out .${P}-head { opacity: 1; transition: opacity .15s ease 4.1s; }
 
-      .${P}-old { position: absolute; left: 30px; top: 170px; width: 360px; transition: opacity .6s ease; }
+      .${P}-old { position: absolute; left: 30px; top: 170px; width: 360px; transform-origin: 0 40%; transition: opacity .6s ease, transform .8s ease; }
       .${P}.is-s1 .${P}-old { opacity: .6; }
-      .${P}.is-s2 .${P}-old { opacity: .3; }
+      .${P}.is-s2 .${P}-old { opacity: .16; transform: scale(.44); }
+      .${P}-old .${P}-foot { transition: opacity .3s ease; }
+      .${P}.is-s2 .${P}-old .${P}-foot { opacity: 0; }
       .${P}-laptop { transform: rotate(-3deg); }
       .${P}-lid { box-sizing: border-box; height: 220px; padding: 14px; border: 3px solid var(--u-ink); border-radius: 16px 16px 4px 4px;
         background: #24292f; }
@@ -56,9 +55,9 @@ window.CracktroDeck.slide({
 
       .${P}-phone { position: absolute; left: 610px; top: -4px; box-sizing: border-box; width: 340px; height: 570px; padding: 10px;
         border: 3px solid var(--u-ink); border-radius: 44px; background: #fff;
-        scale: 1.08; transform-origin: 50% 0; transition: scale .8s cubic-bezier(.3,1.2,.5,1) .2s;
+        scale: 1.08; transform-origin: 50% 0; transition: scale .8s cubic-bezier(.4,0,.2,1) .1s, translate .8s cubic-bezier(.4,0,.2,1) .1s;
         animation: ${P}-wake .7s cubic-bezier(.2,.8,.2,1) 1.05s both; }
-      .${P}.is-s2 .${P}-phone { scale: 1.25; }
+      .${P}.is-s2 .${P}-phone { scale: 1.9; translate: -244px 0; }
       .${P}-notch { position: absolute; top: 20px; left: 50%; z-index: 3; width: 84px; height: 22px; border-radius: 12px;
         background: var(--u-ink); transform: translateX(-50%); }
       .${P}-screen { position: relative; box-sizing: border-box; height: 100%; overflow: hidden; border: 2px solid var(--u-rule);
@@ -81,33 +80,31 @@ window.CracktroDeck.slide({
       .${P}.is-s1 .${P}-pane-b { transform: none; transition-delay: .4s; }
       .${P}.is-s2 .${P}-pane-b { transform: translateX(-105%); opacity: 0; transition-delay: 0s; }
       .${P}.is-s2 .${P}-pane-c { transform: none; transition-delay: .5s; }
-      .${P}-pane-c .${P}-k { height: 22px; }
-      .${P}-slot { box-sizing: border-box; height: 112px; border: 2px dashed var(--u-muted); border-radius: 14px; padding: 24px 20px; }
-      .${P}-slot i { display: block; width: 190px; height: 18px; margin-bottom: 18px; border-radius: 6px; background: var(--u-rule); }
-      .${P}-slot i + i { width: 130px; }
-      .${P}-bubble { margin: 16px 0 0 18px; padding: 14px 16px; border: 2px solid var(--u-blue); border-radius: 18px 18px 18px 4px;
-        background: #e6efff; color: var(--u-ink); font: 400 25px/1.15 var(--display); opacity: 0; transform: translateX(30px);
-        transition: opacity .3s ease, transform .5s cubic-bezier(.2,.8,.2,1); }
-      .${P}.is-s2 .${P}-bubble { opacity: 1; transform: none; transition-delay: 1.5s; }
-      .${P}-btn { box-sizing: border-box; display: flex; align-items: center; justify-content: center; height: 54px; margin-top: 12px;
-        border: 2px solid var(--u-muted); border-radius: 14px; color: var(--u-ink-2); font: 500 24px/1 var(--display); }
-      .${P}-ask { margin-top: auto; }
-      .${P}-ok { height: 66px; padding-left: 78px; border-color: var(--u-green); background: var(--u-green); color: #fff; font-size: 32px; }
+      .${P}-slot { box-sizing: border-box; height: 100px; border: 2px dashed var(--u-muted); border-radius: 12px; }
+      .${P}-bubble { box-sizing: border-box; height: 40px; margin: 12px 0 0 60px; padding: 10px 14px; border: 1.5px solid var(--u-blue);
+        border-radius: 14px 14px 14px 3px; background: #e6efff; color: var(--u-ink); font: 400 18px/1 var(--display); white-space: nowrap;
+        opacity: 0; transform: translateX(30px); transition: opacity .3s ease, transform .5s cubic-bezier(.2,.8,.2,1); }
+      .${P}.is-s2 .${P}-bubble { opacity: 1; transform: none; transition-delay: 1.7s; }
+      .${P}-btn { box-sizing: border-box; display: flex; align-items: center; justify-content: center; height: 42px; margin-top: 12px;
+        border: 1.5px solid var(--u-muted); border-radius: 12px; color: var(--u-ink-2); font: 500 18px/1 var(--display); }
+      .${P}-ok { height: 68px; padding-left: 108px; border-color: var(--u-green); background: var(--u-green); color: #fff; font-size: 32px; }
       .${P}.is-s2 .${P}-ok { transform: scale(.97); box-shadow: inset 0 0 0 5px #0b3d1a66; transition: transform .15s ease 2.9s, box-shadow .15s ease 2.9s; }
 
-      /* One pull request card: out of the agent's panel, held on the phone, released only after the press. */
-      .${P}-pr { position: absolute; left: 608px; top: 140px; z-index: 3; box-sizing: border-box; width: 344px; height: 140px; padding: 22px 24px;
-        border: 5px solid var(--u-ink); border-radius: 20px; background: #fff; color: var(--u-ink); opacity: 0;
-        transform-origin: 0 0; font: 500 38px/1 var(--display); letter-spacing: -.015em; }
-      .${P}-pr > span { position: absolute; left: 24px; top: 24px; display: flex; align-items: center; gap: 14px; white-space: nowrap; }
-      .${P}-pr svg { flex: none; width: 38px; height: 38px; fill: none; stroke: currentColor; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
-      .${P}-pr > i { position: absolute; left: 24px; height: 14px; border-radius: 6px; background: var(--u-green); }
-      .${P}-pr > i:nth-of-type(1) { top: 80px; width: 236px; } .${P}-pr > i:nth-of-type(2) { top: 104px; width: 160px; }
-      .${P}-pr .is-shipped { opacity: 0; }
-      .${P}.is-s2 .${P}-pr { opacity: 1; transform: translate(578px, 408px) scale(1.2); border-color: var(--u-green-ink);
-        background: var(--u-green-1); animation: ${P}-carry 4.2s linear both; }
-      .${P}.is-s2 .${P}-pr .is-open { opacity: 0; animation: ${P}-open 4.2s linear both; }
-      .${P}.is-s2 .${P}-pr .is-shipped { opacity: 1; animation: ${P}-shipped 4.2s linear both; }
+      /* The agent's own two lines: off its panel, into the phone's empty box, where they stay under review. */
+      .${P}-diff { position: absolute; left: 285px; z-index: 3; box-sizing: border-box; width: 501px; height: 60px; padding-left: 14px; border-radius: 8px;
+        background: #dafbe1; color: #0b5a24; font: 400 25px/60px var(--mono); white-space: nowrap; opacity: 0; }
+      .${P}-diff { top: 178px; } .${P}-diff-b { top: 244px; }
+      .${P}.is-s2 .${P}-diff { opacity: 1; animation: ${P}-carry 1s cubic-bezier(.5,0,.2,1) .5s both; }
+      .${P}.is-s2 .${P}-diff-b { animation-delay: .75s; --dy: 105px; }
+      .${P}.is-s2 .${P}-code > div > span { opacity: 0; transition: none; }
+      .${P}-ship { position: absolute; left: 1050px; top: 510px; z-index: 2; box-sizing: border-box; width: 560px; height: 226px; padding: 30px 28px;
+        border: 6px solid var(--u-green-ink); border-radius: 26px; background: var(--u-green-1); color: #000; opacity: 0;
+        font: 500 72px/1 var(--display); letter-spacing: -.02em; }
+      .${P}-ship span { display: flex; align-items: center; gap: 22px; }
+      .${P}-ship svg { flex: none; width: 66px; height: 66px; fill: none; stroke: currentColor; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+      .${P}-ship i { display: block; height: 18px; width: 440px; margin-top: 24px; border-radius: 8px; background: var(--u-green); }
+      .${P}-ship i + i { width: 480px; margin-top: 14px; }
+      .${P}.is-s2 .${P}-ship { opacity: 1; animation: ${P}-ship 1s cubic-bezier(.4,0,.2,1) 3.2s both; }
       .${P}-thumb { position: absolute; left: 0; top: 0; z-index: 4; width: 100%; height: 100%; overflow: visible; pointer-events: none;
         opacity: 0; transform: translate(-150px, 210px); }
       .${P}.is-s2 .${P}-thumb { opacity: 1; transform: none; animation: ${P}-press .95s cubic-bezier(.3,.7,.3,1) 2.1s both; }
@@ -116,7 +113,7 @@ window.CracktroDeck.slide({
 
       .${P}-agent { position: absolute; left: 1180px; top: 100px; width: 612px; transform-origin: 100% 30%;
         transition: transform .8s cubic-bezier(.6,0,.2,1), opacity .6s ease; }
-      .${P}.is-s2 .${P}-agent { transform: scale(.72); opacity: .4; }
+      .${P}.is-s2 .${P}-agent { transform: scale(.72); opacity: .16; }
       .${P}-desk { box-sizing: border-box; padding: 28px 28px 20px; border: 3px solid var(--u-muted); border-radius: 22px;
         background: #fff; transition: border-color .5s ease; }
       .${P}.is-s1 .${P}-desk { border-color: var(--u-blue); }
@@ -156,14 +153,8 @@ window.CracktroDeck.slide({
         62% { opacity: .5; } 75%, 100% { opacity: 0; } }
       @keyframes ${P}-wake { from { opacity: .15; transform: translateY(16px) scale(.97); } }
       @keyframes ${P}-ping { 0% { outline-color: #168ffb; outline-offset: 0; } 70%, 100% { outline-color: #168ffb00; outline-offset: 14px; } }
-      @keyframes ${P}-carry {
-        0% { opacity: 0; transform: translate(800px, 56px) scale(.8); border-color: var(--u-ink); background: #fff; }
-        7% { opacity: 1; transform: translate(800px, 56px) scale(.8); animation-timing-function: cubic-bezier(.5,0,.2,1); }
-        30%, 74% { transform: none; border-color: var(--u-ink); background: #fff; animation-timing-function: cubic-bezier(.4,0,.2,1); }
-        78% { transform: none; border-color: var(--u-green-ink); background: var(--u-green-1); animation-timing-function: cubic-bezier(.5,0,.2,1); }
-        100% { opacity: 1; transform: translate(578px, 408px) scale(1.2); border-color: var(--u-green-ink); background: var(--u-green-1); } }
-      @keyframes ${P}-open { 0%, 74% { opacity: 1; } 78%, 100% { opacity: 0; } }
-      @keyframes ${P}-shipped { 0%, 74% { opacity: 0; } 78%, 100% { opacity: 1; } }
+      @keyframes ${P}-carry { from { opacity: 1; transform: translate(958px, calc(55px + var(--dy, 0px))); } }
+      @keyframes ${P}-ship { 0% { opacity: 0; transform: translate(-720px, -330px) scale(.88); } 25% { opacity: 1; } 100% { opacity: 1; transform: none; } }
       @keyframes ${P}-press { 0% { opacity: 0; transform: translate(-150px, 210px); } 15% { opacity: 1; }
         65% { transform: translate(-14px, 18px); } 85% { transform: translate(4px, -5px); } 100% { opacity: 1; transform: none; } }
       @keyframes ${P}-blink { 0% { opacity: 1; } 50% { opacity: 0; } 100% { opacity: 1; } }
@@ -179,7 +170,7 @@ window.CracktroDeck.slide({
         h("div", { class: `${P}-lcd` }, h("span", { class: `${P}-batt` }, h("i", {}), "0%"))),
       h("div", { class: `${P}-base` }));
 
-    const phone = h("div", { class: `${P}-phone` },
+    const phone = h("div", { class: `${P}-phone`, "data-cracktro-overflow": "ignore" },
       h("span", { class: `${P}-notch`, "aria-hidden": "true" }),
       h("div", { class: `${P}-screen` },
         h("div", { class: `${P}-pane ${P}-pane-a` },
@@ -191,20 +182,19 @@ window.CracktroDeck.slide({
           h("div", { class: `${P}-other`, "aria-hidden": "true" }, h("i"), h("i"), h("i"), h("i"), h("i")),
           h("p", { class: `${P}-sent` }, "● Handed off")),
         h("div", { class: `${P}-pane ${P}-pane-c` },
-          h("p", { class: `${P}-k` }, "MY REVIEW"),
-          h("div", { class: `${P}-slot`, "aria-hidden": "true" }, h("i"), h("i")),
-          h("p", { class: `${P}-bubble` }, "Looks clear. Thanks for the retry note."),
-          h("div", { class: `${P}-btn ${P}-ask` }, "Request changes"),
+          h("div", { class: `${P}-slot`, "aria-hidden": "true" }),
+          h("p", { class: `${P}-bubble` }, "Looks clear. Thanks!"),
+          h("div", { class: `${P}-btn` }, "Request changes"),
           h("div", { class: `${P}-btn ${P}-ok` }, "Approve"))));
 
-    const icon = d => s("svg", { viewBox: "0 0 38 38", "aria-hidden": "true", focusable: "false" }, s("path", { d }));
-    const pr = h("div", { class: `${P}-pr` },
-      h("span", { class: "is-open" }, icon("M9 13V33M9 13a4 4 0 1 0-.1 0M29 25a4 4 0 1 0 .1 0M29 25V14q0-6-6-6H18M22 3l-5 5 5 5"), "Pull request"),
-      h("span", { class: "is-shipped" }, icon("M5 20l10 10L33 9"), "Shipped"),
+    const LINES = ["+ explain when retries stop", "+ keep the final error visible"];
+    const diff = LINES.map((text, i) => h("div", { class: `${P}-diff${i ? ` ${P}-diff-b` : ""}` }, text));
+    const ship = h("div", { class: `${P}-ship` },
+      h("span", {}, s("svg", { viewBox: "0 0 38 38", "aria-hidden": "true", focusable: "false" }, s("path", { d: "M5 20l10 10L33 9" })), "Shipped"),
       h("i", { "aria-hidden": "true" }), h("i", { "aria-hidden": "true" }));
     // the hand enters from below the slide on purpose; the clip-path on the slide keeps it off the next one
     const thumb = s("svg", { class: `${P}-thumb`, "data-cracktro-overflow": "ignore", viewBox: "0 0 1792 752", "aria-hidden": "true", focusable: "false" },
-      s("g", { transform: "translate(676 592) rotate(42)" },
+      s("g", { transform: "translate(424 578) rotate(38) scale(1.75)" },
         s("path", { d: "M-74 420C-60 300-54 230-56 160C-66 60-50 0 0 0S66 60 56 150C52 220 70 260 120 330L190 420" }),
         s("path", { class: `${P}-nail`, d: "M-31 74C-34 32-22 16 0 16S34 32 31 74Q0 88-31 74Z" }),
         s("path", { d: "M-26 150Q0 160 26 150M-22 166Q0 174 22 166", style: "fill:none;stroke-width:4" })));
@@ -218,8 +208,8 @@ window.CracktroDeck.slide({
             h("b", { class: "is-idle" }, "STANDING BY"),
             h("b", { class: "is-run" }, "WRITING THE CODE"), h("b", { class: "is-done" }, "PULL REQUEST OPEN"))),
         h("div", { class: `${P}-code`, "aria-hidden": "true" },
-          line(380), add("+ explain when retries stop"), line(260),
-          add("+ keep the final error visible"),
+          line(380), add(LINES[0]), line(260),
+          add(LINES[1]),
           h("div", {}, h("i", { style: "width:180px" }), h("b", { class: `${P}-cursor` })))),
       h("p", { class: `${P}-foot ${P}-did` }, "Wrote the code"));
 
@@ -228,18 +218,17 @@ window.CracktroDeck.slide({
       label && s("text", { x, y, "text-anchor": "middle" }, label));
     const svg = s("svg", { class: `${P}-svg`, viewBox: "0 0 1792 752", "aria-hidden": "true", focusable: "false" },
       way(`${P}-task`, "M984 250H1130", "M1128 222L1164 250L1128 278Z", "Task", 1066, 214),
-      way(`${P}-back`, "M1330 210H1056", "M1056 184L1016 210L1056 236Z"),
-      way(`${P}-out`, "M1006 632H1136", "M1134 606L1170 632L1134 658Z"));
+      way(`${P}-out`, "M880 624H994", "M992 598L1028 624L992 650Z"));
 
     const title = h("h2", { class: `u-h ${P}-title` },
       h("span", {}, "With a dead laptop, the agent wrote the code —"), " ",
       h("span", { class: "u-em" }, "and I still decided what shipped."));
     const root = h("div", { class: "slide" },
       h("div", { class: `u-slide ${P}` }, eyebrow(), title,
-        h("section", { class: `${P}-stage`, "aria-label": "Illustrative: the laptop is dead; a phone hands a coding task to a cloud agent that writes the code, and the pull request comes back to the phone, where it is held until the person presses Approve and it ships" },
+        h("section", { class: `${P}-stage`, "aria-label": "Illustrative: the laptop is dead; a phone hands a coding task to a cloud agent that writes the code, and its two added lines come back to the phone, where they wait until the person presses Approve and the change ships" },
           h("p", { class: `${P}-ctx` }, "SUMMER 2025  ·  TRAVELING"),
           h("span", { class: `u-pill ${P}-tag` }, "Illustrative mock-up"),
-          h("div", { class: `${P}-old` }, laptop, h("p", { class: `${P}-foot` }, "No dev machine")), agent, svg, phone, pr, thumb)));
+          h("div", { class: `${P}-old` }, laptop, h("p", { class: `${P}-foot` }, "No dev machine")), agent, svg, phone, ...diff, ship, thumb)));
     const slideEl = root.firstChild;
     const loops = window.CracktroDeck.animationLoops();
     slideEl.style.setProperty(`--${P}-loops`, loops === Infinity ? "infinite" : String(loops));
@@ -251,7 +240,7 @@ window.CracktroDeck.slide({
     const SAY = [
       "The laptop is dead: no dev machine. The phone shows a new task, ready to assign to the agent.",
       "The task goes to the cloud agent, which writes the code while the phone moves on to another task.",
-      "The pull request comes back to the phone; it waits there while I review it and leave a comment. My thumb presses Approve, not Request changes, and only then does the card leave the phone, marked Shipped.",
+      "The laptop and the agent's panel fade and the phone fills the stage. The agent's two added lines, explain when retries stop and keep the final error visible, land in the phone's empty box and wait there while I leave a comment. My large thumb presses Approve, not Request changes, and only then does a card leave the phone, marked Shipped.",
     ];
     const st = stepper(2, {
       onStep: (k, n, o) => {
@@ -277,7 +266,7 @@ window.CracktroDeck.slide({
     return {
       group: "phone",
       notes:
-        "What: Traveling with a dead laptop, I assigned a coding task to a cloud agent from my phone, switched to another task while it wrote the code, then reviewed the pull request on the phone, left a comment, and decided what shipped. The interface is an illustrative mock-up, not a specific product screen or a completion-time claim.\nWhy: The keyboard moved to the agent; the shipping decision stayed with the person.\nWhen: Immediately after the title. Next hands the task to the agent and the code fills its panel; the second Next sends the pull request to the phone, holds it under review, then a thumb on Approve releases it as shipped (about four seconds). Then hand off to the outside lens on rebuilding work rather than accelerating the old workflow.",
+        "What: Traveling with a dead laptop, I assigned a coding task to a cloud agent from my phone, switched to another task while it wrote the code, then reviewed the pull request on the phone, left a comment, and decided what shipped. The interface is an illustrative mock-up, not a specific product screen or a completion-time claim.\nWhy: The keyboard moved to the agent; the shipping decision stayed with the person.\nWhen: Immediately after the title. Next hands the task to the agent and the code fills its panel; the second Next moves the agent's two added lines into the phone, holds them under review, then a thumb on Approve releases the change as shipped (about four seconds). Then hand off to the outside lens on rebuilding work rather than accelerating the old workflow.",
       el: root,
       ...st,
     };

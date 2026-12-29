@@ -15,7 +15,7 @@ Load `.agents/skills/cracktro/SKILL.md` first. Never read `cracktro/deck.js` who
 
 | Workflow file | Repo | Role in the slide | Signal mined |
 |---|---|---|---|
-| `.github/workflows/go-fan.md` (Go Fan: reviews one Go dependency every weekday) | `github/gh-aw` | the prompt sheet: one pasted strip per commit, eight named behaviour changes sliding out in purple with date and name; the 15 Oct strip opens into two equal lines, the current prompt and the leaner one, with no result yet | git history of the file (commit days) and its first and current front matter |
+| `.github/workflows/go-fan.md` (Go Fan: reviews one Go dependency every weekday) | `github/gh-aw` | the prompt sheet: one slip per commit on a date scale, eight named behaviour changes as purple patches in one date-ordered column; the 15 Oct patch opens into two equal lines, the current prompt and the leaner one, with no result yet | git history of the file (commit days) and its first and current front matter |
 
 ## 1. Slide
 
@@ -23,10 +23,9 @@ Load `.agents/skills/cracktro/SKILL.md` first. Never read `cracktro/deck.js` who
 - CSS prefix `s-wfe-`; group `evidence`; root `frame("u-evidence s-wfe", ...)`.
 - Measured data lives in that block only (grep each):
   1. `const DATES = [...]`: UTC commit day of every commit touching go-fan.md up to the snapshot, oldest first. `N`
-     (the count) derives from it and feeds the strips, the counting numeral, the title, `SAY` and `notes`.
-  2. `const MUT = [...]`: the eight named behaviour changes `[commit day, change, side]`; each commit day must also
-     appear in `DATES`. Each strip slides out of the sheet to `side` (-1 left, 1 right) and shows its date and
-     change name; `TEST` is the A/B experiment's day, where the fork opens. First → now values appear only in `notes`.
+     (the count) derives from it and feeds the slips, the counting numeral, the title, `SAY` and `notes`.
+  2. `const MUT = [...]`: the eight named behaviour changes `[commit day, change]`; each commit day must also
+     appear in `DATES`. The patches stack in one evenly spaced column, a line ties each to its slip; `TEST` is the A/B experiment's day, where the fork opens. First → now values appear only in `notes`.
   3. The decision rule (minimum effect 3, 0.95 confidence, completeness >=0.90, tool failures <=5, `min_samples` 20) is
      not on the canvas: it is in `notes`, Show evidence, Summary and Reading.
   4. Literals: `D0`/`SNAP` (the dates at the top and bottom of the sheet), the title (`${N}` via `N`), the `s-wfe-src` source line
@@ -39,7 +38,7 @@ Load `.agents/skills/cracktro/SKILL.md` first. Never read `cracktro/deck.js` who
 
 - Window: the file's whole history, 29 Nov 2025 (first commit 6c88dce) to the snapshot, 2 Dec 2026 (inclusive, UTC).
 - Baseline: 42 commits; last 4cec68a, committed 17 Nov 2026 17:41 −0800 = 18 Nov 2026 01:41 UTC. The slide text keeps
-  the source's committer-local "17 Nov 2026"; `DATES` and the helper use UTC days, so the last strip sits on 18 Nov.
+  the source's committer-local "17 Nov 2026"; `DATES` and the helper use UTC days, so the last slip sits on 18 Nov.
 - At the pinned commit 030f5fb the file has 44 commits: two landed after the snapshot and are excluded.
 
 ## 3. Sources
@@ -73,7 +72,7 @@ Output: `{ snapshot, file, commits, first, last, dates: [YYYY-MM-DD, ...], log: 
 
 ## 5. Update steps
 
-1. **Data:** replace `DATES`; if the window grows past Dec 2026, move `SNAP`; the strips respace themselves on the sheet.
+1. **Data:** replace `DATES`; if the window grows past Dec 2026, move `SNAP`; the slips respace themselves on the sheet.
 2. **Named changes:** read new commit subjects in `log`; only name a commit in `MUT` when it changes behaviour a reviewer
    would notice (not formatting or recompiles). Keep at most eight rows; update the list in `notes`.
 3. **Text:** the title count follows `N`, the source lines, `notes` and the slides.md section; check the notes'
@@ -92,14 +91,14 @@ node .agents/skills/cracktro/verify/overflow.mjs <url> workflows-evolve
 node .agents/skills/cracktro/verify/shoot.mjs <url> workflows-evolve --theme light --out "$TMPDIR/wfe"
 ```
 
-- Every step: pulled-out strips do not cover each other or a neighbour's date, the two fork lines and their labels do not
+- Every step: the patches stay in date order and cover no slip, the two fork lines and their labels do not
   overlap, and the source line clears the deck chrome. Stop the preview server afterwards.
 
 ## 7. Pitfalls
 
-- **Commits are not runs:** each strip is an edit to the file, not a run; many edits are fleet-wide (recompiles, shared
+- **Commits are not runs:** each slip is an edit to the file, not a run; many edits are fleet-wide (recompiles, shared
   imports). The stage says so. The title claims only that the file kept changing, not that edits were run-driven or made it better.
-- **Height is time:** a strip sits at its commit date, not at the line it changed.
+- **Height is time:** a slip sits at its commit date, not at the line it changed. Patches are evenly spaced; their lines lead to the true date.
 - **Time zone:** the API returns UTC; the gh-aw source used committer-local days. Keep one convention per artefact.
 - **Renames:** the API's `path` filter does not follow renames; if go-fan.md is renamed, query both paths.
 - Colours: purple for named changes; plain paper for other commits. A and B are drawn in the same ink, width and length, and told apart by their labels.
@@ -148,6 +147,10 @@ Dossier for `#workflows-evolve` (`.cracktro-work/` is gitignored, so it lives he
    {
     "when": "2026-12-29",
     "change": "Two reviewers found two findings joined, a crowded last frame and a scribble-versus-straight-line fork that prejudged the test; the sheet became the whole slide with named strips, and the A/B test closes as one small fork of two equal lines; three steps became two"
+   },
+   {
+    "when": "2026-12-30",
+    "change": "Patches scattered on both sides hid the year; 42 small slips now sit on a labelled date scale and the eight named changes arrive one after another in one date-ordered column that ends at the A/B fork"
    }
   ]
  },
@@ -206,14 +209,14 @@ Dossier for `#workflows-evolve` (`.cracktro-work/` is gitignored, so it lives he
     "evidence": [
      "e2"
     ],
-    "visual": "42 paper strips land one by one on a large go-fan.md sheet at their true commit dates while a counter in its corner climbs to 42 edits"
+    "visual": "42 small slips land one by one on a large go-fan.md sheet, on a date scale at their true commit dates while a counter in its corner climbs to 42 edits"
    },
    {
     "assertion": "Eight of those commits changed how it behaves; many others were fleet-wide.",
     "evidence": [
      "e3"
     ],
-    "visual": "eight strips slide out past the sheet's edges, turn purple and show their date and change"
+    "visual": "eight slips turn purple and, one after another, each opens a dated patch in one column, oldest at the top"
    },
    {
     "assertion": "It is still not finished: an A/B test is set up for its next prompt, with no result yet.",
@@ -221,14 +224,14 @@ Dossier for `#workflows-evolve` (`.cracktro-work/` is gitignored, so it lives he
      "e1",
      "e4"
     ],
-    "visual": "the sheet quiets and the 15 Oct strip opens into two equal lines ending in open circles: current prompt and leaner prompt, no result yet"
+    "visual": "the sheet and the other patches quiet and the 15 Oct patch opens into two equal lines ending in open circles: current prompt and leaner prompt, no result yet"
    }
   ],
   "limits": [
    "one workflow's history",
    "commits, not runs: not every edit is driven by Go Fan's own runs, and many are fleet-wide",
    "edits are activity: the slide does not claim they made Go Fan better",
-   "a strip's height on the sheet is its date, not the line it changed; its width and tilt mean nothing",
+   "a slip's height is its date, not the line it changed; slips close in time sit side by side, and the evenly spaced patches lead back to their true dates",
    "the two fork lines are equal on purpose; no experiment result is shown",
    "which commits count as named changes is an editorial pick"
   ]
@@ -238,7 +241,7 @@ Dossier for `#workflows-evolve` (`.cracktro-work/` is gitignored, so it lives he
    "stars": 11,
    "name": "Patched prompt sheet with a small open fork",
    "metaphor": "a prompt sheet pasted over with a year of edits",
-   "mechanics": "42 strips land on one large sheet by date; eight slide out in purple with their names; the 15 Oct strip opens into two equal lines with no result yet",
+   "mechanics": "42 slips land on one large sheet by date; eight open as purple named patches in one column; the 15 Oct patch opens into two equal lines with no result yet",
    "scores": {
     "intent": 3,
     "mapping": 3,
@@ -250,8 +253,9 @@ Dossier for `#workflows-evolve` (`.cracktro-work/` is gitignored, so it lives he
    },
    "visual": {
     "techniques": [
-     "illustration",
-     "custom:patched-prompt-sheet"
+     "timeline",
+     "unit-chart",
+     "illustration"
     ],
     "composition": "single",
     "animation": "progressive-reveal",
@@ -360,7 +364,7 @@ Dossier for `#workflows-evolve` (`.cracktro-work/` is gitignored, so it lives he
    }
   }
  ],
- "layout": "custom: one large patched prompt sheet with eight named strips; a small open fork at the 15 Oct strip",
+ "layout": "custom: one large prompt sheet with a date scale of 42 slips and one column of eight named patches; a small open fork at the 15 Oct patch",
  "interaction": "Show evidence opens go-fan.md L39–L63 (graders, eval, experiment and its decision rule) at the pinned commit; steps advance with Next",
  "band": {
   "id": "evidence",
@@ -368,10 +372,10 @@ Dossier for `#workflows-evolve` (`.cracktro-work/` is gitignored, so it lives he
  },
  "spatial": {
   "candidate": false,
-  "reason": "The strips pile up on one flat sheet, and their order is read from top to bottom. Depth would hide early edits under later ones and add nothing to a small flat fork."
+  "reason": "The slips sit on one flat sheet, and their order is read from top to bottom. Depth would hide early edits under later ones and add nothing to a small flat fork."
  },
  "visualization": {
-  "engines": { "considered": ["plot", "hierarchy"], "reason": "Plot would put 42 commit days on an axis and hierarchy would draw the fork, which makes two diagrams. A drawn sheet places strips at their true dates in the thing being edited, and the fork is only two short lines." },
+  "engines": { "considered": ["plot", "hierarchy"], "reason": "Plot would put 42 commit days on an axis and hierarchy would draw the fork, which makes two diagrams. A drawn sheet places slips at their true dates in the thing being edited, and the fork is only two short lines." },
   "takeaway": "Go Fan wasn't finished on day one: 42 edits in its first year.",
   "audience": "Universe mainstage developers and engineering leaders who know GitHub Actions and pull requests, not gh-aw internals.",
   "data": "42 commit days of go-fan.md, eight named behaviour-change days, and the experiment's decision rule.",
@@ -421,15 +425,15 @@ Dossier for `#workflows-evolve` (`.cracktro-work/` is gitignored, so it lives he
     "target": "go-fan.md, the workflow file"
    },
    {
-    "source": "a pasted strip",
+    "source": "a slip",
     "target": "one commit, placed by its date"
    },
    {
-    "source": "a strip pulled out in purple",
+    "source": "a purple patch with a line to its slip",
     "target": "a commit named as a behaviour change"
    },
    {
-    "source": "two equal lines from the 15 Oct strip",
+    "source": "two equal lines from the 15 Oct patch",
     "target": "the current and leaner prompts set up in the A/B test"
    },
    {
@@ -438,9 +442,9 @@ Dossier for `#workflows-evolve` (`.cracktro-work/` is gitignored, so it lives he
    }
   ],
   "mechanics": [
-   "animation: strips land in commit order",
-   "transition: the strip that added the test becomes the start of both lines",
-   "composition: one large sheet, one small fork"
+   "animation: slips land in commit order, then the named patches arrive oldest first",
+   "transition: the patch that added the test becomes the start of both lines",
+   "composition: one large sheet, one column of patches, one small fork"
   ]
  }
 }

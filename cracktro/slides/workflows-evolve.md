@@ -23,17 +23,17 @@ continuous improvement, gh-aw, measured, show evidence
 
 #### Steps
 
-- Eight of the 42 strips slide out of the sheet, turn purple and show their date and change, from "10 Dec, recent
-  dependencies first" to "3 Nov, economy model routing" (an editorial pick). The line above the sheet reads: 8 changed how
-  it behaves. Many others were fleet-wide changes.
-- The sheet quiets except the 15 Oct strip, the A/B test. Two equal lines leave it and end in open circles, "A: current
-  prompt" and "B: leaner prompt", with "No result yet" below.
+- Eight of the 42 slips turn purple and, one after another, each feeds a dated patch in one column, top to bottom by date,
+  from "10 Dec, recent dependencies first" to "3 Nov, economy model routing" (an editorial pick). The line above the sheet
+  reads: 8 changed how it behaves. Many others were fleet-wide changes.
+- The sheet quiets except the 15 Oct patch near the bottom, the A/B test. Two equal lines leave it and end in open circles,
+  "A: current prompt" and "B: leaner prompt", with "No result yet" below.
 
 #### Reading
 
 [
-  {"type": "text", "text": "Heading: Go Fan wasn't finished on day one: 42 edits in its first year. Go Fan reviews one Go dependency every weekday. Measured on github/gh-aw (snapshot 2 Dec 2026): the git history of .github/workflows/go-fan.md holds 42 commits from 29 Nov 2025 to 17 Nov 2026. Each is drawn as a paper strip pasted on one large prompt sheet, top to bottom by date; a strip's height on the sheet is its date, not the line it changed."},
-  {"type": "text", "text": "Eight commits are named behaviour changes (editorial pick) and slide out in purple: 10 Dec, recent dependencies first; 19 Dec, strict mode; 2 Apr, shared Go analysis import; 1 May, explicit cache; 8 May, issue output; 27 Aug, network fallback; 15 Oct, A/B test; 3 Nov, economy model routing. Many others were fleet-wide changes. Last, the 15 Oct strip opens into two equal lines that end in open circles: A, the current prompt, and B, a leaner prompt. No result yet. The rule: B wins only with at least 3 fewer steps (95% confidence) while review completeness stays at or above 0.90 and tool failures at or below 5, after at least 20 runs each."}
+  {"type": "text", "text": "Heading: Go Fan wasn't finished on day one: 42 edits in its first year. Go Fan reviews one Go dependency every weekday. Measured on github/gh-aw (snapshot 2 Dec 2026): the git history of .github/workflows/go-fan.md holds 42 commits from 29 Nov 2025 to 17 Nov 2026. Each is drawn as a small paper slip on one large prompt sheet, top to bottom by date beside month labels; a slip's height on the sheet is its date, not the line it changed."},
+  {"type": "text", "text": "Eight commits are named behaviour changes (editorial pick). Their slips turn purple and each feeds a patch in one evenly spaced column, in date order: 10 Dec, recent dependencies first; 19 Dec, strict mode; 2 Apr, shared Go analysis import; 1 May, explicit cache; 8 May, issue output; 27 Aug, network fallback; 15 Oct, A/B test; 3 Nov, economy model routing. Many others were fleet-wide changes. Last, the 15 Oct patch opens into two equal lines that end in open circles: A, the current prompt, and B, a leaner prompt. No result yet. The rule: B wins only with at least 3 fewer steps (95% confidence) while review completeness stays at or above 0.90 and tool failures at or below 5, after at least 20 runs each."}
 ]
 
 #### Visualization
@@ -41,7 +41,7 @@ continuous improvement, gh-aw, measured, show evidence
 slide-type: data
 analytical-intent: temporal
 narrative-pattern: journey, transformation
-techniques: illustration, custom:patched-prompt-sheet
+techniques: timeline, unit-chart, illustration
 composition: single
 animation: progressive-reveal, staged-transition
 devices: highlight, direct-labels, evidence-drill
