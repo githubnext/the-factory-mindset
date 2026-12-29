@@ -20,8 +20,8 @@ Copilot, background agent, human review, human decides what ships, before and af
 
 #### Steps
 
-- Step 1: the task arcs from the phone to the cloud agent, whose panel fills with code while the phone moves to another task; the ledger lights "the agent wrote the code".
-- Step 2: the pull request arcs back to the phone, a review comment appears, and the "I decide what ships" stamp lands on the phone; the ledger lights "I decided what shipped".
+- Step 1: a blue "Task" arrow runs from the phone to the cloud agent, whose panel fills with code while the phone moves to another task; once the code is there, "Wrote the code" appears under the panel.
+- Step 2: the agent's panel shrinks and fades, the phone grows, and a green "Pull request" arrow runs back to it; a review comment appears, the "I decide what ships" stamp lands on the phone, and "Decided what shipped" appears under it.
 
 #### Reading
 

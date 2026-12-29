@@ -1,5 +1,6 @@
 // Split frame: a faster arm on the old tangled line (augmentation, automation) vs a rebuilt loop (reconstruction).
-// Conceptual picture, no data. Work tiles ride the lines on capped CSS motion paths; still() and reduced motion hold a fixed frame.
+// Next pulls a strand out of the old knot, straight, then round into the loop. The last step fades the old line back and
+// quotes the paper. Conceptual picture, no data. Work tiles ride the lines on capped CSS motion paths; still() and reduced motion hold a fixed frame.
 window.CracktroDeck.slide({
   id: "augmentation-automation-reconstruction",
   scope: true,
@@ -12,7 +13,9 @@ window.CracktroDeck.slide({
     const RIDE = "M70 650 H250 C330 650 370 470 300 445 C230 420 210 560 320 575 C400 585 320 720 355 720 H505 " +
       "C585 720 575 560 640 545 C720 525 715 640 655 625 C600 610 615 480 685 480 H835 " +
       "C905 480 905 640 815 655 C725 670 705 790 715 790 H905";
-    const LOOP = "M1340 490 H1700 A140 140 0 0 1 1700 770 H1340 A140 140 0 0 1 1340 490 Z";
+    const LOOP = "M1340 490 H1700 A140 140 0 0 1 1700 770 H1340 A140 140 0 0 1 1340 490 Z",
+      // the same loop opened at the bottom, so a straight strand can close into it
+      OPEN = "M1520 770 H1340 A140 140 0 0 1 1340 490 H1700 A140 140 0 0 1 1700 770 H1520";
     const CSS = `
       .${P} { --u-accent: var(--u-pink); --u-accent-ink: var(--u-pink-ink); }
       .${P} .${P}-t { font-size: 64px; line-height: 1.08; max-width: 1700px; }
@@ -35,6 +38,7 @@ window.CracktroDeck.slide({
       .${P}-rule { stroke: var(--u-rule); stroke-width: 2; }
       .${P}-left { transition: opacity .6s; }
       .${P}-left * { transition: fill .6s, stroke .6s; }
+      .${P}.is-k .${P}-left { opacity: .22; }
       .${P}.is-r .${P}-old { stroke: var(--u-muted); }
       .${P}.is-r .${P}-st { stroke: var(--u-ink-3); }
       .${P}.is-r .${P}-pile { fill: var(--u-ink-3); }
@@ -42,10 +46,9 @@ window.CracktroDeck.slide({
       .${P}.is-r .${P}-left text.${P}-orange { fill: var(--u-orange-ink); }
       .${P}.is-r .${P}-tile.${P}-ride { fill: var(--u-ink-3); }
       .${P}-right { opacity: 0; transition: opacity .6s; }
-      .${P}.is-r .${P}-right { opacity: 1; }
-      .${P}-loop { fill: none; stroke: var(--u-pink); stroke-width: 10; stroke-dasharray: 1700; stroke-dashoffset: 1700;
-        transition: stroke-dashoffset 1.2s cubic-bezier(.4,0,.2,1) .1s; }
-      .${P}.is-r .${P}-loop { stroke-dashoffset: 0; }
+      .${P}.is-r .${P}-right { opacity: 1; transition-delay: 1.3s; }
+      .${P}-loop { fill: none; stroke: var(--u-ink-3); stroke-width: 10; stroke-linecap: round; stroke-linejoin: round; opacity: 0; }
+      .${P}.is-r .${P}-loop { stroke: var(--u-pink); opacity: 1; transition: stroke .6s ease .7s, opacity .1s; }
       .${P}-pk { fill: var(--u-pink); }
       .${P}-pks { fill: none; stroke: var(--u-pink); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
       .${P}-ag { fill: var(--u-canvas); stroke: var(--u-pink); stroke-width: 3; }
@@ -64,19 +67,18 @@ window.CracktroDeck.slide({
       @keyframes ${P}-old {
         0% { offset-distance: 0%; } 12% { offset-distance: 22%; } 20% { offset-distance: 40%; }
         70% { offset-distance: 52%; } 100% { offset-distance: 100%; } }
-      .${P}-orb { offset-rotate: 0deg; offset-path: path("${LOOP}"); animation: ${P}-loop 6s linear infinite; }
+      .${P}-orb { offset-rotate: 0deg; offset-path: path("${LOOP}"); animation: ${P}-loop 8s linear infinite; }
       @keyframes ${P}-loop { from { offset-distance: 0%; } to { offset-distance: 100%; } }
       .${P}-scan { animation: ${P}-scan 2s ease-in-out infinite alternate; }
       @keyframes ${P}-scan { from { opacity: .25; } to { opacity: 1; } }
-      .${P}-q { position: absolute; left: var(--u-mx); top: 884px; width: 1792px; margin: 0;
+      .${P}-q { position: absolute; left: 232px; top: 876px; width: 1400px; margin: 0;
         opacity: 0; transform: translateY(16px); transition: opacity .7s, transform .7s cubic-bezier(.2,.9,.2,1); }
       .${P}.is-k .${P}-q { opacity: 1; transform: none; }
-      .${P}-qt { margin: 0; text-indent: -.4em; font: 400 34px/1.25 var(--display); letter-spacing: -0.01em;
+      .${P}-qt { margin: 0; text-indent: -.4em; font: 400 42px/1.32 var(--display); letter-spacing: -0.01em;
         font-variation-settings: "wght" 400, "wdth" 100; color: var(--u-ink); }
-      .${P}-qk { padding: 0 .06em; margin: 0 -.06em; border-radius: 6px; background-color: var(--u-pink-lt);
+      .${P}-qk { padding: 0 .06em; margin: 0 -.06em; border-radius: 6px; background: linear-gradient(var(--u-pink-lt), var(--u-pink-lt)) 0 60% / 100% 84% no-repeat;
         box-decoration-break: clone; -webkit-box-decoration-break: clone; }
-      .${P}-third { color: var(--u-pink-ink); }
-      .${P}-cite { display: block; margin-top: 10px; font: 400 18px/1.4 var(--mono); letter-spacing: .04em;
+      .${P}-cite { display: block; margin-top: 12px; font: 400 22px/1.2 var(--mono); letter-spacing: .04em;
         font-style: normal; color: var(--u-ink-3); }
       .${P}-cite a { color: var(--u-ink-3); text-decoration: underline 1px; text-underline-offset: 5px; }
       .${P}-cite a:focus-visible { outline: 3px solid var(--u-pink); outline-offset: 3px; }
@@ -122,16 +124,16 @@ window.CracktroDeck.slide({
       T(80, 850, `${P}-lab`, "Same stations, same waits, quicker steps"));
 
     // right: the rebuilt loop, its four mechanisms named in the paper's words
-    const tag = (x, y, w, label) => s("g", { class: `${P}-tag` },
-      s("rect", { x, y: y - 27, width: w, height: 38, rx: 6 }), T(x + 9, y, "", label));
+    const tag = (cx, y, label) => { const w = Math.round(label.length * 14.6 + 22); return s("g", { class: `${P}-tag` },
+      s("rect", { x: cx - w / 2, y: y - 27, width: w, height: 38, rx: 6 }), T(cx + 1, y, "", label, "middle")); };
     const agent = cx => s("g", {}, s("rect", { x: cx - 50, y: 464, width: 100, height: 52, rx: 26, class: `${P}-ag` }),
       T(cx, 497, `${P}-agt`, "agent", "middle"));
-    const orbs = [0, 1, 2, 3, 4, 5].map(i => { const o = tile(`${P}-tile ${P}-orb`, `${i * 100 / 6 + 8}%`);
-      o.style.animationDelay = `${-i}s`; return o; });
+    const orbs = [0, 1, 2, 3].map(i => { const o = tile(`${P}-tile ${P}-orb`, `${i * 25 + 23.7}%`);
+      o.style.animationDelay = `${-i * 2}s`; return o; });
+    const strand = s("path", { d: LOOP, class: `${P}-loop` });
     const right = s("g", { class: `${P}-right` },
       T(1016, 304, `${P}-k`, "Reconstruction"),
       T(1016, 378, `${P}-big`, "Rebuild the line"),
-      s("path", { d: LOOP, class: `${P}-loop` }),
       ...orbs,
       // machine-to-machine: agents hand work straight to agents along the top of the loop
       agent(1390), agent(1520), agent(1650),
@@ -147,29 +149,43 @@ window.CracktroDeck.slide({
       // auditable constraints: a guardrail under the loop and a ruled log
       s("path", { d: "M1230 800 H1810", class: `${P}-rail` }),
       ...[1250, 1340, 1430, 1520, 1610, 1700, 1790].map(x => s("path", { d: `M${x} 800 v16`, class: `${P}-rail` })),
-      s("path", { d: "M1580 828 h90 M1580 842 h70 M1580 856 h82", class: `${P}-log` }),
-      tag(1400, 446, 282, "machine-to-machine"),
-      tag(1000, 560, 176, "delegation"),
-      tag(1372, 584, 296, "continuous monitoring"),
-      tag(1240, 850, 310, "auditable constraints"));
+      s("path", { d: "M1592 832 h90 M1592 845 h70 M1592 858 h82", class: `${P}-log` }),
+      tag(1520, 446, "machine-to-machine"),
+      tag(1084, 560, "delegation"),
+      tag(1520, 584, "continuous monitoring"),
+      tag(1400, 850, "auditable constraints"));
 
     const svg = s("svg", { class: `${P}-svg`, viewBox: "0 0 1920 1080", "aria-hidden": "true" },
-      s("path", { d: "M960 296 V860", class: `${P}-rule` }), left, right);
+      s("path", { d: "M960 296 V860", class: `${P}-rule` }), left, strand, right);
 
     const SRC = "https://arxiv.org/abs/2605.29207";
     const qk = text => h("span", { class: `${P}-qk` }, text);
     const quote = h("blockquote", { class: `${P}-q`, cite: SRC },
       h("p", { class: `${P}-qt` },
-        "“…the most consequential disruption resides in ", h("span", { class: `${P}-third` }, "the third stage"),
-        " where workflows and markets are rebuilt around ", qk("delegation"), ", ", qk("machine-to-machine interaction"),
-        ", ", qk("continuous monitoring"), ", and ", qk("auditable constraints"), ".”"),
-      h("cite", { class: `${P}-cite` }, "Rothschild et al., 2026 · abstract · ",
-        h("a", { href: SRC, target: "_blank", rel: "noopener noreferrer" },
-          "From Augmentation to Reconstruction: Guiding the AI Disruption to the Good Place"), " · arXiv:2605.29207v2"));
+        "“…rebuilt around ", qk("delegation"), ", ", qk("machine-to-machine interaction"), ",", h("br"),
+        qk("continuous monitoring"), ", and ", qk("auditable constraints"), ".”"),
+      h("cite", { class: `${P}-cite` }, h("a", { href: SRC, target: "_blank", rel: "noopener noreferrer",
+        "aria-label": "Rothschild et al., 2026, From Augmentation to Reconstruction: Guiding the AI Disruption to the Good Place, arXiv:2605.29207v2, abstract" },
+        "Rothschild et al., 2026 · arXiv:2605.29207v2")));
     const title = h("h2", { class: `u-h ${P}-t` }, "Faster arms on an old line are still the old line. ",
       h("span", { class: "u-em" }, "Rebuild the line."));
     const root = frame(P, eyebrow("A three-stage lens · Rothschild et al., 2026"), title, svg, quote);
     const slideEl = root.firstChild;
+
+    // The strand: sampled points of the old line, pulled straight across, then bent round into the loop.
+    const N = 120, PULL = 1500;
+    const sample = d => {
+      const path = s("path", { d }), len = path.getTotalLength();
+      return Array.from({ length: N + 1 }, (_, i) => { const q = path.getPointAtLength(len * i / N); return [q.x, q.y]; });
+    };
+    let shapes = null, now = 0, pulled = -1;
+    const ease = u => u < .5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2;
+    const pull = u => {
+      if (u >= 1) { strand.setAttribute("d", LOOP); return; }
+      shapes ||= [sample(RIDE), Array.from({ length: N + 1 }, (_, i) => [1010 + 850 * i / N, 630]), sample(OPEN)];
+      const k = u < .5 ? 0 : 1, e = ease(k ? u * 2 - 1 : u * 2), a = shapes[k], b = shapes[k + 1];
+      strand.setAttribute("d", "M" + a.map(([x, y], i) => `${(x + (b[i][0] - x) * e).toFixed(1)} ${(y + (b[i][1] - y) * e).toFixed(1)}`).join("L"));
+    };
 
     let step = 0;
     const paint = () => {
@@ -184,12 +200,15 @@ window.CracktroDeck.slide({
     };
     const SAY = [
       "Title: Faster arms on an old line are still the old line. Left half, labelled Augmentation · Automation, Speed up the old line: a grey line tangles through four stations, Ticket, Code, Review and Deploy. An orange robot arm marked faster arm twitches on Code; work tiles zip through Code, then stall in a pile above Review marked waits for a person. Footer: same stations, same waits, quicker steps.",
-      "The right half draws in, labelled Reconstruction, Rebuild the line: a clean pink loop where tiles circulate evenly. Three agents pass work to each other along the top, tagged machine-to-machine; a person outside hands intent in, tagged delegation; an eye and a pulse line sit inside, tagged continuous monitoring; a guardrail and a ruled log run under it, tagged auditable constraints. The old line dims and the title ends in pink: Rebuild the line.",
-      "A verbatim quote rises along the bottom: “…the most consequential disruption resides in the third stage where workflows and markets are rebuilt around delegation, machine-to-machine interaction, continuous monitoring, and auditable constraints.” Rothschild et al., 2026, arXiv:2605.29207v2, abstract. The four phrases are highlighted in pink, and the matching four tags on the loop highlight with them.",
+      "A strand lifts out of the old knot, pulls straight and closes into a clean pink loop on the right half, labelled Reconstruction, Rebuild the line: a loop where tiles circulate evenly. Three agents pass work to each other along the top, tagged machine-to-machine; a person outside hands intent in, tagged delegation; an eye and a pulse line sit inside, tagged continuous monitoring; a guardrail and a ruled log run under it, tagged auditable constraints. The old line dims and the title ends in pink: Rebuild the line.",
+      "The old line fades back. A verbatim excerpt of the abstract rises along the bottom: “…rebuilt around delegation, machine-to-machine interaction, continuous monitoring, and auditable constraints.” Rothschild et al., 2026, arXiv:2605.29207v2. The four phrases are highlighted in pink, and the matching four tags on the loop highlight with them. The full sentence reads: “…the most consequential disruption resides in the third stage where workflows and markets are rebuilt around delegation, machine-to-machine interaction, continuous monitoring, and auditable constraints.”",
     ];
     const st = stepper(2, {
       onStep: (k, n, o) => {
         const via = how(k, n, o);
+        const live = via === "next" && k === 1 && !window.CracktroDeck.reducedMotion();
+        pulled = live ? now : -1;
+        pull(live ? 0 : 1);
         if (via === "still") { step = k; slideEl.classList.add(`${P}-still`); paint(); }
         else go(k, via === "enter");
       },
@@ -198,9 +217,16 @@ window.CracktroDeck.slide({
     return {
       group: "quote",
       notes:
-        "What: Rothschild et al. (arXiv:2605.29207v2, 2026) offer three stages: augmentation and automation speed up the pre-AI workflow, and the most consequential disruption is reconstruction, where workflows are rebuilt around delegation, machine-to-machine interaction, continuous monitoring and auditable constraints. Left: a faster arm on a tangled old line; right: the rebuilt loop. Conceptual picture, no data; the quote is verbatim from the abstract.\nWhy: An outside framing before the thesis: a faster arm still feeds the same queue at review; the shift is rebuilding the line, which is what the factory is.\nWhen: Right after the title. Point at the pile behind the faster arm, press Next to draw the loop and name its four tags, then Next for the quote that names them.",
+        "What: Rothschild et al. (arXiv:2605.29207v2, 2026) offer three stages: augmentation and automation speed up the pre-AI workflow, and the most consequential disruption is reconstruction, where workflows are rebuilt around delegation, machine-to-machine interaction, continuous monitoring and auditable constraints. Left: a faster arm on a tangled old line; right: the rebuilt loop. Conceptual picture, no data. The slide shows a verbatim excerpt; the full sentence in the abstract of \"From Augmentation to Reconstruction: Guiding the AI Disruption to the Good Place\" (https://arxiv.org/abs/2605.29207) reads: “…the most consequential disruption resides in the third stage where workflows and markets are rebuilt around delegation, machine-to-machine interaction, continuous monitoring, and auditable constraints.”\nWhy: An outside framing before the thesis: a faster arm still feeds the same queue at review; the shift is rebuilding the line, which is what the factory is.\nWhen: Right after the title. Point at the pile behind the faster arm, press Next to pull the knot straight into the loop and name its four tags, then Next for the quote that names them.",
       el: root,
       ...st,
+      tick(t) {
+        now = t;
+        if (pulled < 0) return;
+        const u = (t - pulled) / PULL;
+        pull(u);
+        if (u >= 1) pulled = -1;
+      },
     };
   },
 });

@@ -27,7 +27,8 @@ speaker's account in `cracktro/slides/phone-agent-session.md`, and that the on-s
     "success": ["A viewer can redraw dead laptop, agent writing code, stamp on the phone", "A viewer can say who decided what shipped"],
     "questions": ["What happened to the work when the laptop died?", "Who decided the change was done?"],
     "evolution": [
-      { "when": "2026-12-21", "change": "Remade from an anecdote heading with a three-beat strip into a before/after split whose ledger and stamp land the human ship decision on the phone" }
+      { "when": "2026-12-21", "change": "Remade from an anecdote heading with a three-beat strip into a before/after split whose ledger and stamp land the human ship decision on the phone" },
+      { "when": "2026-12-29", "change": "Made the phone the hero: it grows on the last step while the agent panel shrinks and fades; who-did-what labels appear only when each event happens, and the pull request returns on an arrow" }
     ]
   },
   "evidence": [
@@ -41,9 +42,9 @@ speaker's account in `cracktro/slides/phone-agent-session.md`, and that the on-s
     "techniques": ["juxtaposition", "specificity"],
     "limits": ["One personal anecdote; the interface is an illustrative mock-up, not a product screen, and makes no completion-time claim."],
     "beats": [
-      { "assertion": "The laptop is dead: the workday looks over.", "visual": "Blacked-out laptop with 0% battery beside a lit phone showing a new task; ledger reads BEFORE · No dev machine.", "evidence": ["ev-anecdote"] },
-      { "assertion": "From the phone, the task goes to a cloud agent that writes the code while I move on.", "visual": "Task arc into the agent panel; code lines fill in; phone slides to another task; ledger lights AFTER · THE AGENT · Wrote the code.", "evidence": ["ev-anecdote"] },
-      { "assertion": "The pull request comes back to the phone, and I decide what ships.", "visual": "PR arc back to the phone, review comment, green 'I decide what ships' stamp lands on the phone; ledger lights AFTER · ME · Decided what shipped.", "evidence": ["ev-anecdote", "ev-decision"] }
+      { "assertion": "The laptop is dead: the workday looks over.", "visual": "Blacked-out laptop with 0% battery beside a lit phone showing a new task; the laptop is labelled No dev machine.", "evidence": ["ev-anecdote"] },
+      { "assertion": "From the phone, the task goes to a cloud agent that writes the code while I move on.", "visual": "Task arrow into the agent panel; code lines fill in; phone slides to another task; then Wrote the code appears under the panel.", "evidence": ["ev-anecdote"] },
+      { "assertion": "The pull request comes back to the phone, and I decide what ships.", "visual": "Agent panel shrinks and fades as the phone grows; a green Pull request arrow returns to the phone; review comment, then the 'I decide what ships' stamp lands on it and Decided what shipped appears underneath.", "evidence": ["ev-anecdote", "ev-decision"] }
     ]
   },
   "concepts": [
@@ -78,11 +79,11 @@ speaker's account in `cracktro/slides/phone-agent-session.md`, and that the on-s
       { "source": "approval stamp on the phone", "target": "the person keeping the ship decision" }
     ],
     "mechanics": [
-      "composition: ledger row under each desk names who did what",
+      "composition: a label under each desk names who did what, only once it has happened",
       "revelation: the stamp lands on the phone only after the pull request returns"
     ]
   },
-  "layout": "custom: before/after split with a who-did-what ledger",
+  "layout": "custom: before/after split with the phone as hero",
   "interaction": "None beyond Next and Back.",
   "band": { "id": "phone", "role": "opens the talk with a personal example of asynchronous agent work that keeps human review" },
   "reconsider": ["Reopen if the speaker's account changes or the story no longer ends with a human review of the pull request."],

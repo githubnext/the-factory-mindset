@@ -5,8 +5,8 @@ description: Story dossier for the "Faster arms on an old line are still the old
 
 # Refresh "Faster arms on an old line are still the old line. Rebuild the line."
 
-Conceptual quote slide. It shows no data values, so there is nothing to recompute. Recheck only that the quote is still
-verbatim in the abstract of arXiv:2605.29207 (cite the version shown, v2) and that the four tags on the loop still use
+Conceptual quote slide. It shows no data values, so there is nothing to recompute. Recheck only that the on-slide excerpt
+and the full sentence in the notes are still verbatim in the abstract of arXiv:2605.29207 (cite the version shown, v2) and that the four tags on the loop still use
 the abstract's four phrases.
 
 ## Story
@@ -26,7 +26,8 @@ the abstract's four phrases.
     "success": ["A viewer can sketch a faster arm on a tangled line next to a clean loop", "A viewer can name the four properties of the rebuilt line"],
     "questions": ["Is a faster tool enough?", "What does a rebuilt line have that the old one lacks?"],
     "evolution": [
-      { "when": "2026-12-21", "change": "Remade from three typeset stage words and a pull quote into a split frame: faster arm on a tangled line versus a rebuilt loop" }
+      { "when": "2026-12-21", "change": "Remade from three typeset stage words and a pull quote into a split frame: faster arm on a tangled line versus a rebuilt loop" },
+      { "when": "2026-12-29", "change": "The knot now pulls straight into the loop; the last step fades the old line and shows a shorter verbatim excerpt with a short citation, full sentence kept in the notes" }
     ]
   },
   "evidence": [
@@ -41,8 +42,8 @@ the abstract's four phrases.
     "limits": ["Conceptual picture, not data: stations, tiles and the pile are drawing choices", "The paper speaks of workflows and markets; the talk applies it to the delivery line"],
     "beats": [
       { "assertion": "A faster arm on the old line still feeds the same queue at review.", "visual": "Left half: tangled grey line through Ticket, Code, Review, Deploy; an orange arm on Code; tiles zip then pile at Review.", "evidence": ["ev-stages"] },
-      { "assertion": "Reconstruction rebuilds the line around four properties.", "visual": "Right half: a pink loop with agents passing work, a person delegating intent, an eye and pulse, a guardrail and log.", "evidence": ["ev-quote"] },
-      { "assertion": "The four properties are the paper's own words.", "visual": "The verbatim quote rises; its four phrases and the four loop tags highlight together.", "evidence": ["ev-quote"] }
+      { "assertion": "Reconstruction rebuilds the line around four properties.", "visual": "A strand pulls straight out of the knot and closes into a pink loop with agents passing work, a person delegating intent, an eye and pulse, a guardrail and log.", "evidence": ["ev-quote"] },
+      { "assertion": "The four properties are the paper's own words.", "visual": "The old line fades back; a verbatim excerpt rises; its four phrases and the four loop tags highlight together.", "evidence": ["ev-quote"] }
     ]
   },
   "concepts": [
@@ -82,7 +83,7 @@ the abstract's four phrases.
     "mechanics": [
       "composition: split frame, old line left and rebuilt loop right",
       "animation: tiles zip then stall on the old line and circulate evenly on the loop",
-      "transition: the loop draws in as the old line dims, then quote and tags highlight together"
+      "transition: a strand of the old knot straightens and closes into the loop as the old line dims, then quote and tags highlight together"
     ]
   },
   "layout": "custom: split frame with a verbatim quote band",

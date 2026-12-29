@@ -5,7 +5,9 @@
 An outside, three-stage lens on AI at work, drawn as a split frame. Left: augmentation and automation bolt a faster arm
 onto the old, tangled line, and work still piles up at the same review handoff. Right: reconstruction rebuilds the line
 as a loop around delegation, machine-to-machine interaction, continuous monitoring and auditable constraints. Conceptual
-picture, no data. Quote, verbatim from the abstract: Rothschild et al., "From Augmentation to Reconstruction: Guiding
+picture, no data. The slide shows a verbatim excerpt of this sentence from the abstract: "…the most consequential
+disruption resides in the third stage where workflows and markets are rebuilt around delegation, machine-to-machine
+interaction, continuous monitoring, and auditable constraints." Rothschild et al., "From Augmentation to Reconstruction: Guiding
 the AI Disruption to the Good Place", arXiv:2605.29207v2.
 
 #### Keywords
@@ -23,15 +25,16 @@ split frame, quote, arXiv
 
 #### Steps
 
-- The right half draws in: a pink loop labelled Reconstruction, Rebuild the line, with tiles circulating evenly and
+- A strand lifts out of the old knot, pulls straight and closes into a loop on the right half: a pink loop labelled Reconstruction, Rebuild the line, with tiles circulating evenly and
   four tags: machine-to-machine (agents passing work), delegation (a person handing intent in), continuous monitoring
   (an eye and pulse) and auditable constraints (a guardrail and log). The old line dims; the title ends "Rebuild the line."
-- The verbatim quote rises along the bottom with its four phrases highlighted, and the matching four tags on the loop
+- The old line fades back and a verbatim excerpt, "…rebuilt around delegation, machine-to-machine interaction, continuous
+  monitoring, and auditable constraints.", rises along the bottom with its four phrases highlighted, and the matching four tags on the loop
   highlight with them.
 
 #### Reading
 
-[{"type":"text","text":"Title: Faster arms on an old line are still the old line. Left half, Augmentation · Automation, Speed up the old line: a grey line tangles through four stations, Ticket, Code, Review and Deploy. An orange robot arm marked faster arm twitches on Code; work tiles zip through Code, then stall in a pile above Review marked waits for a person. Footer: Same stations, same waits, quicker steps. Then the right half draws in, Reconstruction, Rebuild the line: a clean pink loop where tiles circulate evenly, with three agents passing work along the top (machine-to-machine), a person handing intent in (delegation), an eye and a pulse inside (continuous monitoring) and a guardrail with a ruled log underneath (auditable constraints). The old line dims and the title ends in pink: Rebuild the line. Last, a quote appears along the bottom: \"…the most consequential disruption resides in the third stage where workflows and markets are rebuilt around delegation, machine-to-machine interaction, continuous monitoring, and auditable constraints.\" Rothschild et al., 2026, arXiv:2605.29207v2, abstract, From Augmentation to Reconstruction: Guiding the AI Disruption to the Good Place. The four phrases and the four matching tags on the loop are highlighted."}]
+[{"type":"text","text":"Title: Faster arms on an old line are still the old line. Left half, Augmentation · Automation, Speed up the old line: a grey line tangles through four stations, Ticket, Code, Review and Deploy. An orange robot arm marked faster arm twitches on Code; work tiles zip through Code, then stall in a pile above Review marked waits for a person. Footer: Same stations, same waits, quicker steps. Then a strand pulls straight out of the old knot and closes into a loop on the right half, Reconstruction, Rebuild the line: a clean pink loop where tiles circulate evenly, with three agents passing work along the top (machine-to-machine), a person handing intent in (delegation), an eye and a pulse inside (continuous monitoring) and a guardrail with a ruled log underneath (auditable constraints). The old line dims and the title ends in pink: Rebuild the line. Last, the old line fades back and an excerpt of the abstract appears along the bottom: \"…rebuilt around delegation, machine-to-machine interaction, continuous monitoring, and auditable constraints.\" The full sentence reads: \"…the most consequential disruption resides in the third stage where workflows and markets are rebuilt around delegation, machine-to-machine interaction, continuous monitoring, and auditable constraints.\" Rothschild et al., 2026, arXiv:2605.29207v2, abstract, From Augmentation to Reconstruction: Guiding the AI Disruption to the Good Place. The four phrases and the four matching tags on the loop are highlighted."}]
 
 #### Visualization
 
