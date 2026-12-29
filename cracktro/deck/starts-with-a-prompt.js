@@ -155,7 +155,7 @@ window.CracktroDeck.slide({
       ...caps, ill, tag, pile, plate, press, s("g", {}, ...prs), review, cabinet);
 
     const root = frame("u-process s-swp", eyebrow("How a factory is built"),
-      h("h2", { class: "u-h s-swp-h" }, h("span", {}, "Every factory starts as a prompt"), h("span", { class: "u-em" }, "you stop retyping.")),
+      h("h2", { class: "u-h s-swp-h" }, h("span", {}, "Every factory starts as a prompt "), h("span", { class: "u-em" }, "you stop retyping.")),
       svg);
 
     // Clock: one turn per illustrative week; each Monday one pull request leaves the machine and lands on the tray.
