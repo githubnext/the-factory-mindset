@@ -5,7 +5,7 @@ description: Story dossier for the closing "Stop hand-holding power tools. Build
 
 # Refresh "Stop hand-holding power tools. Build the factory that ships reviewed PRs."
 
-Conceptual closing slide. It shows no data values, so there is nothing to recompute. Recheck only that the
+Conceptual closing slide, tagged Illustrative on stage. It shows no data values, so there is nothing to recompute. Recheck only that the
 three-level metaphor (agent = power tool, agentic workflow = line of machine tools, many workflows = factory) still
 matches the talk's own wording in `cracktro/slides/factory-definition.md`, `cracktro/slides/factory-mindset.md` and
 the original "The Factory Mindset.pptx" closing slide.
@@ -27,7 +27,8 @@ the original "The Factory Mindset.pptx" closing slide.
     "success": ["A viewer can redraw drill, belt and factory as one zoom after the talk", "A viewer can name one chore to turn into a workflow"],
     "questions": ["What is the difference between using an agent and building a factory?", "Where does a person stay in the loop?"],
     "evolution": [
-      { "when": "2026-12-21", "change": "Remade from three equal panels with printed lines into one Powers-of-Ten zoom with an action title" }
+      { "when": "2026-12-21", "change": "Remade from three equal panels with printed lines into one Powers-of-Ten zoom with an action title" },
+      { "when": "2026-12-29", "change": "In the last step the two lenses fade to quiet outlines and lose their station names, so the eye ends on the person merging" }
     ]
   },
   "evidence": [
@@ -44,7 +45,7 @@ the original "The Factory Mindset.pptx" closing slide.
     "beats": [
       { "assertion": "One agent is a power tool: powerful, but only while someone holds it.", "visual": "A full lens with a Copilot drill boring into one pull request tile.", "evidence": ["ev-thesis"] },
       { "assertion": "An agentic workflow sets agents as stations on a line, so nobody holds them.", "visual": "Camera pulls back; the drill lens shrinks and its cone points at the Code station between Triage and Review on a belt of ripening PRs.", "evidence": ["ev-definition", "ev-review"] },
-      { "assertion": "Many workflows make a factory that ships reviewed pull requests.", "visual": "Camera pulls back again; the belt is one lit window of a large factory whose door ships green reviewed PRs to a stack.", "evidence": ["ev-definition", "ev-review"] }
+      { "assertion": "Many workflows make a factory that ships reviewed pull requests.", "visual": "Camera pulls back again; the belt is the first lit window of a factory that fills the stage, the other windows light in turn, and a person merges the reviewed PRs leaving the door onto a tall stack.", "evidence": ["ev-definition", "ev-review"] }
     ]
   },
   "concepts": [
@@ -77,25 +78,30 @@ the original "The Factory Mindset.pptx" closing slide.
       { "source": "hand-held power drill", "target": "one agent used interactively" },
       { "source": "machine-tool station on a belt", "target": "an agent step inside an agentic workflow" },
       { "source": "lit factory window", "target": "one running workflow among many" },
-      { "source": "goods leaving the factory door", "target": "reviewed pull requests waiting for a person to merge" }
+      { "source": "goods leaving the factory door", "target": "reviewed pull requests handed to a person, who merges them" }
     ],
     "mechanics": [
       "transition: each step zooms out and shrinks the last scene into a lens",
       "composition: zoom cones tie each lens to its exact place in the next scene",
-      "animation: windows light row by row and PRs ripen on the belt as ambient loops"
+      "animation: windows light one workflow at a time from the belt's window outwards and stay lit; PRs ripen on the belt as an ambient loop"
     ]
   },
   "layout": "custom: nested zoom lenses with one large focal factory",
   "interaction": "None beyond Next and Back, which zoom the camera out and in.",
   "band": { "id": "metaphor", "role": "closes the talk by restating the thesis as one image" },
   "reconsider": ["Reopen if the talk's definition of a software factory changes or the human merge step is removed."],
+  "spatial": {
+    "candidate": false,
+    "reason": "The pull-back reads as scale change in 2D: the tool stays on screen in a shrinking lens while the line and then the factory appear beside it. A 3D camera path was considered but would add occlusion among small machines without changing what contains what."
+  },
   "visualization": {
+    "engines": { "considered": ["hierarchy"], "reason": "The nesting (tool, line, factory) is a hierarchy, but the levels have no additive weights, so an engine would size them arbitrarily. Linked magnifying circles show what sits inside what instead." },
     "takeaway": "An agent is a tool; a workflow is a line of tools; many workflows are a factory that ships reviewed PRs.",
     "audience": "Universe mainstage developers and leaders who know PRs and Actions and have just seen gh-aw's measured factory.",
     "data": "None: conceptual illustration.",
     "intent": ["hierarchy"],
     "patterns": ["journey"],
-    "inventory": "Neighbours: #delivered-is-not-adopted is a measured unit chart; #factory-definition is a conveyor diagram. The zoom differs from both."
+    "inventory": "Neighbours: #delivered-is-not-adopted is a measured sankey; #factory-definition is a conveyor diagram. The zoom differs from both."
   },
   "review": {
     "stage": "plan",

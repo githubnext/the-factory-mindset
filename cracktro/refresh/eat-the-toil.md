@@ -35,14 +35,14 @@ moves. The agent eating three tiles per chore is an illustrative projection (lab
     "outcome": "Viewers see that creative time is about 17% of the week today, and that agents eating the chores developers want automated could take it toward the roughly 35% they asked for.",
     "mechanism": "Scheduled agentic workflows take recurring chores such as docs, environment setup, tests, task tracking, security and incidents off developers' plates.",
     "beneficiaries": "Developers and engineering leaders deciding what to automate first.",
-    "success": ["A viewer can sketch a small blue block in a grey week, eaten up to twice its width", "A viewer can say 17% is measured and the doubling is a projection"],
+    "success": ["A viewer can sketch a small blue block in a grey week, eaten up to twice its width", "A viewer can say 17% is self-reported and the doubling is a projection"],
     "questions": ["What do the subscriptions buy the people in the factory?", "How much creative time do developers get today, and how much do they want?"],
     "evolution": [
       { "when": "2026-12-21", "change": "Remade from a waffle plus six chore bars and two big numbers into a hero waffle; chore counts moved to Show the math; doubling labelled as a projection" }
     ]
   },
   "evidence": [
-    { "id": "ev-actual", "level": "context", "claim": "In the actual workweek of 484 surveyed Microsoft developers, coding was about 11% and architecting and design about 6%.", "source": "https://arxiv.org/abs/2502.15287" },
+    { "id": "ev-actual", "level": "context", "claim": "In the self-reported actual workweek of 484 surveyed Microsoft developers, coding was about 11% and architecting and design about 6%.", "source": "https://arxiv.org/abs/2502.15287" },
     { "id": "ev-ideal", "level": "context", "claim": "In the ideal workweek the same developers described, coding was about 20% and architecting and design about 15%.", "source": "https://arxiv.org/abs/2502.15287" },
     { "id": "ev-chores", "level": "context", "claim": "Table IV: documentation (82), environment setup (66), tests (60), task tracking (47), security and compliance (40) and incidents (38) lead the open answers naming tasks to automate.", "source": "https://arxiv.org/abs/2502.15287" }
   ],
@@ -51,9 +51,9 @@ moves. The agent eating three tiles per chore is an illustrative projection (lab
     "thesis": "Developers get about 17% creative time today; agents eating the chores they most want automated could take it toward the roughly 35% they asked for, and that is not a ceiling.",
     "structure": "aristotelian",
     "techniques": ["extended-metaphor", "specificity", "callback"],
-    "limits": ["External study, not a gh-aw measurement", "Self-reported shares, rounded", "The eating is an illustrative projection: three tiles per chore is not a measured saving"],
+    "limits": ["External study, not a gh-aw measurement", "Self-reported shares, rounded", "The eating is an illustrative projection: three tiles per chore is not a measured saving", "The survey counts who named each chore, not hours spent on it, so it cannot show that automating these chores frees 18% of the week."],
     "beats": [
-      { "assertion": "Creative work is about 17% of a developer's week.", "visual": "A 5 by 20 waffle fills column by column; 17 tiles are blue; Actual week, measured, about 17%.", "evidence": ["ev-actual"] },
+      { "assertion": "Creative work is about 17% of a developer's week.", "visual": "A 5 by 20 waffle fills column by column; 17 tiles are blue; Actual week, self-reported, about 17%.", "evidence": ["ev-actual"] },
       { "assertion": "Agents eating the chores developers want automated could double it.", "visual": "A chomping agent eats eighteen grey tiles to a clean seven-column edge: Ideal week they asked for, about 35%, about 2x, labelled projection.", "evidence": ["ev-ideal", "ev-chores"] },
       { "assertion": "35% is what they asked for, not the limit.", "visual": "The agent stays parked facing the next column, outlined: more chores to eat.", "evidence": ["ev-chores"] }
     ]
@@ -100,7 +100,12 @@ moves. The agent eating three tiles per chore is an illustrative projection (lab
   "interaction": "Self-running, no presses; Show the math opens sources and chore counts.",
   "band": { "id": "steady", "role": "closes The Steady Factory: what the subscriptions buy the people" },
   "reconsider": ["Reopen if a newer version of the paper changes the shares or Table IV counts.", "Reopen if gh-aw measures time saved directly; then replace the projection with that measurement."],
+  "spatial": {
+    "candidate": false,
+    "reason": "Each cell is one percent, so cells must stay equal in size and countable. A tilted grid would make near cells look larger than far ones."
+  },
   "visualization": {
+    "engines": { "considered": ["plot", "hierarchy"], "reason": "The question is what share of a week is creative time. A bar plot is accurate but passive, and a hierarchy would add levels the survey shares do not need. A 100-cell waffle keeps percentages countable while the agent eats cells." },
     "takeaway": "Developers get about 17% creative time; agents eating chores could double it toward the 35% they asked for.",
     "audience": "Universe mainstage developers and leaders who know PRs and Actions, not gh-aw internals.",
     "data": "Kumar et al. 2025 survey shares and Table IV counts (snapshot); the eating is an illustrative projection.",

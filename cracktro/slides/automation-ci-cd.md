@@ -8,7 +8,7 @@ illustrative
 
 CI/CD on GitHub Actions is automation the audience already runs: a push to main and the same build, test and deploy
 steps ship every change with nobody typing them. It automates only what can be scripted. Work that needs judgment,
-such as issue triage, docs drift, flaky-test investigation, code cleanup and review prep, passes the stations unstamped
+such as issue triage, docs drift, flaky-test investigation, code cleanup and review prep, has no station
 and piles up for a person to carry by hand. The same rails (triggers, runners, permissions) have room for more
 stations, and what would come out of them is a pull request a person reviews.
 
@@ -24,19 +24,18 @@ scripted steps, judgment, triage, docs drift, flaky tests, code cleanup, review 
 - Then why does the team still feel buried in work?
 - Because that line only runs what you can script. Sorting new issues, docs that drift, a flaky test, cleanup, getting a change ready for review: each needs judgment, so it still lands on someone's back.
 - Could that judgment work ride the same line?
-- Same triggers, same runners, same permissions. The stations are empty for now, and what comes out isn't a deploy but a pull request you review. Filling those stations means changing what we build: the process, not each change by hand.
+- Same triggers, same runners, same permission controls. The stations are empty for now, and what comes out isn't a deploy but a pull request you review. Filling those stations means changing what we build: the process, not each change by hand.
 
 #### Steps
 
-- "Judgment work still rides on your back." completes the title; pink "?" parcels now ride the belt and the presses
-  stay up. Past the Shipped bin a heap of pink parcels (triage, docs drift, flaky test, review prep, cleanup) drops in
-  under "Needs judgment · by hand", and a person carries two more strapped to their back.
-- The two empty dashed stations at the end of the belt turn blue under "Same rails · triggers, runners, permissions.
-  These stations stand empty.", followed by a dashed "→ PR · you review" tag.
+- "Judgment work still rides on your back." completes the title. A heap of pink boxes (triage, docs drift, flaky test,
+  review prep, cleanup) drops in beside the belt, and a person bent double carries two more strapped to their back.
+- The two empty dashed stations at the end of the belt turn blue and one box, cleanup, slides off the heap onto the belt
+  inside the last one, under "Same triggers, runners, permissions. Nothing runs there yet."
 
 #### Reading
 
-[{"type":"text","text":"Illustrative line-art scene, not data. Title: CI/CD runs every script. A conveyor belt starts at a hopper marked \"push to main\" and runs under three stations, Build, Test and Deploy; each press stamps a parcel, which turns green with a check and falls into a Shipped bin. Two more stations at the end of the belt are empty dashed outlines. Under the belt: \"Scripted · same steps every run · nobody types them\". Next the title gains \"Judgment work still rides on your back.\" in pink. Pink parcels marked \"?\" ride the belt unstamped; past the Shipped bin a heap of pink parcels labelled Triage, Docs drift, Flaky test, Review prep and Cleanup piles up under \"Needs judgment · by hand\", and a stick figure carries two more strapped to their back. Last, the two empty stations turn blue under \"Same rails · triggers, runners, permissions. These stations stand empty.\" with a dashed \"→ PR · you review\" tag."}]
+[{"type":"text","text":"Illustrative line-art scene, not data. Title: CI/CD runs every script. A conveyor belt starts at a hopper marked \"push to main\" and runs under three stations, Build, Test and Deploy: scripted, the same steps every run, nobody types them. Each parcel turns green with a check after Deploy and drops into a Shipped bin under the belt. Two more stations at the end of the belt are empty dashed outlines. Next the title gains \"Judgment work still rides on your back.\" in pink, and a towering heap of boxes labelled Triage, Docs drift, Flaky test, Review prep and Cleanup, work that needs judgment and is done by hand, drops in beside a person bent double under two more. Last, the two empty stations turn blue and the Cleanup box slides from the heap onto the belt inside one of them: same triggers, runners and permissions, but nothing runs there yet. What would come out of such a station is a pull request you review."}]
 
 #### Visualization
 

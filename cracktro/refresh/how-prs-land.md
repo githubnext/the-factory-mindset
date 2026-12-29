@@ -1,9 +1,9 @@
 ---
 name: cracktro-refresh-how-prs-land
-description: Recompute the measured data on the cracktro "Workflow PRs are under a third the size and still merge within the hour." slide.
+description: Recompute the measured data on the cracktro "At the median, workflow PRs are under a third the size and still merge within the hour." slide.
 ---
 
-# Refresh "Workflow PRs are under a third the size and still merge within the hour."
+# Refresh "At the median, workflow PRs are under a third the size and still merge within the hour."
 
 Host plan for slide `#how-prs-land` in `cracktro/`. It uses the read-only helper `cracktro/refresh/how-prs-land.mjs`
 (next to this file). The figures were remade from the gh-aw cracktro slide `#how-prs-land` at
@@ -14,7 +14,7 @@ github/gh-aw@030f5fbce12609d01383913e50703ca804ef3b7c, which ships no refresh pl
 
 | Workflow file | Repo | Role in the slide | Signal mined |
 |---|---|---|---|
-| any `.github/workflows/*.md` with `safe-outputs: create-pull-request` | `github/gh-aw` | workflow PRs (purple) | merged PRs whose body carries `<!-- gh-aw-workflow-id`, `gh-aw-tracker-id` or `gh-aw-expires` |
+| any `.github/workflows/*.md` with `safe-outputs: create-pull-request` | `github/gh-aw` | workflow PRs (purple) | slide: the gh-aw history slide's unpublished rules; helper: merged PRs whose body carries `<!-- gh-aw-workflow-id`, `gh-aw-tracker-id` or `gh-aw-expires` |
 | Copilot coding agent (not a workflow) | `github/gh-aw` | grey: Copilot ← AW issue / ← human issue / no issue | merged PRs by `copilot-swe-agent`, split by the author of the linked closing issue |
 | Maintainers and contributors (not a workflow) | `github/gh-aw` | grey: other | every other merged PR |
 
@@ -25,11 +25,12 @@ github/gh-aw@030f5fbce12609d01383913e50703ca804ef3b7c, which ships no refresh pl
 - Stage and reading tables share `CHARTS` in the module:
   1. `const CHARTS = [...]`: per chart `data` (5 rows × bins, origin order: workflow PRs, Copilot ← AW issue, Copilot ←
      human issue, Copilot no issue, other), `all` (overall median), `wf` (workflow-PR median) and `p90` text.
-     `edges` place the median ticks; leave them unless the bins change.
-  2. `TOTAL`, the lede counts and the tiles derive from the data: each group (workflow PRs; all PRs) is scaled to 100
-     tiles by largest remainder, so a bin under 0.5% of its group shows no tile. `WINDOW` and `SNAPSHOT` label the source.
-  3. The heading, the two callouts (`same hour`, `under a third the size`) and the per-origin medians in `reading` and
-     `notes` are written separately.
+     The slips, clock hands and labels read the medians; the bins feed the reading tables, the evidence measurements and
+     the spread sentence (`SPREAD`) in the evidence note.
+  2. `TOTAL` derives from the data. `PITCH` is the height of one changed line and is the same for both slips; at 4.1 px a
+     median over about 125 lines would reach the heading, so lower it for both. `SNAPSHOT` labels the source.
+  3. The heading, "Three workflow PRs fit inside one.", the period in the source line and the per-origin medians in
+     `reading` and `notes` are written separately.
 - Also in `cracktro/slides.md` section `{#how-prs-land}`: heading, Summary, captions 2 and 4, and Steps. Leave Reading set to `deck`.
 - Also the Story block below (evidence `e2`–`e5`).
 
@@ -45,7 +46,8 @@ github/gh-aw@030f5fbce12609d01383913e50703ca804ef3b7c, which ships no refresh pl
 - GitHub GraphQL `repository.pullRequests(states: MERGED)`: `createdAt`, `mergedAt`, `additions`, `deletions`, `body`,
   `author`, `closingIssuesReferences.author`.
 - Time to merge = `mergedAt − createdAt` (includes draft and CI time). Size = `additions + deletions` (lock files included).
-- Origin rules: body marker → workflow PR; else `copilot-swe-agent` author → Copilot, split by linked-issue author (a Bot
+- Origin rules of the helper (the slide's 2,724 follows the gh-aw history slide's broader, unpublished rules; see section 4):
+  body marker → workflow PR; else `copilot-swe-agent` author → Copilot, split by linked-issue author (a Bot
   author = workflow-written issue; none linked = no issue); else other. The Show evidence panel quotes
   `docs/src/content/docs/reference/footers.md` lines 61–68 at the pinned commit (line 63: the `gh-aw-workflow-id` marker).
 
@@ -79,7 +81,7 @@ rules: workflow 1,995 PRs, 50m / 39 lines (slide 2,724, 55m / 34); AW issue 1.0h
 
 1. Run the query; keep `$TMPDIR/hpl.json`.
 2. Paste `time.data` and `size.data` into `CHARTS[*].data`; update the medians (`all`, `wf`), `p90`, `WINDOW` and
-   `SNAPSHOT`. If a group puts more than 45% in one bin, its pile passes 9 rows: check the median labels still clear it.
+   `SNAPSHOT`. The slips, clock hands and labels follow the medians.
 3. If the workflow-PR size median is no longer under a third of the overall median, or its time median passes an hour,
    the Peak no longer holds: reopen the story (see `reconsider`) instead of editing the sentence.
 4. Update any affected prose in the slide, the slides.md section and the Story block.
@@ -95,7 +97,7 @@ node .agents/skills/cracktro/verify/overflow.mjs <url> how-prs-land
 node .agents/skills/cracktro/verify/shoot.mjs <url> how-prs-land --theme light --out "$TMPDIR/hpl"
 ```
 
-- Every step: median labels, callouts, group labels and the two source lines clear the tiles and the deck chrome.
+- Every step: slip labels, the clock, the "fit inside one" line and the two source lines clear each other and the deck chrome.
 - Stop the preview server afterwards.
 
 ## 7. Pitfalls
@@ -115,7 +117,7 @@ Dossier for `#how-prs-land` (`.cracktro-work/` is gitignored, so it lives here).
 {
  "id": "how-prs-land",
  "workflows": [
-  "every gh-aw workflow with a create-pull-request safe output (gh-aw-workflow-id marker)"
+  "every gh-aw workflow with a create-pull-request safe output"
  ],
  "sources": [
   "gh-aw cracktro #how-prs-land @030f5fb",
@@ -130,7 +132,7 @@ Dossier for `#how-prs-land` (`.cracktro-work/` is gitignored, so it lives here).
   ],
   "problem": "Audiences assume agent-authored pull requests are huge diffs that pile up waiting for review.",
   "outcome": "Small, scoped agent work reaches main about as fast as everything else.",
-  "mechanism": "Agentic workflows open pull requests through the create-pull-request safe output, each carrying a gh-aw-workflow-id marker, and a person reviews and merges them like any other pull request.",
+  "mechanism": "Agentic workflows open pull requests through the create-pull-request safe output, and a person reviews and merges them like any other pull request.",
   "beneficiaries": "Maintainers who review and merge agent pull requests; teams deciding whether a factory can ship.",
   "success": [
    "Workflow PRs merge within the hour at the median",
@@ -146,7 +148,7 @@ Dossier for `#how-prs-land` (`.cracktro-work/` is gitignored, so it lives here).
   {
    "id": "e1",
    "level": "mechanism",
-   "claim": "Pull requests a gh-aw workflow opens keep a gh-aw-workflow-id marker in their body, so they can be found and counted.",
+   "claim": "gh-aw documents a gh-aw-workflow-id marker for finding workflow-created items in GitHub search; it does not say every workflow PR carries one.",
    "source": "github/gh-aw docs/src/content/docs/reference/footers.md L61-L68 @030f5fb"
   },
   {
@@ -174,10 +176,10 @@ Dossier for `#how-prs-land` (`.cracktro-work/` is gitignored, so it lives here).
    "level": "outcome",
    "claim": "The 2,724 workflow PRs merged in a median 55 min with a median 34 lines.",
    "value": "55 min / 34 lines",
-   "source": "GitHub API; origin by body marker",
+   "source": "GitHub API; origin by the gh-aw history slide's unpublished rules",
    "window": "same",
    "snapshot": "2026-11-13",
-   "uncertainty": "origin classification by marker; correlation, not causation"
+   "uncertainty": "origin rules are broader than the body marker and unpublished; marker-only re-measure (15 Dec 2026) finds 1,995 PRs, 50 min / 39 lines; correlation, not causation"
   },
   {
    "id": "e5",
@@ -202,39 +204,74 @@ Dossier for `#how-prs-land` (`.cracktro-work/` is gitignored, so it lives here).
   ],
   "beats": [
    {
-    "assertion": "All gh-aw pull requests, scaled to 100 tiles: the median merges in 51 minutes and changes 120 lines.",
+    "assertion": "The median gh-aw pull request changes 120 lines and merges in 51 minutes.",
     "evidence": [
      "e2",
      "e3"
     ],
-    "visual": "grey tile piles hanging below the time and size spines, dashed median lines"
+    "visual": "a slip of 120 stripes, one per changed line, has passed a one-hour gate; the grey clock hand stops at 51"
    },
    {
-    "assertion": "Workflow pull requests merge in the same hour: their time pile nearly mirrors everyone's.",
+    "assertion": "The median workflow pull request passes the same one-hour gate: 34 lines, 55 minutes.",
     "evidence": [
      "e1",
      "e4"
     ],
-    "visual": "purple tiles rise above the time spine, within-the-hour band, purple median 55 min beside grey 51"
+    "visual": "a purple slip of 34 stripes at the same scale stands beside the tall one; a purple hand stops at 55"
    },
    {
-    "assertion": "But they are under a third the size: their size pile leans hard left.",
+    "assertion": "It is under a third the size.",
     "evidence": [
      "e4"
     ],
-    "visual": "purple size pile tallest at 10–49 lines against a grey pile to the right, medians 34 vs 120"
+    "visual": "three purple copies of the short slip stack on the tall slip with room left over"
    }
   ],
   "limits": [
    "correlation, not causation: workflows scope their own PRs",
    "lines are not review effort",
    "lock files included in size",
-   "merge time includes CI and draft time"
+   "merge time includes CI and draft time",
+   "merged PRs only: closed and still-open PRs are not counted",
+   "the 2,724 workflow PRs follow the gh-aw history slide's unpublished rules, not the documented marker; marker-only counting finds 1,995"
   ]
  },
  "concepts": [
   {
    "stars": 11,
+   "selected": true,
+   "name": "Two slips through the one-hour gate",
+   "metaphor": "paper slips passing a toll gate with a one-hour clock",
+   "mechanics": "the median PR of each group is a slip with one stripe per changed line at a shared pitch; both pass one gate whose clock dial is an hour; three copies of the short slip then stack on the tall one",
+   "rationale": "Size becomes a height anyone can sketch, and the shared gate shows that the time is about the same. Height is exact: 34 and 120 stripes at one pitch, with no padding.",
+   "scores": {
+    "intent": 3,
+    "mapping": 3,
+    "evidence": 3,
+    "surprise": 3,
+    "comprehension": 3,
+    "originality": 3,
+    "feasibility": 3
+   },
+   "visual": {
+    "techniques": [
+     "unit-chart",
+     "illustration"
+    ],
+    "composition": "juxtaposed",
+    "animation": "staged-transition",
+    "scores": {
+     "perception": 3,
+     "accuracy": 3,
+     "memorability": 3,
+     "accessibility": 3,
+     "originality": 3,
+     "performance": 3
+    }
+   }
+  },
+  {
+   "stars": 7,
    "name": "Lopsided butterfly of PR tiles",
    "metaphor": "none",
    "mechanics": "per metric, a mirrored unit histogram: 100 purple tiles (1% of workflow PRs each) stack up from a spine of bins, 100 grey tiles (1% of all PRs) hang below; time mirrors, size shears left",
@@ -258,14 +295,13 @@ Dossier for `#how-prs-land` (`.cracktro-work/` is gitignored, so it lives here).
     "scores": {
      "perception": 3,
      "accuracy": 3,
-     "memorability": 3,
+     "memorability": 1,
      "accessibility": 2,
-     "originality": 3,
+     "originality": 2,
      "performance": 3
     }
    },
-   "selected": true,
-   "rationale": "Normalising both groups to 100 tiles (reviewer fix) shows shape, not raw counts: the time butterfly is symmetric and the size butterfly is visibly sheared, a sketchable image that is the finding. GitHub-like contribution tiles read as PRs; bins and medians stay exact. Beats the stacked histograms, where 2,724 workflow PRs were a thin foot under 18,137 grey bars."
+   "rationale": "Normalised piles show the full spread, but reviewers read a predictable histogram pair with nothing to remember. The spread moved to the reading tables and the evidence note."
   },
   {
    "stars": 5,
@@ -360,25 +396,35 @@ Dossier for `#how-prs-land` (`.cracktro-work/` is gitignored, so it lives here).
    }
   }
  ],
- "layout": "Measured chart that animates into evidence",
+ "layout": "custom: two slips and a gate on one ground line",
  "interaction": "Show evidence opens footers.md (how workflow-created items are marked) at the pinned commit; steps advance with Next",
  "band": {
   "id": "evidence",
   "role": "First evidence slide: does the factory ship?"
  },
+ "spatial": {
+  "candidate": false,
+  "reason": "Slip heights are compared directly at one scale. Perspective would break the one-stripe-is-one-line reading."
+ },
  "visualization": {
-  "takeaway": "Workflow PRs are under a third the size and still merge within the hour.",
+  "engines": {
+   "considered": [
+    "plot",
+    "decision"
+   ],
+   "reason": "Two medians per group need a direct height comparison and a one-hour dial, which plain SVG draws exactly. Plot would bring back the binned histograms, which now live in the reading tables; decision would scatter size against speed and imply a trade-off that was not tested."
+  },
+  "takeaway": "At the median, workflow PRs are under a third the size and still merge within the hour.",
   "audience": "Universe mainstage developers and engineering leaders who know pull requests, not gh-aw internals.",
-  "data": "18,137 merged PRs binned by time to merge (7 bins) and lines changed (6 bins); workflow PRs (2,724) and all PRs each scaled to 100 tiles; medians per group.",
+  "data": "Medians of 18,137 merged PRs and of the 2,724 workflow PRs among them: lines changed and minutes to merge. Bins for both groups are in the reading tables.",
   "intent": [
-   "distribution",
    "comparison"
   ],
   "patterns": [
    "reveal",
    "contrast"
   ],
-  "inventory": "No other unit histogram in this deck; the evidence opener uses gauges on a loop belt, workflows-evolve a lineage tree."
+  "inventory": "No other true-scale diff slips or gate clock in this deck; the evidence opener uses gauges on a loop belt, workflows-evolve a lineage tree."
  },
  "review": {
   "stage": "slide",
@@ -405,11 +451,30 @@ Dossier for `#how-prs-land` (`.cracktro-work/` is gitignored, so it lives here).
   }
  },
  "metaphor": {
-  "world": "none",
-  "mapping": [],
+  "world": "paper slips passing a toll gate with a one-hour clock",
+  "mapping": [
+   {
+    "source": "slip",
+    "target": "the median pull request of a group"
+   },
+   {
+    "source": "stripe",
+    "target": "one changed line"
+   },
+   {
+    "source": "clock hand",
+    "target": "median minutes from opening to merge"
+   },
+   {
+    "source": "raised barrier",
+    "target": "merged"
+   }
+  ],
   "mechanics": [
-   "visualization: two groups normalised to 100 tiles mirror across a spine, so equal shapes mean equal behaviour",
-   "evidence: Show evidence opens the gh-aw-workflow-id marker docs at the pinned commit"
+   "visualization: one stripe pitch for both slips, so height is lines changed",
+   "transition: each slip passes under the lifting barrier while its clock hand turns",
+   "revelation: three short slips stack inside the tall one",
+   "evidence: Show evidence opens the gh-aw-workflow-id marker docs at the pinned commit, with the spread in its note"
   ]
  },
  "reconsider": [

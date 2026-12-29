@@ -1,18 +1,20 @@
-### Workflow PRs are under a third the size and still merge within the hour. {#how-prs-land}
+### At the median, workflow PRs are under a third the size and still merge within the hour. {#how-prs-land}
 
 #### Summary
 
 The first test of a factory is shipping: does agent work reach main? Measured on gh-aw: 18,137 pull requests opened from
 12 Aug 2025 to the 28 Oct 2026 launch and merged by 13 Nov 2026. The median one merged in 51 minutes (90% within 6.1 h)
 and changed 120 lines. The 2,724 pull requests opened by agentic workflows merged in a median 55 minutes with a median of
-34 lines: under a third of the median pull request's size, merged within the hour. Scaled to 100 tiles each, the two
-groups' merge times nearly mirror each other while the workflow sizes lean hard toward small. Correlation, not
-causation: workflows scope their own pull requests.
+34 lines: under a third of the median pull request's size, merged within the hour. That origin split comes from the gh-aw
+history slide's unpublished rules; counting by body marker alone finds 1,995 (50 minutes, 39 lines), and the finding
+holds. On stage the two median pull requests are paper slips at one scale, one stripe per changed line, passing the same
+one-hour gate; the full spread of times and sizes is in the reading tables. Correlation, not causation: workflows scope
+their own pull requests.
 
 #### Keywords
 
-how PRs land, time to merge, lines changed, pull request size, median, distribution, normalized, unit tiles,
-butterfly chart, workflow PRs, Copilot coding agent, small pull requests, merged, gh-aw, measured, GitHub API,
+how PRs land, time to merge, lines changed, pull request size, median, distribution, diff,
+stripes, true scale, one-hour gate, clock, workflow PRs, Copilot coding agent, small pull requests, merged, gh-aw, measured, GitHub API,
 show evidence
 
 #### Captions
@@ -26,13 +28,11 @@ show evidence
 
 #### Steps
 
-- Measured on gh-aw: under grey piles of tiles for all 18,137 pull requests (one tile per 1%; dashed medians 51 minutes
-  and 120 lines), the 2,724 workflow pull requests rise in purple above the time spine, also one tile per 1%: a near
-  mirror of the grey pile. A shaded band marks within the hour; the purple median, 55 minutes, sits beside the grey 51.
-  Callout: same hour.
-- Peak: the purple pile rises above the size spine and leans hard left, tallest at 10 to 49 lines, while the grey
-  pile sits to the right; purple median 34 lines against 120. Callout: under a third the size. Correlation, not
-  causation. Snapshot 13 Nov 2026.
+- Measured on gh-aw: the first view shows the median of all 18,137 pull requests as a slip of 120 stripes, one per
+  changed line, past a one-hour gate whose clock hand stops at 51 minutes. Now the median of the 2,724 workflow pull
+  requests passes the same gate: a purple slip of 34 stripes at the same scale, clock hand at 55 minutes.
+- Peak: three purple copies of the short slip stack up on the tall one with room left over. Three workflow PRs fit inside
+  one: under a third the size. Correlation, not causation. Snapshot 13 Nov 2026.
 
 #### Reading
 
@@ -41,9 +41,9 @@ deck
 #### Visualization
 
 slide-type: data
-analytical-intent: distribution, comparison
+analytical-intent: comparison
 narrative-pattern: contrast, reveal
-techniques: unit-chart, histogram, small-multiples
+techniques: unit-chart, illustration
 composition: juxtaposed
 animation: staged-transition
 devices: highlight, annotation, direct-labels, reference-line, evidence-drill

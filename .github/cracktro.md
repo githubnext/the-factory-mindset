@@ -2,6 +2,7 @@
 deck: cracktro
 slides: cracktro/slides.md
 serve: cracktro
+stories: cracktro/refresh
 url: https://githubnext.github.io/the-factory-mindset/
 short-url: https://gh.io/the-factory-mindset/
 audience: "GitHub Universe attendees (developers and engineering leaders) curious about agentic automation; know GitHub, PRs and Actions but not gh-aw internals; decide whether to build software factories; confident, concrete mainstage tone; one idea per slide with measured evidence, optional detail in Show evidence and notes"
@@ -80,7 +81,8 @@ Add `--room` only when hosting live voting and scoring.
 - Captions/JSON-LD: generated during Pages staging and by the preview server.
 - Voice: partial recorded track in `cracktro/voice/`; several clips are missing or out of sync with captions.
 - Tests: no host browser suite; use `verify/smoke.mjs` against the preview.
-- Stories: `.cracktro-work/stories` (ignored scratch).
+- Stories: dossiers in `cracktro/refresh/<id>.md`, band arcs in `cracktro/refresh/deck.json`; `.cracktro-work/stories` is
+  ignored scratch.
 - Evidence/refresh: `refresh/` helpers; measured slides carry plans under `cracktro/refresh/`.
 
 ## Before publishing

@@ -87,14 +87,14 @@ window.CracktroDeck.slide({
 
     const arm = (x, label) => {
       const head = s("g", {},
-        s("rect", { class: `${P}-rod`, x: x - 9, y: 380, width: 18, height: 180 }),
+        s("rect", { class: `${P}-rod`, x: x - 9, y: 400, width: 18, height: 160 }),
         s("g", { class: `${P}-agent` },
           s("circle", { class: `${P}-head`, cx: x, cy: 604, r: 46 }),
           s("g", { class: `${P}-ic` }, aw.icon("copilot", x, 604, 52, null))),
         s("path", { class: `${P}-rod`, d: `M${x - 36} 646 h14 v14 h-14 Z M${x + 22} 646 h14 v14 h-14 Z` }));
       const g = s("g", { class: `${P}-part` }, head,
         s("rect", { class: `${P}-carriage`, x: x - 44, y: 394, width: 88, height: 60, rx: 10 }),
-        s("text", { class: `${P}-tag`, x, y: 378, "text-anchor": "middle" }, label));
+        s("text", { class: `${P}-tag`, x, y: 372, "text-anchor": "middle" }, label));
       return { g, head };
     };
     const arms = [arm(S[1], "Draft"), arm(S[2], "Check")];
@@ -132,7 +132,7 @@ window.CracktroDeck.slide({
       s("rect", { class: `${P}-belt`, x: 150, y: TOP, width: 1510, height: 52, rx: 26 }),
       tread,
       ...Array.from({ length: 19 }, (_, i) => s("circle", { class: `${P}-roller`, cx: 186 + i * 80, cy: 828, r: 9 })),
-      s("path", { class: `${P}-belt`, d: `M1652 812 L1712 ${FLOOR - 4} L1730 ${FLOOR - 12} L1676 806 Z` }),
+      s("path", { class: `${P}-belt`, d: `M1650 812 L1688 ${FLOOR - 4} L1704 ${FLOOR - 12} L1674 806 Z` }),
       s("rect", { class: `${P}-floor`, x: 1700, y: FLOOR, width: 180, height: 8, rx: 4 }),
       s("text", { class: `${P}-tag`, x: PILE, y: FLOOR + 44, "text-anchor": "middle" }, "Shipped"),
       brace(S[0] - 110, S[0] + 110, "human", "Humans set intent", 0),
@@ -218,7 +218,7 @@ window.CracktroDeck.slide({
     show(0); place(U_END[0]);
     return {
       group: "definition",
-      notes: "What: A software factory is made of human agent processes: humans set intent and sign off, agents do the work in between.\nWhy: The factory is the process people and agents share, not a single tool; keeping intent and review human is what makes the output trusted.\nWhen: After the Agents are Power Tools band: let the intent drop, press → for the agent arms, → again for the review stamp and shipped stack, then advance to Transform your process.",
+      notes: "What: A software factory is made of human agent processes: humans set intent and sign off, agents do the work in between. Illustrative line: real reviews also send work back.\nWhy: The factory is the process people and agents share, not a single tool; people stay accountable for intent and review.\nWhen: After the Agents are Power Tools band: let the intent drop, press → for the agent arms, → again for the review stamp and shipped stack, then advance to Transform your process.",
       el: root,
       ...st,
       tick() {

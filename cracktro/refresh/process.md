@@ -43,8 +43,8 @@ still name the band's slides in order (`automation-ci-cd`, `agents-on-actions`, 
     "limits": ["Conceptual picture, not data: tile counts and belt speed are drawing choices", "A person still reviews the pull requests the station emits"],
     "beats": [
       { "assertion": "An agent today is a power tool held by hand.", "visual": "A loose Copilot drill wobbles beside a belt with an empty, dashed station.", "evidence": ["ev-ci"] },
-      { "assertion": "A workflow bolts the agent to the line, so pull requests move past it unattended.", "visual": "The drill swings into the clamp; the belt starts and PRs leave the station green.", "evidence": ["ev-engine", "ev-prompt"] },
-      { "assertion": "The station's parts are the band: rails, clamp, shield, exit gate, work order, v1.", "visual": "Six numbered pins land on the belt, clamp, shield, gate, clipboard and v1 tag.", "evidence": ["ev-ci", "ev-engine", "ev-safety", "ev-prompt"] }
+      { "assertion": "A workflow bolts the agent to the line, so pull requests move past it unattended.", "visual": "The drill swings into the clamp; the belt starts; PRs turn amber under the bit and green once past the exit gate.", "evidence": ["ev-engine", "ev-prompt"] },
+      { "assertion": "The station's parts are the band: rails, clamp, shield, exit gate, work order, v1.", "visual": "Six numbered pins land in 1–6 order on the belt, clamp, shield, gate, clipboard and v1 tag.", "evidence": ["ev-ci", "ev-engine", "ev-safety", "ev-prompt"] }
     ]
   },
   "concepts": [
@@ -83,7 +83,7 @@ still name the band's slides in order (`automation-ci-cd`, `agents-on-actions`, 
     ],
     "mechanics": [
       "transition: the loose drill swings into the clamp and bolts appear",
-      "animation: the belt starts and PRs turn green after the station",
+      "animation: the belt starts and PRs turn green after the exit gate",
       "composition: numbered pins attach the band's slides to station parts"
     ]
   },
@@ -91,7 +91,12 @@ still name the band's slides in order (`automation-ci-cd`, `agents-on-actions`, 
   "interaction": "None beyond Next and Back, which clamp the drill and pin the band map.",
   "band": { "id": "process", "role": "opens the Agents are Power Tools band with its question and a map of its slides" },
   "reconsider": ["Reopen if the band's slides change order or the safe-outputs model changes."],
+  "spatial": {
+    "candidate": false,
+    "reason": "A mount could be shown by orbiting the station, but the clamp, drill and belt already sit in one side-on plane with nothing concealed, so 3D would cost time without revealing a part."
+  },
   "visualization": {
+    "engines": { "considered": ["hierarchy", "flow"], "reason": "The idea is one tool mounted in a line. There are no weights or volumes, so a tree or ribbon would replace the physical act of clamping with boxes. The mounted drill is drawn directly." },
     "takeaway": "Workflows turn a hand-held agent into a guarded station on the line you already run.",
     "audience": "Universe mainstage developers and leaders who know PRs and Actions but not gh-aw internals.",
     "data": "None: conceptual illustration.",

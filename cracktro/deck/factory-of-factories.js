@@ -16,160 +16,117 @@ window.CracktroDeck.slide({
       .${P}-task { color: var(--u-blue-ink); }
       .${P}-caret { display: inline-block; width: .55em; height: 1em; margin-left: .08em; vertical-align: -.12em; background: var(--u-ink); }
       .${P}-svg { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; overflow: hidden; }
-      .${P}-svg text { font-family: var(--sans); fill: var(--u-ink); }
-      .${P} .${P}-lb { font: 400 24px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; fill: var(--u-ink-2); }
-      .${P} .${P}-lb, .${P} .${P}-dl, .${P} .${P}-tag { paint-order: stroke; stroke: var(--u-canvas); stroke-width: 6px; stroke-linejoin: round; }
-      .${P} .${P}-lp { fill: var(--u-purple-ink); } .${P} .${P}-lg { fill: var(--u-green-ink); } .${P} .${P}-lbl { fill: var(--u-blue-ink); }
-      .${P} .${P}-dl { font: 400 20px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; fill: var(--u-ink-2); }
-      .${P} .${P}-dlg { fill: var(--u-green-ink); }
-      .${P} .${P}-col { font: 400 24px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; fill: var(--u-ink-2); }
-      .${P} .${P}-eng { font: 500 30px/1 var(--sans); fill: var(--u-ink); }
-      .${P} .${P}-tag { font: 400 20px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; fill: var(--u-ink-2); }
+      .${P}-svg circle, .${P}-svg path, .${P}-svg rect, .${P}-svg line { vector-effect: non-scaling-stroke; }
+      .${P} .${P}-tag { font: 400 22px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; fill: var(--u-ink-2); }
       .${P}-tagr { fill: var(--u-canvas); stroke: var(--u-ink-3); stroke-width: 1.5; }
-      .${P} .${P}-peak { font: 400 56px/1 var(--display); letter-spacing: -0.025em; fill: var(--u-ink); }
-      .${P} .${P}-pe { fill: var(--u-green); }
-      .${P}-svg circle, .${P}-svg line, .${P}-svg rect { vector-effect: non-scaling-stroke; }
-      .${P}-disc { fill: var(--u-canvas); stroke-width: 2.5; }
-      .${P}-dp { stroke: var(--u-purple); } .${P}-db { stroke: var(--u-blue); } .${P}-dk { stroke: var(--u-ink); }
-      .${P}-icdp { fill: var(--u-purple-ink); } .${P}-icdb { fill: var(--u-blue-ink); } .${P}-icdk { fill: var(--u-ink); }
-      .${P}-ring { fill: none; stroke: var(--u-ink-3); stroke-width: 1.5; }
-      .${P}-wire { stroke: var(--u-ink-3); stroke-width: 2.5; fill: none; }
-      .${P}-cellr { fill: var(--u-canvas); stroke: var(--u-rule); stroke-width: 2; transition: opacity .5s; }
-      .${P}-mg { fill: var(--u-green); }
-      .${P}-halo { fill: none; stroke: var(--u-green); stroke-width: 3; opacity: 0; r: 15px;
-        transition: opacity .4s, r .6s cubic-bezier(.2,.9,.2,1); }
-      .${P}-mdot { transition: r .6s cubic-bezier(.2,.9,.2,1); }
-      .${P}-move { transition: transform 1s cubic-bezier(.6,0,.3,1); transform-origin: 0 0; }
-      .${P}-cell, .${P}-body, .${P}-hd { transition: opacity .5s; }
-      .${P}-wrap.zoom .${P}-cell:not(.${P}-sel) { opacity: 0; }
-      .${P}-hd.off { opacity: 0; }
-      .${P}-wrap.lit .${P}-body { opacity: .16; }
-      .${P}-wrap.lit .${P}-cellr { opacity: .5; }
-      .${P}-wrap.lit .${P}-halo { opacity: 1; r: 27px; }
-      .${P}-wrap.lit .${P}-mdot { r: 20px; }
+      .${P} .${P}-lb.gr { fill: var(--u-green-ink); }
+      .${P} .${P}-lb { font: 400 44px/1 var(--sans); fill: var(--u-ink); paint-order: stroke; stroke: var(--u-canvas); stroke-width: 10px; stroke-linejoin: round; }
+      .${P}-wall { fill: var(--u-canvas); stroke: var(--u-ink); stroke-width: 3; stroke-linejoin: round; }
+      .${P}-roof { stroke: var(--u-ink); stroke-width: 3; stroke-linejoin: round; }
+      .${P}-roof.copilot { fill: var(--u-purple); } .${P}-roof.claude { fill: var(--u-orange); }
+      .${P}-roof.codex { fill: var(--u-rule); } .${P}-roof.pi { fill: var(--u-ink); }
+      .${P}-shield { fill: var(--u-ink); }
+      .${P}-belt { stroke: var(--u-ink); stroke-width: 5; stroke-linecap: round; }
+      .${P}-roll { fill: none; stroke: var(--u-ink-3); stroke-width: 9; stroke-linecap: round; stroke-dasharray: 0 16; }
+      .${P}-tok circle { fill: var(--u-canvas); stroke: var(--u-ink); stroke-width: 3; }
+      .${P}-tok, .${P}-tok g { fill: var(--u-ink); }
+      .${P}-tok { transition: transform .5s cubic-bezier(.5,0,.8,.6), opacity .2s; }
+      .${P}-door { fill: var(--u-green); }
+      .${P}-person { fill: var(--u-canvas); }
+      .${P}-mg { opacity: 0; transform: translateY(34px) scale(.4); transform-box: fill-box; transform-origin: center;
+        transition: opacity .25s, transform .4s cubic-bezier(.2,.9,.2,1.2); }
+      .${P}-mg circle { fill: var(--u-green); }
+      .${P}-mg g { fill: var(--u-canvas); }
+      .${P}-bld { transition: opacity .6s; }
+      .${P}-wrap.lit .${P}-bld { opacity: .38; }
+      .${P}-wrap.lit .${P}-tok { transform: translateX(40px); opacity: 0; transition-delay: var(--d), calc(var(--d) + .35s); }
+      .${P}-wrap.lit .${P}-mg { opacity: 1; transform: none; transition-delay: calc(var(--d) + .5s); }
+      .${P}-wrap.lit .${P}-roll { animation: ${P}-roll 1.5s cubic-bezier(.4,0,.2,1); animation-delay: var(--d); }
+      @keyframes ${P}-roll { from { stroke-dashoffset: 48; } to { stroke-dashoffset: 0; } }
+      .${P}-fac { transition: transform 1s cubic-bezier(.6,0,.3,1), opacity .5s; }
+      .${P}-pop { transform: scale(.7, 0); transition: transform .45s cubic-bezier(.2,.9,.2,1.15); }
+      .${P}-pop.on { transform: none; }
       .${P}-rv { opacity: 0; transition: opacity .35s; }
       .${P}-rv.on { opacity: 1; }
-      .${P}-inst *, .${P}-inst *::before { transition: none !important; }
+      .${P}-inst * { transition: none !important; animation: none !important; }
       @media (prefers-reduced-motion: reduce) { .${P} * { transition: none !important; animation: none !important; } }
     `;
     if (!document.getElementById(`${P}-css`)) document.head.append(h("style", { id: `${P}-css` }, CSS));
 
-    // ----- 16 illustrative repos: agent reviewers (1–4, columns) × coding engine (rows; the four gh-aw engines) -----
-    const ENGS = ["copilot", "claude", "codex", "pi"];
-    const GENES = [];
-    for (let r = 0; r < 4; r++) for (let c = 0; c < 4; c++) GENES.push({ rev: c + 1, eng: ENGS[r] });
-    const PAR = 1;          // the prompt's first factory: Copilot, 2 reviewers
-    const SEL = 4 + 2;      // the close-up: Claude, 3 reviewers
-    const GX = 300, GY = 352, CW = 390, RH = 140, CH = 124;
-    const cellXY = i => [GX + (i % 4) * CW, GY + (i >> 2) * RH];
-    // one factory in cell units (370 × 118)
-    const MY = 62, RS = 27;
-    const layout = g => {
-      const n = [{ id: "intent", x: 32, y: MY, r: 11 }, { id: "code", x: 110, y: MY, r: 18 }, { id: "pr", x: 188, y: MY, r: 11 }];
-      for (let j = 0; j < g.rev; j++) n.push({ id: `r${j}`, x: 266, y: MY + (j - (g.rev - 1) / 2) * RS, r: 11 });
-      n.push({ id: "merge", x: 340, y: MY, r: 15 });
-      const by = Object.fromEntries(n.map(o => [o.id, o]));
-      const e = [["intent", "code"], ["code", "pr"]];
-      for (let j = 0; j < g.rev; j++) e.push(["pr", `r${j}`], [`r${j}`, "merge"]);
-      return { n, by, e };
-    };
-    const ICON = { intent: ["issue", "db"], pr: ["pr", "dk"] };
-    // a factory drawn at (ox, oy) in cell units; returns [body parts in reveal order, merge group]
-    const factory = (g, ox, oy) => {
-      const L = layout(g);
-      const wires = L.e.map(([a, b]) => {
-        const A = L.by[a], B = L.by[b], d = Math.hypot(B.x - A.x, B.y - A.y), ux = (B.x - A.x) / d, uy = (B.y - A.y) / d;
-        return s("line", { x1: (ox + A.x + ux * (A.r + 3)).toFixed(2), y1: (oy + A.y + uy * (A.r + 3)).toFixed(2),
-          x2: (ox + B.x - ux * (B.r + 3)).toFixed(2), y2: (oy + B.y - uy * (B.r + 3)).toFixed(2), class: `${P}-wire` });
-      });
-      const node = o => {
-        const cx = ox + o.x, cy = oy + o.y;
-        if (o.id === "code") return s("g", {}, s("circle", { cx, cy, r: o.r + 2.5, class: `${P}-ring` }), aw.badge({ x: cx, y: cy, r: o.r, engine: g.eng, size: o.r * 1.1 }));
-        const [ic, hue] = ICON[o.id] || ["shieldCheck", "dp"];
-        return s("g", { class: `${P}-ic${hue}` }, s("circle", { cx, cy, r: o.r, class: `${P}-disc ${P}-${hue}` }), aw.icon(ic, cx, cy, o.r * 1.15, null));
-      };
-      const M = L.by.merge, mx = ox + M.x, my = oy + M.y;
-      const merge = s("g", {}, s("circle", { cx: mx, cy: my, class: `${P}-halo` }),
-        s("circle", { cx: mx, cy: my, r: M.r, class: `${P}-mg ${P}-mdot` }), aw.icon("person", mx, my, M.r * 1.1, "#ffffff"));
-      const body = [];
-      L.n.forEach((o, i) => { if (o.id !== "merge") body.push(node(o)); if (i > 0 && o.id !== "merge") body.push(...wires.filter((_, k) => L.e[k][1] === o.id)); });
-      body.push(...wires.filter((_, k) => L.e[k][1] === "merge"));
-      return { body, merge, L };
-    };
-    const tx = (x, y, cls, text, anchor = "middle") => s("text", { x: x.toFixed(1), y: y.toFixed(1), class: cls, "text-anchor": anchor }, text);
-    const rv = (k, at, ...kids) => s("g", { class: `${P}-rv`, "data-k": k, "data-at": Math.round(at) }, ...kids);
-    const only = (k, at, ...kids) => s("g", { class: `${P}-rv`, "data-k": k, "data-at": Math.round(at), "data-only": "1" }, ...kids);
-    // labels for a factory scaled by K with local origin mapped to screen (bx, by)
-    const NAME = e => aw.name(e);
-    const labels = (g, bx, by, K, delta) => {
-      const L = layout(g), X = o => bx + o.x * K, Y = o => by + o.y * K, top = L.by.r0;
-      const out = [
-        tx(X(L.by.intent), Y(L.by.intent) + 11 * K + 36, `${P}-lb ${P}-lbl`, "intent"),
-        tx(X(L.by.code), Y(L.by.code) - 18 * K - 22, `${P}-lb ${P}-lp`, `${NAME(g.eng)} codes`),
-        tx(X(L.by.pr), Y(L.by.pr) + 11 * K + 36, `${P}-lb`, "pull request"),
-        tx(X(top), Y(top) - 11 * K - 22, `${P}-lb ${P}-lp`, g.rev > 1 ? `${g.rev} agent reviewers` : "1 agent reviewer"),
-        tx(X(L.by.merge), Y(L.by.merge) + 15 * K + 36, `${P}-lb ${P}-lg`, "person merges"),
-      ];
-      if (delta) out.push(
-        tx(X(L.by.code), Y(L.by.code) - 18 * K - 52, `${P}-dl`, "swapped engine"),
-        tx(X(top), Y(top) - 11 * K - 52, `${P}-dl`, "+1 reviewer"),
-        tx(X(L.by.merge), Y(L.by.merge) + 15 * K + 66, `${P}-dl ${P}-dlg`, "unchanged"));
-      return out;
-    };
+    // ----- 16 illustrative repos: the four gh-aw engines (roof and sign) x 1-4 agent reviewers (one storey each), shuffled -----
+    const REPOS = [
+      ["claude", 2], ["pi", 4], ["copilot", 1], ["codex", 3], ["claude", 4], ["pi", 1], ["copilot", 3], ["codex", 2],
+      ["copilot", 2], ["pi", 3], ["claude", 3], ["codex", 1], ["copilot", 4], ["claude", 1], ["pi", 2], ["codex", 4]];
+    const FIRST = 8, OTHER = 10;       // the prompt's first factory, and the one it is compared with
+    const ROW = [{ x: 126, base: 582, pitch: 226 }, { x: 262, base: 922, pitch: 208 }];
+    const UNIT = .95;
+    const HALL = 84, STOREY = 40, WIDTH = { copilot: 122, claude: 108, codex: 116, pi: 102 };
+    const home = i => { const r = ROW[i >> 3]; return [r.x + (i % 8) * r.pitch, r.base, UNIT]; };
+    const put = (x, y, k) => `translate(${x}px, ${y}px) scale(${k})`;
 
-    // ----- the grid: every cell is one repo's factory -----
-    const K = 3, CX = 186, FOCUS = [960, 670];
-    const T = (i, k) => { const [x, y] = cellXY(i); return [FOCUS[0] - k * (x + CX), FOCUS[1] - k * (y + MY)]; };
-    const FOLD = 1000, BUD0 = 1200, BUD = 2000;
-    const order = GENES.map((_, i) => i).filter(i => i !== PAR).sort((a, b) => {
-      const d = i => Math.hypot((i % 4) - (PAR % 4), (i >> 2) - (PAR >> 2));
-      return d(a) - d(b) || a - b;
+    const roofD = (eng, w, y) => {
+      const L = -w / 2, R = w / 2;
+      if (eng === "copilot") return `M${L} ${y}v-40l${w / 3} 26v-26l${w / 3} 26v-26l${w / 3} 26V${y}Z`;
+      if (eng === "claude") return `M${L - 8} ${y}L-22 ${y - 28}V${y - 50}H-4V${y - 41}L0 ${y - 44}L${R + 8} ${y}Z`;
+      if (eng === "codex") return `M${L} ${y}A${R} 42 0 0 1 ${R} ${y}Z`;
+      return `M${L} ${y}v-16h26v-28h16v28h12v-28h16v28H${R}V${y}Z`;
+    };
+    // One factory, origin at the middle of its base: the engine's hall on top, one inspection storey per reviewer below it.
+    const factory = ([eng, rev]) => {
+      const w = WIDTH[eng], top = -rev * STOREY - HALL;
+      return s("g", {},
+        s("path", { d: roofD(eng, w, top), class: `${P}-roof ${eng}` }),
+        s("rect", { x: -w / 2, y: top, width: w, height: HALL, class: `${P}-wall` }),
+        aw.badge({ x: 0, y: top + HALL / 2, r: 31, engine: eng, size: 34 }),
+        Array.from({ length: rev }, (_, j) => s("g", { class: `${P}-shield` },
+          s("rect", { x: -w / 2, y: -(j + 1) * STOREY, width: w, height: STOREY, class: `${P}-wall` }),
+          aw.icon("shieldCheck", 0, -(j + .5) * STOREY, 30, null))));
+    };
+    // Every factory has its own belt, pull request and merge door; nothing is shared.
+    const TOK_X = 80, DOOR = 119, DW = 46, DH = 82;
+    const exit = i => s("g", { style: `--d:${300 + i * 110}ms` },
+      s("line", { x1: -64, x2: DOOR + DW / 2 + 2, y1: 0, y2: 0, class: `${P}-belt` }),
+      s("line", { x1: -58, x2: DOOR + DW / 2 - 4, y1: 11, y2: 11, class: `${P}-roll` }),
+      s("g", { class: `${P}-tok` }, s("circle", { cx: TOK_X, cy: -18, r: 15 }), aw.icon("pr", TOK_X, -18, 18, null)),
+      s("path", { d: `M${DOOR - DW / 2} 0V${20 - DH}a20 20 0 0 1 20 -20H${DOOR + DW / 2 - 20}a20 20 0 0 1 20 20V0Z`, class: `${P}-door` }),
+      s("g", { class: `${P}-person` }, aw.icon("person", DOOR, -DH / 2 + 3, 40, null)),
+      s("g", { class: `${P}-mg` }, s("circle", { cx: DOOR, cy: -DH - 27, r: 22 }), aw.icon("merge", DOOR, -DH - 27, 26, null)));
+
+    const tx = (x, y, cls, text, anchor = "start") => s("text", { x, y, class: cls, "text-anchor": anchor }, text);
+    const rv = (k, at, ...kids) => s("g", { class: `${P}-rv`, "data-k": k, "data-at": at }, ...kids);
+    const only = (k, at, ...kids) => s("g", { class: `${P}-rv`, "data-k": k, "data-at": at, "data-only": "1" }, ...kids);
+
+    const GROW = 1800, RISE = 300;
+    const facs = REPOS.map((r, i) => {
+      const first = i === FIRST, other = i === OTHER;
+      return s("g", { class: `${P}-fac`, style: `transform:${put(...home(i))}` },
+        s("g", { class: `${P}-rv ${P}-pop`, "data-k": first ? 1 : other ? 2 : 3, "data-at": first ? 500 : other ? 900 : 700 + ((i * 7) % 16) / 15 * GROW },
+          exit(i), s("g", { class: `${P}-bld` }, factory(r))));
     });
-    let parentF = null, parentN = 0;
-    const cells = GENES.map((g, i) => {
-      const [x, y] = cellXY(i);
-      const f = factory(g, x, y);
-      const rect = s("rect", { x, y, width: CW - 20, height: CH, rx: 14, class: `${P}-cellr` });
-      if (i === PAR) {
-        const parts = [...f.body, f.merge].map((el, k) => rv(1, 400 + k * 110, el));
-        parentN = parts.length;
-        parentF = s("g", { class: `${P}-move` }, s("g", { class: `${P}-body` }, parts.slice(0, -1)), parts[parts.length - 1]);
-        return s("g", { class: `${P}-cell` }, s("g", { class: `${P}-body` }, rv(2, FOLD, rect)), parentF);
-      }
-      const at = BUD0 + BUD * Math.sqrt(order.indexOf(i) / (order.length - 1));
-      return rv(2, at, s("g", { class: `${P}-cell${i === SEL ? ` ${P}-sel` : ""}` }, s("g", { class: `${P}-body` }, rect, ...f.body), f.merge));
-    });
-    const wrap = s("g", { class: `${P}-wrap ${P}-move` }, cells);
-    const [px0, py0] = T(PAR, K);
-    const bigT = `translate(${px0.toFixed(1)}px, ${py0.toFixed(1)}px) scale(${K})`;
-    const [zx0, zy0] = T(SEL, K);
-    const zoomT = `translate(${zx0.toFixed(1)}px, ${zy0.toFixed(1)}px) scale(${K})`;
-    const LBL1_AT = 400 + parentN * 110 + 100;
-    const bigLabels = only(1, LBL1_AT, ...labels(GENES[PAR], FOCUS[0] - K * CX, FOCUS[1] - K * MY, K, false));
-    const [sx0, sy0] = cellXY(SEL);
-    const zoomLabels = only(3, 1050, ...labels(GENES[SEL], FOCUS[0] - K * CX, FOCUS[1] - K * MY, K, true),
-      tx(zx0 + K * sx0 + 30, zy0 + K * sy0 + 44, `${P}-dl`, "Claude · 3 reviewers, up close", "start"));
-    const heads = s("g", { class: `${P}-hd` },
-      rv(2, FOLD, ...[1, 2, 3, 4].map(n => tx(GX + (n - 1) * CW + (CW - 20) / 2, 330, `${P}-col`, n > 1 ? `${n} reviewers` : "1 reviewer"))),
-      ...ENGS.map((e, r) => {
-        const cy = GY + r * RH + MY;
-        return rv(2, FOLD + 150 * r, s("circle", { cx: 100, cy, r: 24.5, class: `${P}-ring` }), aw.badge({ x: 100, y: cy, r: 22, engine: e, size: 24 }),
-          tx(138, cy + 10, `${P}-eng`, NAME(e), "start"));
-      }));
-    const tag = s("g", {}, s("rect", { x: 1466, y: 244, width: 390, height: 40, rx: 6, class: `${P}-tagr` }),
-      tx(1661, 271, `${P}-tag`, "Illustrative · 16 repos"));
-    const peak = rv(4, 1300, s("text", { x: GX, y: 972, class: `${P}-peak` }, "Engines and reviewers vary. ", s("tspan", { class: `${P}-pe` }, "A person still merges.")));
+    const wrap = s("g", { class: `${P}-wrap` }, facs);
+
+    const BIG = [470, 884, 2.5], PAIR = [[330, 920, 2.1], [1170, 920, 2.1]];
+    // Labels sit beside a factory drawn at (x, base, k), level with the part they name.
+    const beside = ([x, y, k], [, rev], lines) => lines.map((l, j) => tx(x + k * (DOOR + DW / 2) + 30,
+      y - k * [rev * STOREY + HALL / 2, (rev - .5) * STOREY, 18][j] + 15, `${P}-lb${j === 2 ? " gr" : ""}`, l));
+    const LBL_AT = 1100;
+    const bigLabels = only(1, LBL_AT, beside(BIG, REPOS[FIRST], ["Copilot codes", "2 agent reviewers", "A person merges, every time"]),
+      tx(BIG[0] + BIG[2] * TOK_X, BIG[1] + 84, `${P}-lb`, "Pull request", "middle"));
+    const pairLabels = only(2, LBL_AT, beside(PAIR[0], REPOS[FIRST], ["Copilot", "2 reviewers", "A person merges"]),
+      beside(PAIR[1], REPOS[OTHER], ["Claude", "3 reviewers", "A person merges"]));
+    const tagText = tx(1651, 268, `${P}-tag`, "", "middle");
+    const tag = rv(1, 300, s("rect", { x: 1446, y: 238, width: 410, height: 44, rx: 6, class: `${P}-tagr` }), tagText);
     const svg = s("svg", { class: `${P}-svg`, viewBox: "0 0 1920 1080", "aria-hidden": "true", focusable: "false" },
-      heads, wrap, bigLabels, zoomLabels, tag, peak);
+      wrap, bigLabels, pairLabels, tag);
 
     // ----- the prompt: types itself, then shrinks to a command bar -----
-    const CMD = "/agentic-workflows", REST = " make me a factory for ", ELL = "…", TASK = "this repo", TASK2 = "each repo";
+    const CMD = "/agentic-workflows", REST = " make me a factory for ", ELL = "…", TASKS = ["", "this repo", "another repo", "each repo", "each repo"];
     const cmdEl = h("span", { class: `${P}-cmd` }, "");
     const restEl = h("span", {}, "");
     const taskEl = h("span", { class: `${P}-task` }, "");
     const caret = h("span", { class: `${P}-caret`, "aria-hidden": "true" });
     const prompt = h("p", { class: `${P}-prompt` }, cmdEl, restEl, taskEl, caret);
-    const TYPE_AT = 250, TYPE_MS = 42, TASK_AT = 650, TASK_MS = 60, TASK2_AT = FOLD + 200;
+    const TYPE_AT = 250, TYPE_MS = 42, TASK_AT = 650, TASK_MS = 60;
     const FULL = CMD + REST;
 
     const root = frame(`u-process ${P}`, eyebrow("Factory of factories"),
@@ -179,7 +136,7 @@ window.CracktroDeck.slide({
     const rvEls = [...root.querySelectorAll(`.${P}-rv`)];
     const typeIn = (text, el, at, ms) => text.slice(0, Math.max(0, Math.min(text.length, Math.floor((el - at) / ms))));
 
-    const STEP_END = [TYPE_AT + (FULL.length + 1) * TYPE_MS + 300, LBL1_AT + 500, BUD0 + BUD + 500, 1600, 1800];
+    const STEP_END = [TYPE_AT + (FULL.length + 1) * TYPE_MS + 300, LBL_AT + 600, LBL_AT + 600, 700 + GROW + 600, 300 + 15 * 110 + 1100];
     let step = 0, now = 0, t0 = 0, settled = true;
     const draw = () => {
       const el = settled ? Infinity : now - t0;
@@ -191,15 +148,14 @@ window.CracktroDeck.slide({
       cmdEl.textContent = CMD.slice(0, Math.min(typed, CMD.length));
       restEl.textContent = typed > CMD.length ? REST.slice(0, typed - CMD.length) : "";
       taskEl.textContent = step === 0 ? (typed > FULL.length ? ELL : "")
-        : step === 1 ? typeIn(TASK, el, TASK_AT, TASK_MS) || ELL
-        : typeIn(TASK2, el, TASK2_AT, TASK_MS) || ELL;
+        : step === LAST ? TASKS[step] : typeIn(TASKS[step], el, step === 1 ? TASK_AT : RISE, TASK_MS) || ELL;
       prompt.classList.toggle("sm", step > 0);
-      caret.style.display = step >= 2 && el > TASK2_AT + TASK2.length * TASK_MS + 400 ? "none" : "";
-      parentF.style.transform = step <= 1 ? bigT : "";
-      wrap.style.transform = step === 3 ? zoomT : "";
-      wrap.classList.toggle("zoom", step === 3);
-      heads.classList.toggle("off", step === 3);
-      wrap.classList.toggle("lit", step >= 4 && el >= 1100);
+      caret.style.display = step === LAST || step > 1 && el > RISE + TASKS[step].length * TASK_MS + 400 ? "none" : "";
+      const place = (i, at) => { facs[i].style.transform = put(...(at || home(i))); };
+      place(FIRST, step <= 1 ? BIG : step === 2 ? PAIR[0] : null);
+      place(OTHER, step <= 2 ? PAIR[1] : null);
+      tagText.textContent = step > 2 ? "Illustrative \u00b7 16 repos" : "Illustrative repos";
+      wrap.classList.toggle("lit", step === LAST);
     };
     const show = (k, still, snap) => {
       step = k;
@@ -211,10 +167,10 @@ window.CracktroDeck.slide({
       if (inst) { void slideEl.offsetWidth; slideEl.classList.remove(`${P}-inst`); }
     };
     const SAY = [
-      "The prompt shrinks to a command bar and completes: make me a factory for this repo. One repository's factory assembles, large, left to right: intent (an issue, blue), Copilot codes, a pull request, two agent reviewers (purple shields), and a person merges (a bold green dot).",
-      "The factory shrinks into one cell of a four by four grid and buds into 16 factories, one per repo, as the prompt now reads: each repo. Columns: 1, 2, 3 and 4 agent reviewers. Rows: Copilot, Claude, Codex and Pi code. No two cells match, and every one ends in the same green merge dot. Tagged: Illustrative, 16 repos.",
-      "Semantic zoom: the grid zooms into one cell, headed Claude · 3 reviewers, up close, and labels appear: Claude codes, marked swapped engine; 3 agent reviewers, marked +1 reviewer; person merges, marked unchanged.",
-      "The grid zooms back out. Every factory fades except its merge: all 16 green merge dots grow and ring at once. Below: Engines and reviewers vary. A person still merges.",
+      "The prompt shrinks to a command bar and completes: make me a factory for this repo. One large factory rises: Copilot's sign on the top floor, two agent reviewers as two inspection storeys below, and a pull request on its short belt. The belt ends at the factory's own green door with a person in it: a person merges, every time.",
+      "The prompt changes to another repo and a second factory rises beside the first. Copilot with 2 reviewers, and Claude with 3 reviewers. Each has its own green door, and at both a person merges.",
+      "The prompt changes to each repo. The two factories shrink into their places and fourteen more rise around them, sixteen in all. Roof and sign show the engine, Copilot, Claude, Codex or Pi; storeys count the agent reviewers, one to four. No two match, but each has its own green door with a person. Tagged: Illustrative, 16 repos.",
+      "The buildings quiet and all sixteen merge: one after another, each pull request goes through its own factory's green door and a green merge mark appears above it. Sixteen merges, a person at every door.",
     ];
     const st = stepper(LAST, {
       onStep: (k, n, o) => show(k, o.direction < 0 || o.instant || window.CracktroDeck.reducedMotion(), how(k, n, o) === "enter"),
@@ -224,7 +180,7 @@ window.CracktroDeck.slide({
       id: "factory-of-factories",
       group: "scale",
       notes:
-        "What: One prompt, \"/agentic-workflows make me a factory for this repo\", builds a factory: intent, Copilot codes, a pull request, two agent reviewers, a person merges. It buds into 16 illustrative repos (1 to 4 reviewers across, Copilot, Claude, Codex or Pi down); zoom into Claude with 3 reviewers to see what changed and what did not; then all 16 merge dots light at once.\nWhy: Copies are not clones: each repo tunes its factory (engine, number of reviewers), but the human merge is the one step every variant keeps.\nWhen: After the copying point in the band opener. Read the prompt aloud, let the grid bud, zoom on one cell, then pause on the lit merge dots before handing off to campaigns that coordinate many factories.",
+        "What: One prompt, \"/agentic-workflows make me a factory for this repo\", builds a factory: Copilot codes, two agent reviewers inspect, a pull request rides a belt to the factory's own green door where a person merges. For another repo the same prompt gives Claude with three reviewers. Then 16 illustrative repos (every mix of four engines and 1 to 4 reviewers): roof and sign show the engine, storeys count the reviewers. Last, all 16 pull requests go through their own doors. The doors are identical because the rule is: each repo keeps its own human merge.\nWhy: Copies are not clones: each repo tunes its factory (engine, number of reviewers), but the human merge is the one step every variant keeps.\nWhen: After the copying point in the band opener. Read the prompt aloud, compare the two factories, let the street rise, then pause on the sixteen merges before handing off to campaigns that coordinate many factories.",
       el: root,
       ...st,
       remaining() { return settled ? 0 : Math.max(0, STEP_END[step] - (now - t0)); },

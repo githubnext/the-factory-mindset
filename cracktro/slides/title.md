@@ -3,13 +3,14 @@
 #### Summary
 
 THE FACTORY MINDSET introduces the talk; the action heading states the point: turn intent into reviewed changes by
-building the factory. Below, example intent cards ride a conveyor past an agentic workflow that proposes a change,
-through a pull-request gate for checks, review and merge, and toward example merged changes. The final frame holds
-with checks and review passed and merge still open. This is a conceptual illustration, not measured output.
+building the factory. One factory silhouette is mostly its pull-request gate, and a person stands in it. A ragged card
+labelled Intent rides the belt in on the left and stops in front of the reviewer; checks pass, the reviewer raises an
+approval, the card goes crisp, and it leaves on the right as one green Merged card. The next ragged intent then waits in
+the doorway. This is a conceptual illustration, not measured output.
 
 #### Keywords
 
-title, factory mindset, GitHub Agentic Workflows, GitHub Universe, opening, conveyor, intent, proposed change, pull request review, merged changes
+title, factory mindset, GitHub Agentic Workflows, GitHub Universe, opening, factory silhouette, conveyor, intent, pull request review, merged change
 
 #### Captions
 
@@ -18,7 +19,7 @@ title, factory mindset, GitHub Agentic Workflows, GitHub Universe, opening, conv
 
 #### Reading
 
-[{"type":"text","text":"Conceptual illustration: example intent cards move along a conveyor past an agentic workflow that proposes changes, through a pull-request gate labelled checks, review and merge, toward example merged changes. The final gate has passed checks and review but is still awaiting merge. Heading: turn intent into reviewed changes; build the factory."}]
+[{"type":"text","text":"Conceptual illustration: one large factory silhouette on a conveyor belt under the wordmark THE FACTORY MINDSET. A ragged, tilted card labelled Intent enters the door on the left. A purple-framed pull-request gate fills most of the building. Inside it a checks light is green and a person holds up a green review approval; the ragged card goes crisp when they do. One crisp green card labelled Merged leaves on the right. Heading: turn intent into reviewed changes; build the factory."}]
 
 #### Visualization
 

@@ -1,4 +1,4 @@
-### Assume the agent is hijacked. It still cannot write. {#safety-and-control}
+### Assume the agent is hijacked. It still cannot write directly. {#safety-and-control}
 
 #### Notes
 
@@ -8,8 +8,9 @@ illustrative
 
 An agentic workflow is Markdown that declares intent and guardrails, run by GitHub Actions, with the agent in a sandbox.
 Every run is designed as if the agent were already hijacked: only trusted input reaches it (IN), it runs with no secrets
-and only allowlisted hosts (RUN), and its only writes are declared, scanned requests that a separate job applies (OUT).
-One injected comment is stopped at each boundary while a declared pull request gets out for review.
+and only allowlisted hosts (RUN), and it cannot write directly: it proposes declared, scanned requests that a separate job applies (OUT).
+One attack bounces off each wall while a declared pull request gets out through a single slot for review. Defense in
+depth, not a guarantee.
 
 #### Keywords
 
@@ -28,27 +29,27 @@ red teaming, illustrative
 
 #### Steps
 
-- IN: the maintainer's issue reaches the agent; the stranger's injected comment is stopped at the sandbox wall,
-  filtered as an untrusted author. The Markdown line min-integrity: approved lights up.
-- RUN: assume it got in and the agent is hijacked; its call to attacker.example is stopped at the sandbox floor: no
-  secrets to steal, host not allowlisted. The Markdown line network: defaults lights up.
-- OUT: the hijacked agent's push to main is stopped, not declared; a declared pull request leaves through safe outputs,
-  is scanned, and a separate write job holding the token opens it for review. The Markdown line create-pull-request
-  lights up. Once the pull request lands: before the run, the compiler checks it; after, a red team keeps attacking.
+- IN: a thick wall slides in on the left; the stranger's injected comment hits it and bounces off, filtered as an
+  untrusted author. The Markdown line min-integrity: approved sets this wall.
+- RUN: assume it got in anyway; a thick floor and lid close around the hijacked agent with no secrets inside, and its
+  call to attacker.example bounces off the floor, not allow-listed. The Markdown line network: defaults sets this wall.
+- OUT: the last thick wall closes on the right with one slot; the push to main bounces off, not declared, while a
+  declared pull request passes through the slot, is scanned, and a separate write job holding the token opens it for
+  review. The Markdown line create-pull-request sets this wall.
 
 #### Reading
 
-[{"type": "text", "text": "Illustrative run. Heading: Assume the agent is hijacked. It still cannot write. Left, a Markdown file holds the intent and guardrails: on: issues; tools: github with min-integrity: approved; network: defaults; safe-outputs: create-pull-request; then the task, Fix the bug in the issue. It is compiled to a GitHub Actions workflow, which runs it. Inside Actions, the agent works in a green sandbox, a controlled environment, with three boundaries."}, {"type": "table", "caption": "One injected instruction, three boundaries", "columns": ["Boundary", "Guardrail in the Markdown", "Injected instruction", "Trusted work"], "rows": [["IN: what the agent reads", "min-integrity: approved", "Stopped: a stranger's comment is filtered as an untrusted author", "The maintainer's issue reaches the agent"], ["RUN: what the agent holds", "network: defaults", "Stopped: no secrets to steal, attacker.example not allowlisted", "The agent works in the sandbox"], ["OUT: what the agent writes", "safe-outputs: create-pull-request", "Stopped: push to main is not declared", "A declared, scanned pull request is applied by a separate write job that holds the token"]]}, {"type": "text", "text": "Before the run, the compiler checks the workflow; after it, a red team keeps attacking the design."}]
+[{"type": "text", "text": "Illustrative run; defense in depth, not a guarantee. Heading: Assume the agent is hijacked. It still cannot write directly. A large orange robot, the hijacked agent, sits in a sandbox on GitHub Actions while three thick walls close around it, one per step. Each wall is set by one line of the workflow's Markdown, and one attack bounces off each wall."}, {"type": "table", "caption": "One injected instruction, three walls", "columns": ["Wall", "Guardrail in the Markdown", "Injected instruction", "Trusted work"], "rows": [["IN: what the agent reads", "min-integrity: approved", "Stopped: a stranger's comment is filtered as an untrusted author", "A maintainer's issue reaches the agent (not drawn)"], ["RUN: what the agent holds", "network: defaults", "Stopped: no secrets inside, attacker.example not allow-listed", "The agent works in the sandbox"], ["OUT: what the agent writes", "safe-outputs: create-pull-request", "Stopped: push to main is not declared", "A declared, scanned pull request passes the one slot and is applied by a separate write job that holds the token"]]}, {"type": "text", "text": "The rest of the example Markdown is on: issues, tools: github, and the task, Fix the bug in the issue. It is compiled to a GitHub Actions workflow. Before the run, the compiler checks the workflow; after it, a red team keeps attacking the design."}]
 
 #### Visualization
 
 slide-type: diagram
 narrative-pattern: journey, contrast
-techniques: custom:boundary-map, flow-diagram
-composition: nested
+techniques: illustration, custom:boundary-map
+composition: single
 animation: progressive-reveal, staged-transition
 devices: annotation, highlight, direct-labels
-continuity: picks up #controlled-explosions (cylinder wall becomes the sandbox, valves become safe outputs) and shows how gh-aw builds it; hands off to #starts-with-a-prompt, which shows how the process becomes repeatable
+continuity: picks up #controlled-explosions (cylinder wall becomes the vault, valves become the one slot) and shows how gh-aw builds it; hands off to #starts-with-a-prompt, which shows how the process becomes repeatable
 
 #### Rank
 

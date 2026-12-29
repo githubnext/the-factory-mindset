@@ -1,9 +1,9 @@
 ---
 name: cracktro-refresh-ready-for-review
-description: Recompute the measured data on the cracktro "Agents play the review rounds, so a person steps in once." slide and update its deck file.
+description: Recompute the measured data on the cracktro "Let agents play the review rounds. Aim for one human step." slide and update its deck file.
 ---
 
-# Refresh "Agents play the review rounds, so a person steps in once."
+# Refresh "Let agents play the review rounds. Aim for one human step."
 
 Host plan for slide `#ready-for-review` in `cracktro/`. It reuses the skill's read-only helper
 `.agents/skills/cracktro/refresh/pr-review-squared.mjs` (same signals as the gh-aw slide `#pull-request-review-squared`
@@ -17,17 +17,17 @@ it was remade from). Load `.agents/skills/cracktro/SKILL.md` first. Edit `crackt
 | `.github/workflows/pr-code-quality-reviewer.md` | `github/gh-aw` | agent reviewer on ready for review | reviews with footer `🔎 *Code quality review by` |
 | `.github/workflows/mattpocock-skills-reviewer.md` | `github/gh-aw` | agent reviewer on ready for review | reviews with footer `🧠 *Reviewed using Matt Pocock` |
 | `.github/workflows/test-quality-sentinel.md` | `github/gh-aw` | agent reviewer on ready for review | reviews with footer `🧪 *Test quality analysis by` |
-| `.github/workflows/pr-sous-chef.md` | `github/gh-aw` | PR Sous Chef node and its feedback loop (nudges Copilot to apply the reviews) | `@copilot` comments with marker `gh-aw-workflow-call-id: github/gh-aw/pr-sous-chef` |
-| Copilot coding agent (not a workflow) | `github/gh-aw` | applies the reviews | PR commits with first author `Copilot` after the first nudge |
+| `.github/workflows/pr-sous-chef.md` | `github/gh-aw` | PR Sous Chef node and its feedback loop (asks Copilot to address the reviews; the loop is illustrative) | `@copilot` comments with marker `gh-aw-workflow-call-id: github/gh-aw/pr-sous-chef` |
+| Copilot coding agent (not a workflow) | `github/gh-aw` | addresses the reviews | PR commits with first author `Copilot` after the first nudge |
 
 ## 1. Slide
 
 - File: `cracktro/deck/ready-for-review.js` (CSS prefix `s-rfr-`, group `review`). Both rallies (before lane, agents-first
   lane, round counts 4 and 1, five reviewer rail, three passes) are illustrative and have no data; do not touch them.
 - Measured data lives in that file only:
-  1. `const peak = rv(4, ...)`: the big number `"1.8 h"` (`s-rfr-num`), the two `s-rfr-src` lines
-     (`MEASURED · github/gh-aw PRs merged 15 Oct – 13 Nov 2026 · snapshot 14 Nov 2026`,
-     `n = 678 agent-reviewed PRs · one repository · no baseline without agents, not a controlled comparison`); the
+  1. `const measured = rv(4, ...)`: the number `"1.8 h"` (`s-rfr-num`), the two `s-rfr-src` lines
+     (`Measured: github/gh-aw PRs merged 15 Oct – 13 Nov 2026 · snapshot 14 Nov 2026 · n = 678 agent-reviewed PRs`,
+     `One repository · no baseline without agents, not a controlled comparison`); the
      secondary counts (938 of 1,263 checked, 1,337 reviews, 965 Copilot fix commits) live only in `notes` and the
      slide Reading, not on stage.
   2. `SAY[4]`: repeats the median, n, window and snapshot.
@@ -73,8 +73,8 @@ When rolling the window, use the helper's numbers for everything and say so in t
 ## 5. Update steps
 
 1. Run the query for the new window; keep `/tmp/rfr.json`.
-2. Big number: `readyToMergeHours.median`, one decimal + ` h` (`"1.8 h"`). If it reaches two digits, check the lede at
-   x 560 still clears the number (run overflow.mjs).
+2. Measured number: `readyToMergeHours.median`, one decimal + ` h` (`"1.8 h"`). The lede follows it in the same text
+   line, so it moves with the number.
 3. Source lines: window `D Mon – D Mon YYYY`, snapshot date, `n = <readyToMergeHours.n>`. Keep the caveat
    `One repository, not a controlled comparison`.
 4. Footnote: `checked` of `merged`, `reviews.total`, `fixCommits`, thousands comma.
@@ -94,7 +94,7 @@ node .agents/skills/cracktro/verify/overflow.mjs <url> ready-for-review
 node .agents/skills/cracktro/verify/shoot.mjs <url> ready-for-review --theme light --out "$TMPDIR/rfr"
 ```
 
-- Final step: the number, lede and source lines do not overlap Mona or the deck chrome bottom-left.
+- Final step: the number, lede and source lines stay under the divider and clear of the deck chrome bottom-left.
 - Stop the preview server afterwards.
 
 ## 7. Pitfalls
@@ -130,7 +130,7 @@ node .agents/skills/cracktro/verify/shoot.mjs <url> ready-for-review --theme lig
     ],
     "problem": "Human reviewers spend their attention on drafts that still have nits, missing tests and unaddressed comments.",
     "outcome": "A person reviews a pull request that agents have already reviewed and fixed, with the evidence attached.",
-    "mechanism": "Marking a draft pull request ready for review changes its state to ready and triggers agentic reviewer workflows in parallel; PR Sous Chef takes their reviews and gets them applied (in gh-aw it nudges the Copilot coding agent), then sends the pull request back to the reviewers for another pass until it converges, before a person merges.",
+    "mechanism": "Marking a draft pull request ready for review changes its state to ready and triggers agentic reviewer workflows in parallel; PR Sous Chef asks the Copilot coding agent to address their reviews; in the picture agents then recheck the fixes until the pull request converges, before a person merges.",
     "beneficiaries": "Maintainers and reviewers who merge pull requests; contributors whose pull requests merge sooner.",
     "success": [
       "Most merged pull requests are checked by agents before a person merges them",
@@ -144,6 +144,10 @@ node .agents/skills/cracktro/verify/shoot.mjs <url> ready-for-review --theme lig
       {
         "when": "by github/gh-aw@030f5fb",
         "change": "Grumpy Code Reviewer and PR Nitpick Reviewer consolidated into one PR Code Quality Reviewer"
+      },
+      {
+        "when": "2026-12-29",
+        "change": "4 against 1 made the largest marks; tables with nets added; the bracket removed and the measured 1.8 h reduced to a ruled-off line"
       }
     ]
   },
@@ -192,7 +196,7 @@ node .agents/skills/cracktro/verify/shoot.mjs <url> ready-for-review --theme lig
       "transformation",
       "prevention"
     ],
-    "thesis": "Agents play the review rounds between reviewers and PR Sous Chef, so a person steps in once, on a clean PR; on gh-aw, ready for review to merge took a median 1.8 h (no baseline without agents).",
+    "thesis": "Let agents play the review rounds between reviewers and PR Sous Chef, and aim for one human step on a clean PR; on gh-aw, ready for review to merge took a median 1.8 h (no baseline without agents).",
     "structure": "tension",
     "techniques": [
       "juxtaposition",
@@ -215,7 +219,7 @@ node .agents/skills/cracktro/verify/shoot.mjs <url> ready-for-review --theme lig
         "visual": "bottom lane: the same PR pill flips from dashed grey Draft to solid green Ready; Show evidence opens the ready_for_review trigger"
       },
       {
-        "assertion": "Agents play the rounds: reviewers and PR Sous Chef trade the PR until it converges.",
+        "assertion": "In this picture agents play the rounds: reviewers and PR Sous Chef trade the PR until it converges.",
         "evidence": [
           "e1",
           "e5",
@@ -224,7 +228,7 @@ node .agents/skills/cracktro/verify/shoot.mjs <url> ready-for-review --theme lig
         "visual": "purple rally between 5 agent reviewers and PR Sous Chef rails, three passes, converged tick; human counter stays 0"
       },
       {
-        "assertion": "A person steps in once, on a clean pull request.",
+        "assertion": "The goal: a person steps in once, on a clean pull request.",
         "evidence": [
           "e5"
         ],
@@ -236,7 +240,7 @@ node .agents/skills/cracktro/verify/shoot.mjs <url> ready-for-review --theme lig
           "e2",
           "e3"
         ],
-        "visual": "blue bracket from the Ready pill to Mona; one accented number with source, n, window and caveat"
+        "visual": "one small line under a divider, separate from the rallies: 1.8 h with source, n, window and caveat; 4 and 1 stay the largest marks"
       }
     ],
     "limits": [
@@ -244,6 +248,8 @@ node .agents/skills/cracktro/verify/shoot.mjs <url> ready-for-review --theme lig
       "no measured baseline without agent review: the before lane and its four human rounds are illustrative, not a measured comparison",
       "the five reviewer lanes are illustrative; gh-aw runs three reviewer workflows at the pinned commit",
       "the three review passes are illustrative; in gh-aw PR Sous Chef nudges the Copilot coding agent rather than editing the PR itself",
+      "the recheck loop is illustrative: at 030f5fb the code quality reviewer runs on ready_for_review or a slash command, not after each fix",
+      "human touches were not counted; one human step is the goal, not a finding",
       "the x axis counts review rounds, not time"
     ]
   },
@@ -345,7 +351,7 @@ node .agents/skills/cracktro/verify/shoot.mjs <url> ready-for-review --theme lig
       "stars": 11,
       "name": "Review rally",
       "metaphor": "table-tennis rally",
-      "mechanics": "two juxtaposed rallies on one grid of review rounds: before, the PR bounces between author and a human, Mona popping up at every return; agents first, the same PR flips Draft to Ready and rallies between agent reviewers and PR Sous Chef until it converges, then a single Mona; counters read 4 vs 1 human touches; a bracket lands the measured 1.8 h median",
+      "mechanics": "two juxtaposed rallies on one grid of review rounds: before, the PR bounces between author and a human, Mona popping up at every return; agents first, the same PR flips Draft to Ready and rallies between agent reviewers and PR Sous Chef until it converges, then a single Mona; counters read 4 vs 1 human touches; a small ruled-off line gives the measured 1.8 h median",
       "scores": {
         "intent": 3,
         "mapping": 3,
@@ -399,17 +405,22 @@ node .agents/skills/cracktro/verify/shoot.mjs <url> ready-for-review --theme lig
       "composition: two lanes juxtaposed on the same grid of rounds so faces can be counted against each other",
       "animation: the ball travels the zigzag and each touch pops in when it lands",
       "revelation: the agents' lane appears only after the before rally; the single person appears last",
-      "evidence: a bracket measures ready for review to merged and lands the measured median"
+      "evidence: a ruled-off line under the rallies states the measured median"
     ]
   },
   "layout": "Side-by-side race / strike-out",
   "interaction": "press once per stage; Show evidence by the agent reviewers opens the ready_for_review trigger of gh-aw's code quality reviewer",
   "band": {
-    "id": "process",
-    "role": "How the factory reviews its own output: the pull request from #safety-and-control flips to ready, agents play the review rounds through PR Sous Chef and a person steps in once; hands off to #feedback-loops"
+    "id": "review",
+    "role": "How the factory reviews its own output: the pull request from #safety-and-control flips to ready, agents play the review rounds through PR Sous Chef, aiming for one human step; hands off to #feedback-loops"
+  },
+  "spatial": {
+    "candidate": false,
+    "reason": "The rally is back-and-forth between two sides, followed by one human touch. A side view shows each return; depth would make rounds harder to count."
   },
   "visualization": {
-    "takeaway": "Agents play the review rounds, so a person steps in once on a clean pull request: median 1.8 h from ready for review to merge on gh-aw, with no baseline without agents.",
+    "engines": { "considered": ["plot", "flow"], "reason": "Only one median was measured, so there is no distribution for plot, and the rally's rounds are illustrative, so flow widths would be false precision. The median stays a labelled number beside the rally." },
+    "takeaway": "Let agents play the review rounds and aim for one human step on a clean pull request: median 1.8 h from ready for review to merge on gh-aw, with no baseline without agents.",
     "audience": "Universe mainstage developers and engineering leaders who know pull requests and Actions, not gh-aw internals.",
     "data": "One measured median (1.8 h, n = 678) and three secondary counts (notes and reading only) for github/gh-aw PRs merged 15 Oct - 13 Nov 2026; both rallies and their round counts are illustrative.",
     "intent": [
@@ -420,7 +431,7 @@ node .agents/skills/cracktro/verify/shoot.mjs <url> ready-for-review --theme lig
       "contrast",
       "journey"
     ],
-    "inventory": "Neighbours: #review-the-process (loom opener), #feedback-loops (control loop + line chart), #aspire-qa-loops (bars inside a loop), #how-prs-land (histograms). No other rally or juxtaposed touch-count strip in the deck; big-number stays the only measured mark here."
+    "inventory": "Neighbours: #review-the-process (loom opener), #feedback-loops (control loop + line chart), #aspire-qa-loops (bars inside a loop), #how-prs-land (histograms). No other rally or juxtaposed touch-count strip in the deck; the 1.8 h line is the only measured mark here; the big 4 and 1 are illustrative counts."
   },
   "review": {
     "stage": "slide",

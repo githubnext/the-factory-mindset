@@ -1,12 +1,12 @@
-### Go Fan was edited 42 times; its own runs will now pick the next prompt. {#workflows-evolve}
+### Go Fan wasn't finished on day one: 42 edits in its first year. {#workflows-evolve}
 
 #### Summary
 
 A workflow does not have to be right on day one. Measured on gh-aw (snapshot 2 Dec 2026): Go Fan, a weekday workflow
-that reviews one Go dependency, changed through 42 commits between 29 Nov 2025 and 17 Nov 2026; eight of them are named
-behaviour changes (an editorial pick, listed in the notes). Since 15 Oct 2026 an experiment is set up to run a leaner candidate
-prompt against the current one; it wins only if its step count falls while review completeness and tool failures stay within
-their guardrails, after at least 20 runs per variant. No experiment result is shown.
+that reviews one Go dependency, changed through 42 commits between 29 Nov 2025 and 17 Nov 2026. Eight are named behaviour
+changes (an editorial pick); many others were fleet-wide changes. An A/B test added on 15 Oct 2026
+sets a leaner prompt against the current one. The leaner one wins only with at least 3 fewer steps while review
+completeness stays at or above 0.90 and tool failures at or below 5, after at least 20 runs each. No result is shown.
 
 #### Keywords
 
@@ -23,35 +23,29 @@ continuous improvement, gh-aw, measured, show evidence
 
 #### Steps
 
-- Eight of the 42 commits light up as purple dots on the trunk (close pairs rise on a stem), behaviour changes picked
-  editorially; three get short direct labels below the trunk: strict mode, cache fix, network fallback (the rest are in
-  the notes and Show evidence); the 15 Oct dot is tagged "15 Oct · A/B test added".
-- The 15 Oct 2026 dot, where the A/B test was added, is ringed; a dotted line drops into a wide panel headed "Research
-  scope (sketch) · A vs B"; a dashed pill in the gate reads "? awaiting ≥20 runs each". The trunk dims
-  to context. Row A, the current prompt, sprawls through open-ended research (an uncountable cloud of paths that fades
-  out, ending "… no cap"). Row B, a leaner prompt, has a bounded set on a dashed rail: README and 3 releases as solid
-  blocks, up to 5 searches as dashed outlines (a cap, not a count).
-- A two-post gate titled "B wins only in all 3 zones" drops in front of B's arrowhead; inside, three scales shade
-  their pass zones: steps saved ≥3 at 95% confidence, review complete ≥0.90, tool failures ≤5. No marker sits on any
-  scale: there is no result in the data.
+- Eight of the 42 slips turn purple and, one after another, each feeds a dated patch in one column, top to bottom by date,
+  from "10 Dec, recent dependencies first" to "3 Nov, economy model routing" (an editorial pick). The line above the sheet
+  reads: 8 changed how it behaves. Many others were fleet-wide changes.
+- The sheet quiets except the 15 Oct patch near the bottom, the A/B test. Two equal lines leave it and end in open circles,
+  "A: current prompt" and "B: leaner prompt", with "No result yet" below.
 
 #### Reading
 
 [
-  {"type": "text", "text": "Heading: Go Fan was edited 42 times; its own runs will now pick the next prompt. Measured on github/gh-aw (snapshot 2 Dec 2026): the git history of .github/workflows/go-fan.md holds 42 commits from 29 Nov 2025 to 17 Nov 2026, drawn as ticks on a trunk at their true days. Go Fan reviews one Go dependency every weekday."},
-  {"type": "text", "text": "Eight commits are named behaviour changes (editorial pick), drawn as purple dots; three are labelled: strict mode, cache fix, network fallback. The one on 15 Oct 2026 added an A/B test, opened below: row A, the current prompt, sprawls through open-ended research (drawn as an uncountable, fading cloud: scope, not a count) ; row B, a leaner prompt, has a bounded set: README and 3 releases as solid blocks, up to 5 searches as dashed outlines. Each needs at least 20 runs; the result is not in the data. A gate then drops in front of B with three scales whose pass zones are shaded: B wins only if it takes at least 3 fewer steps (95% confidence), review completeness stays at or above 0.90 and tool failures at or below 5; no result marker is drawn."}
+  {"type": "text", "text": "Heading: Go Fan wasn't finished on day one: 42 edits in its first year. Go Fan reviews one Go dependency every weekday. Measured on github/gh-aw (snapshot 2 Dec 2026): the git history of .github/workflows/go-fan.md holds 42 commits from 29 Nov 2025 to 17 Nov 2026. Each is drawn as a small paper slip on one large prompt sheet, top to bottom by date beside month labels; a slip's height on the sheet is its date, not the line it changed."},
+  {"type": "text", "text": "Eight commits are named behaviour changes (editorial pick). Their slips turn purple and each feeds a patch in one evenly spaced column, in date order: 10 Dec, recent dependencies first; 19 Dec, strict mode; 2 Apr, shared Go analysis import; 1 May, explicit cache; 8 May, issue output; 27 Aug, network fallback; 15 Oct, A/B test; 3 Nov, economy model routing. Many others were fleet-wide changes. Last, the 15 Oct patch opens into two equal lines that end in open circles: A, the current prompt, and B, a leaner prompt. No result yet. The rule: B wins only with at least 3 fewer steps (95% confidence) while review completeness stays at or above 0.90 and tool failures at or below 5, after at least 20 runs each."}
 ]
 
 #### Visualization
 
 slide-type: data
-analytical-intent: temporal, comparison
+analytical-intent: temporal
 narrative-pattern: journey, transformation
-techniques: timeline, custom:research-sprawl-vs-blocks
-composition: custom:ab-gate-gauges
-animation: progressive-reveal
+techniques: timeline, unit-chart, illustration
+composition: single
+animation: progressive-reveal, staged-transition
 devices: highlight, direct-labels, evidence-drill
-continuity: answers the question #week-of-daily-runs hands off (how do workflows get better?) with Go Fan's measured commit history; hands off to #delivered-is-not-adopted by asking whether anyone uses what the factory delivers
+continuity: answers the question #week-of-daily-runs hands off (how do workflows get better?) with Go Fan's measured commit history; ends on an open A/B fork and hands off to #delivered-is-not-adopted by asking whether anyone uses what the factory delivers
 
 #### Rank
 

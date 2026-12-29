@@ -5,7 +5,7 @@ description: Recheck the one measured count (gh-aw workflows on a daily schedule
 
 # Refresh "Daily small PRs overtake one giant PR."
 
-The month chart (one giant PR bar and a daily small-PR tile stack, both decaying at the same rate) is **illustrative**, labelled on stage; nothing
+The month chart (one giant PR block and a daily small-PR tile stack, both decaying at the same rate) is **illustrative**, labelled on stage; nothing
 in it is measured. The one measured value is the count of gh-aw workflows with a daily schedule, shared with
 `#week-of-daily-runs`.
 
@@ -20,7 +20,7 @@ A 15 Dec 2026 re-measure found 146 (not material; the stage keeps the snapshot s
 ## Update and validate
 
 Recount with `cracktro/refresh/week-of-daily-runs.md` (its helper prints `workflows`). If the count changes, update
-`N_DOTS` (the ribbon), the `144` label, source line, evidence `note` and notes in `cracktro/deck/subscriptions-to-goodness.js`, and
+`N_DOTS` (the marks), the `144` label, source line, evidence `note` and notes in `cracktro/deck/subscriptions-to-goodness.js`, and
 Summary, Captions and Reading in `cracktro/slides/subscriptions-to-goodness.md` together, keeping both slides in step.
 
 ```sh
@@ -62,6 +62,10 @@ node .agents/skills/cracktro/card/finish.mjs subscriptions-to-goodness --shared 
       {
         "when": "2026-12-21",
         "change": "Round 2: one idea. Every PR now decays at the same rate (old tiles fade too), the stack plateaus instead of compounding forever, and 144 became a subordinate anchor labelled schedules, not merged PRs."
+      },
+      {
+        "when": "2026-12-30",
+        "change": "Thirty dashed bars became one melting block, callouts were cut to four, and the month now shrinks and dims so the measured 144 has the last frame to itself."
       }
     ]
   },
@@ -96,6 +100,7 @@ node .agents/skills/cracktro/card/finish.mjs subscriptions-to-goodness --shared 
     ],
     "limits": [
       "The month chart is illustrative: decay rate (e^(-age/7)), one-off size (16 small PRs) and the day-nine crossover are not measured.",
+      "The crossover depends on the chosen size: under the same decay a giant PR worth 30, 60 or 100 small PRs is overtaken on day 13, 17 or 20; cumulative value breaks even on day 22 in the drawn case.",
       "The count is workflows with a daily schedule, not pull requests merged.",
       "One repository's fleet."
     ],
@@ -105,21 +110,21 @@ node .agents/skills/cracktro/card/finish.mjs subscriptions-to-goodness --shared 
         "evidence": [
           "sched"
         ],
-        "visual": "tall dashed orange bar on day one, each later bar shorter, Melts to zero"
+        "visual": "one tall orange block on day one whose top edge sinks with the days, Melts toward zero"
       },
       {
         "assertion": "Small daily PRs decay at the same rate, but the schedule refills them, so they overtake and hold steady.",
         "evidence": [
           "sched"
         ],
-        "visual": "blue stack gains one full tile a day while older tiles thin and fade; Day 9: overtaken; dotted Holds steady plateau"
+        "visual": "blue stack gains one full tile a day while older tiles thin and fade; Day 9: overtaken; Small daily PRs hold steady"
       },
       {
         "assertion": "gh-aw already runs 144 daily schedules.",
         "evidence": [
           "count"
         ],
-        "visual": "big 144 and 144 mini plateau glyphs (one per daily schedule, a blue lane like above) under a rule, labelled schedules, not merged PRs, with Show evidence"
+        "visual": "the month shrinks and dims; a very large 144 over 144 small plateau marks (one per daily schedule), labelled schedules, not merged PRs, with Show evidence"
       }
     ]
   },
@@ -128,7 +133,7 @@ node .agents/skills/cracktro/card/finish.mjs subscriptions-to-goodness --shared 
       "stars": 9,
       "name": "Same decay, one refill: melting spike vs plateau stack",
       "metaphor": "none",
-      "mechanics": "Per day a dashed orange bar (one giant PR) shrinks while a blue stack gains a full tile and thins its older tiles by the same decay; they cross on day nine and the stack plateaus; trend lines through both series form an X; then 144 mini plateau glyphs anchor the real fleet.",
+      "mechanics": "One orange block (one giant PR) melts day by day while a blue stack in front gains a full tile and thins its older tiles by the same decay; they cross on day nine and the stack plateaus; then the month dims and 144 plateau marks count the real fleet.",
       "selected": true,
       "rationale": "Beats the round-1 compounding stack because the encoding is fair (both lanes decay identically), so the plateau is an honest result rather than an assumption; keeps one idea by demoting 144 to a labelled anchor in the same tile glyph; beats the doorstep and leaky tanks because the tap/funnel image is already used by #the-steady-factory.",
       "scores": {
@@ -143,8 +148,7 @@ node .agents/skills/cracktro/card/finish.mjs subscriptions-to-goodness --shared 
       "visual": {
         "techniques": [
           "unit-chart",
-          "bar-chart",
-          "line-chart",
+          "area-chart",
           "big-number"
         ],
         "composition": "superposed",
@@ -287,13 +291,18 @@ node .agents/skills/cracktro/card/finish.mjs subscriptions-to-goodness --shared 
   "metaphor": {
     "world": "none"
   },
-  "layout": "custom: same-decay spike vs plateau unit stack over a measured anchor ribbon",
+  "layout": "custom: same-decay melting block vs plateau unit stack; the month then dims beside a large measured count",
   "interaction": "none",
   "band": {
     "id": "steady",
     "role": "Answer #freight-not-race-cars (what ships on the timetable) before #eat-the-toil says what subscriptions buy people."
   },
+  "spatial": {
+    "candidate": false,
+    "reason": "The crossover between the spike and the plateau is a height comparison at the same date. Depth would hide one series behind the other."
+  },
   "visualization": {
+    "engines": { "considered": ["dynamics", "plot"], "reason": "Stock with decay and refill is a dynamics question, but one closed-form decay rule applied to every PR is sufficient. Its values are drawn as a time chart so spike and plateau share one scale." },
     "takeaway": "Every PR decays; a daily schedule keeps refilling, so small daily PRs overtake one giant PR and hold steady.",
     "audience": "Universe developers and engineering leaders who know PRs and Actions, not gh-aw internals.",
     "data": "Illustrative month (labelled, one decay rule for every PR) plus one measured anchor: 144 daily schedules, snapshot 2026-11-17.",
@@ -305,7 +314,7 @@ node .agents/skills/cracktro/card/finish.mjs subscriptions-to-goodness --shared 
       "contrast",
       "accumulation"
     ],
-    "inventory": "#the-steady-factory uses two funnels (burst vs drip tap), so tanks/taps were rejected; #week-of-daily-runs uses a weekday x hour heat map. This slide is the only same-decay spike-vs-plateau chart."
+    "inventory": "#the-steady-factory uses two funnels (burst vs drip tap), so tanks/taps were rejected; #week-of-daily-runs uses a midnight tower that scatters into an hourly skyline. This slide is the only same-decay spike-vs-plateau chart."
   },
   "review": {
     "stage": "plan",

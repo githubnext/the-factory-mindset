@@ -4,9 +4,9 @@
 
 Opens the Transform your process band with its claim: move from replacing to weaving. The processes a team already
 runs (chat prompts, review, triage, docs, releases) are the warp on a loom and stay put; an agent is a new thread
-woven over and under them into the same cloth, not a new loom. Start from where you are, with the prompt you already
-type in chat, and weave it into review, the process every team runs and this band's worked example. The same weave
-then reaches triage, docs and releases. Band question: where do agents fit into the processes you already run?
+woven over and under them, not a new loom. Start from where you are, with the prompt you already
+type in chat, and weave it into review, a process most teams run and this band's worked example. The same weave
+then runs on across triage, docs and releases until it spans the whole loom. Band question: where do agents fit into the processes you already run?
 
 #### Keywords
 
@@ -17,11 +17,11 @@ shuttle, mindset shift, pull requests
 #### Captions
 
 - The line is safe to run. But we already have processes: chat prompts, review, triage, docs, releases. Do we throw them away and build a new loom for agents?
-- No. Those processes are the warp; they stay. Start with the prompt you already type in chat and weave it into review, which every team runs. The same weave reaches the rest.
+- No. Those processes are the warp; they stay. Start with the prompt you already type in chat and weave it into review, which most teams already run. The same weave reaches the rest.
 
 #### Reading
 
-[{"type":"text","text":"Concept picture, not data. A loom: the processes a team already runs (chat prompts, review, triage, docs, releases) are the fixed warp threads. An agent is a new thread woven over and under them into the same cloth, not a new loom. The weave starts at the prompt you already type in chat, goes through review (this band's worked example), then reaches triage, docs and releases. Band question: where do agents fit into the processes you already run?"}]
+[{"type":"text","text":"Concept picture, not data. A loom: the processes a team already runs (chat prompts, review, triage, docs, releases) are the fixed warp threads. An agent is a new thread woven over and under them, not a new loom. The weave starts at the prompt you already type in chat, goes through review (this band's worked example), then runs on across triage, docs and releases until it spans the whole loom. Band question: where do agents fit into the processes you already run?"}]
 
 #### Visualization
 

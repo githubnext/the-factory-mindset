@@ -3,28 +3,30 @@
 #### Summary
 
 Opens the Scale the factory band with its move: once one repository's factory works, copy it to the next repositories
-instead of hand-building each one. Hand-building finishes one factory at a time; copying a working factory doubles
-each generation, and every copy carries the same merge door. Copies are then tuned locally, for example the engine each
-repository picks; #factory-of-factories shows how they differ. Conceptual picture, no data; the 32 copies are a
-picture, not a count.
+instead of hand-building each one. By hand, one factory is finished and the second is still going up brick by brick;
+copying a working factory doubles each generation past a hundred, and every copy carries the same merge door. Copies are
+then tuned locally; #factory-of-factories shows how they differ. Conceptual picture, no data; the 126 copies
+(2, 4, 8, 16, 32 and 64) are a drawing choice, not a fleet count.
 
 #### Keywords
 
-scale the factory, one repo to many, copy a working factory, hand-built, factory of factories, budding, branching, doubling, many repositories, copies, local tuning, engine, merge door, not hand-built
+scale the factory, one repo to many, copy a working factory, hand-built, factory of factories, budding, branching, doubling, many repositories, copies, merge door, not hand-built
 
 #### Captions
 
 - One repository's factory now runs steadily. What about the next hundred repositories: does each team build its own from scratch?
-- That's the slow path, brick by brick. Copy the factory that already works instead; each repo then tunes its copy, and the next slide shows how much they differ.
+- That's the slow path, brick by brick. Start from the factory that already works instead: carry its workflows and its merge rule over, and let each repo tune its own. Next: how much they differ.
 
 #### Steps
 
-- The working factory buds, doubling each generation into 32 identical copies with green merge doors; the hand-builder is still on the second one.
-- Each copy takes a local tint (the engine its repo picks) while every door stays green; a legend hands off to how the copies differ.
+- The working factory buds, doubling each generation (2, 4, 8) into 14 identical copies with green merge doors; in the
+  same time the hand-builder lays one more row of bricks on the second factory.
+- Three more doublings (16, 32, 64) fill the fan: 126 copies, past the next hundred. The hand-builder lays another row,
+  still on the second one.
 
 #### Reading
 
-[{"type":"text","text":"Concept picture, not data; the 32 copies are a picture, not a count. On the left a person hand-builds a second factory brick by brick: one factory at a time. At centre one blue working factory buds into copies, doubling each generation into a fan of 32, each with the same green merge door; the hand-builder is still on the second one. Then each copy takes a local tint for the engine its repo picks while every door stays green, and a legend hands off to how the copies differ."}]
+[{"type":"text","text":"Concept picture, tagged Illustrative · not a count, not data; the 126 copies are a drawing choice, not a fleet count. On the left, by hand: one finished brick factory, and a person laying bricks on a second. At centre one blue working factory buds into copies, doubling each generation: first 2, 4 and 8, 14 copies, while the hand-builder lays one more row of bricks; then 16, 32 and 64, for 126 copies in a fan that fills the stage, each with the same green merge door. The hand-builder, one row further, is still on the second one."}]
 
 #### Visualization
 
@@ -33,7 +35,7 @@ techniques: illustration, tree-diagram
 composition: custom:radial-fan
 animation: progressive-reveal, staged-transition
 devices: direct-labels, pictograms, annotation
-continuity: opens the band after #eat-the-toil with a hand-built factory beside one working factory budding into a fan of copies, each tinted by its local engine under the same green merge door; hands "how copies differ" to #factory-of-factories, then #enterprise-campaigns rolls one campaign across them
+continuity: opens the band after #eat-the-toil with one finished and one half-built factory beside a working factory budding into a fan of 126 identical copies under the same green merge door; hands "how copies differ" to #factory-of-factories, then #enterprise-campaigns rolls one campaign across them
 
 #### Rank
 

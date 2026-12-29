@@ -7,10 +7,10 @@ illustrative
 #### Summary
 
 The first version of an agentic workflow is a spark: it runs, but it may break or waste work. Read the traces of
-past runs, change one thing and count again. In this synthetic weekly deck refresh, three pipes fetch the same pull
-requests for three charts; version two fetches once into a shared snapshot, the charts still match, and the fetch
-counter drops from three to one. Safety is never experimental: the agent stays read-only and a person reviews the
-pull request in both versions.
+past runs, change one thing and count again. In this synthetic weekly deck refresh, three trucks haul the same pile of
+pull requests, one for each chart. Version two fetches once into a shared snapshot: one truck serves all three charts,
+the charts still match, and fetches per run drop from three to one. Safety is never experimental: the agent stays
+read-only and a person reviews the pull request in both versions.
 
 #### Keywords
 
@@ -21,14 +21,16 @@ agentic workflows, version one, spark, traces, iteration, measurement, fetch onc
 - The weekly refresh runs and all three charts look right. Why touch version one at all?
 - Because it's a spark, not a finished machine. It works, but it may waste work. Safety stays fixed; everything else is up for tuning.
 - So how do you spot waste when the output looks fine?
-- Read the traces, the record of each run. Here every chart pipe made the identical request: the same week of pull requests, three times.
+- Read the traces, the record of each run. Here every chart made the identical request: the same week of pull requests, three times.
 - And how do you know version two is actually better?
 - Fetch once into a shared snapshot, check the charts still match, then count. Three fetches become one. Repeat after every change.
 
 #### Steps
 
-- The trace labels each pipe with its request: all three fetch the same pull requests from the last seven days.
-- Version two: the old pipes fade, one pipe fetches into a shared snapshot that feeds all three charts, the counter drops from 3 to 1 and the safety rail is unchanged.
+- The trace labels each truck's load: all three carry the pull requests from the last seven days, with an equals sign
+  between the trucks.
+- Version two: the three chart boards move onto one truck with one pile, the other two trucks are left as dashed outlines
+  and the line below reads 1 fetch per run, same charts.
 
 #### Reading
 
@@ -39,11 +41,11 @@ agentic workflows, version one, spark, traces, iteration, measurement, fetch onc
 slide-type: diagram
 analytical-intent: comparison
 narrative-pattern: contrast, transformation, reveal
-techniques: flow-diagram, big-number
-composition: superposed
+techniques: illustration, big-number
+composition: juxtaposed
 animation: staged-transition, ambient
 devices: direct-labels, highlight, annotation
-continuity: the v1 tag the #process opener pins on its station; compares two runs of the weekly refresh from #starts-with-a-prompt; the unchanged safety rail leads into #factory-definition
+continuity: the v1 tag the #process opener pins on its station; compares two runs of the weekly refresh from #starts-with-a-prompt; leads into #factory-definition
 
 #### Rank
 

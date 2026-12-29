@@ -1,71 +1,82 @@
-// "Every factory starts as a prompt you stop retyping." One transformation, three states of the same object:
-// step 0 the real chat prompt, retyped week after week (three copies); step 1 the copies collapse into one bubble that
-// hardens into the cracktro skill's SKILL.md (corners square, bolts in, text becomes frontmatter); step 2 that card is
-// bolted by a `skills:` coupling onto an illustrative weekly clock whose hand, driven by the deck clock, drops a pull
-// request down a chute into a review tray. The workflow file is illustrative; ambient motion is capped by
-// animationLoops and dropped under reduced motion and stills, the steps remain.
+// "Every factory starts as a prompt you stop retyping." One physical object, three states, one per step:
+// step 0 the same chat bubble, typed again and again, drops into a pile that slumps; step 1 a press squashes the pile
+// into one bolted SKILL.md plate; step 2 the plate drops into the slot of a large weekly clock machine that puts out
+// pull requests for review: one per turn, week 1 then week 2, and the hand rests on MON. The pile, the weekly cadence
+// and the workflow are illustrative and labelled so. Stills and reduced motion show each step's rest state.
 window.CracktroDeck.slide({
   id: "starts-with-a-prompt",
   scope: true,
   css: `
     .s-swp-h { font-size: 92px; }
     .s-swp-h > span { display: block; }
-    .s-swp-svg { position: absolute; left: 0; top: 420px; width: 1920px; height: 600px; overflow: visible; }
-    .s-swp-k { font: 400 22px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; fill: var(--u-ink-3); }
-    .s-swp-t { font: 400 30px/1 var(--sans); fill: var(--u-ink-2); }
-    .s-swp-say { font: 400 40px/1 var(--sans); fill: var(--u-ink); }
-    .s-swp-code { font: 400 28px/1 var(--mono); fill: var(--u-ink-2); }
-    .s-swp-code .is-key { fill: var(--u-accent-ink); }
-    .s-swp-shell { fill: var(--u-canvas); stroke: var(--u-ink); stroke-width: 3px; rx: 36px; height: 220px;
-      transition: rx .6s ease, stroke-width .6s ease, stroke .6s ease, height .6s ease; }
-    .s-swp-tail { fill: var(--u-canvas); stroke: var(--u-ink); stroke-width: 3px; stroke-linejoin: round; transition: opacity .3s ease; }
-    .s-swp-copy .s-swp-shell, .s-swp-copy .s-swp-tail { stroke: var(--u-ink-3); stroke-dasharray: 12 8; }
-    .s-swp-copy .s-swp-say { fill: var(--u-ink-2); }
-    .s-swp-copy { transition: transform .7s cubic-bezier(.5,0,.2,1), opacity .5s ease .25s; }
-    .s-swp-soft, .s-swp-hardonly { transition: opacity .4s ease; }
-    .s-swp-hardonly { opacity: 0; }
-    .s-swp-bolt { fill: var(--u-accent); stroke: var(--u-ink); stroke-width: 3px; transform-box: fill-box; transform-origin: center;
-      transform: scale(0); transition: transform .35s cubic-bezier(.3,1.6,.5,1); }
-    .s-swp-tab { fill: var(--u-accent-ink); }
-    .s-swp-tabt { font: 400 24px/1 var(--mono); fill: var(--u-canvas); }
-    .s-swp-hard .s-swp-real .s-swp-shell { rx: 6px; stroke-width: 6px; stroke: var(--u-accent-ink); height: 300px; }
-    .s-swp-hard .s-swp-tail, .s-swp-hard .s-swp-soft { opacity: 0; }
-    .s-swp-hard .s-swp-hardonly { opacity: 1; }
-    .s-swp-hard .s-swp-real .s-swp-bolt { transform: scale(1); }
-    .s-swp-hard .s-swp-copy { opacity: 0; transform: translate(var(--dx), 0); }
-    .s-swp-hard .s-swp-real .s-swp-bolt:nth-of-type(2) { transition-delay: .08s; }
-    .s-swp-hard .s-swp-real .s-swp-bolt:nth-of-type(3) { transition-delay: .16s; }
-    .s-swp-hard .s-swp-real .s-swp-bolt:nth-of-type(4) { transition-delay: .24s; }
-    .s-swp-lane { transition: opacity .4s ease; }
-    .s-swp-pill rect { fill: var(--u-canvas); stroke: var(--u-ink); stroke-width: 2px; }
-    .s-swp-pill text { font: 400 20px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; fill: var(--u-ink); }
-    .s-swp-mach { opacity: 0; transform: translateX(40px); transition: opacity .5s ease, transform .6s cubic-bezier(.2,.8,.2,1); }
-    .s-swp-run .s-swp-mach { opacity: 1; transform: none; }
-    .s-swp-ink { fill: var(--u-canvas); stroke: var(--u-ink); stroke-width: 4px; stroke-linejoin: round; }
-    .s-swp-dk { fill: var(--u-ink); }
-    .s-swp-face { fill: var(--u-canvas); stroke: var(--u-ink); stroke-width: 6px; }
-    .s-swp-tick { stroke: var(--u-ink); stroke-width: 4px; stroke-linecap: round; }
-    .s-swp-day { font: 400 24px/1 var(--mono); fill: var(--u-ink-2); }
-    .s-swp-day.is-mon { fill: var(--u-green-ink); }
-    .s-swp-hand { stroke: var(--u-green); stroke-width: 10px; stroke-linecap: round; }
-    .s-swp-rail { stroke: var(--u-ink); stroke-width: 6px; stroke-linecap: round; }
-    .s-swp-load { opacity: 0; transition: opacity .45s ease .35s; }
-    .s-swp-hard .s-swp-load { opacity: 1; }
-    .s-swp-run .s-swp-load { opacity: 0; transition-delay: 0s; }
-    .s-swp-load-wire { fill: none; stroke: var(--u-accent-ink); stroke-width: 3px; stroke-dasharray: 8 8; }
-    .s-swp-wire { fill: none; stroke: var(--u-accent-ink); stroke-width: 4px; }
-    .s-swp-pr rect { fill: var(--u-green-1); stroke: var(--u-green-ink); stroke-width: 3px; }
-    .s-swp-pr g { fill: var(--u-green-ink); }
-    .s-swp-pr text { font: 400 24px/1 var(--sans); fill: var(--u-ink); }
+    .s-swp-svg { position: absolute; inset: 0; width: 1920px; height: 1080px; overflow: visible; pointer-events: none; }
     .s-swp-ill rect { fill: var(--u-canvas); stroke: var(--u-ink); stroke-width: 2px; }
     .s-swp-ill text { font: 400 20px/1 var(--mono); letter-spacing: .08em; fill: var(--u-ink); }
-    .s-swp-k, .s-swp-t, .s-swp-code, .s-swp-day, .s-swp-pill text, .s-swp-ill text { paint-order: stroke; stroke: var(--u-canvas); stroke-width: 8px; stroke-linejoin: round; }
-    .still .s-swp-shell, .still .s-swp-tail, .still .s-swp-copy, .still .s-swp-soft, .still .s-swp-hardonly, .still .s-swp-bolt,
-    .still .s-swp-lane, .still .s-swp-mach, .still .s-swp-load,
-    .motion-off .s-swp-shell, .motion-off .s-swp-tail, .motion-off .s-swp-copy, .motion-off .s-swp-soft, .motion-off .s-swp-hardonly,
-    .motion-off .s-swp-bolt, .motion-off .s-swp-lane, .motion-off .s-swp-mach, .motion-off .s-swp-load { transition: none !important; }
-    @media (prefers-reduced-motion: reduce) {
-      .s-swp-shell, .s-swp-tail, .s-swp-copy, .s-swp-soft, .s-swp-hardonly, .s-swp-bolt, .s-swp-lane, .s-swp-mach, .s-swp-load { transition: none !important; } }
+    .s-swp-cap { transition: opacity .4s ease; }
+    .s-swp-name { font: 500 76px/1 var(--display); letter-spacing: -.03em; fill: var(--u-ink); }
+    .s-swp-say { font: 400 40px/1 var(--sans); fill: var(--u-ink-2); }
+    .s-swp-dk { fill: var(--u-ink); }
+
+    .s-swp-shell { fill: var(--u-canvas); stroke: var(--u-ink); stroke-width: 5px; }
+    .s-swp-first .s-swp-shell { fill: color-mix(in srgb, var(--u-blue) 20%, var(--u-canvas)); stroke: var(--u-accent-ink); }
+    .s-swp-typed { font: 400 36px/1 var(--sans); fill: var(--u-ink); }
+    .s-swp-tag { font: 400 30px/1 var(--sans); fill: var(--u-accent-ink); }
+    .s-swp-b { transition: transform .5s cubic-bezier(.4,0,.6,1), opacity .2s ease; }
+    .s-swp-hard .s-swp-b.s-swp-slid { transform: var(--from) !important; }
+    .s-swp-pile { transform-origin: 1120px 957px; transition: opacity .3s ease; }
+    .s-swp-hard .s-swp-pile { opacity: 0; }
+    .s-swp-crush { opacity: 0; }
+    .s-swp-crush .s-swp-shell { vector-effect: non-scaling-stroke; stroke-width: 4px; }
+    .s-swp-hard:not(.s-swp-run) .s-swp-crush { opacity: 1; }
+    .s-swp-tag { transition: opacity .25s ease; }
+    .s-swp-hard .s-swp-tag { opacity: 0; }
+
+    .s-swp-press { opacity: 0; transition: opacity .3s ease; }
+    .s-swp-hard:not(.s-swp-run) .s-swp-press { opacity: 1; }
+    .s-swp-plate { opacity: 0; transform: translate(1120px, 763px); transition: opacity .3s ease; }
+    .s-swp-hard .s-swp-plate { opacity: 1; }
+    .s-swp-run .s-swp-plate { transform: translate(1060px, 384px) scale(.6); }
+    .s-swp-steel { fill: var(--u-accent-ink); }
+    .s-swp-md { font: 500 112px/1 var(--mono); letter-spacing: -.04em; fill: var(--u-canvas); }
+    .s-swp-plus { font: 400 40px/1 var(--sans); fill: var(--u-canvas); transition: opacity .3s ease; }
+    .s-swp-run .s-swp-plus { opacity: 0; }
+    .s-swp-bolt { fill: var(--u-canvas); }
+
+    .s-swp-mach { opacity: 0; transform: translateX(120px); transition: opacity .3s ease, transform .6s cubic-bezier(.2,.8,.2,1); }
+    .s-swp-run .s-swp-mach { opacity: 1; transform: none; }
+    .s-swp-face { fill: var(--u-canvas); }
+    .s-swp-tick { stroke: var(--u-ink); stroke-width: 6px; stroke-linecap: round; }
+    .s-swp-day { font: 400 30px/1 var(--mono); fill: var(--u-ink-2); }
+    .s-swp-day.is-mon { fill: var(--u-green-ink); font-weight: 700; }
+    .s-swp-hand { stroke: var(--u-green); stroke-width: 16px; stroke-linecap: round; }
+    .s-swp-code { font: 400 34px/1 var(--mono); fill: var(--u-canvas); }
+    .s-swp-tray { fill: none; stroke: var(--u-ink); stroke-width: 10px; stroke-linecap: round; stroke-linejoin: round; }
+    .s-swp-you { font: 500 48px/1 var(--display); letter-spacing: -.015em; fill: var(--u-ink); }
+    .s-swp-pr rect { fill: var(--u-green-1); stroke: var(--u-green-ink); stroke-width: 5px; }
+    .s-swp-pr g { fill: var(--u-green-ink); }
+    .s-swp-pr text { font: 500 38px/1 var(--display); fill: var(--u-ink); }
+    .s-swp-pr .s-swp-week { font-size: 34px; fill: var(--u-green-ink); }
+
+    .s-swp-drop .s-swp-b { animation: s-swp-fall .55s cubic-bezier(.4,0,.5,1.25) var(--at) both; }
+    @keyframes s-swp-fall { from { opacity: 0; transform: var(--from); } 25% { opacity: 1; } }
+    .s-swp-press1 .s-swp-pile { animation: s-swp-squash 1.15s linear both; }
+    .s-swp-press1 .s-swp-ram { animation: s-swp-ram 2s linear both; }
+    .s-swp-press1 .s-swp-plate, .s-swp-press1 .s-swp-crush { animation: s-swp-show 1.15s steps(1, end) both; }
+    .s-swp-press1 .s-swp-bolt { transform-box: fill-box; transform-origin: center; animation: s-swp-pop .35s cubic-bezier(.3,1.6,.5,1) 1.6s both; }
+    .s-swp-load .s-swp-plate { animation: s-swp-load 1.4s both; }
+    @keyframes s-swp-squash { 0%, 45% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.6,0,.9,.6); }
+      99% { opacity: 1; transform: scaleY(.6); } 100% { opacity: 0; transform: scaleY(.6); } }
+    @keyframes s-swp-ram { 0%, 26% { transform: none; animation-timing-function: cubic-bezier(.6,0,.9,.6); }
+      57%, 66% { transform: translateY(112px); animation-timing-function: cubic-bezier(.3,0,.2,1); } 100% { transform: none; } }
+    @keyframes s-swp-show { 0% { opacity: 0; } 100% { opacity: 1; } }
+    @keyframes s-swp-pop { from { transform: scale(0); } }
+    @keyframes s-swp-load { 0% { transform: translate(1120px, 763px); animation-timing-function: cubic-bezier(.5,0,.2,1); }
+      55%, 78% { transform: translate(1060px, 352px) scale(.6); animation-timing-function: cubic-bezier(.6,0,1,.6); }
+      100% { transform: translate(1060px, 384px) scale(.6); } }
+    .still .s-swp-cap, .still .s-swp-b, .still .s-swp-pile, .still .s-swp-tag, .still .s-swp-press, .still .s-swp-plate, .still .s-swp-plus, .still .s-swp-mach,
+    .motion-off .s-swp-cap, .motion-off .s-swp-b, .motion-off .s-swp-pile, .motion-off .s-swp-tag, .motion-off .s-swp-press, .motion-off .s-swp-plate, .motion-off .s-swp-plus, .motion-off .s-swp-mach,
+    .s-swp-snap *, .still .s-swp *, .motion-off .s-swp * { transition: none !important; animation: none !important; }
+    @media (prefers-reduced-motion: reduce) { .s-swp * { transition: none !important; animation: none !important; } }
   `,
   build: ({ h, s, stepper, eyebrow, frame, uid, url }) => {
     const D = window.CracktroDeck, aw = D.aw;
@@ -73,153 +84,132 @@ window.CracktroDeck.slide({
     const avatar = (x, y, r) => s("image", { href: aw.avatars.mona, x: x - r, y: y - r, width: 2 * r, height: 2 * r,
       "clip-path": url("av"), preserveAspectRatio: "xMidYMid slice" });
     const text = (cls, x, y, str, extra = {}) => s("text", { class: cls, x, y, ...extra }, str);
+    const FLOOR = 985;
 
-    // A chat bubble at (x, y), 460 wide; the "real" one also carries its hardened SKILL.md face.
-    const W = 520, Y = 70;
-    const bubble = (x, label, real) => {
-      const kids = [
-        text(real ? "s-swp-k s-swp-soft" : "s-swp-k", x, Y - 26, label),
-        s("path", { class: "s-swp-tail", d: `M${x + 40} ${Y + 210} L${x + 30} ${Y + 262} L${x + 96} ${Y + 214}` }),
-        s("rect", { class: "s-swp-shell", x, y: Y, width: W, height: 220, rx: 36 }),
-        s("rect", { x: x + 34, y: Y + 205, width: 70, height: 14, fill: "var(--u-canvas)", class: "s-swp-soft" }),
-        s("g", { class: "s-swp-soft" },
-          avatar(x + 62, Y + 70, 32),
-          text("s-swp-say", x + 112, Y + 82, "Add a slide on how"),
-          text("s-swp-say", x + 112, Y + 134, "the factory is built"),
-          real ? text("s-swp-k", x + 112, Y + 182, "the real prompt") : text("s-swp-k", x + 112, Y + 182, "typed again")),
-      ];
-      if (real) kids.push(
-        s("g", { class: "s-swp-hardonly" },
-          s("rect", { class: "s-swp-tab", x, y: Y - 2, width: W, height: 52 }),
-          text("s-swp-tabt", x + 46, Y + 33, "SKILL.md"),
-          text("s-swp-tabt", x + W - 46, Y + 33, "githubnext/cracktro", { "text-anchor": "end" }),
-          s("text", { class: "s-swp-code", x: x + 30, y: Y + 102 }, "---"),
-          s("text", { class: "s-swp-code", x: x + 30, y: Y + 140 }, s("tspan", { class: "is-key" }, "name:"), " cracktro"),
-          s("text", { class: "s-swp-code", x: x + 30, y: Y + 178 }, s("tspan", { class: "is-key" }, "description:"), " build a deck"),
-          s("text", { class: "s-swp-code", x: x + 30, y: Y + 216 }, "---"),
-          text("s-swp-t", x + 46, Y + 266, "+ scripts · checks · guides")),
-        ...[[x + 22, Y + 24], [x + W - 22, Y + 24], [x + 22, Y + 278], [x + W - 22, Y + 278]]
-          .map(([cx, cy]) => s("circle", { class: "s-swp-bolt", cx, cy, r: 9 })));
-      return s("g", { class: real ? "s-swp-real" : "s-swp-copy", style: `--dx: ${120 - x}px` }, ...kids);
+    // Step 0: the same bubble, dropped again and again. Each entry is a rest pose (centre x, centre y, tilt).
+    const BW = 760, BH = 100;
+    const POSES = [[1120, 932, 0], [1092, 834, -1.6], [1150, 736, 2.4], [1100, 636, -3.4], [1172, 536, 4.6], [1118, 436, -5], [1655, 616, 66]];
+    const at = (x, y, a) => `translate(${x}px, ${y}px) rotate(${a}deg)`;
+    const bubble = ([x, y, a], i) => {
+      const l = -BW / 2, t = -BH / 2, r = 44, slid = i === POSES.length - 1;
+      return s("g", { class: `s-swp-b${i ? "" : " s-swp-first"}${slid ? " s-swp-slid" : ""}`,
+        style: `transform: ${at(x, y, a)}; --from: ${slid ? at(1150, 420, 0) : at(1120, y - 200, 0)}; --at: ${(.1 + i * .27).toFixed(2)}s` },
+        s("path", { class: "s-swp-shell", d: `M${l + r} ${t}H${-l - r}a${r} ${r} 0 0 1 ${r} ${r}V${-t - r}a${r} ${r} 0 0 1 ${-r} ${r}H${l + 6}a6 6 0 0 1 -6 -6V${t + r}a${r} ${r} 0 0 1 ${r} ${-r}Z` }),
+        avatar(l + 54, 0, 32),
+        text("s-swp-typed", l + 104, 13, "Add a slide on how the factory is built", { "data-cracktro-see-through-text": "ignore" }));
     };
-    const copies = [bubble(1280, "Week 3"), bubble(700, "Week 2")];
-    const real = bubble(120, "Week 1", true);
+    const pile = s("g", { class: "s-swp-pile" }, ...POSES.map(bubble));
+    // What is left of the pile under the plate: the same bubbles, crushed flat.
+    const crush = s("g", { class: "s-swp-crush" }, ...[[1104, 946], [1136, 924]].map(([x, y], i) =>
+      s("g", { transform: `translate(${x} ${y}) scale(1.02 .22)` }, bubble([0, 0, 0], i))));
+    const tag = text("s-swp-tag", 716, 942, "the real prompt", { "text-anchor": "end" });
 
-    const pill = (x, y, label) => {
-      const w = label.length * 14 + 36;
-      return s("g", { class: "s-swp-pill" },
-        s("rect", { x, y: y - 30, width: w, height: 42, rx: 21 }),
-        text("", x + w / 2, y - 2, label, { "text-anchor": "middle" }));
-    };
-    const lane = (cls, label, say) => s("g", { class: `s-swp-lane ${cls}` }, pill(120, 470, label), text("s-swp-t", 140 + label.length * 14 + 36, 468, say));
-    const laneA = lane("s-swp-l0", "One-off", "You retype it every time");
-    const laneB = lane("s-swp-l1", "Reusable", "Anyone, any agent loads it");
-    const laneC = lane("s-swp-l2", "Automated", "Nobody types it");
+    // Step 1: a press squashes the pile into one plate.
+    const press = s("g", { class: "s-swp-press" },
+      s("g", { class: "s-swp-ram" },
+        s("rect", { class: "s-swp-dk", x: 1060, y: 280, width: 120, height: 170 }),
+        s("rect", { class: "s-swp-dk", x: 744, y: 436, width: 752, height: 64 })),
+      s("rect", { class: "s-swp-dk", x: 676, y: 372, width: 888, height: 48 }),
+      ...[676, 1524].map(x => s("rect", { class: "s-swp-dk", x, y: 372, width: 40, height: 590 })),
+      s("rect", { class: "s-swp-dk", x: 640, y: 957, width: 960, height: 28 }));
+    const PW = 760, PH = 300;
+    const plate = s("g", { class: "s-swp-plate" },
+      s("rect", { class: "s-swp-steel", x: -PW / 2, y: -PH / 2, width: PW, height: PH, rx: 12 }),
+      ...[[-1, -1], [1, -1], [-1, 1], [1, 1]].map(([a, b]) => s("circle", { class: "s-swp-bolt", cx: a * (PW / 2 - 34), cy: b * (PH / 2 - 34), r: 14 })),
+      text("s-swp-md", 0, 22, "SKILL.md", { "text-anchor": "middle" }),
+      text("s-swp-plus", 0, 92, "+ scripts, checks, guides", { "text-anchor": "middle" }));
 
-    // Machine: skills: coupling, a weekly clock, a safe-output chute and a review tray.
-    const CX = 960, CY = 220, R = 150;
+    // Step 2: the machine. The plate sits in its top slot; every Monday it puts out one pull request.
+    const CX = 1060, CY = 672, R = 206;
     const days = ["MON", "TUE", "WED", "THU", "FRI", "SAT", "SUN"];
     const face = s("g", {},
-      s("rect", { x: CX - 26, y: CY + R - 4, width: 52, height: 100, class: "s-swp-ink" }),
-      s("rect", { x: CX - 120, y: CY + R + 90, width: 240, height: 24, rx: 8, class: "s-swp-ink" }),
       s("circle", { cx: CX, cy: CY, r: R, class: "s-swp-face" }),
       ...days.map((d, i) => {
         const a = (i / 7) * 2 * Math.PI - Math.PI / 2, c = Math.cos(a), sn = Math.sin(a);
         return s("g", {},
-          s("line", { class: "s-swp-tick", x1: CX + c * (R - 8), y1: CY + sn * (R - 8), x2: CX + c * (R - 26), y2: CY + sn * (R - 26) }),
+          s("line", { class: "s-swp-tick", x1: CX + c * (R - 10), y1: CY + sn * (R - 10), x2: CX + c * (R - 28), y2: CY + sn * (R - 28) }),
           // Day labels sit on the clock's opaque canvas-filled face, which the checker cannot treat as a plate.
-          text(`s-swp-day${i ? "" : " is-mon"}`, CX + c * (R - 54), CY + sn * (R - 54) + 8, d,
+          text(`s-swp-day${i ? "" : " is-mon"}`, CX + c * (R - 74), CY + sn * (R - 74) + 10, d,
             { "text-anchor": "middle", "data-cracktro-see-through-text": "ignore" }));
       }));
-    const hand = s("line", { class: "s-swp-hand", x1: 0, y1: 0, x2: 0, y2: -(R - 70) });
-    const handG = s("g", { transform: `translate(${CX} ${CY})` }, hand, s("circle", { r: 14, class: "s-swp-dk" }));
-    const coupling = s("g", {},
-      s("rect", { x: 640, y: CY - 18, width: 172, height: 36, class: "s-swp-ink" }),
-      ...[670, 782].map(cx => s("circle", { class: "s-swp-bolt", style: "transform: scale(1)", cx, cy: CY, r: 9 })),
-      text("s-swp-code", 726, CY - 36, "skills:", { "text-anchor": "middle", style: "fill: var(--u-accent-ink)" }));
-    // Chute from the clock's right rim down into the tray; P0/P1 are a card's top-left at launch and landing.
-    const P0 = [1125, 250], P1 = [1460, 410], ANG = Math.atan2(P1[1] - P0[1], P1[0] - P0[0]) * 180 / Math.PI;
-    const chute = s("g", {},
-      s("line", { class: "s-swp-rail", x1: 1096, y1: 302, x2: 1452, y2: 470 }),
-      text("s-swp-code", 1400, 190, "safe-outputs:", { "text-anchor": "middle" }),
-      text("s-swp-code", 1400, 228, "create-pull-request", { "text-anchor": "middle" }));
-    const tray = s("g", {},
-      s("path", { class: "s-swp-ink", d: "M1450 420 L1450 470 Q1450 480 1460 480 L1790 480 Q1800 480 1800 470 L1800 420" }),
-      avatar(1490, 534, 30),
-      text("s-swp-t", 1536, 544, "you review"));
-    const prCard = () => s("g", { class: "s-swp-pr", opacity: 0 },
-      s("rect", { x: 0, y: 0, width: 320, height: 56, rx: 8 }),
-      aw.icon("pr", 30, 28, 28, null),
-      text("", 58, 37, "Refresh evidence slides"));
-    const prs = Array.from({ length: 4 }, prCard);
-    const fileTag = s("g", { class: "s-swp-ill" },
-      text("s-swp-code", 820, -4, ".github/workflows/refresh-deck.md"),
-      s("rect", { x: 1412, y: -32, width: 188, height: 40, rx: 20 }),
-      text("", 1506, -5, "ILLUSTRATIVE", { "text-anchor": "middle" }));
-    // Step 1 only: who can load the hardened skill.
-    const loader = (y, who, label) => s("g", {},
-      s("path", { class: "s-swp-load-wire", d: `M820 ${y} C740 ${y} 720 ${CY} 652 ${CY}` }),
-      who, text("s-swp-t", 900, y + 10, label));
-    const loaders = s("g", { class: "s-swp-load" },
-      text("s-swp-k", 820, 48, "Loaded on demand by"),
-      loader(110, avatar(856, 110, 30), "you, next week"),
-      loader(220, s("g", {}, s("circle", { cx: 856, cy: 220, r: 30, class: "s-swp-ink" }), aw.icon("copilot", 856, 220, 36, "var(--u-ink)")), "any agent"),
-      loader(330, s("g", {}, s("circle", { cx: 856, cy: 330, r: 30, class: "s-swp-ink" }), aw.icon("person", 856, 330, 32, "var(--u-ink)")), "a teammate"));
-    const sched = text("s-swp-code", CX, CY + R + 150, "", { "text-anchor": "middle" });
-    sched.append(s("tspan", { class: "is-key" }, "on:"), " schedule: weekly");
-    const machine = s("g", { class: "s-swp-mach" }, fileTag, coupling, chute, face, handG, sched, tray, ...prs);
+    const handG = s("g", { transform: `translate(${CX} ${CY})` },
+      s("line", { class: "s-swp-hand", x1: 0, y1: 0, x2: 0, y2: -(R - 104) }), s("circle", { r: 20, class: "s-swp-dk" }));
+    const onDark = (x, y, str, anchor) => text("s-swp-code", x, y, str, { "text-anchor": anchor, "data-cracktro-see-through-text": "ignore" });
+    const cabinet = s("g", { class: "s-swp-mach" },
+      s("rect", { class: "s-swp-dk", x: 700, y: 440, width: 720, height: FLOOR - 440, rx: 14 }),
+      s("rect", { class: "s-swp-dk", x: 1408, y: 596, width: 40, height: 152, rx: 6 }),
+      face, handG,
+      onDark(734, 494, "skills:", "start"),
+      onDark(CX, 940, "on: schedule: weekly", "middle"));
+    const PRW = 330, PRH = 112;
+    const prs = [1, 2].map(week => s("g", { class: "s-swp-pr", opacity: 0 },
+      s("rect", { x: 0, y: 0, width: PRW, height: PRH, rx: 12 }),
+      aw.icon("pr", 50, PRH / 2, 40, null),
+      text("", 86, 48, "Pull request"), text("s-swp-week", 86, 92, `week ${week}`)));
+    const review = s("g", { class: "s-swp-mach" },
+      s("path", { class: "s-swp-tray", d: `M1484 860V${FLOOR - 5}H1852V860` }),
+      avatar(1538, 520, 40),
+      text("s-swp-you", 1596, 537, "You review"));
 
-    const svg = s("svg", { class: "s-swp-svg", viewBox: "0 0 1920 600", "aria-hidden": "true" },
+    const caps = [["One-off", "You retype it every time"], ["Reusable", "Anyone can reuse it"], ["Automated", "Nobody types it"]]
+      .map(([name, say]) => s("g", { class: "s-swp-cap" }, text("s-swp-name", 62, 590, name), text("s-swp-say", 66, 658, say)));
+    const ill = s("g", { class: "s-swp-ill" },
+      s("rect", { x: 1668, y: 44, width: 188, height: 40, rx: 20 }),
+      text("", 1762, 71, "ILLUSTRATIVE", { "text-anchor": "middle" }));
+
+    const svg = s("svg", { class: "s-swp-svg", viewBox: "0 0 1920 1080", "aria-hidden": "true" },
       s("defs", {}, s("clipPath", { id: clip, clipPathUnits: "objectBoundingBox" }, s("circle", { cx: .5, cy: .5, r: .5 }))),
-      ...copies, real, loaders, machine, laneA, laneB, laneC);
+      ...caps, ill, tag, pile, crush, plate, press, s("g", {}, ...prs), review, cabinet);
 
     const root = frame("u-process s-swp", eyebrow("How a factory is built"),
-      h("h2", { class: "u-h s-swp-h" }, h("span", {}, "Every factory starts as a prompt"), h("span", { class: "u-em" }, "you stop retyping.")),
+      h("h2", { class: "u-h s-swp-h" }, h("span", {}, "Every factory starts as a prompt "), h("span", { class: "u-em" }, "you stop retyping.")),
       svg);
 
-    // Clock: one turn per illustrative week; each Monday drops a pull request down the chute into the tray.
-    const loops = D.animationLoops();
-    const WEEK = 3600, SLIDE = 1100, LEAD = 700, HOLD = loops === Infinity ? Infinity : Math.max(1, loops) * 3 * WEEK;
-    const STILL = 2 * WEEK + SLIDE + 300;
+    // Clock: one full turn per illustrative week. The hand stops on MON while that week's pull request drops; it rests there after week 2.
+    const TURN = 2200, SLIDE = 1000, LEAD = 1500, WEEK = TURN + SLIDE, END = 2 * WEEK;
     let step = 0, now = 0, t0 = 0, calm = false;
     const draw = () => {
       const on = step >= 2;
-      const el = !on ? 0 : calm || D.reducedMotion() ? STILL : Math.min(Math.max(0, now - t0 - LEAD), HOLD);
-      handG.setAttribute("transform", `translate(${CX} ${CY}) rotate(${((el % WEEK) / WEEK) * 360})`);
-      const done = Math.floor(el / WEEK);
+      const el = !on ? 0 : calm || D.reducedMotion() ? END : Math.min(Math.max(0, now - t0 - LEAD), END);
+      const p = el >= END ? 1 : Math.min(1, (el % WEEK) / TURN);
+      handG.setAttribute("transform", `translate(${CX} ${CY}) rotate(${(360 * p * p * (3 - 2 * p)).toFixed(1)})`);
       prs.forEach((g, i) => {
-        // newest card is i === 0; it was launched at week `done`, older ones earlier
-        const k = done - i;
-        if (!on || k < 1) { g.setAttribute("opacity", 0); return; }
-        const u = Math.min(1, (el - k * WEEK) / SLIDE), e = 1 - Math.pow(1 - u, 3);
-        const slot = Math.min(i, 2);
-        const y1 = P1[1] - slot * 12, lay = Math.min(1, Math.max(0, (u - .8) / .2));
-        g.setAttribute("transform", `translate(${(P0[0] + (P1[0] - P0[0]) * e).toFixed(1)} ${(P0[1] + (y1 - P0[1]) * e).toFixed(1)}) rotate(${(ANG * (1 - lay)).toFixed(1)})`);
-        g.setAttribute("opacity", i > 2 ? 0 : 1);
-        g.lastChild.setAttribute("opacity", i > 0 && u >= 1 ? 0 : 1);
+        const u = Math.min(1, (el - i * WEEK - TURN) / SLIDE);
+        if (!on || u <= 0) { g.setAttribute("opacity", 0); return; }
+        const out = Math.min(1, u / .6), fall = Math.max(0, (u - .35) / .65);
+        const x = 1080 + (1503 - 1080) * (1 - Math.pow(1 - out, 2));
+        const y0 = 616, y1 = FLOOR - 14 - PRH - i * (PRH + 8);
+        g.setAttribute("transform", `translate(${x.toFixed(1)} ${(y0 + (y1 - y0) * fall * fall).toFixed(1)}) rotate(${(14 * Math.sin(Math.PI * fall)).toFixed(1)} ${PRW / 2} ${PRH / 2})`);
+        g.setAttribute("opacity", 1);
       });
-      prs.slice().reverse().forEach(g => g.parentNode.appendChild(g));
     };
-    const show = (k, instant) => {
+    const PLAY = ["s-swp-drop", "s-swp-press1", "s-swp-load", "s-swp-snap"];
+    const show = (k, instant, forward) => {
       step = k; calm = instant; now = t0 = D.now();
+      root.classList.remove(...PLAY);
+      if (instant) root.classList.add("s-swp-snap");
+      else if (forward) {
+        void root.getBoundingClientRect();
+        root.classList.add(["s-swp-drop", "s-swp-press1", "s-swp-load"][k]);
+      }
       root.classList.toggle("s-swp-hard", k >= 1);
       root.classList.toggle("s-swp-run", k >= 2);
-      [laneA, laneB, laneC].forEach((l, i) => l.style.opacity = i === k ? 1 : 0);
+      caps.forEach((c, i) => c.style.opacity = i === k ? 1 : 0);
       draw();
     };
     const SAY = [
-      "Three copies of the same chat bubble run left to right, labelled Week 1, Week 2 and Week 3, each with Mona's avatar: \"Add a slide on how the factory is built\". The first, solid, is this slide's real prompt; the two dashed copies read typed again. The lane reads One-off: you retype it every time.",
-      "The two copies slide left and vanish into the first bubble, which hardens: its tail snaps off, its corners square up, its outline thickens and turns blue and four bolts pop into the corners. It is now SKILL.md from githubnext/cracktro, showing frontmatter name: cracktro, description: build a deck, plus scripts, checks and guides. Dashed wires show it loaded on demand by you next week, any agent and a teammate. The lane reads Reusable: anyone, any agent loads it.",
-      "A coupling labelled skills: bolts the SKILL.md card onto a weekly clock face, Monday to Sunday, from an illustrative workflow file .github/workflows/refresh-deck.md with on: schedule: weekly. The green hand sweeps; each Monday a green pull request card, Refresh evidence slides, slides down a chute labelled safe-outputs: create-pull-request into a tray where Mona's avatar reads you review. The lane reads Automated: nobody types it.",
+      "The same chat bubble, \"Add a slide on how the factory is built\", drops again and again into a pile that slumps; one copy has slid off the side. The bottom one, tinted blue, is this slide's real prompt; the copies are illustrative. Caption: One-off, you retype it every time.",
+      "A press comes down on the pile and squashes it into one blue steel plate with four bolts, stamped SKILL.md, plus scripts, checks and guides; a few crushed bubbles stick out underneath. It stands for the githubnext/cracktro skill that builds this deck. Caption: Reusable, anyone can reuse it.",
+      "The SKILL.md plate drops into the slot, labelled skills:, of a large black machine with a weekly clock, Monday to Sunday, labelled on: schedule: weekly. The hand makes one full turn per week; each time it reaches Monday the machine puts out one green pull request, week 1 then week 2, onto a tray marked You review. The hand rests on Monday. The machine is illustrative. Caption: Automated, nobody types it.",
     ];
     const st = stepper(2, {
       el: root,
-      onStep: (k, n, o) => show(k, !!(o.instant || D.reducedMotion() || (k === 0 && o.direction > 0) || (k === n && o.direction < 0))),
+      onStep: (k, n, o) => show(k, !!(o.instant || D.reducedMotion() || (k === n && o.direction < 0)), o.direction > 0),
       describe: k => SAY[k],
     });
     return {
       group: "process",
-      notes: "What: Every factory starts as a prompt you stop retyping. The bubble is the real chat request that produced this slide; when you notice you are typing it again, capture what worked as a skill (SKILL.md plus scripts, checks and guides an agent loads on demand; here, the cracktro skill that builds this deck). Then an agentic workflow lists that skill under skills:, runs it on a schedule and may only open a pull request you review. The workflow file and weekly cadence are illustrative.\nWhy: Factories are not a platform project up front. They grow from a one-off chat, to a reusable skill, to a scheduled workflow, each stage reusing the last one's work.\nWhen: Step 0, point at the retyped copies. Next: they collapse and harden into SKILL.md. Next: bolt it to the clock and let a PR drop into review; then ask what the first weekly run will teach us.",
+      notes: "What: Every factory starts as a prompt you stop retyping. The bubble is the real chat request that produced this slide; when you notice you are typing it again, capture what worked as a skill (SKILL.md plus scripts, checks and guides an agent loads on demand; here, the cracktro skill that builds this deck). Then an agentic workflow lists that skill under skills:, runs it on a schedule and may only open a pull request you review. In frontmatter that is skills:, on: schedule: weekly and safe-outputs: create-pull-request, for example in .github/workflows/refresh-deck.md. The skill lives in githubnext/cracktro. The pile of copies, the workflow file and the weekly cadence are illustrative.\nWhy: Factories are not a platform project up front. They grow from a one-off chat, to a reusable skill, to a scheduled workflow, each stage reusing the last one's work.\nWhen: Step 0, let the pile slump before you speak. Next: the press turns it into SKILL.md. Next: the plate drops into the clock machine; let the week 1 and week 2 PRs land in review, then ask what the first weekly run will teach us.",
       el: root,
       ...st,
       tick(t) { now = t; if (step >= 2) draw(); },

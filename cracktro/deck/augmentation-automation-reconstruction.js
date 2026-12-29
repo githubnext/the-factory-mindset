@@ -1,175 +1,195 @@
-// Split frame: a faster arm on the old tangled line (augmentation, automation) vs a rebuilt loop (reconstruction).
-// Conceptual picture, no data. Work tiles ride the lines on capped CSS motion paths; still() and reduced motion hold a fixed frame.
+// One full-width line, three stages. A hand-held arm (augmentation) and a fixed arm (automation) both feed the old tangled
+// track, so nine parcels pile up at Review. Next pulls that same track straight; Review slides onto it and still checks each of
+// the same nine parcels before Deploy. The last step hangs the paper's four quoted principles on the line, one after another.
+// Conceptual picture, no data.
 window.CracktroDeck.slide({
   id: "augmentation-automation-reconstruction",
   scope: true,
   build: ({ h, s, stepper, how, eyebrow, frame }) => {
-    const P = "s-aar";
-    const OLD = "M70 650 H100 M250 650 C330 650 370 470 300 445 C230 420 210 560 320 575 C400 585 320 720 355 720 " +
-      "M505 720 C585 720 575 560 640 545 C720 525 715 640 655 625 C600 610 615 480 685 480 " +
-      "M835 480 C905 480 905 640 815 655 C725 670 705 790 715 790 M865 790 H905";
-    // one continuous ride through the stations for the work tiles
-    const RIDE = "M70 650 H250 C330 650 370 470 300 445 C230 420 210 560 320 575 C400 585 320 720 355 720 H505 " +
-      "C585 720 575 560 640 545 C720 525 715 640 655 625 C600 610 615 480 685 480 H835 " +
-      "C905 480 905 640 815 655 C725 670 705 790 715 790 H905";
-    const LOOP = "M1340 490 H1700 A140 140 0 0 1 1700 770 H1340 A140 140 0 0 1 1340 490 Z";
+    const P = "s-aar", LINE_Y = 700, LINE_X0 = 210, LINE_X1 = 1600, TILE = 44;
+    // the old track, one continuous path through Ticket, Code, Review and Deploy
+    const RAW = [[70, 650], ["L", 250, 650], ["C", 330, 650, 370, 470, 300, 445], ["C", 230, 420, 210, 560, 320, 575],
+      ["C", 400, 585, 320, 720, 355, 720], ["L", 505, 720], ["C", 585, 720, 575, 560, 640, 545], ["C", 720, 525, 715, 640, 655, 625],
+      ["C", 600, 610, 615, 480, 685, 480], ["L", 835, 480], ["C", 905, 480, 905, 640, 815, 655], ["C", 725, 670, 705, 790, 715, 790], ["L", 905, 790]];
+    const X = x => 90 + (x - 70) * 2, Y = y => 440 + (y - 440) * 1.2;
+    const OLD = RAW.map((seg, i) => {
+      const n = i ? seg.slice(1) : seg;
+      return (i ? seg[0] : "M") + n.map((v, k) => k % 2 ? Y(v).toFixed(1) : X(v)).join(" ");
+    }).join(" ");
+    const REVIEW = [X(760), Y(480)], CODE = [X(430), Y(720)];
+    const pileAt = i => [REVIEW[0] + (i % 3 - 1) * 50, REVIEW[1] - 62 - Math.floor(i / 3) * 50];
+    const stackAt = i => [1734 + (i % 3) * 50, LINE_Y - Math.floor(i / 3) * 50];
     const CSS = `
       .${P} { --u-accent: var(--u-pink); --u-accent-ink: var(--u-pink-ink); }
       .${P} .${P}-t { font-size: 64px; line-height: 1.08; max-width: 1700px; }
       .${P} .${P}-t .u-em { opacity: 0; transition: opacity .6s .3s; }
       .${P}.is-r .${P}-t .u-em { opacity: 1; }
       .${P}-svg { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; overflow: visible; }
-      .${P}-k { font: 400 22px/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; fill: var(--u-ink-3); }
-      .${P}-big { font: 400 48px/1 var(--display); letter-spacing: -0.02em; fill: var(--u-ink); }
-      .${P}-lab { font: 400 22px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; fill: var(--u-ink-2); }
-      .${P}-st { fill: var(--u-canvas); stroke: var(--u-ink); stroke-width: 3; }
-      .${P}-stt { font: 400 26px/1 var(--mono); letter-spacing: .06em; text-transform: uppercase; fill: var(--u-ink); }
-      .${P}-old { fill: none; stroke: var(--u-ink-3); stroke-width: 10; stroke-linecap: round; }
-      .${P}-arm { fill: none; stroke: var(--u-orange); stroke-width: 16; stroke-linecap: round; stroke-linejoin: round; }
-      .${P}-armj { fill: var(--u-canvas); stroke: var(--u-orange); stroke-width: 4; }
-      .${P}-fore { transform-box: view-box; transform-origin: 510px 612px; animation: ${P}-twitch .35s ease-in-out infinite alternate; }
+      .${P}-svg text { font-family: var(--display); font-weight: 400; letter-spacing: -0.02em; fill: var(--u-ink); }
+      .${P}-stage { font-size: 42px; transition: fill .5s; }
+      .${P}-svg .${P}-stage.is-3 { fill: var(--u-ink-3); }
+      .${P}.is-r .${P}-svg .${P}-stage { fill: var(--u-ink-3); }
+      .${P}.is-r .${P}-svg .${P}-stage.is-3 { fill: var(--u-pink-ink); }
+      .${P}-bar { fill: var(--u-orange); transition: transform .7s cubic-bezier(.5,0,.2,1), fill .5s; transform: translateX(66px) scaleX(598); }
+      .${P}.is-r .${P}-bar { fill: var(--u-pink); transform: translateX(756px) scaleX(312); }
+      .${P}-old { transition: opacity .6s; }
+      .${P}.is-r .${P}-old { opacity: 0; }
+      .${P}-ghost { fill: none; stroke: var(--u-rule); stroke-width: 10; stroke-linecap: round; stroke-dasharray: 2 24; opacity: 0; transition: opacity .6s; }
+      .${P}.is-r .${P}-ghost { opacity: 1; transition-delay: .9s; }
+      .${P}.is-k .${P}-ghost { opacity: .6; transition-delay: 0s; }
+      .${P}-st { fill: var(--u-canvas); stroke: var(--u-ink); stroke-width: 4; }
+      .${P}-svg .${P}-stt { font-size: 40px; }
+      .${P}-svg .${P}-big { font-size: 44px; }
+      .${P}-svg .${P}-orange { fill: var(--u-orange-ink); }
+      .${P}-track { fill: none; stroke: var(--u-ink-3); stroke-width: 14; stroke-linecap: round; stroke-linejoin: round; transition: stroke .7s; }
+      .${P}.is-r .${P}-track { stroke: var(--u-pink); transition-delay: .5s; }
+      .${P}-arm { fill: none; stroke: var(--u-orange); stroke-width: 24; stroke-linecap: round; stroke-linejoin: round; }
+      .${P}-armj { fill: var(--u-canvas); stroke: var(--u-orange); stroke-width: 6; }
+      .${P}-fore { transform-box: view-box; transform-origin: 935px 605px; animation: ${P}-twitch .35s ease-in-out infinite alternate; }
       @keyframes ${P}-twitch { from { transform: rotate(-14deg); } to { transform: rotate(10deg); } }
-      .${P}-orange { fill: var(--u-orange-ink); }
-      .${P}-tile { fill: var(--u-ink); }
-      .${P}-pile { fill: var(--u-ink); stroke: var(--u-canvas); stroke-width: 2; }
-      .${P}-rule { stroke: var(--u-rule); stroke-width: 2; }
-      .${P}-left { transition: opacity .6s; }
-      .${P}-left * { transition: fill .6s, stroke .6s; }
-      .${P}.is-r .${P}-old { stroke: var(--u-muted); }
-      .${P}.is-r .${P}-st { stroke: var(--u-ink-3); }
-      .${P}.is-r .${P}-pile { fill: var(--u-ink-3); }
-      .${P}.is-r .${P}-left text { fill: var(--u-ink-3); }
-      .${P}.is-r .${P}-left text.${P}-orange { fill: var(--u-orange-ink); }
-      .${P}.is-r .${P}-tile.${P}-ride { fill: var(--u-ink-3); }
-      .${P}-right { opacity: 0; transition: opacity .6s; }
-      .${P}.is-r .${P}-right { opacity: 1; }
-      .${P}-loop { fill: none; stroke: var(--u-pink); stroke-width: 10; stroke-dasharray: 1700; stroke-dashoffset: 1700;
-        transition: stroke-dashoffset 1.2s cubic-bezier(.4,0,.2,1) .1s; }
-      .${P}.is-r .${P}-loop { stroke-dashoffset: 0; }
-      .${P}-pk { fill: var(--u-pink); }
-      .${P}-pks { fill: none; stroke: var(--u-pink); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
-      .${P}-ag { fill: var(--u-canvas); stroke: var(--u-pink); stroke-width: 3; }
-      .${P}-agt { font: 400 20px/1 var(--mono); letter-spacing: .06em; text-transform: uppercase; fill: var(--u-pink-ink); }
-      .${P}-ink { fill: none; stroke: var(--u-ink); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
-      .${P}-inkf { fill: var(--u-ink); }
-      .${P}-rail { stroke: var(--u-ink); stroke-width: 3; stroke-linecap: round; }
-      .${P}-log { stroke: var(--u-ink-3); stroke-width: 3; stroke-linecap: round; }
-      .${P}-tag rect { fill: var(--u-canvas); transition: fill .6s; }
-      .${P}-svg text { paint-order: stroke; stroke: var(--u-canvas); stroke-width: 6px; stroke-linejoin: round; }
-      .${P}-tag text { font: 400 22px/1 var(--mono); letter-spacing: .06em; text-transform: uppercase; fill: var(--u-pink-ink); }
-      .${P}.is-k .${P}-tag rect { fill: var(--u-pink-lt); }
-      .${P}.is-k .${P}-tag text { stroke: var(--u-pink-lt); }
-      .${P}-ride { offset-rotate: 0deg; animation: ${P}-old 9s cubic-bezier(.3,0,.7,1) infinite; }
-      .${P}-ride.${P}-r2 { animation-delay: -3s; } .${P}-ride.${P}-r3 { animation-delay: -6s; }
-      @keyframes ${P}-old {
-        0% { offset-distance: 0%; } 12% { offset-distance: 22%; } 20% { offset-distance: 40%; }
-        70% { offset-distance: 52%; } 100% { offset-distance: 100%; } }
-      .${P}-orb { offset-rotate: 0deg; offset-path: path("${LOOP}"); animation: ${P}-loop 6s linear infinite; }
-      @keyframes ${P}-loop { from { offset-distance: 0%; } to { offset-distance: 100%; } }
-      .${P}-scan { animation: ${P}-scan 2s ease-in-out infinite alternate; }
-      @keyframes ${P}-scan { from { opacity: .25; } to { opacity: 1; } }
-      .${P}-q { position: absolute; left: var(--u-mx); top: 884px; width: 1792px; margin: 0;
-        opacity: 0; transform: translateY(16px); transition: opacity .7s, transform .7s cubic-bezier(.2,.9,.2,1); }
-      .${P}.is-k .${P}-q { opacity: 1; transform: none; }
-      .${P}-qt { margin: 0; text-indent: -.4em; font: 400 34px/1.25 var(--display); letter-spacing: -0.01em;
-        font-variation-settings: "wght" 400, "wdth" 100; color: var(--u-ink); }
-      .${P}-qk { padding: 0 .06em; margin: 0 -.06em; border-radius: 6px; background-color: var(--u-pink-lt);
+      .${P}-tile { fill: var(--u-ink); stroke: var(--u-canvas); stroke-width: 2; }
+      .${P}-tick { fill: none; stroke: var(--u-canvas); stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; opacity: 0; }
+      .${P}-rev { opacity: 0; transition: opacity .5s; }
+      .${P}.is-r .${P}-rev { opacity: 1; transition-delay: 1.2s; }
+      .${P}-part { opacity: 0; transition: opacity .5s calc(var(--n) * 1.1s); }
+      .${P}.is-k .${P}-part { opacity: 1; }
+      .${P}-ink { fill: none; stroke: var(--u-ink); stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; }
+      .${P}-pks { fill: none; stroke: var(--u-pink-ink); stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; }
+      .${P}-stem { fill: none; stroke: var(--u-pink-ink); stroke-width: 3; }
+      .${P}-ag { fill: var(--u-canvas); stroke: var(--u-pink); stroke-width: 5; }
+      .${P}-svg .${P}-agt { font-size: 38px; fill: var(--u-pink-ink); }
+      .${P}-beam { fill: var(--u-pink-lt); }
+      .${P}-lamp { fill: var(--u-pink-ink); }
+      .${P}-q { margin: 0; }
+      .${P}-qt { margin: 0; }
+      .${P}-qc { position: absolute; top: 418px; white-space: nowrap; font: 400 52px/1.24 var(--display); letter-spacing: -0.02em; color: var(--u-ink);
+        opacity: 0; transform: translateY(14px); transition: opacity .5s calc(var(--n) * 1.1s), transform .5s calc(var(--n) * 1.1s) cubic-bezier(.2,.9,.2,1); }
+      .${P}.is-k .${P}-qc { opacity: 1; transform: none; }
+      /* each phrase leads while it arrives, then hands the highlight on; the last one keeps it */
+      .${P}-qk { padding: 0 .08em; margin: 0 -.08em; border-radius: 6px; background: var(--u-pink-lt);
         box-decoration-break: clone; -webkit-box-decoration-break: clone; }
-      .${P}-third { color: var(--u-pink-ink); }
-      .${P}-cite { display: block; margin-top: 10px; font: 400 18px/1.4 var(--mono); letter-spacing: .04em;
-        font-style: normal; color: var(--u-ink-3); }
-      .${P}-cite a { color: var(--u-ink-3); text-decoration: underline 1px; text-underline-offset: 5px; }
+      .${P}.is-k .${P}-qc:not(:last-child) .${P}-qk { background: transparent; transition: background-color .5s calc((var(--n) + 1) * 1.1s); }
+      .${P}-cite { position: absolute; left: 232px; top: 902px; font: 400 30px/1.2 var(--display); font-style: normal; color: var(--u-ink-2);
+        opacity: 0; transition: opacity .5s 4.2s; }
+      .${P}.is-k .${P}-cite { opacity: 1; }
+      .${P}:not(.is-k) .${P}-q { visibility: hidden; }
+      .${P}-cite a { color: inherit; text-decoration: underline 1px; text-underline-offset: 6px; }
       .${P}-cite a:focus-visible { outline: 3px solid var(--u-pink); outline-offset: 3px; }
-      .${P}-still *, .motion-off .${P} *, .still .${P} * { transition: none !important; animation-play-state: paused !important; }
-      .${P}-still .${P}-ride, .motion-off .${P} .${P}-ride, .still .${P} .${P}-ride { animation: none !important; offset-distance: var(--rest); }
-      .${P}-still .${P}-orb, .motion-off .${P} .${P}-orb, .still .${P} .${P}-orb { animation: none !important; offset-distance: var(--rest); }
-      .${P}-still .${P}-scan, .motion-off .${P} .${P}-scan, .still .${P} .${P}-scan { animation: none !important; opacity: 1; }
-      .${P}-still .${P}-fore, .motion-off .${P} .${P}-fore, .still .${P} .${P}-fore { animation: none !important; }
-      @media (prefers-reduced-motion: reduce) {
-        .${P}, .${P} * { transition: none !important; }
-        .${P} .${P}-ride, .${P} .${P}-orb { animation: none !important; offset-distance: var(--rest); }
-        .${P} .${P}-scan { animation: none !important; opacity: 1; }
-        .${P} .${P}-fore { animation: none !important; } }
+      .${P}-still *, .motion-off .${P} *, .still .${P} * { transition: none !important; animation: none !important; }
+      @media (prefers-reduced-motion: reduce) { .${P}, .${P} * { transition: none !important; animation: none !important; } }
     `;
     if (!document.getElementById(`${P}-css`)) document.head.append(h("style", { id: `${P}-css` }, CSS));
 
     const T = (x, y, cls, txt, a = "start") => s("text", { x, y, class: cls, "text-anchor": a }, txt);
-    const station = (cx, cy, label) => s("g", {},
-      s("rect", { x: cx - 75, y: cy - 30, width: 150, height: 60, rx: 10, class: `${P}-st` }),
-      T(cx, cy + 9, `${P}-stt`, label, "middle"));
-    const tile = (cls, rest) => s("rect", { x: -14, y: -14, width: 28, height: 28, rx: 5, class: cls, style: `--rest:${rest}` });
-
-    // left: the old line, tangled, with one faster arm and a queue at review
-    const pile = s("g", {}, ...[0, 1, 2, 3, 4, 5, 6, 7, 8].map(i =>
-      s("rect", { x: 706 + (i % 3) * 38, y: 408 - Math.floor(i / 3) * 34, width: 30, height: 28, rx: 5, class: `${P}-pile` })));
-    const rides = [["", "22%"], [` ${P}-r2`, "47%"], [` ${P}-r3`, "82%"]].map(([c, r]) => {
-      const t = tile(`${P}-tile ${P}-ride${c}`, r); t.style.offsetPath = `path("${RIDE}")`; return t; });
-    const left = s("g", { class: `${P}-left` },
-      T(80, 304, `${P}-k`, "Augmentation · Automation"),
-      T(80, 378, `${P}-big`, "Speed up the old line"),
-      s("path", { d: OLD, class: `${P}-old` }),
-      ...rides,
-      station(175, 650, "Ticket"), station(430, 720, "Code"), station(760, 480, "Review"), station(790, 790, "Deploy"),
-      // the faster arm bolted onto the Code station; its forearm twitches fast
-      s("path", { d: "M440 690 L510 612", class: `${P}-arm` }),
+    const station = (cx, cy, label, g = {}) => s("g", g,
+      s("rect", { x: cx - 85, y: cy - 38, width: 170, height: 76, rx: 14, class: `${P}-st` }),
+      T(cx, cy + 14, `${P}-stt`, label, "middle"));
+    const ticks = Array.from({ length: 9 }, () => s("path", { d: "M-11 1 l8 8 15 -17", class: `${P}-tick` }));
+    const tiles = ticks.map(tick => s("g", {}, s("rect", { x: -TILE / 2, y: -TILE / 2, width: TILE, height: TILE, rx: 8, class: `${P}-tile` }), tick));
+    const track = s("path", { d: OLD, class: `${P}-track` });
+    const deploy = station(0, 0, "Deploy");
+    const review = s("g", {}, station(0, 0, "Review"),
+      s("g", { class: `${P}-rev` }, s("circle", { cx: 0, cy: -106, r: 17, class: `${P}-ink` }), s("path", { d: "M-32 -46 q32 -60 64 0", class: `${P}-ink` })));
+    const old = s("g", { class: `${P}-old` },
+      station(X(175), Y(650), "Ticket"), station(...CODE, "Code"),
+      // augmentation: a person holds the arm over the Ticket station
+      s("circle", { cx: 128, cy: 496, r: 25, class: `${P}-ink` }), s("path", { d: "M80 606 q48 -92 96 0", class: `${P}-ink` }),
+      s("path", { d: "M160 562 L206 540", class: `${P}-ink` }),
+      s("path", { d: "M206 540 L286 510 L312 598", class: `${P}-arm`, style: "stroke-width:18" }),
+      s("path", { d: "M312 598 l-22 26 M312 598 l26 22", class: `${P}-arm`, style: "stroke-width:12" }),
+      s("circle", { cx: 286, cy: 510, r: 12, class: `${P}-armj` }), s("circle", { cx: 206, cy: 540, r: 12, class: `${P}-armj` }),
+      T(X(175), 790, `${P}-big ${P}-orange`, "1 Hand-held arm", "middle"),
+      // automation: the arm is bolted onto the Code station; its forearm twitches fast
+      s("path", { d: "M825 735 L935 605", class: `${P}-arm` }),
       s("g", { class: `${P}-fore` },
-        s("path", { d: "M510 612 L456 560", class: `${P}-arm` }),
-        s("path", { d: "M456 560 l-24 -4 M456 560 l-4 24", class: `${P}-arm`, style: "stroke-width:9" })),
-      s("circle", { cx: 510, cy: 612, r: 11, class: `${P}-armj` }), s("circle", { cx: 440, cy: 690, r: 11, class: `${P}-armj` }),
-      T(430, 784, `${P}-lab ${P}-orange`, "faster arm", "middle"),
-      pile, T(782, 320, `${P}-lab`, "waits for a person", "middle"),
-      T(150, 520, `${P}-lab`, "handoffs", "middle"),
-      T(80, 850, `${P}-lab`, "Same stations, same waits, quicker steps"));
+        s("path", { d: "M935 605 L845 530", class: `${P}-arm` }),
+        s("path", { d: "M845 530 l-36 -4 M845 530 l-4 36", class: `${P}-arm`, style: "stroke-width:14" })),
+      s("circle", { cx: 935, cy: 605, r: 15, class: `${P}-armj` }), s("circle", { cx: 825, cy: 735, r: 15, class: `${P}-armj` }),
+      T(CODE[0], 878, `${P}-big ${P}-orange`, "2 Fixed arm", "middle"),
+      T(1575, 348, `${P}-big`, "Waits for"), T(1575, 398, `${P}-big`, "a person"));
 
-    // right: the rebuilt loop, its four mechanisms named in the paper's words
-    const tag = (x, y, w, label) => s("g", { class: `${P}-tag` },
-      s("rect", { x, y: y - 27, width: w, height: 38, rx: 6 }), T(x + 9, y, "", label));
-    const agent = cx => s("g", {}, s("rect", { x: cx - 50, y: 464, width: 100, height: 52, rx: 26, class: `${P}-ag` }),
-      T(cx, 497, `${P}-agt`, "agent", "middle"));
-    const orbs = [0, 1, 2, 3, 4, 5].map(i => { const o = tile(`${P}-tile ${P}-orb`, `${i * 100 / 6 + 8}%`);
-      o.style.animationDelay = `${-i}s`; return o; });
-    const right = s("g", { class: `${P}-right` },
-      T(1016, 304, `${P}-k`, "Reconstruction"),
-      T(1016, 378, `${P}-big`, "Rebuild the line"),
-      s("path", { d: LOOP, class: `${P}-loop` }),
-      ...orbs,
-      // machine-to-machine: agents hand work straight to agents along the top of the loop
-      agent(1390), agent(1520), agent(1650),
-      s("path", { d: "M1443 483 h24 M1573 483 h24 M1467 497 h-24 M1597 497 h-24", class: `${P}-pks` }),
-      // delegation: a person hands intent in and steps out of the loop
-      s("circle", { cx: 1080, cy: 612, r: 18, class: `${P}-ink` }),
-      s("path", { d: "M1048 672 q32 -46 64 0", class: `${P}-ink` }),
-      s("path", { d: "M1124 640 H1190 M1178 630 l12 10 -12 10", class: `${P}-pks` }),
-      // continuous monitoring: an eye and a pulse inside the loop
-      s("path", { d: "M1460 640 q60 -42 120 0 q-60 42 -120 0 Z", class: `${P}-ink` }),
-      s("circle", { cx: 1520, cy: 640, r: 13, class: `${P}-inkf` }),
-      s("path", { d: "M1290 712 h90 l16 -28 20 52 18 -36 14 12 h110 l16 -24 18 42 16 -20 h80", class: `${P}-pks ${P}-scan` }),
-      // auditable constraints: a guardrail under the loop and a ruled log
-      s("path", { d: "M1230 800 H1810", class: `${P}-rail` }),
-      ...[1250, 1340, 1430, 1520, 1610, 1700, 1790].map(x => s("path", { d: `M${x} 800 v16`, class: `${P}-rail` })),
-      s("path", { d: "M1580 828 h90 M1580 842 h70 M1580 856 h82", class: `${P}-log` }),
-      tag(1400, 446, 282, "machine-to-machine"),
-      tag(1000, 560, 176, "delegation"),
-      tag(1372, 584, 296, "continuous monitoring"),
-      tag(1240, 850, 310, "auditable constraints"));
+    const part = (n, ...kids) => s("g", { class: `${P}-part`, style: `--n:${n}` }, ...kids);
+    const stem = (x, y) => s("path", { d: `M${x} 556 V${y}`, class: `${P}-stem` });
+    const agent = cx => s("g", {}, s("rect", { x: cx - 78, y: LINE_Y - 38, width: 156, height: 76, rx: 38, class: `${P}-ag` }),
+      T(cx, LINE_Y + 13, `${P}-agt`, "Agent", "middle"));
+    const under = part(2, ...[950, 1035, 1120].map(x => s("path", { d: `M${x} 612 L${x - 42} ${LINE_Y - 8} H${x + 42} Z`, class: `${P}-beam` })));
+    const parts = [
+      // delegation: a person hands work in at the head of the line
+      part(0, stem(140, 604), s("circle", { cx: 140, cy: 640, r: 25, class: `${P}-ink` }), s("path", { d: "M92 742 q48 -92 96 0", class: `${P}-ink` })),
+      // machine-to-machine: two agents pass work directly along the line
+      part(1, stem(610, 604), agent(500), agent(720), s("path", { d: "M586 632 H634 M596 620 l-12 12 12 12 M624 620 l12 12 -12 12", class: `${P}-pks` })),
+      // continuous monitoring: a lamp over every stretch
+      part(2, stem(1035, 586), s("path", { d: "M950 588 H1120", class: `${P}-stem` }),
+        ...[950, 1035, 1120].map(x => s("circle", { cx: x, cy: 604, r: 15, class: `${P}-lamp` }))),
+      // auditable constraints: rails either side of the line, and one logged tick per parcel
+      part(3, stem(1246, 648), s("path", { d: `M1182 652 H1310 M1182 748 H1310`, class: `${P}-ink` }),
+        s("path", { d: Array.from({ length: 9 }, (_, i) => `M${1182 + i * 16} 772 v26`).join(" "), class: `${P}-pks` })),
+    ];
 
     const svg = s("svg", { class: `${P}-svg`, viewBox: "0 0 1920 1080", "aria-hidden": "true" },
-      s("path", { d: "M960 296 V860", class: `${P}-rule` }), left, right);
+      T(66, 318, `${P}-stage`, "1 Augmentation"), T(416, 318, `${P}-stage`, "2 Automation"), T(756, 318, `${P}-stage is-3`, "3 Reconstruction"),
+      s("rect", { x: 0, y: 336, width: 1, height: 8, class: `${P}-bar` }),
+      s("path", { d: OLD, class: `${P}-ghost` }), under, track, old, ...tiles, deploy, review, ...parts);
 
     const SRC = "https://arxiv.org/abs/2605.29207";
     const qk = text => h("span", { class: `${P}-qk` }, text);
+    const col = (n, left, ...kids) => h("span", { class: `${P}-qc`, style: `--n:${n};left:${left}px` }, ...kids);
     const quote = h("blockquote", { class: `${P}-q`, cite: SRC },
       h("p", { class: `${P}-qt` },
-        "“…the most consequential disruption resides in ", h("span", { class: `${P}-third` }, "the third stage"),
-        " where workflows and markets are rebuilt around ", qk("delegation"), ", ", qk("machine-to-machine interaction"),
-        ", ", qk("continuous monitoring"), ", and ", qk("auditable constraints"), ".”"),
-      h("cite", { class: `${P}-cite` }, "Rothschild et al., 2026 · abstract · ",
-        h("a", { href: SRC, target: "_blank", rel: "noopener noreferrer" },
-          "From Augmentation to Reconstruction: Guiding the AI Disruption to the Good Place"), " · arXiv:2605.29207v2"));
+        col(0, 66, "“…rebuilt around", h("br"), qk("delegation"), ", "),
+        col(1, 440, qk("machine-to-machine"), h("br"), qk("interaction"), ", "),
+        col(2, 954, qk("continuous"), h("br"), qk("monitoring"), ", "),
+        col(3, 1236, "and ", qk("auditable"), h("br"), qk("constraints"), ".”")),
+      h("cite", { class: `${P}-cite` }, h("a", { href: SRC, target: "_blank", rel: "noopener noreferrer",
+        "aria-label": "Rothschild et al., 2026, From Augmentation to Reconstruction: Guiding the AI Disruption to the Good Place, arXiv:2605.29207v2, abstract" },
+        "Rothschild et al., 2026 · arXiv:2605.29207v2"), " · Applied to delivery by us"));
     const title = h("h2", { class: `u-h ${P}-t` }, "Faster arms on an old line are still the old line. ",
       h("span", { class: "u-em" }, "Rebuild the line."));
     const root = frame(P, eyebrow("A three-stage lens · Rothschild et al., 2026"), title, svg, quote);
     const slideEl = root.firstChild;
+
+    const N = 160, FILL = 4300, PULL = 1500, RUN = 2500, GATE = 1420, DEPLOY = 1617, SPEED = .7;
+    const clamp = u => Math.max(0, Math.min(1, u));
+    const ease = u => u < .5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2;
+    const mix = (a, b, u) => [a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u];
+    const put = (el, [x, y]) => el.setAttribute("transform", `translate(${x.toFixed(1)} ${y.toFixed(1)})`);
+    let pts = null, toReview = 0, now = 0, from = -1, act = "";
+    const points = () => {
+      if (pts) return pts;
+      const path = s("path", { d: OLD }), len = path.getTotalLength();
+      pts = Array.from({ length: N + 1 }, (_, i) => { const q = path.getPointAtLength(len * i / N); return [q.x, q.y]; });
+      let best = 1e9;
+      pts.forEach((p, i) => { const d = Math.hypot(p[0] - REVIEW[0], p[1] - REVIEW[1]); if (d < best) { best = d; toReview = i / N; } });
+      return pts;
+    };
+    const along = u => { const p = points(), k = clamp(u) * N, i = Math.min(N - 1, Math.floor(k)); return mix(p[i], p[i + 1], k - i); };
+    // step 0: parcels race through the faster Code station, then stop and pile up at Review
+    const fill = ms => {
+      track.setAttribute("d", OLD);
+      put(deploy, [X(790), Y(790)]);
+      put(review, REVIEW);
+      points();
+      tiles.forEach((el, i) => {
+        const t = ms - i * 300, ride = clamp(t / 1500), lift = ease(clamp((t - 1500) / 350));
+        put(el, lift ? mix(along(toReview), pileAt(i), lift) : along(ride * toReview));
+        el.style.opacity = t > 0 ? 1 : 0;
+        ticks[i].style.opacity = 0;
+      });
+    };
+    // step 1: the same track pulls straight, Review slides onto it, and the same nine parcels each leave Review ticked, then Deploy
+    const straighten = ms => {
+      const u = ease(clamp(ms / PULL)), p = points();
+      track.setAttribute("d", u >= 1 ? `M${LINE_X0} ${LINE_Y} H${LINE_X1}` :
+        "M" + p.map((q, i) => mix(q, [LINE_X0 + (LINE_X1 - LINE_X0) * i / N, LINE_Y], u).map(v => v.toFixed(1)).join(" ")).join("L"));
+      put(deploy, mix([X(790), Y(790)], [DEPLOY, LINE_Y], u));
+      put(review, mix(REVIEW, [GATE, LINE_Y], u));
+      tiles.forEach((el, i) => {
+        el.style.opacity = 1;
+        const start = 1270 - i * 125, x = start + Math.max(0, ms - PULL) * SPEED, end = stackAt(i), away = clamp((x - 1690) / 160);
+        put(el, ms < PULL ? mix(pileAt(i), [start, LINE_Y], u) : away ? mix([1690, LINE_Y], end, ease(away)) : [x, LINE_Y]);
+        ticks[i].style.opacity = ms >= PULL && x > GATE ? 1 : 0;
+      });
+    };
 
     let step = 0;
     const paint = () => {
@@ -183,13 +203,17 @@ window.CracktroDeck.slide({
       if (jump && !window.CracktroDeck.reducedMotion()) { void slideEl.offsetWidth; slideEl.classList.remove(`${P}-still`); }
     };
     const SAY = [
-      "Title: Faster arms on an old line are still the old line. Left half, labelled Augmentation · Automation, Speed up the old line: a grey line tangles through four stations, Ticket, Code, Review and Deploy. An orange robot arm marked faster arm twitches on Code; work tiles zip through Code, then stall in a pile above Review marked waits for a person. Footer: same stations, same waits, quicker steps.",
-      "The right half draws in, labelled Reconstruction, Rebuild the line: a clean pink loop where tiles circulate evenly. Three agents pass work to each other along the top, tagged machine-to-machine; a person outside hands intent in, tagged delegation; an eye and a pulse line sit inside, tagged continuous monitoring; a guardrail and a ruled log run under it, tagged auditable constraints. The old line dims and the title ends in pink: Rebuild the line.",
-      "A verbatim quote rises along the bottom: “…the most consequential disruption resides in the third stage where workflows and markets are rebuilt around delegation, machine-to-machine interaction, continuous monitoring, and auditable constraints.” Rothschild et al., 2026, arXiv:2605.29207v2, abstract. The four phrases are highlighted in pink, and the matching four tags on the loop highlight with them.",
+      "Title: Faster arms on an old line are still the old line. A strip names three stages: 1 Augmentation, 2 Automation, 3 Reconstruction. One orange bar spans the first two. Below, one grey track tangles through four stations, Ticket, Code, Review and Deploy. At Ticket a person holds an orange arm, marked 1 hand-held arm; at Code the same kind of arm is bolted on, marked 2 fixed arm, and works by itself. Nine parcels race through Code, then stop and pile up above Review, marked waits for a person.",
+      "The bar moves to 3 Reconstruction. The same tangled track pulls straight into one clean pink line. Review slides onto it with a person still in place. The same nine parcels pass through Review, each leaves with a tick, then they run through Deploy and stack up on the far side; a dotted trace of the old tangle stays behind. The title ends in pink: Rebuild the line.",
+      "A verbatim excerpt of the abstract arrives along the line one phrase at a time; the last phrase stays highlighted: “…rebuilt around delegation, machine-to-machine interaction, continuous monitoring, and auditable constraints.” Delegation points to a person at the head of the line; machine-to-machine interaction to two agents passing work; continuous monitoring to lamps over the track; auditable constraints to rails with a logged tick for each of the nine parcels. Review and its person stay on the line and the old tangle stays faintly behind it. Rothschild et al., 2026, arXiv:2605.29207v2. The full sentence reads: “…the most consequential disruption resides in the third stage where workflows and markets are rebuilt around delegation, machine-to-machine interaction, continuous monitoring, and auditable constraints.”",
     ];
     const st = stepper(2, {
       onStep: (k, n, o) => {
         const via = how(k, n, o);
+        const live = !window.CracktroDeck.reducedMotion() && ((via === "next" && k === 1) || (via === "enter" && k === 0));
+        act = live ? (k ? "straighten" : "fill") : "";
+        from = -1;
+        if (k) straighten(live ? 0 : 1e6); else fill(live ? 0 : 1e6);
         if (via === "still") { step = k; slideEl.classList.add(`${P}-still`); paint(); }
         else go(k, via === "enter");
       },
@@ -198,9 +222,17 @@ window.CracktroDeck.slide({
     return {
       group: "quote",
       notes:
-        "What: Rothschild et al. (arXiv:2605.29207v2, 2026) offer three stages: augmentation and automation speed up the pre-AI workflow, and the most consequential disruption is reconstruction, where workflows are rebuilt around delegation, machine-to-machine interaction, continuous monitoring and auditable constraints. Left: a faster arm on a tangled old line; right: the rebuilt loop. Conceptual picture, no data; the quote is verbatim from the abstract.\nWhy: An outside framing before the thesis: a faster arm still feeds the same queue at review; the shift is rebuilding the line, which is what the factory is.\nWhen: Right after the title. Point at the pile behind the faster arm, press Next to draw the loop and name its four tags, then Next for the quote that names them.",
+        "What: Rothschild et al. (arXiv:2605.29207v2, 2026) offer three stages: augmentation and automation speed up the pre-AI workflow, and the most consequential disruption is reconstruction, where workflows are rebuilt around delegation, machine-to-machine interaction, continuous monitoring and auditable constraints. The picture is one line: stage 1 puts a faster arm in a person's hand, stage 2 bolts it to the line, and either way the parcels pile up at Review; stage 3 pulls the same line straight and the same nine parcels get through. People still review: the Review gate stays on the rebuilt line and every parcel leaves it with a tick. The delivery line is our application; the paper speaks of workflows and markets. Conceptual picture, no data. The slide shows a verbatim excerpt; the full sentence in the abstract of \"From Augmentation to Reconstruction: Guiding the AI Disruption to the Good Place\" (https://arxiv.org/abs/2605.29207) reads: “…the most consequential disruption resides in the third stage where workflows and markets are rebuilt around delegation, machine-to-machine interaction, continuous monitoring, and auditable constraints.”\nWhy: An outside framing before the thesis: a faster arm still feeds the same queue at review; the shift is rebuilding the line, which is what the factory is.\nWhen: Right after the opening example. Point at the two arms, then the pile they both feed, press Next to pull the track straight and let the parcels through, then Next to read the quote along the line.",
       el: root,
       ...st,
+      tick(t) {
+        now = t;
+        if (!act) return;
+        if (from < 0) from = now;
+        const ms = now - from;
+        if (act === "fill") { fill(ms); if (ms > FILL) act = ""; }
+        else { straighten(ms); if (ms > PULL + RUN) act = ""; }
+      },
     };
   },
 });

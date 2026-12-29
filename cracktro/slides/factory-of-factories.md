@@ -7,48 +7,49 @@ illustrative
 #### Summary
 
 One prompt, "/agentic-workflows make me a factory for this repo", builds each repository's factory, and each one comes
-out different: a different coding engine (Copilot, Claude, Codex or Pi) and one to four agent reviewers. Zoom into any
-copy and the engine or reviewer count may have changed, but the step every variant keeps is a person merging. The 16
-factories are illustrative, not a fleet count.
+out different: a different coding engine (Copilot, Claude, Codex or Pi) and one to four agent reviewers. Compare any two
+and the engine or reviewer count may have changed, but the step every variant keeps is a person merging. Every factory
+has its own small green door with a person in it: one rule, kept separately by each repository. The 16 factories are illustrative, not a fleet
+count.
 
 #### Keywords
 
-factory of factories, /agentic-workflows, prompt, workflow generation, small multiples, semantic zoom, variation,
-agent reviewers, engine, Copilot, Claude, Codex, Pi, person merges, human in the loop, scale, 16 repositories,
-illustrative
+factory of factories, /agentic-workflows, prompt, workflow generation, factory buildings, conveyor belt, merge door,
+variation, agent reviewers, engine, Copilot, Claude, Codex, Pi, person merges, human in the loop, scale,
+16 repositories, illustrative
 
 #### Captions
 
 - So the factory gets copied. Does every repository end up running the same one?
 - No. The same prompt builds a factory for this repo, and the result fits that repo. Here: Copilot codes, two agent reviewers check.
+- And in another repo? What actually changed?
+- That one runs Claude and added a reviewer. A person still merges there too.
 - Run that prompt across sixteen repos. How different do they get?
-- Every cell differs: one to four reviewers, and Copilot, Claude, Codex or Pi writing the code. Illustrative, not a fleet count.
-- Zoom in on one. What actually changed?
-- This repo swapped to Claude and added a reviewer. The person who merges didn't move. Light every merge dot: sixteen factories, one rule.
+- Every factory differs: one to four reviewers, and Copilot, Claude, Codex or Pi writing the code. Illustrative, not a fleet count. Now watch every merge: sixteen factories, one rule.
 
 #### Steps
 
-- Illustrative. The typed prompt (/agentic-workflows make me a factory for …) shrinks to a command bar ("… for this repo") and one factory assembles large: intent, Copilot codes, a pull
-  request, two agent reviewers, a person merges (bold green dot).
-- The factory shrinks into its cell of a 4×4 grid and buds into 16 factories as the prompt reads "each repo": columns are
-  1–4 agent reviewers, rows are Copilot, Claude, Codex and Pi. Every cell ends in a green merge dot; tagged Illustrative ·
-  16 repos.
-- Semantic zoom into the Claude, 3 reviewers cell (headed "up close"): labels mark the swapped engine, +1 reviewer, and person merges unchanged.
-- Back to the grid: everything fades except the 16 merge dots, which grow and ring at once. Below: Engines and reviewers
-  vary. A person still merges.
+- Illustrative. The typed prompt (/agentic-workflows make me a factory for …) shrinks to a command bar ("… for this repo")
+  and one large factory rises: Copilot codes on the top floor, two agent reviewers as two storeys below, a pull request on
+  its belt, and its own green door where a person merges, every time.
+- The prompt reads "another repo" and a second factory rises beside the first: Copilot with 2 reviewers, and Claude with
+  3 reviewers. A person merges at each one's own door.
+- The prompt reads "each repo", the pair shrinks into place and 14 more rise. Roof and sign show the engine (Copilot,
+  Claude, Codex or Pi); storeys count the 1–4 agent reviewers; each has its own green door. Tagged Illustrative · 16 repos.
+- The buildings quiet and all 16 merge, one after another, each through its own door, with a green merge mark above it.
 
 #### Reading
 
-[{"type":"text","text":"Illustrative diagram. Heading: One prompt, a different factory per repo, the same merge. First, a prompt types itself in large monospace: \"/agentic-workflows\" in green, then \"make me a factory for …\". The prompt shrinks to a command bar ending \"this repo\" and one factory assembles large, left to right: intent, Copilot codes, a pull request, two agent reviewers, and a person merges, drawn as a bold green dot. The factory shrinks into one cell of a four by four grid and buds into 16 factories while the prompt changes to \"each repo\": columns are 1, 2, 3 and 4 agent reviewers; rows are Copilot, Claude, Codex and Pi coding. Every cell ends in a green merge dot. A tag reads Illustrative, 16 repos. Next, the grid zooms into one cell, headed Claude, 3 reviewers, up close, labelled swapped engine, +1 reviewer, and person merges unchanged. Last, the grid returns and everything fades except the 16 merge dots, which grow and ring at once, above the line: Engines and reviewers vary. A person still merges."}]
+[{"type":"text","text":"Illustrative diagram. Heading: One prompt, a different factory per repo, the same merge. First, a prompt types itself in large monospace: \"/agentic-workflows\" in green, then \"make me a factory for …\". The prompt shrinks to a command bar ending \"this repo\" and one large factory building rises: Copilot codes on the top floor, two agent reviewers fill the two storeys below, and a pull request leaves on a short belt for the factory's own green door, which holds a person: a person merges, every time. Next, the prompt reads \"another repo\" and a second factory rises beside the first: Copilot with 2 reviewers and Claude with 3, each with its own green door where a person merges. Then the prompt reads \"each repo\", the two shrink into place and 14 more rise in two rows, 16 in all. Roof shape and sign show the engine, Copilot, Claude, Codex or Pi; the number of storeys counts the agent reviewers, 1 to 4; no two match, but every one has the same small green door with a person. A tag reads Illustrative, 16 repos. Last, the buildings quiet and all 16 pull requests go through their own doors, one after another, each leaving a green merge mark. The doors look the same because the rule is the same; each repository keeps its own merge."}]
 
 #### Visualization
 
 slide-type: diagram
-techniques: small-multiples, flow-diagram
-composition: panels, sequential
-animation: semantic-zoom, progressive-reveal, morph, custom:budding
-devices: highlight, direct-labels, annotation
-continuity: follows #scale-the-factory, which establishes copying a working factory; this slide shows how the copies differ (engine, reviewers) while the human merge stays fixed, then hands off to #enterprise-campaigns, which coordinates work across many repositories' factories
+techniques: illustration, flow-diagram, custom:factory-street
+composition: custom:street-with-own-doors
+animation: staged-transition, progressive-reveal, morph
+devices: highlight, direct-labels, pictograms
+continuity: follows #scale-the-factory, which establishes copying a working factory; this slide shows how the copies differ (engine, reviewers) while each keeps its own human merge, then hands off to #enterprise-campaigns, which coordinates work across many repositories' factories
 
 #### Rank
 

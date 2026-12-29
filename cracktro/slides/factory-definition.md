@@ -16,7 +16,7 @@ software factory, definition, human agent processes, conveyor, intent, draft, ch
 - We keep saying factory. What makes something a factory rather than a pile of agents?
 - It's a process people and agents run together. A software factory is made of human agent processes, and who sits where on the line matters.
 - So why keep people at both ends instead of automating the whole belt?
-- Deciding what's worth building and vouching for what ships are judgement calls. Drafting and checking repeat endlessly, so that's where agents earn their keep.
+- Deciding what's worth building and vouching for what ships are judgement calls. Drafting and checking repeat endlessly, so that's where agents earn their keep. And when review finds a problem, the work goes back.
 
 #### Steps
 

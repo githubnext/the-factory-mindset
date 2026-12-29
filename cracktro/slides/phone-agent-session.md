@@ -1,15 +1,15 @@
-### With my laptop dead, the agent wrote the code — and I still decided what shipped. {#phone-agent-session}
+### With a dead laptop, the agent wrote the code — and I still decided what shipped. {#phone-agent-session}
 
 #### Summary
 
-When my laptop died on a trip, I assigned a coding task to a cloud agent from my phone and switched to another task
+When a laptop died on a trip, I assigned a coding task to a cloud agent from my phone and switched to another task
 while it wrote the code. The pull request came back to the phone; I reviewed it, left feedback and decided what shipped.
 The interface is an illustrative mockup, not a claim about a specific product screen or completion time.
 
 #### Keywords
 
 dead laptop, phone, agentic coding, cloud agent session, asynchronous work, pull request, review changes, comment, travel,
-Copilot, background agent, human review, human decides what ships, before and after
+Copilot, background agent, human review, human decides what ships, approve, request changes, before and after
 
 #### Captions
 
@@ -20,12 +20,12 @@ Copilot, background agent, human review, human decides what ships, before and af
 
 #### Steps
 
-- Step 1: the task arcs from the phone to the cloud agent, whose panel fills with code while the phone moves to another task; the ledger lights "the agent wrote the code".
-- Step 2: the pull request arcs back to the phone, a review comment appears, and the "I decide what ships" stamp lands on the phone; the ledger lights "I decided what shipped".
+- Step 1: a blue "Task" arrow runs from the phone to the cloud agent, whose panel fills with code while the phone moves to another task; once the code is there, "Wrote the code" appears under the panel.
+- Step 2: the laptop and the agent's panel fade nearly out and the phone fills the stage. The agent's two added lines travel from its panel into the phone's empty box and wait there; a review comment appears, a large thumb presses "Approve" rather than "Request changes", and only then does a green card leave the phone, marked "Shipped".
 
 #### Reading
 
-[{"type":"text","text":"Summer 2025: traveling without a development machine, a person starts a coding task on a phone. The cloud agent keeps working while they switch to another task. When the pull request comes back, they review and comment; the agent can respond, but the person decides what ships. The interface is illustrative and makes no completion-time claim."}]
+[{"type":"text","text":"Summer 2025: traveling without a development machine, a person starts a coding task on a phone. The cloud agent keeps working while they switch to another task. When the pull request comes back, the agent's two added lines fill the phone; they review, comment and press Approve with a large thumb, and only then is the change marked Shipped; the agent can respond, but the person decides what ships. The interface is illustrative and makes no completion-time claim."}]
 
 #### Visualization
 

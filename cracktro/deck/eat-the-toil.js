@@ -86,8 +86,8 @@ window.CracktroDeck.slide({
       s("rect", { x: 700, y: 302, width: 24, height: 24, rx: 4, class: `${P}-sw ${P}-r` }),
       s("path", { d: tick(700, 302, 24), class: `${P}-rk on`, style: "stroke-width: 2.5px" }),
       tx(736, 322, `${P}-lab`, "Reclaimed from chores (projection)"),
-      s("rect", { x: 1300, y: 302, width: 24, height: 24, rx: 4, class: `${P}-sw` }),
-      tx(1336, 322, `${P}-lab`, "Everything else"));
+      s("rect", { x: 1324, y: 302, width: 24, height: 24, rx: 4, class: `${P}-sw` }),
+      tx(1360, 322, `${P}-lab`, "Everything else"));
     // past the ideal week, the next column is outlined: the agent can keep eating
     const next = rv(IDEAL_AT, Array.from({ length: ROWS }, (_, k) => {
       const [x, y] = pos(IDEAL + k);
@@ -104,7 +104,7 @@ window.CracktroDeck.slide({
     // readouts sit under the waffle, each at the edge it measures
     const LY = GB + 44, BY = LY + 124, SY = BY + 60;
     const actual = rv(ACT_AT,
-      tx(GX0, LY, `${P}-lab`, "Actual week · measured"),
+      tx(GX0, LY, `${P}-lab`, "Actual week · self-reported"),
       tx(GX0 - 6, BY, `${P}-big`, "≈17%"),
       tx(GX0, SY, `${P}-sub`, "coding ≈11% + design ≈6%"));
     const ideal = rv(IDEAL_AT,
@@ -114,8 +114,8 @@ window.CracktroDeck.slide({
       tx(XI + 28, SY, `${P}-sub`, "coding ≈20% + design ≈15%"),
       tx(1290, BY, `${P}-x2 ${P}-acc`, "≈2×"),
       tx(1296, LY, `${P}-lab`, "Creative time"),
-      s("rect", { x: 1296, y: SY - 28, width: 524, height: 46, rx: 23, class: `${P}-pjb` }),
-      tx(1558, SY + 2, `${P}-pj`, "Projection · illustrative", "middle"));
+      s("rect", { x: 1296, y: SY - 28, width: 552, height: 46, rx: 23, class: `${P}-pjb` }),
+      tx(1572, SY + 2, `${P}-pj`, "Projection · not a measured saving", "middle"));
     const tag = tx(1856, 66, `${P}-m`, "External study · one tile = 1% of a workweek", "end");
 
     const chart = s("g", { "data-cr-chart": "" }, tiles, ticks);
@@ -183,7 +183,7 @@ window.CracktroDeck.slide({
       id: "eat-the-toil",
       group: "steady",
       notes:
-        "What: One workweek as a hundred tiles, one per percent, filled column by column. External study, not a gh-aw measurement: Kumar et al., Time Warp (ICSE SEIP 2025), a survey of 484 Microsoft developers, June to July 2024. In their actual week coding was about 11% and architecting and design about 6%: about 17% creative time. Then an agent eats the chores they most want automated (documentation, environment setup, tests, task tracking, security, incidents; counts are behind Show the math), three tiles each, up to about 35%, the ideal week the same developers described (coding about 20%, design about 15%), about twice today. The eating is an illustrative projection, labelled on stage; only the two percentages are the survey's. The next column is outlined: 35% is what they asked for, not a ceiling.\nWhy: It says what the subscriptions buy the people in the factory: not more code for its own sake, but creative time back. Eat the maintenance toil, reclaim your time.\nWhen: After Don't buy one-offs. Subscribe to goodness. Let the week run by itself (about nine seconds: the week fills, 17% lands, the agent eats to 35%, about 2x lands); say the doubling is a projection toward what developers asked for; open Show the math for the chore counts if asked; it closes The Steady Factory band, so advance to Scale the factory.",
+        "What: One workweek as a hundred tiles, one per percent, filled column by column. External study, not a gh-aw measurement: Kumar et al., Time Warp (ICSE SEIP 2025), a survey of 484 Microsoft developers, June to July 2024. In their self-reported actual week coding was about 11% and architecting and design about 6%: about 17% creative time. Then an agent eats the chores they most want automated (documentation, environment setup, tests, task tracking, security, incidents; counts are behind Show the math), three tiles each, up to about 35%, the ideal week the same developers described (coding about 20%, design about 15%), about twice today. The eating is an illustrative projection, labelled on stage; only the two percentages are the survey's. The next column is outlined: 35% is what they asked for, not a ceiling.\nWhy: It says what the subscriptions buy the people in the factory: not more code for its own sake, but creative time back. Eat the maintenance toil, reclaim your time.\nWhen: After Don't buy one-offs. Subscribe to goodness. Let the week run by itself (about nine seconds: the week fills, 17% lands, the agent eats to 35%, about 2x lands); say the doubling is a projection toward what developers asked for; open Show the math for the chore counts if asked; it closes The Steady Factory band, so advance to Scale the factory.",
       el: root,
       enter() {
         if (window.CracktroDeck.reducedMotion()) return finish();

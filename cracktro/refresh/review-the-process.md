@@ -42,9 +42,9 @@ worked example, and that the band's slides (`ready-for-review`, `feedback-loops`
     "techniques": ["extended-metaphor", "foreshadowing"],
     "limits": ["Conceptual picture, not data: thread counts and row counts are drawing choices", "Weaving into review does not remove the human reviewer"],
     "beats": [
-      { "assertion": "The processes you already run are the warp, and your team has already woven cloth on it.", "visual": "A loom of five labelled warp bundles with grey cloth at the fell line.", "evidence": ["ev-ready"] },
-      { "assertion": "An agent is a new thread in the same cloth, starting from the chat prompt and woven through review.", "visual": "A Copilot shuttle lays a green weft over and under chat and review; review is ringed.", "evidence": ["ev-ready", "ev-loops"] },
-      { "assertion": "The same weave reaches the rest of your processes.", "visual": "Dashed green rows continue across triage, docs and releases; the band question appears.", "evidence": ["ev-trust"] }
+      { "assertion": "The processes you already run are the warp, and they stay.", "visual": "A bare loom of five labelled warp groups, tagged 'Your processes are the warp. They stay.'", "evidence": ["ev-ready"] },
+      { "assertion": "An agent is a new thread on the same loom, starting from the chat prompt and woven through review.", "visual": "A Copilot shuttle lays a thick green weft over and under chat and review, tagged 'One agent thread'.", "evidence": ["ev-ready", "ev-loops"] },
+      { "assertion": "The same weave reaches the rest of your processes.", "visual": "The same solid green weave runs on across triage, docs and releases until it spans the whole loom.", "evidence": ["ev-trust"] }
     ]
   },
   "concepts": [
@@ -57,8 +57,8 @@ worked example, and that the band's slides (`ready-for-review`, `feedback-loops`
     },
     {
       "stars": 9, "selected": true, "name": "Loom weave", "metaphor": "weaving a new thread into cloth on an existing loom",
-      "mechanics": "A Copilot shuttle lays one green weft over and under the existing process warp, ringing review, then dashed rows extend to the rest",
-      "rationale": "Warp versus weft is the exact contrast the band names (replacing to weaving): the warp never moves, and a thread is added to the same cloth. It beats the bulldozer runner-up because it shows the positive move, not only the anti-pattern, and the review ring hands off to the band.",
+      "mechanics": "A Copilot shuttle lays one green weft over and under the existing process warp at chat and review, then the same weave crosses the whole loom",
+      "rationale": "Warp versus weft is the exact contrast the band names (replacing to weaving): the warp never moves, and a thread is added to it. It beats the bulldozer runner-up because it shows the positive move, not only the anti-pattern, and starting at review hands off to the band.",
       "scores": { "intent": 3, "mapping": 3, "evidence": 2, "surprise": 2, "comprehension": 3, "originality": 3, "feasibility": 3 },
       "visual": { "techniques": ["illustration", "custom:loom-weave"], "composition": "single", "animation": "progressive-reveal",
         "scores": { "perception": 3, "accuracy": 3, "memorability": 3, "accessibility": 2, "originality": 3, "performance": 3 } }
@@ -75,22 +75,26 @@ worked example, and that the band's slides (`ready-for-review`, `feedback-loops`
     "world": "weaving a new thread into cloth on an existing loom",
     "mapping": [
       { "source": "warp threads held on the loom", "target": "the processes a team already runs: chat, review, triage, docs, releases" },
-      { "source": "cloth already woven", "target": "work the team already does in those processes" },
       { "source": "shuttle", "target": "the agent (Copilot) carrying the thread" },
       { "source": "green weft passing over and under", "target": "an agent step woven into the existing process, not replacing it" },
       { "source": "first rows through review", "target": "review as the worked example of this band" }
     ],
     "mechanics": [
       "animation: the shuttle travels back and forth laying the green thread",
-      "composition: the weft goes over and under the same warp, continuing the grey cloth",
-      "revelation: dashed rows extend the weave to the other processes with the band question"
+      "composition: the weft goes over and under the same warp",
+      "revelation: the weave widens until it crosses every process on the loom"
     ]
   },
-  "layout": "custom: loom across the stage with a side column for warp, weft and the band question",
+  "layout": "custom: one loom across the full stage, warp and weft labelled on it; the band question is spoken",
   "interaction": "None beyond Next and Back, which weave the agent thread and then extend it.",
   "band": { "id": "review", "role": "opens the Transform your process band with its claim and question" },
   "reconsider": ["Reopen if the band stops using review as its worked example or its slides change."],
+  "spatial": {
+    "candidate": false,
+    "reason": "Over-under weaving is genuinely three-dimensional, but the message is that the existing threads stay while one new colour joins them. That is clearest looking straight at the cloth."
+  },
   "visualization": {
+    "engines": { "considered": ["matrix", "hierarchy"], "reason": "Warp and weft look like a matrix, but crossings hold no values, and the four processes have no additive hierarchy. An engine would add meaning to cells that are only texture." },
     "takeaway": "Keep your processes; weave an agent thread into them, starting with review.",
     "audience": "Universe mainstage developers and leaders who know PRs and Actions but not gh-aw internals.",
     "data": "None: conceptual illustration.",

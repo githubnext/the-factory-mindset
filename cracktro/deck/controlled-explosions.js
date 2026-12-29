@@ -173,7 +173,7 @@ window.CracktroDeck.slide({
       h("span", { class: `${P}-map` }, h("span", { class: `${P}-src` }, a), h("span", { class: `${P}-to`, "aria-label": "becomes" }, "→"), h("span", { class: `${P}-dst` }, b)))));
 
     const root = frame(`u-process ${P}`, eyebrow("Controlled explosions"),
-      h("h2", { class: `u-h u-h-s ${P}-h` }, h("span", {}, "Engineering makes"), h("span", {}, "the dangerous"), h("span", { class: "u-em" }, "ordinary.")),
+      h("h2", { class: `u-h u-h-s ${P}-h` }, h("span", {}, "Engineering makes"), " ", h("span", {}, "the dangerous"), " ", h("span", { class: "u-em" }, "ordinary.")),
       h("p", { class: `u-lede ${P}-lede` }, "Thousands of explosions a minute by your feet, and nobody flinches."),
       rows, scene);
     const slideEl = root.firstChild;
