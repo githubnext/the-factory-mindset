@@ -1,8 +1,8 @@
-### With my laptop dead, the agent wrote the code — and I still decided what shipped. {#phone-agent-session}
+### With a dead laptop, the agent wrote the code — and I still decided what shipped. {#phone-agent-session}
 
 #### Summary
 
-When my laptop died on a trip, I assigned a coding task to a cloud agent from my phone and switched to another task
+When a laptop died on a trip, I assigned a coding task to a cloud agent from my phone and switched to another task
 while it wrote the code. The pull request came back to the phone; I reviewed it, left feedback and decided what shipped.
 The interface is an illustrative mockup, not a claim about a specific product screen or completion time.
 

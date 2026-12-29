@@ -1,9 +1,9 @@
 ---
 name: cracktro-refresh-phone-agent-session
-description: Story dossier for the "With my laptop dead, the agent wrote the code — and I still decided what shipped." anecdote slide; illustrative mock-up, no measured data to refresh.
+description: Story dossier for the "With a dead laptop, the agent wrote the code — and I still decided what shipped." anecdote slide; illustrative mock-up, no measured data to refresh.
 ---
 
-# Refresh "With my laptop dead, the agent wrote the code — and I still decided what shipped."
+# Refresh "With a dead laptop, the agent wrote the code — and I still decided what shipped."
 
 First-person anecdote told with an illustrative phone and agent mock-up. It shows no data values, so there is nothing
 to recompute. Recheck only that the story facts (summer 2025, traveling, laptop dead, task assigned to a cloud agent
