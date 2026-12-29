@@ -10,9 +10,8 @@ window.CracktroDeck.slide({
   css: `
     .s-sf-h { position: absolute; left: var(--u-mx); right: var(--u-mx); top: 104px; margin: 0; font-size: 76px; line-height: 1.04; }
     .s-sf-h > span { display: block; line-height: 1.12; }
-    .s-sf-l2 { display: grid !important; }
-    .s-sf-l2 > span { grid-area: 1 / 1; transition: opacity .5s ease; }
-    .s-sf-q { color: var(--u-ink-2); }
+    .s-sf-em, .s-sf-q { transition: opacity .5s ease; }
+    .s-sf-h.s-sf-q { top: calc(104px + 1.12em); line-height: 1.12; color: var(--u-ink-2); }
     .s-sf-em { opacity: 0; }
     .s-sf-ans .s-sf-q { opacity: 0; } .s-sf-ans .s-sf-em { opacity: 1; }
     .s-sf-svg { position: absolute; inset: 0; width: 1920px; height: 1080px; overflow: visible; }
@@ -44,8 +43,8 @@ window.CracktroDeck.slide({
     .s-sf-burst .s-sf-pre1, .s-sf-open .s-sf-pre2 { opacity: 0; }
     .s-sf-pre1, .s-sf-pre2 { transition: opacity .45s ease; }
     .still .s-sf-svg *, .motion-off .s-sf-svg *, .still .s-sf-h *, .motion-off .s-sf-h *,
-    .still .s-sf-l2 > span, .still .s-sf-valve, .still .s-sf-door, .still .s-sf-x, .still .s-sf-pre1, .still .s-sf-pre2 { transition: none !important; }
-    @media (prefers-reduced-motion: reduce) { .s-sf-svg *, .s-sf-h * { transition: none !important; animation: none !important; } }
+    .still .s-sf-q, .motion-off .s-sf-q, .still .s-sf-valve, .still .s-sf-door, .still .s-sf-x, .still .s-sf-pre1, .still .s-sf-pre2 { transition: none !important; }
+    @media (prefers-reduced-motion: reduce) { .s-sf-svg *, .s-sf-h, .s-sf-h * { transition: none !important; animation: none !important; } }
   `,
   build: ({ h, s, stepper, eyebrow, frame }) => {
     const D = window.CracktroDeck, aw = D.aw;
@@ -115,12 +114,12 @@ window.CracktroDeck.slide({
       s("g", { class: "s-sf-x s-sf-x1" }, tx(L, 1002, "s-sf-k s-sf-pk", "Spilled: stale, conflicting, unread", "middle")),
       s("g", { class: "s-sf-x s-sf-x2" }, tx(R, 1002, "s-sf-k s-sf-gr", "Merged, one a day", "middle")));
 
-    const l2 = h("span", { class: "s-sf-l2" },
-      h("span", { class: "s-sf-q" }, "Why run agents slow and steady?"),
-      h("span", { class: "u-em s-sf-em" }, "A steady tap ships every day."));
     const root = frame("u-process s-sf", eyebrow("Bursts to subscriptions"),
       h("span", { class: "u-pill s-sf-tag" }, "Conceptual, not measured"),
-      h("h2", { class: "u-h s-sf-h" }, h("span", {}, "Bursts jam the review queue."), l2),
+      h("h2", { class: "u-h s-sf-h" }, h("span", {}, "Bursts jam the review queue."), " ",
+        h("span", { class: "u-em s-sf-em" }, "A steady tap ships every day.")),
+      // the opening question sits over the second heading line, outside the h2, so the heading itself stays the claim
+      h("p", { class: "u-h s-sf-h s-sf-q" }, "Why run agents slow and steady?"),
       svg);
 
     const ease = u => u * u;
