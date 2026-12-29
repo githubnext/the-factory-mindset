@@ -80,8 +80,8 @@ speaker's account in `cracktro/slides/phone-agent-session.md`, and that the on-s
       { "source": "thumb on the phone's Approve button", "target": "the person keeping the ship decision" }
     ],
     "mechanics": [
-      "composition: a label under each desk names who did what, only once it has happened",
-      "control: the pull request card is held on the phone and leaves only after the thumb presses Approve"
+      "composition: on the last step the phone grows into the hero while the laptop and the agent panel, labelled Wrote the code, shrink back and fade",
+      "animation: the pull request card is held on the phone and leaves, marked Shipped, only after the thumb presses Approve"
     ]
   },
   "layout": "custom: before/after split with the phone as hero",

@@ -83,7 +83,7 @@ Illustrative arithmetic, labelled on stage ("Illustrative arithmetic · not meas
       "visual": {
         "techniques": ["unit-chart", "big-number"],
         "composition": "single",
-        "animation": "staged-transition",
+        "animation": "progressive-reveal",
         "scores": { "perception": 3, "accuracy": 3, "memorability": 2, "accessibility": 3, "originality": 2, "performance": 3 }
       }
     },
