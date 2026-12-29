@@ -405,7 +405,7 @@ node .agents/skills/cracktro/verify/shoot.mjs <url> ready-for-review --theme lig
   "layout": "Side-by-side race / strike-out",
   "interaction": "press once per stage; Show evidence by the agent reviewers opens the ready_for_review trigger of gh-aw's code quality reviewer",
   "band": {
-    "id": "process",
+    "id": "review",
     "role": "How the factory reviews its own output: the pull request from #safety-and-control flips to ready, agents play the review rounds through PR Sous Chef and a person steps in once; hands off to #feedback-loops"
   },
   "visualization": {
