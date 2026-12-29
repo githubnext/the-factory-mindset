@@ -28,8 +28,8 @@ firewall, read-only token, safe outputs, separate job, pull request, engine hois
   lifts Copilot out of the bay and parks it as a dashed ghost, and Claude Code rolls in and drops into the same bay.
   Orange marks what changes. The blue firewall, read-only repo token and safe outputs gate never move. A note on the card
   adds: credentials, models and network allow-list may change too.
-- Claude Code runs; its output flows green along the exhaust, the safe outputs gate checks it, and the waiting pull
-  request lights up as the only way out.
+- The workflow card and the parked engine dim. Claude Code runs; its output flows green along the exhaust, the safe outputs gate checks it, and the pull
+  request waiting above it lights up as the only way out.
 
 #### Reading
 

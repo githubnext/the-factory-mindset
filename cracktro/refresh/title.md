@@ -26,7 +26,8 @@ Conceptual title slide. It shows no data values, so there is nothing to recomput
     "questions": ["What does the factory mindset change about how I ship?"],
     "evolution": [
       { "when": "2026-12-21", "change": "Remade from a topic wordmark over the event's streaming tile hero into an action line over a conveyor that turns intent cards into merged ducky/Mona features" },
-      { "when": "2026-12-29", "change": "Recomposed as one oversized factory silhouette: one intent card in, a dominant pull-request gate, one merged change out; stacked cards and inner copy removed" }
+      { "when": "2026-12-29", "change": "Recomposed as one oversized factory silhouette: one intent card in, a dominant pull-request gate, one merged change out; stacked cards and inner copy removed" },
+      { "when": "2026-12-29", "change": "Slab under the belt, second chimney, shutter, inner arrow and oversized smoke removed; the gate now fills most of the building; the card goes in ragged and comes out crisp" }
     ]
   },
   "evidence": [
@@ -41,7 +42,7 @@ Conceptual title slide. It shows no data values, so there is nothing to recomput
     "limits": ["Conceptual picture, not data: one card in and one card out is a drawing choice, not a ratio", "A person still reviews and merges at the gate"],
     "beats": [
       { "assertion": "The talk is the factory mindset: turn intent into reviewed changes by building the factory.", "visual": "Wordmark assembles letter by letter; the action line rises under it.", "evidence": ["ev-social"] },
-      { "assertion": "Intent goes through a pull-request gate and comes out as a merged change.", "visual": "An Intent card rides the belt through the door of a black factory silhouette that spans the stage. The purple pull-request gate lights checks, review and merge in order, then one green Merged card leaves on the right; the hold shows the next intent in the doorway.", "evidence": ["ev-review", "ev-social"] }
+      { "assertion": "Intent goes through a pull-request gate and comes out as a merged change.", "visual": "A ragged Intent card rides the belt through the door of a black factory silhouette. A purple pull-request gate that fills most of the building lights checks, review and merge in order; each light straightens the card, then it leaves on the right as one crisp green Merged card; the hold shows the next intent in the doorway.", "evidence": ["ev-review", "ev-social"] }
     ]
   },
   "concepts": [
@@ -54,7 +55,7 @@ Conceptual title slide. It shows no data values, so there is nothing to recomput
     },
     {
       "stars": 9, "selected": true, "name": "One factory, one gate", "metaphor": "factory with a review gate",
-      "mechanics": "One intent card enters a stage-wide factory silhouette; checks, review and merge lamps light on the pull-request gate; one merged change leaves on the same belt",
+      "mechanics": "One ragged intent card enters a factory; each of the checks, review and merge lamps on a large pull-request gate straightens it; one crisp merged change leaves on the same belt",
       "rationale": "A single oversized shape reads from the back row and in a photograph; the gate is the only saturated part of the building, so the trust step the audience already knows is what they remember.",
       "scores": { "intent": 3, "mapping": 3, "evidence": 2, "surprise": 2, "comprehension": 3, "originality": 3, "feasibility": 3 },
       "visual": { "techniques": ["illustration"], "composition": "single", "animation": "staged-transition",
@@ -71,14 +72,14 @@ Conceptual title slide. It shows no data values, so there is nothing to recomput
   "metaphor": {
     "world": "factory with a review gate",
     "mapping": [
-      { "source": "card on the belt", "target": "a stated intent such as an issue or request" },
+      { "source": "ragged card on the belt", "target": "a rough stated intent such as an issue or request" },
       { "source": "gate with checks, review and merge lamps", "target": "the pull request with CI checks, review and merge" },
-      { "source": "green card leaving the building", "target": "a merged change shipped by the process" },
+      { "source": "crisp green card leaving the building", "target": "a merged change shipped by the process" },
       { "source": "moving belt", "target": "a repeatable process that keeps running without hand-typing" }
     ],
     "mechanics": [
-      "animation: the card rides the belt through the building as the gate lamps light in turn",
-      "composition: door on the left, dominant gate right of centre, merged change outside on the right, all on one belt",
+      "animation: the card rides the belt through the building and loses its ragged edge as the gate lamps light in turn",
+      "composition: door on the left, a gate that fills most of the building, merged change outside on the right, all on one belt",
       "typography: the action line sits under the talk-title wordmark"
     ]
   },

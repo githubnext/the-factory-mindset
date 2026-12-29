@@ -77,6 +77,10 @@ node .agents/skills/cracktro/card/finish.mjs agents-on-actions --shared --story 
       {
         "when": "2026-12-29",
         "change": "Engine and engine: line enlarged and tinted orange as the only changing parts; leader lines, the shared guardrail label and glows removed; on-stage qualifier added for credentials, models and allow-list."
+      },
+      {
+        "when": "2026-12-29",
+        "change": "Last step dims the workflow card and the parked engine; the safe-outputs gate and pull request are larger and stacked beside the car, clear of the toolbar."
       }
     ]
   },
@@ -129,7 +133,7 @@ node .agents/skills/cracktro/card/finish.mjs agents-on-actions --shared --story 
         "evidence": [
           "engines"
         ],
-        "visual": "Side view of a car's open engine bay under an overhead hoist rail labelled GitHub Actions; Copilot sits in the bay; a frontmatter card reads engine: copilot; the pull request waits unlit beyond the rear gate."
+        "visual": "Side view of a car's open engine bay under an overhead hoist rail labelled GitHub Actions; Copilot sits in the bay; a frontmatter card reads engine: copilot; the pull request waits unlit above the rear gate."
       },
       {
         "assertion": "Change the line and only the engine moves; the guardrails stay bolted on.",
@@ -145,7 +149,7 @@ node .agents/skills/cracktro/card/finish.mjs agents-on-actions --shared --story 
         "evidence": [
           "guards"
         ],
-        "visual": "Claude Code fires, output runs along the exhaust, the gate turns green and checked, and the pull request lights."
+        "visual": "The workflow card and the parked engine dim. Claude Code fires, output runs along the exhaust, the gate turns green and checked, and the pull request lights."
       }
     ]
   },

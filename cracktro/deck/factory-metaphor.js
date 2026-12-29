@@ -205,12 +205,14 @@ window.CracktroDeck.slide({
       g.style.opacity = show * o;
     };
     const dims = [...gA.querySelectorAll(".s-fm-dim"), ...gB.querySelectorAll(".s-fm-dim")];
+    const stationNames = gB.querySelectorAll(".s-fm-st");
     const kickers = [lA.firstChild, lB.firstChild];
     const paint = st => {
       place(gA, st.A); place(gB, st.B); place(gC, st.C, WC[0], WC[1]);
-      // w is 1 once the factory leads: both lenses fade, and the belt's caption drops below it, clear of cone A
+      // w is 1 once the factory leads: both lenses fade to quiet outlines, the station names go, and the belt's caption drops below it, clear of cone A
       const w = (1 - st.l) / .3, [bx, by, br, bo] = st.B;
-      dims.forEach(g => { g.style.opacity = 1 - .4 * w; });
+      dims.forEach(g => { g.style.opacity = 1 - (g.classList.contains("s-fm-ring") ? .5 : .75) * w; });
+      stationNames.forEach(g => { g.style.opacity = 1 - w; });
       kickers.forEach(g => { g.style.opacity = 1 - w; });
       tag(lA, st.A, 24 * st.l, 1, st.l);
       tag(lB, [bx, lerp(by - br - 24, by + br + 38, w), 0, bo], 0, br < 900 ? Math.max(0, 5 * Math.abs(2 * w - 1) - 4) : 0, st.l);
@@ -219,11 +221,11 @@ window.CracktroDeck.slide({
       tag(lP, [1738, 486, 0, st.C[3]], 0, near);
       // cone A: lens A to the Code station inside lens B
       const p0 = map(st.B, CODE[0][0], CODE[0][1]), p1 = map(st.B, CODE[1][0], CODE[1][1]);
-      coneA.setAttribute("d", cone(st.A, p0, p1)); coneA.style.opacity = st.ca * st.B[3];
-      codeHit.style.opacity = st.ca;
+      coneA.setAttribute("d", cone(st.A, p0, p1)); coneA.style.opacity = st.ca * st.B[3] * (1 - .5 * w);
+      codeHit.style.opacity = st.ca * (1 - w);
       // cone B: lens B to the highlighted factory window
       const q0 = map(st.C, WIN.x, WIN.y, WC[0], WC[1]), q1 = map(st.C, WIN.x + WIN.w, WIN.y + WIN.h, WC[0], WC[1]);
-      coneB.setAttribute("d", cone(st.B, q0, q1)); coneB.style.opacity = st.cb * st.C[3];
+      coneB.setAttribute("d", cone(st.B, q0, q1)); coneB.style.opacity = st.cb * st.C[3] * (1 - .5 * w);
       winHit.style.opacity = st.cb;
     };
 
@@ -265,7 +267,7 @@ window.CracktroDeck.slide({
     const SAY = [
       "Inside a round lens, one Copilot power drill, held level on its handle, bores into a single pull request tile while sparks fly. Label: One agent, a power tool.",
       "The camera pulls back. The drill shrinks into a small lens at upper left, joined by a green dashed zoom cone to the Code station of a larger lens: three Copilot machine tools, triage, code and review, stamp pull requests that ripen to green on a moving belt. Label: One agentic workflow, a line of machine tools.",
-      "The camera pulls back again. Drill and belt shrink into two faded lenses at the left, and the belt's cone points into one highlighted window of a sawtooth-roofed factory that fills the stage. Starting there, all 28 windows light in turn, each a small line of three stations, and stay lit. Reviewed pull requests roll out of the door to a person, who merges them onto a tall green stack. Labels: Many workflows, a factory. Reviewed PRs, a person merges.",
+      "The camera pulls back again. Drill and belt shrink into two quiet outlined lenses at the left, without station names, and the belt's cone points into one highlighted window of a sawtooth-roofed factory that fills the stage. Starting there, all 28 windows light in turn, each a small line of three stations, and stay lit. Reviewed pull requests roll out of the door to a person, who merges them onto a tall green stack. Labels: Many workflows, a factory. Reviewed PRs, a person merges.",
     ];
     const st = stepper(2, {
       onStep: (k, n, o) => show(k, o.instant || window.CracktroDeck.reducedMotion() || (k === 0 && o.direction > 0) || (k === n && o.direction < 0)),

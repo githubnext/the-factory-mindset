@@ -6,7 +6,7 @@ The closing slide pulls the camera back twice, Powers-of-Ten style, under the ti
 Build the factory that ships reviewed PRs." First a round lens holds one Copilot power drill boring into a single pull
 request: one agent, a power tool. Next the drill shrinks into a small lens whose green zoom cone points at the Code
 station of a larger lens, where triage, code and review machine tools ripen pull requests on a belt: one agentic
-workflow, a line of machine tools. Last, drill and belt shrink into two faded lenses at the left, the belt's cone
+workflow, a line of machine tools. Last, drill and belt shrink into two quiet outlines at the left, the belt's cone
 pointing into one window of a factory that fills the stage. From that window outwards all 28 windows light in turn, one
 workflow per window, and stay lit, while a person merges the reviewed pull requests that roll out of the door onto a
 tall stack: many workflows, a factory. The picture is conceptual, not data. Ambient motion stops under motion-off and

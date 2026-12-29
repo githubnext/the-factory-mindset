@@ -1,8 +1,8 @@
 // "Every factory starts as a prompt you stop retyping." One physical object, three states, one per step:
 // step 0 the same chat bubble, typed again and again, drops into a pile that slumps; step 1 a press squashes the pile
 // into one bolted SKILL.md plate; step 2 the plate drops into the slot of a large weekly clock machine that puts out
-// pull requests for review. The pile, the weekly cadence and the workflow are illustrative and labelled so. The clock
-// runs on the deck clock, capped by animationLoops; stills and reduced motion show each step's rest state.
+// pull requests for review: one per turn, week 1 then week 2, and the hand rests on MON. The pile, the weekly cadence
+// and the workflow are illustrative and labelled so. Stills and reduced motion show each step's rest state.
 window.CracktroDeck.slide({
   id: "starts-with-a-prompt",
   scope: true,
@@ -25,12 +25,15 @@ window.CracktroDeck.slide({
     .s-swp-hard .s-swp-b.s-swp-slid { transform: var(--from) !important; }
     .s-swp-pile { transform-origin: 1120px 957px; transition: opacity .3s ease; }
     .s-swp-hard .s-swp-pile { opacity: 0; }
+    .s-swp-crush { opacity: 0; }
+    .s-swp-crush .s-swp-shell { vector-effect: non-scaling-stroke; stroke-width: 4px; }
+    .s-swp-hard:not(.s-swp-run) .s-swp-crush { opacity: 1; }
     .s-swp-tag { transition: opacity .25s ease; }
     .s-swp-hard .s-swp-tag { opacity: 0; }
 
     .s-swp-press { opacity: 0; transition: opacity .3s ease; }
     .s-swp-hard:not(.s-swp-run) .s-swp-press { opacity: 1; }
-    .s-swp-plate { opacity: 0; transform: translate(1120px, 807px); transition: opacity .3s ease; }
+    .s-swp-plate { opacity: 0; transform: translate(1120px, 763px); transition: opacity .3s ease; }
     .s-swp-hard .s-swp-plate { opacity: 1; }
     .s-swp-run .s-swp-plate { transform: translate(1060px, 384px) scale(.6); }
     .s-swp-steel { fill: var(--u-accent-ink); }
@@ -52,21 +55,22 @@ window.CracktroDeck.slide({
     .s-swp-pr rect { fill: var(--u-green-1); stroke: var(--u-green-ink); stroke-width: 5px; }
     .s-swp-pr g { fill: var(--u-green-ink); }
     .s-swp-pr text { font: 500 38px/1 var(--display); fill: var(--u-ink); }
+    .s-swp-pr .s-swp-week { font-size: 34px; fill: var(--u-green-ink); }
 
     .s-swp-drop .s-swp-b { animation: s-swp-fall .55s cubic-bezier(.4,0,.5,1.25) var(--at) both; }
     @keyframes s-swp-fall { from { opacity: 0; transform: var(--from); } 25% { opacity: 1; } }
     .s-swp-press1 .s-swp-pile { animation: s-swp-squash 1.15s linear both; }
     .s-swp-press1 .s-swp-ram { animation: s-swp-ram 2s linear both; }
-    .s-swp-press1 .s-swp-plate { animation: s-swp-show 1.15s steps(1, end) both; }
+    .s-swp-press1 .s-swp-plate, .s-swp-press1 .s-swp-crush { animation: s-swp-show 1.15s steps(1, end) both; }
     .s-swp-press1 .s-swp-bolt { transform-box: fill-box; transform-origin: center; animation: s-swp-pop .35s cubic-bezier(.3,1.6,.5,1) 1.6s both; }
     .s-swp-load .s-swp-plate { animation: s-swp-load 1.4s both; }
     @keyframes s-swp-squash { 0%, 45% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.6,0,.9,.6); }
-      99% { opacity: 1; transform: scaleY(.55); } 100% { opacity: 0; transform: scaleY(.55); } }
+      99% { opacity: 1; transform: scaleY(.6); } 100% { opacity: 0; transform: scaleY(.6); } }
     @keyframes s-swp-ram { 0%, 26% { transform: none; animation-timing-function: cubic-bezier(.6,0,.9,.6); }
-      57%, 66% { transform: translateY(154px); animation-timing-function: cubic-bezier(.3,0,.2,1); } 100% { transform: none; } }
+      57%, 66% { transform: translateY(112px); animation-timing-function: cubic-bezier(.3,0,.2,1); } 100% { transform: none; } }
     @keyframes s-swp-show { 0% { opacity: 0; } 100% { opacity: 1; } }
     @keyframes s-swp-pop { from { transform: scale(0); } }
-    @keyframes s-swp-load { 0% { transform: translate(1120px, 807px); animation-timing-function: cubic-bezier(.5,0,.2,1); }
+    @keyframes s-swp-load { 0% { transform: translate(1120px, 763px); animation-timing-function: cubic-bezier(.5,0,.2,1); }
       55%, 78% { transform: translate(1060px, 352px) scale(.6); animation-timing-function: cubic-bezier(.6,0,1,.6); }
       100% { transform: translate(1060px, 384px) scale(.6); } }
     .still .s-swp-cap, .still .s-swp-b, .still .s-swp-pile, .still .s-swp-tag, .still .s-swp-press, .still .s-swp-plate, .still .s-swp-plus, .still .s-swp-mach,
@@ -95,6 +99,9 @@ window.CracktroDeck.slide({
         text("s-swp-typed", l + 104, 13, "Add a slide on how the factory is built", { "data-cracktro-see-through-text": "ignore" }));
     };
     const pile = s("g", { class: "s-swp-pile" }, ...POSES.map(bubble));
+    // What is left of the pile under the plate: the same bubbles, crushed flat.
+    const crush = s("g", { class: "s-swp-crush" }, ...[[1104, 946], [1136, 924]].map(([x, y], i) =>
+      s("g", { transform: `translate(${x} ${y}) scale(1.02 .22)` }, bubble([0, 0, 0], i))));
     const tag = text("s-swp-tag", 716, 942, "the real prompt", { "text-anchor": "end" });
 
     // Step 1: a press squashes the pile into one plate.
@@ -134,11 +141,11 @@ window.CracktroDeck.slide({
       face, handG,
       onDark(734, 494, "skills:", "start"),
       onDark(CX, 940, "on: schedule: weekly", "middle"));
-    const PRW = 330, PRH = 88;
-    const prs = Array.from({ length: 4 }, () => s("g", { class: "s-swp-pr", opacity: 0 },
+    const PRW = 330, PRH = 112;
+    const prs = [1, 2].map(week => s("g", { class: "s-swp-pr", opacity: 0 },
       s("rect", { x: 0, y: 0, width: PRW, height: PRH, rx: 12 }),
       aw.icon("pr", 50, PRH / 2, 40, null),
-      text("", 86, PRH / 2 + 13, "Pull request")));
+      text("", 86, 48, "Pull request"), text("s-swp-week", 86, 92, `week ${week}`)));
     const review = s("g", { class: "s-swp-mach" },
       s("path", { class: "s-swp-tray", d: `M1484 860V${FLOOR - 5}H1852V860` }),
       avatar(1538, 520, 40),
@@ -152,34 +159,28 @@ window.CracktroDeck.slide({
 
     const svg = s("svg", { class: "s-swp-svg", viewBox: "0 0 1920 1080", "aria-hidden": "true" },
       s("defs", {}, s("clipPath", { id: clip, clipPathUnits: "objectBoundingBox" }, s("circle", { cx: .5, cy: .5, r: .5 }))),
-      ...caps, ill, tag, pile, plate, press, s("g", {}, ...prs), review, cabinet);
+      ...caps, ill, tag, pile, crush, plate, press, s("g", {}, ...prs), review, cabinet);
 
     const root = frame("u-process s-swp", eyebrow("How a factory is built"),
       h("h2", { class: "u-h s-swp-h" }, h("span", {}, "Every factory starts as a prompt "), h("span", { class: "u-em" }, "you stop retyping.")),
       svg);
 
-    // Clock: one turn per illustrative week; each Monday one pull request leaves the machine and lands on the tray.
-    const loops = D.animationLoops();
-    const WEEK = 3600, SLIDE = 1000, LEAD = 1500, KEEP = 2, HOLD = loops === Infinity ? Infinity : Math.max(1, loops) * 3 * WEEK;
-    const STILL = 2 * WEEK + SLIDE + 300;
+    // Clock: one full turn per illustrative week. The hand stops on MON while that week's pull request drops; it rests there after week 2.
+    const TURN = 2200, SLIDE = 1000, LEAD = 1500, WEEK = TURN + SLIDE, END = 2 * WEEK;
     let step = 0, now = 0, t0 = 0, calm = false;
-    const gone = week => Math.max(0, week - KEEP);
     const draw = () => {
       const on = step >= 2;
-      // Start on Tuesday so the first pull request leaves soon after the plate lands.
-      const el = !on ? 0 : calm || D.reducedMotion() ? STILL : Math.min(Math.max(0, now - t0 - LEAD) + WEEK / 2, HOLD);
-      handG.setAttribute("transform", `translate(${CX} ${CY}) rotate(${((el % WEEK) / WEEK) * 360})`);
-      const done = Math.floor(el / WEEK), v = Math.min(1, (el - done * WEEK) / SLIDE);
-      const shift = gone(done - 1) + (gone(done) - gone(done - 1)) * v;
+      const el = !on ? 0 : calm || D.reducedMotion() ? END : Math.min(Math.max(0, now - t0 - LEAD), END);
+      const p = el >= END ? 1 : Math.min(1, (el % WEEK) / TURN);
+      handG.setAttribute("transform", `translate(${CX} ${CY}) rotate(${(360 * p * p * (3 - 2 * p)).toFixed(1)})`);
       prs.forEach((g, i) => {
-        const week = done - i;
-        if (!on || week < 1) { g.setAttribute("opacity", 0); return; }
-        const u = i ? 1 : v, slot = week - 1 - shift;
+        const u = Math.min(1, (el - i * WEEK - TURN) / SLIDE);
+        if (!on || u <= 0) { g.setAttribute("opacity", 0); return; }
         const out = Math.min(1, u / .6), fall = Math.max(0, (u - .35) / .65);
         const x = 1080 + (1503 - 1080) * (1 - Math.pow(1 - out, 2));
-        const y0 = 628, y1 = FLOOR - 14 - PRH - Math.max(0, slot) * (PRH + 8);
+        const y0 = 616, y1 = FLOOR - 14 - PRH - i * (PRH + 8);
         g.setAttribute("transform", `translate(${x.toFixed(1)} ${(y0 + (y1 - y0) * fall * fall).toFixed(1)}) rotate(${(14 * Math.sin(Math.PI * fall)).toFixed(1)} ${PRW / 2} ${PRH / 2})`);
-        g.setAttribute("opacity", Math.max(0, Math.min(1, 1 + slot)).toFixed(2));
+        g.setAttribute("opacity", 1);
       });
     };
     const PLAY = ["s-swp-drop", "s-swp-press1", "s-swp-load", "s-swp-snap"];
@@ -198,8 +199,8 @@ window.CracktroDeck.slide({
     };
     const SAY = [
       "The same chat bubble, \"Add a slide on how the factory is built\", drops again and again into a pile that slumps; one copy has slid off the side. The bottom one, tinted blue, is this slide's real prompt; the copies are illustrative. Caption: One-off, you retype it every time.",
-      "A press comes down on the pile and squashes it into one blue steel plate with four bolts, stamped SKILL.md, plus scripts, checks and guides. It stands for the githubnext/cracktro skill that builds this deck. Caption: Reusable, anyone, any agent loads it.",
-      "The SKILL.md plate drops into the slot, labelled skills:, of a large black machine with a weekly clock, Monday to Sunday, labelled on: schedule: weekly. Each Monday the machine puts out one green pull request, which lands on a tray marked You review. The machine is illustrative. Caption: Automated, nobody types it.",
+      "A press comes down on the pile and squashes it into one blue steel plate with four bolts, stamped SKILL.md, plus scripts, checks and guides; a few crushed bubbles stick out underneath. It stands for the githubnext/cracktro skill that builds this deck. Caption: Reusable, anyone, any agent loads it.",
+      "The SKILL.md plate drops into the slot, labelled skills:, of a large black machine with a weekly clock, Monday to Sunday, labelled on: schedule: weekly. The hand makes one full turn per week; each time it reaches Monday the machine puts out one green pull request, week 1 then week 2, onto a tray marked You review. The hand rests on Monday. The machine is illustrative. Caption: Automated, nobody types it.",
     ];
     const st = stepper(2, {
       el: root,
@@ -208,7 +209,7 @@ window.CracktroDeck.slide({
     });
     return {
       group: "process",
-      notes: "What: Every factory starts as a prompt you stop retyping. The bubble is the real chat request that produced this slide; when you notice you are typing it again, capture what worked as a skill (SKILL.md plus scripts, checks and guides an agent loads on demand; here, the cracktro skill that builds this deck). Then an agentic workflow lists that skill under skills:, runs it on a schedule and may only open a pull request you review. In frontmatter that is skills:, on: schedule: weekly and safe-outputs: create-pull-request, for example in .github/workflows/refresh-deck.md. The skill lives in githubnext/cracktro. The pile of copies, the workflow file and the weekly cadence are illustrative.\nWhy: Factories are not a platform project up front. They grow from a one-off chat, to a reusable skill, to a scheduled workflow, each stage reusing the last one's work.\nWhen: Step 0, let the pile slump before you speak. Next: the press turns it into SKILL.md. Next: the plate drops into the clock machine; let one PR land in review, then ask what the first weekly run will teach us.",
+      notes: "What: Every factory starts as a prompt you stop retyping. The bubble is the real chat request that produced this slide; when you notice you are typing it again, capture what worked as a skill (SKILL.md plus scripts, checks and guides an agent loads on demand; here, the cracktro skill that builds this deck). Then an agentic workflow lists that skill under skills:, runs it on a schedule and may only open a pull request you review. In frontmatter that is skills:, on: schedule: weekly and safe-outputs: create-pull-request, for example in .github/workflows/refresh-deck.md. The skill lives in githubnext/cracktro. The pile of copies, the workflow file and the weekly cadence are illustrative.\nWhy: Factories are not a platform project up front. They grow from a one-off chat, to a reusable skill, to a scheduled workflow, each stage reusing the last one's work.\nWhen: Step 0, let the pile slump before you speak. Next: the press turns it into SKILL.md. Next: the plate drops into the clock machine; let the week 1 and week 2 PRs land in review, then ask what the first weekly run will teach us.",
       el: root,
       ...st,
       tick(t) { now = t; if (step >= 2) draw(); },

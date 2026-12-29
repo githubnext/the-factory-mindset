@@ -27,7 +27,8 @@ the original "The Factory Mindset.pptx" closing slide.
     "success": ["A viewer can redraw drill, belt and factory as one zoom after the talk", "A viewer can name one chore to turn into a workflow"],
     "questions": ["What is the difference between using an agent and building a factory?", "Where does a person stay in the loop?"],
     "evolution": [
-      { "when": "2026-12-21", "change": "Remade from three equal panels with printed lines into one Powers-of-Ten zoom with an action title" }
+      { "when": "2026-12-21", "change": "Remade from three equal panels with printed lines into one Powers-of-Ten zoom with an action title" },
+      { "when": "2026-12-29", "change": "In the last step the two lenses fade to quiet outlines and lose their station names, so the eye ends on the person merging" }
     ]
   },
   "evidence": [

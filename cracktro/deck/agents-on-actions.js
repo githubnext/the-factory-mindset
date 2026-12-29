@@ -9,13 +9,16 @@ window.CracktroDeck.slide({
     const BAY = [590, 652], EW = 460, EH = 230;
     const CHAIN_TOP = RAIL_Y + 34, CHAIN_K = (BAY[1] - LIFT - CHAIN_TOP) / (BAY[1] - CHAIN_TOP);
     const PARK_DX = 806, WAIT_DX = -480;
-    const PIPE_Y = 945, GATE_X = 1480, GW = 224;
+    const PIPE_Y = 945;
+    // the way out stacks beside the car: gate at the exhaust, pull request above it, clear of the toolbar corner
+    const GATE_X = 1486, OUT_W = 370, OUT_X = GATE_X + OUT_W / 2, GATE_Y = 868, GATE_H = 116, PR_Y = 648, PR_H = 136;
     const CSS = `
       .${P}-h { position: absolute; left: var(--u-mx); top: 104px; }
       .${P}-h > span { display: block; white-space: nowrap; }
       .${P} { --${P}-bodyfill: color-mix(in srgb, var(--u-ink) 5%, var(--u-canvas)); --${P}-hot: color-mix(in srgb, var(--u-orange) 18%, var(--u-canvas)); }
       .${P}-scene { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; overflow: visible; pointer-events: none; }
       .${P}-t { font: 400 32px/1 var(--sans); fill: var(--u-blue-ink); }
+      .${P}-gt { font: 400 44px/1 var(--display); letter-spacing: -.02em; fill: var(--u-blue-ink); }
       .${P}-d { font: 400 26px/1 var(--sans); fill: var(--u-ink-2); }
       .${P}-rail { fill: var(--u-ink); }
       .${P}-railt { font: 400 28px/1 var(--sans); fill: var(--u-canvas); }
@@ -49,6 +52,9 @@ window.CracktroDeck.slide({
       .${P}-inner { transition: opacity .5s; }
       .${P}-s1 .${P}-cop .${P}-inner { opacity: .5; transition-delay: 2s; }
       /* step 2 is about the output: the engine keeps its place and gives up the highlight */
+      .${P}-card { transition: opacity .5s; }
+      .${P}-s2 .${P}-card { opacity: .4; }
+      .${P}-s2 .${P}-cop .${P}-y { opacity: .4; transition: transform .8s cubic-bezier(.45,0,.3,1), opacity .5s; }
       .${P}-s2 .${P}-cla .${P}-blk { fill: var(--u-canvas); stroke: var(--u-ink); }
       .${P}-s2 .${P}-cla .${P}-fin { fill: var(--u-ink); }
       .${P}-s2 .${P}-cla .${P}-shake { animation: ${P}-shake .14s linear 0s 6; }
@@ -65,13 +71,13 @@ window.CracktroDeck.slide({
       .${P}-flow { fill: none; stroke: var(--u-green); stroke-width: 12; stroke-linecap: round; stroke-dasharray: 1 1; stroke-dashoffset: 1; opacity: 0; transition: stroke-dashoffset 1.1s cubic-bezier(.45,0,.3,1) .5s, opacity .01s .5s; }
       .${P}-s2 .${P}-flow { stroke-dashoffset: 0; opacity: 1; }
       .${P}-s2 .${P}-gate { fill: color-mix(in srgb, var(--u-green) 16%, var(--u-canvas)); stroke: var(--u-green); transition: fill .4s 1.4s, stroke .4s 1.4s; }
-      .${P}-checked { font: 400 28px/1 var(--sans); fill: var(--u-green-ink); opacity: 0; transition: opacity .35s; }
+      .${P}-checked { font: 400 32px/1 var(--sans); fill: var(--u-green-ink); opacity: 0; transition: opacity .35s; }
       .${P}-s2 .${P}-checked { opacity: 1; transition-delay: 1.5s; }
       .${P}-out { fill: none; stroke: var(--u-green); stroke-width: 6; opacity: 0; transition: opacity .3s; }
       .${P}-headg { fill: var(--u-green); opacity: 0; transition: opacity .3s; }
       .${P}-s2 .${P}-out, .${P}-s2 .${P}-headg { opacity: 1; transition-delay: 1.6s; }
       .${P}-pr { fill: var(--u-canvas); stroke: var(--u-ink-3); stroke-width: 4; stroke-dasharray: 8 6; transition: fill .4s, stroke .4s; }
-      .${P}-prt { font: 400 28px/1 var(--sans); fill: var(--u-ink-2); transition: fill .4s; }
+      .${P}-prt { font: 400 44px/1 var(--display); letter-spacing: -.02em; fill: var(--u-ink-2); transition: fill .4s; }
       .${P}-s2 .${P}-pr { fill: var(--u-green); stroke: var(--u-green); stroke-dasharray: none; transition-delay: 1.8s; }
       .${P}-s2 .${P}-prt { fill: var(--u-canvas); transition-delay: 1.8s; }
       .${P}-card { position: absolute; left: 64px; top: 622px; width: 440px; height: 212px; box-sizing: border-box; padding: 20px 18px;
@@ -118,7 +124,6 @@ window.CracktroDeck.slide({
     const cop = engine(`${P}-cop`, "copilot", "GitHub Copilot", "Default engine");
     const cla = engine(`${P}-cla`, "claude", "Claude Code", "Same bay");
 
-    const PRX = 1752, PRW = 1856 - PRX + 20;
     const scene = s("svg", { class: `${P}-scene`, viewBox: "0 0 1920 1080", "aria-hidden": "true", focusable: "false" },
       // the car rides the previous slide's assembly belt into this station
       ...[570, 860, 1300].map(x => s("line", { x1: x, y1: 1020, x2: x, y2: 1048, class: `${P}-leg` })),
@@ -143,16 +148,16 @@ window.CracktroDeck.slide({
       s("g", { class: `${P}-guard` }, aw.icon("lock", 1164, 819, 44, null)),
       text(1200, 811, `${P}-t`, "Repo token"),
       text(1200, 846, `${P}-d`, "read-only"),
-      rect(GATE_X, PIPE_Y - 48, GW, 96, `${P}-guardo ${P}-gate`, 14),
-      bolt(GATE_X + 16, PIPE_Y + 32), bolt(GATE_X + GW - 16, PIPE_Y + 32),
-      text(GATE_X + GW / 2, PIPE_Y - 6, `${P}-t`, "Safe outputs", "middle"),
-      text(GATE_X + GW / 2, PIPE_Y + 28, `${P}-d`, "gate", "middle"),
-      text(GATE_X + GW / 2, PIPE_Y - 66, `${P}-checked`, "✓ checked", "middle"),
-      s("path", { d: `M${GATE_X + GW + 3} ${PIPE_Y}H${PRX - 22}`, class: `${P}-out` }),
-      s("path", { d: `M${PRX - 4} ${PIPE_Y}l-24 -13v26z`, class: `${P}-headg` }),
-      rect(PRX, PIPE_Y - 58, PRW, 116, `${P}-pr`),
-      text(PRX + PRW / 2, PIPE_Y - 8, `${P}-prt`, "Pull", "middle"),
-      text(PRX + PRW / 2, PIPE_Y + 26, `${P}-prt`, "request", "middle"),
+      rect(GATE_X, GATE_Y, OUT_W, GATE_H, `${P}-guardo ${P}-gate`, 14),
+      ...[[18, 18], [OUT_W - 18, 18], [18, GATE_H - 18], [OUT_W - 18, GATE_H - 18]].map(([dx, dy]) => bolt(GATE_X + dx, GATE_Y + dy)),
+      text(OUT_X, GATE_Y + 54, `${P}-gt`, "Safe outputs", "middle"),
+      text(OUT_X, GATE_Y + 94, `${P}-d`, "gate", "middle"),
+      text(OUT_X + 26, GATE_Y - 26, `${P}-checked`, "✓ checked"),
+      s("path", { d: `M${OUT_X} ${GATE_Y - 4}V${PR_Y + PR_H + 26}`, class: `${P}-out` }),
+      s("path", { d: `M${OUT_X} ${PR_Y + PR_H + 4}l-17 30h34z`, class: `${P}-headg` }),
+      rect(GATE_X, PR_Y, OUT_W, PR_H, `${P}-pr`, 16),
+      s("g", { class: `${P}-prt` }, aw.icon("pr", GATE_X + 56, PR_Y + PR_H / 2, 54, null)),
+      text(GATE_X + 98, PR_Y + PR_H / 2 + 15, `${P}-prt`, "Pull request"),
       cop.x, cla.x);
 
     const ev = h("div", { class: `${P}-ev` }, window.CracktroDeck.evidence({
@@ -195,9 +200,9 @@ window.CracktroDeck.slide({
     };
     paint(0);
     const SAY = [
-      "Side view of a car on an assembly-line belt, its engine bay open under an overhead hoist rail labelled GitHub Actions. GitHub Copilot, the default engine, sits in the bay on the hoist chain, in orange, the colour of what changes. In blue, the parts that stay: a firewall bulkhead behind the engine, a locked read-only repo token wired through it, and a safe outputs gate on the exhaust. Beyond the gate a dashed pull request box waits. A card shows the workflow line engine: copilot.",
+      "Side view of a car on an assembly-line belt, its engine bay open under an overhead hoist rail labelled GitHub Actions. GitHub Copilot, the default engine, sits in the bay on the hoist chain, in orange, the colour of what changes. In blue, the parts that stay: a firewall bulkhead behind the engine, a locked read-only repo token wired through it, and a safe outputs gate on the exhaust. Above the gate a dashed pull request box waits. A card shows the workflow line engine: copilot.",
       "The line flips to engine: claude. The hoist lifts Copilot out of the bay and parks it to the right as a dashed ghost; Claude Code rolls in from the left and drops into the same bay. The firewall, the repo token and the safe outputs gate never move. A note on the card: credentials, models and network allow-list may change too.",
-      "Claude Code runs. Its output flows green along the exhaust to the safe outputs gate, which turns green and reads checked, and the pull request lights up: the only way out.",
+      "Claude Code runs. The workflow card and the parked Copilot engine dim. Output flows green along the exhaust to the large safe outputs gate, which turns green and reads checked, and the pull request above it lights up: the only way out.",
     ];
     return {
       group: "process",

@@ -30,13 +30,14 @@ schedule, weekly, trigger, safe outputs, pull request, review, cracktro, how a f
 #### Steps
 
 - A press comes down on the slumped pile of identical bubbles and squashes it into one bolted blue plate: SKILL.md,
-  + scripts, checks, guides. Caption: Reusable, anyone, any agent loads it.
-- The plate drops into the skills: slot of a large weekly clock machine marked on: schedule: weekly. Each Monday it puts
-  out one green pull request, which lands on a tray marked You review. Caption: Automated, nobody types it.
+  + scripts, checks, guides. A few crushed bubbles stick out under it. Caption: Reusable, anyone, any agent loads it.
+- The plate drops into the skills: slot of a large weekly clock machine marked on: schedule: weekly. The hand makes
+  one full turn per week and stops on Monday, when one green pull request drops onto a tray marked You review: week 1, then
+  week 2. The hand rests on Monday. Caption: Automated, nobody types it.
 
 #### Reading
 
-[{"type":"text","text":"Illustrative picture in three steps. One-off, you retype it every time: the same chat bubble, \"Add a slide on how the factory is built\", drops again and again into a pile that slumps, and one copy slides off the side. The bottom bubble is this slide's real prompt. Reusable, anyone, any agent loads it: a press squashes the pile into one bolted plate, SKILL.md plus scripts, checks and guides. Automated, nobody types it: the plate drops into the skills: slot of a large weekly clock machine marked on: schedule: weekly, and each Monday the machine puts out a pull request onto a tray marked You review."}]
+[{"type":"text","text":"Illustrative picture in three steps. One-off, you retype it every time: the same chat bubble, \"Add a slide on how the factory is built\", drops again and again into a pile that slumps, and one copy slides off the side. The bottom bubble is this slide's real prompt. Reusable, anyone, any agent loads it: a press squashes the pile into one bolted plate, SKILL.md plus scripts, checks and guides, with a few crushed bubbles still visible under it. Automated, nobody types it: the plate drops into the skills: slot of a large weekly clock machine marked on: schedule: weekly, and each time the hand comes round to Monday the machine puts out a pull request, week 1 then week 2, onto a tray marked You review."}]
 
 #### Visualization
 

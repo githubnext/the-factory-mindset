@@ -1,4 +1,5 @@
-// Title: one oversized factory. An intent card goes in on the left, a pull-request gate checks it, one merged change leaves.
+// Title: one factory, one gate. A ragged intent card goes in on the left; each pull-request lamp trues its edges a little
+// more, and it leaves on the right as a crisp, merged change.
 window.CracktroDeck.slide({
   id: "title",
   scope: true,
@@ -18,28 +19,23 @@ window.CracktroDeck.slide({
     }
     .s-title-plant { fill: var(--u-ink); fill-rule: evenodd; }
     .s-title-inside { fill: color-mix(in srgb, var(--u-blue) 24%, var(--u-canvas)); }
-    .s-title-slat { fill: var(--u-canvas); }
     .s-title-smoke { fill: var(--u-green); shape-rendering: crispEdges; }
     .s-title-belt { fill: var(--u-ink); stroke: var(--u-canvas); stroke-width: 6; }
     .s-title-tread { stroke: var(--u-canvas); stroke-width: 5; stroke-dasharray: 26 30; fill: none; }
-    .s-title-load rect { stroke-width: 7; }
-    .s-title-load text { font: 400 68px/1 var(--display); font-variation-settings: "wght" 600, "wdth" 100;
+    .s-title-load path { stroke-width: 8; stroke-linejoin: round; }
+    .s-title-load text { font: 400 72px/1 var(--display); font-variation-settings: "wght" 600, "wdth" 100;
       letter-spacing: -.02em; fill: var(--u-ink); }
-    .s-title-intent rect { fill: var(--u-canvas); stroke: var(--u-blue); }
-    .s-title-change rect { fill: var(--u-canvas); stroke: var(--u-ink); }
-    .s-title-change.is-merged rect { fill: var(--u-green-1); stroke: var(--u-green-ink); }
-    .s-title-change .s-title-icon { fill: var(--u-ink); }
-    .s-title-change text { opacity: 0; }
-    .s-title-change.is-merged text { opacity: 1; }
+    .s-title-intent path { fill: var(--u-canvas); stroke: var(--u-blue); }
+    .s-title-change path { fill: var(--u-canvas); stroke: var(--u-blue); }
+    .s-title-change.is-merged path { fill: var(--u-green-1); stroke: var(--u-green-ink); }
     .s-title-gate { fill: var(--u-purple); }
     .s-title-gate-face { fill: var(--u-canvas); }
-    .s-title-gate-head { font: 400 58px/1 var(--display); font-variation-settings: "wght" 700, "wdth" 100;
+    .s-title-gate-head { font: 400 86px/1 var(--display); font-variation-settings: "wght" 700, "wdth" 100;
       letter-spacing: -.01em; fill: var(--u-canvas); }
-    .s-title-gate-t { font: 400 28px/1 var(--mono); letter-spacing: .02em; text-transform: uppercase; fill: var(--u-ink); }
-    .s-title-gate-arrow { fill: var(--u-green); }
+    .s-title-gate-t { font: 400 40px/1 var(--display); font-variation-settings: "wght" 600, "wdth" 100; letter-spacing: -.01em; fill: var(--u-ink); }
     .s-title-lamp { fill: var(--u-canvas); stroke: var(--u-ink-3); stroke-width: 4; }
     .s-title-lamp.on { fill: var(--u-green-1); stroke: var(--u-green-ink); }
-    .s-title-tick { fill: none; stroke: var(--u-green-ink); stroke-width: 6; stroke-linecap: round; stroke-linejoin: round;
+    .s-title-tick { fill: none; stroke: var(--u-green-ink); stroke-width: 8; stroke-linecap: round; stroke-linejoin: round;
       visibility: hidden; }
     .s-title-tick.on { visibility: visible; }
   `,
@@ -58,84 +54,96 @@ window.CracktroDeck.slide({
 
     // ---------- hero: one factory silhouette, one belt, one change ----------
     // The plant is a single path with two holes (door, gate mouth); loads are drawn behind it, so its walls hide them.
-    const BELT_Y = 806, BELT_H = 28, GROUND = 1000;
-    const PLANT = { x: 356, r: 1540 };
-    const DOOR = { r: 720, y: 540 };
-    const GATE = { x: 880, w: 520, y: 428, mouth: 616 };
-    const CARD = { w: 296, h: 172 };
+    const BELT_Y = 890, BELT_H = 30;
+    const PLANT = { x: 330, r: 1530, roof: 450 };
+    const DOOR = { r: 690, y: 620 };
+    const GATE = { x: 750, w: 750, y: 450, face: 566, mouth: 706 };
+    const CARD = { w: 316, h: 150 };
     const V = 460; // belt speed, px per second
     const END = 5.2;
-    const HOLD_IN = 250; // the next intent card stops halfway through the door
-    const HOLD_OUT = 1580; // the merged change stops clear of the plant
+    const HOLD_IN = 212; // the next intent card stops halfway through the door
+    const HOLD_OUT = 1562; // the merged change stops clear of the plant
 
-    const saw = [[640, 316], [924, 316], [1208, 316]];
+    const saw = [[610, 340], [890, 340], [1170, 340]];
     const plant = s("path", { class: "s-title-plant", d:
-      `M${PLANT.x} ${GROUND}V${BELT_Y}H${DOOR.r}V${DOOR.y}H${PLANT.x}V430` +
-      saw.map(([x, y]) => `L${x} ${y}V430`).join("") +
-      `H1290V300H1362V430H1420V140H1516V430H${PLANT.r}V${GROUND}Z` +
-      `M${GATE.x + 20} ${GATE.mouth}V${BELT_Y}H${GATE.x + GATE.w - 20}V${GATE.mouth}Z` });
-
-    // Interior light, the half-raised shutter and one row of lit panes.
+      `M${PLANT.x} ${BELT_Y}H${DOOR.r}V${DOOR.y}H${PLANT.x}V${PLANT.roof}` +
+      saw.map(([x, y]) => `L${x} ${y}V${PLANT.roof}`).join("") +
+      `H1410V262H1500V${PLANT.roof}H${PLANT.r}V${BELT_Y}H${PLANT.x}Z` +
+      `M${GATE.x + 24} ${GATE.mouth}V${BELT_Y}H${GATE.x + GATE.w - 24}V${GATE.mouth}Z` });
     const inside = s("rect", { class: "s-title-inside", x: PLANT.x, y: DOOR.y, width: DOOR.r - PLANT.x, height: BELT_Y - DOOR.y });
-    const shutter = s("g", {}, [0, 1, 2].map(i =>
-      s("rect", { class: "s-title-slat", x: PLANT.x + 14, y: DOOR.y - 82 + i * 25, width: DOOR.r - PLANT.x - 28, height: 14 })));
 
-    // Smoke from the tall stack: Universe pixel clusters that grow as they drift.
-    const PX = 20;
+    // A little smoke from the stack: Universe pixel clusters.
+    const PX = 14;
     const puff = (x, y, rows) => rows.flatMap((row, j) => [...row].map((c, i) => c === "#" &&
       s("rect", { x: x + i * PX, y: y + j * PX, width: PX, height: PX })));
-    const smoke = s("g", { class: "s-title-smoke" },
-      puff(1540, 130, ["#"]), puff(1580, 100, ["##", "##"]),
-      puff(1644, 100, [".##.", "####", "####", ".##."]), puff(1746, 92, [".###.", "#####", "#####", ".###."]));
+    const smoke = s("g", { class: "s-title-smoke" }, puff(1520, 226, ["##", "##"]), puff(1570, 196, [".##.", "####", ".##."]));
 
-    const load = (cls, label, icon) => s("g", { class: `s-title-load ${cls}` },
-      s("rect", { x: 0, y: 0, width: CARD.w, height: CARD.h, rx: 22 }),
-      icon, s("text", { x: icon ? 178 : CARD.w / 2, y: 108, "text-anchor": "middle" }, label));
+    // One card shape: rough 1 is a hand-torn, tilted request; rough 0 is a crisp card with square edges.
+    const EDGE = (() => {
+      const pts = [], { w, h: hh } = CARD, nx = 13, ny = 7;
+      for (let i = 0; i < nx; i++) pts.push([w * i / nx, 0]);
+      for (let i = 0; i < ny; i++) pts.push([w, hh * i / ny]);
+      for (let i = nx; i > 0; i--) pts.push([w * i / nx, hh]);
+      for (let i = ny; i > 0; i--) pts.push([0, hh * i / ny]);
+      return pts.map(([x, y], i) => [x, y, 13 * Math.sin(i * 12.9898), 11 * Math.sin(i * 78.233 + 1)]);
+    })();
+    const load = (cls, label) => {
+      const shape = s("path", {}), text = s("text", { x: CARD.w / 2, y: 100, "text-anchor": "middle" }, label);
+      const g = s("g", { class: `s-title-load ${cls}` }, shape, text);
+      const rough = k => {
+        shape.setAttribute("d", "M" + EDGE.map(([x, y, dx, dy]) => `${(x + dx * k).toFixed(1)} ${(y + dy * k).toFixed(1)}`).join("L") + "Z");
+        g.tilt = -4 * k; g.lift = 14 * k;
+      };
+      rough(1);
+      return { g, text, rough };
+    };
     const intents = [0, 1].map(() => load("s-title-intent", "Intent"));
-    const change = load("s-title-change", "Merged", null);
-    const place = (el, x) => el.setAttribute("transform", `translate(${x.toFixed(1)} ${BELT_Y - CARD.h - 4})`);
+    const change = load("s-title-change", "Intent");
+    const place = ({ g }, x) => g.setAttribute("transform",
+      `translate(${x.toFixed(1)} ${(BELT_Y - CARD.h - 6 - g.lift).toFixed(1)}) rotate(${g.tilt.toFixed(2)} ${CARD.w / 2} ${CARD.h / 2})`);
 
-    const tread = s("line", { class: "s-title-tread", x1: 0, y1: BELT_Y + BELT_H / 2, x2: 1920, y2: BELT_Y + BELT_H / 2 });
+    const tread = s("line", { class: "s-title-tread", x1: 200, y1: BELT_Y + BELT_H / 2, x2: 1920, y2: BELT_Y + BELT_H / 2 });
     const belt = s("g", {},
-      s("rect", { class: "s-title-belt", x: -20, y: BELT_Y, width: 1960, height: BELT_H }), tread);
+      s("rect", { class: "s-title-belt", x: 184, y: BELT_Y, width: 1780, height: BELT_H, rx: BELT_H / 2 }), tread);
 
     const lampEls = ["Checks", "Review", "Merge"].map((name, i) => {
-      const cx = GATE.x + GATE.w * (i + 0.5) / 3 + (i - 1) * -8, cy = GATE.y + 124;
-      const lamp = s("circle", { class: "s-title-lamp", cx, cy, r: 22 });
-      const tick = s("path", { class: "s-title-tick", d: `M${cx - 10} ${cy}l7 7l13 -14` });
+      const cx = GATE.x + GATE.w / 2 + (i - 1) * 232, cy = GATE.face + 48;
+      const lamp = s("circle", { class: "s-title-lamp", cx, cy, r: 36 });
+      const tick = s("path", { class: "s-title-tick", d: `M${cx - 17} ${cy + 1}l12 12l22 -24` });
       return { lamp, tick, g: s("g", {}, lamp, tick,
-        s("text", { class: "s-title-gate-t", x: cx, y: GATE.y + 180, "text-anchor": "middle" }, name)) };
+        s("text", { class: "s-title-gate-t", x: cx, y: GATE.face + 124, "text-anchor": "middle" }, name)) };
     });
     const gate = s("g", {},
       s("path", { class: "s-title-gate", "fill-rule": "evenodd",
-        d: `M${GATE.x} ${GATE.y}h${GATE.w}V${BELT_Y}h-20V${GATE.mouth}H${GATE.x + 20}V${BELT_Y}h-20Z` }),
-      s("rect", { class: "s-title-gate-face", x: GATE.x + 20, y: GATE.y + 88, width: GATE.w - 40, height: GATE.mouth - GATE.y - 86 }),
-      s("text", { class: "s-title-gate-head", x: GATE.x + GATE.w / 2, y: GATE.y + 64, "text-anchor": "middle" }, "Pull request"),
+        d: `M${GATE.x} ${GATE.y}h${GATE.w}V${BELT_Y}h-24V${GATE.mouth}H${GATE.x + 24}V${BELT_Y}h-24Z` }),
+      s("rect", { class: "s-title-gate-face", x: GATE.x + 24, y: GATE.face, width: GATE.w - 48, height: GATE.mouth - GATE.face + 2 }),
+      s("text", { class: "s-title-gate-head", x: GATE.x + GATE.w / 2, y: GATE.y + 84, "text-anchor": "middle" }, "Pull request"),
       lampEls.map(l => l.g));
-    const arrow = s("path", { class: "s-title-gate-arrow", transform: `translate(${GATE.x + GATE.w / 2 - 70} ${GATE.mouth + 36}) scale(2.5)`,
-      d: "M24 0h8v8h8v8h8v8h8v8h-8v8h-8v8h-8v8h-8V36H0V20h24z" });
 
     // The change waits at the gate while its three lamps light, then turns green and leaves.
     const WAIT_X = GATE.x + (GATE.w - CARD.w) / 2;
     const ARRIVE = 1.9, LIT = [2.2, 2.6, 3.0], LEAVE = 3.2;
+    const rough = t => 1 - LIT.reduce((sum, at) => sum + expo(Math.max(0, Math.min(1, (t - at) / .38))), 0) / LIT.length;
     const drawHero = t => {
       const tb = Math.min(t, END);
       tread.setAttribute("stroke-dashoffset", -V * tb);
       place(intents[0], -CARD.w + V * tb);
       place(intents[1], Math.min(HOLD_IN, -CARD.w - V * 2.9 + V * tb));
       const x = tb < LEAVE ? WAIT_X - V * Math.max(0, ARRIVE - tb) : Math.min(HOLD_OUT, WAIT_X + V * (tb - LEAVE));
+      change.rough(rough(tb));
       place(change, x);
-      change.style.visibility = x > DOOR.r ? "visible" : "hidden";
-      intents[0].style.visibility = -CARD.w + V * tb < DOOR.r ? "visible" : "hidden";
-      change.classList.toggle("is-merged", tb >= LIT[2]);
-      arrow.style.visibility = x > GATE.x + GATE.w - 20 ? "visible" : "hidden";
+      change.g.style.visibility = x > DOOR.r ? "visible" : "hidden";
+      intents[0].g.style.visibility = -CARD.w + V * tb < DOOR.r ? "visible" : "hidden";
+      const merged = tb >= LIT[2];
+      change.g.classList.toggle("is-merged", merged);
+      change.text.textContent = merged ? "Merged" : "Intent";
       lampEls.forEach((l, i) => [l.lamp, l.tick].forEach(el => el.classList.toggle("on", tb >= LIT[i])));
     };
 
     const rule = (x1, y1, x2, y2) => s("line", { class: "s-title-rule", x1, y1, x2, y2 });
     const art = s("svg", { class: "s-title-art", viewBox: "0 0 1920 1080", "aria-hidden": "true", focusable: "false" },
       rule(0, 72, 1920, 72), rule(960, 0, 960, 72), rule(0, 1000, 1920, 1000), rule(960, 1000, 960, 1080),
-      smoke, arrow, inside, intents, change, plant, shutter, gate, belt);
+      smoke, inside, intents.map(l => l.g), change.g, plant, gate, belt);
 
     // ---------- wordmark: the UNIVERSE'26 logo entrance, letter by letter ----------
     resetIndex();
@@ -187,7 +195,7 @@ window.CracktroDeck.slide({
     draw(END);
     return {
       group: "intro",
-      notes: "What: The factory mindset turns intent into reviewed changes.\nWhy: An agentic workflow proposes a change; checks and human review remain at the pull-request gate. The picture is conceptual, not measured output.\nWhen: Let one intent card go in and one merged change come out; when the next card stops in the doorway, press → to start.",
+      notes: "What: The factory mindset turns intent into reviewed changes.\nWhy: An agentic workflow proposes a change; checks and human review remain at the pull-request gate. The picture is conceptual, not measured output.\nWhen: Let one ragged intent card go in and one crisp merged change come out; when the next card stops in the doorway, press → to start.",
       el: titleEl,
       ...(worker ? {
         graph: { signals: {

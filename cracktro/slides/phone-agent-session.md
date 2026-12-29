@@ -9,7 +9,7 @@ The interface is an illustrative mockup, not a claim about a specific product sc
 #### Keywords
 
 dead laptop, phone, agentic coding, cloud agent session, asynchronous work, pull request, review changes, comment, travel,
-Copilot, background agent, human review, human decides what ships, before and after
+Copilot, background agent, human review, human decides what ships, approve, request changes, before and after
 
 #### Captions
 
@@ -21,7 +21,7 @@ Copilot, background agent, human review, human decides what ships, before and af
 #### Steps
 
 - Step 1: a blue "Task" arrow runs from the phone to the cloud agent, whose panel fills with code while the phone moves to another task; once the code is there, "Wrote the code" appears under the panel.
-- Step 2: the agent's panel shrinks and fades, the phone grows, and a green "Pull request" arrow runs back to it; a review comment appears, the "I decide what ships" stamp lands on the phone, and "Decided what shipped" appears under it.
+- Step 2: the agent's panel shrinks and fades, the phone grows, and a pull request card travels from the panel to the phone, where it is held; a review comment appears, a large thumb presses "Approve" rather than "Request changes", and only then does the card leave the phone, turned green and marked "Shipped".
 
 #### Reading
 

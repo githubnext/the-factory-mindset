@@ -26,7 +26,8 @@ timing are drawing choices. Recheck only that the band still argues steady, sche
     "success": ["A viewer can sketch the jammed funnel beside the dripping tap", "A viewer can say why steady beats a swarm: the review neck is fixed"],
     "questions": ["Why do steady, manageable agents beat an uncontrolled swarm?"],
     "evolution": [
-      { "when": "2026-12-21", "change": "Runtime band header with a five-card agenda grid remade as an authored two-funnel illustration" }
+      { "when": "2026-12-21", "change": "Runtime band header with a five-card agenda grid remade as an authored two-funnel illustration" },
+      { "when": "2026-12-29", "change": "Both sides now start with the same agents and the same 21 pull requests in identical tanks, so only the release rate differs; tagged Conceptual, not measured on stage" }
     ]
   },
   "evidence": [
@@ -41,9 +42,9 @@ timing are drawing choices. Recheck only that the band still argues steady, sche
     "techniques": ["extended-metaphor", "juxtaposition", "foreshadowing"],
     "limits": ["Conceptual picture, not data: tile counts, slots and drip rate are drawing choices", "Real review capacity varies by team and pull request size"],
     "beats": [
-      { "assertion": "Swarm or tap, the pull requests reach the same reviewers.", "visual": "Two identical funnels whose necks are flanked by the same reviewer icons; a swarm hovers left, a closed tap right.", "evidence": ["ev-race"] },
-      { "assertion": "A burst wedges the neck and the overflow goes stale.", "visual": "Tiles jam crosswise in the left neck, heap over the rim and spill pink onto the floor; one ships.", "evidence": ["ev-traffic", "ev-race"] },
-      { "assertion": "A steady tap ships one a day, predictably.", "visual": "The valve opens; tiles drip through the right neck and land green Monday to Sunday.", "evidence": ["ev-subs", "ev-traffic"] }
+      { "assertion": "Burst or tap, the same pull requests reach the same reviewers.", "visual": "Two identical funnels whose necks are flanked by the same reviewer icons; above each, the same three agents and the same tank of 21 pull requests.", "evidence": ["ev-race"] },
+      { "assertion": "A burst wedges the neck and the overflow goes stale.", "visual": "The left tank floor slides open; tiles jam crosswise in the neck, heap up and spill pink onto the floor; one ships.", "evidence": ["ev-traffic", "ev-race"] },
+      { "assertion": "A steady tap ships one a day, predictably.", "visual": "The tap opens; seven tiles pass the right neck one at a time and land green Monday to Sunday; fourteen wait in the tank.", "evidence": ["ev-subs", "ev-traffic"] }
     ]
   },
   "concepts": [
@@ -63,7 +64,7 @@ timing are drawing choices. Recheck only that the band still argues steady, sche
     },
     {
       "stars": 9, "selected": true, "name": "Two funnels, one review neck", "metaphor": "funnels sharing the same narrow neck",
-      "mechanics": "A swarm dumps a burst into one funnel that jams and spills; a scheduled tap drips into an identical funnel that ships one a day",
+      "mechanics": "The same 21 pull requests drop at once into one funnel that jams and spills, and pass one a day through a tap into an identical funnel that keeps shipping",
       "rationale": "Beats the on-ramp because #steady-throughput already shows ramp metering in traffic; the funnel names the real bottleneck (the same reviewers), reads at thumbnail size as jam versus flow, and the dripping tap sets up subscriptions.",
       "scores": { "intent": 3, "mapping": 3, "evidence": 2, "surprise": 2, "comprehension": 3, "originality": 3, "feasibility": 3 },
       "visual": { "techniques": ["illustration", "custom:funnel-metaphor"], "composition": "juxtaposed", "animation": "staged-transition",
@@ -81,16 +82,17 @@ timing are drawing choices. Recheck only that the band still argues steady, sche
     "world": "funnels sharing the same narrow neck",
     "mapping": [
       { "source": "narrow neck of the funnel", "target": "the team's human review capacity" },
-      { "source": "a swarm dumping tiles at once", "target": "many agents opening pull requests in a burst" },
+      { "source": "the tank floor sliding open", "target": "agents opening all their pull requests in a burst" },
+      { "source": "tiles still in the right tank", "target": "work that waits for its scheduled run" },
       { "source": "tiles wedged crosswise in the neck", "target": "reviewers swamped by conflicting, overlapping pull requests" },
       { "source": "tiles spilled on the floor", "target": "stale, conflicting or unread pull requests that never merge" },
       { "source": "a tap on a valve", "target": "a scheduled agentic workflow run at a set rate" },
       { "source": "slots marked Monday to Sunday", "target": "predictable daily delivery" }
     ],
     "mechanics": [
-      "animation: the burst falls, wedges the neck and spills over the rim",
-      "transition: the valve turns and the tap drips one tile at a time",
-      "composition: identical funnels side by side so only the inflow differs"
+      "animation: the burst falls, wedges the neck and spills beside the funnel",
+      "transition: the tap opens and lets through one tile at a time",
+      "composition: identical agents, tanks and funnels side by side so only the release rate differs"
     ]
   },
   "layout": "Side-by-side race / strike-out",

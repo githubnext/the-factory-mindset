@@ -28,7 +28,8 @@ weekly machine are illustrative and labelled so on stage; the example file `.git
     "questions": ["Where does a factory start?", "How does a chat become repeatable?", "Who types the prompt once it is automated?"],
     "evolution": [
       { "when": "2026-12-21", "change": "Three side-by-side panels (chat, skill, workflow) remade as one object transforming in place: bubble, hardened SKILL.md, part bolted onto a weekly clock emitting a PR" },
-      { "when": "2026-12-29", "change": "Made the retyping physical: identical bubbles drop into a slumping pile, a press squashes it into the SKILL.md plate, and the plate drops into a much larger clock machine; file path, repository name, loader list and safe-output labels moved to the notes" }
+      { "when": "2026-12-29", "change": "Made the retyping physical: identical bubbles drop into a slumping pile, a press squashes it into the SKILL.md plate, and the plate drops into a much larger clock machine; file path, repository name, loader list and safe-output labels moved to the notes" },
+      { "when": "2026-12-29", "change": "The clock hand stops and rests on Monday; one pull request per full turn, labelled week 1 and week 2; crushed bubbles stay visible under the plate" }
     ]
   },
   "evidence": [
@@ -45,8 +46,8 @@ weekly machine are illustrative and labelled so on stage; the example file `.git
     "limits": ["Conceptual picture: retyped copies, weekly cadence and the workflow file are illustrative", "A person still reviews every pull request the workflow opens"],
     "beats": [
       { "assertion": "Every factory starts as a prompt you keep retyping.", "visual": "The same chat bubble drops again and again into a slumping pile; the bottom one is marked the real prompt.", "evidence": ["ev-prompt"] },
-      { "assertion": "Capturing what worked as a skill makes it reusable by anyone or any agent.", "visual": "A press squashes the pile into one bolted SKILL.md plate.", "evidence": ["ev-skill"] },
-      { "assertion": "An agentic workflow puts that skill on a schedule and can only hand back a pull request.", "visual": "The plate drops into the skills: slot of a large weekly clock machine; each Monday one pull request lands on the You review tray.", "evidence": ["ev-skills-fm", "ev-safe"] }
+      { "assertion": "Capturing what worked as a skill makes it reusable by anyone or any agent.", "visual": "A press squashes the pile into one bolted SKILL.md plate, with crushed bubbles still under it.", "evidence": ["ev-skill"] },
+      { "assertion": "An agentic workflow puts that skill on a schedule and can only hand back a pull request.", "visual": "The plate drops into the skills: slot of a large weekly clock machine; one pull request per full turn, week 1 then week 2, lands on the You review tray and the hand rests on Monday.", "evidence": ["ev-skills-fm", "ev-safe"] }
     ]
   },
   "concepts": [
@@ -84,7 +85,7 @@ weekly machine are illustrative and labelled so on stage; the example file `.git
     ],
     "mechanics": [
       "transition: the press squashes the pile to the plate's height, then lifts as the bolts pop in",
-      "animation: the clock hand sweeps on the deck clock and puts out a PR each turn",
+      "animation: the clock hand sweeps one full turn per week, stops on Monday while that week's PR drops, and rests there after week 2",
       "composition: only two frontmatter keys label the machine, skills: at the slot and on: schedule: weekly under the clock"
     ]
   },

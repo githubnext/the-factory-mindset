@@ -3,9 +3,9 @@
 #### Summary
 
 THE FACTORY MINDSET introduces the talk; the action heading states the point: turn intent into reviewed changes by
-building the factory. One factory silhouette spans the stage. A card labelled Intent rides the belt into its door on the
-left, a pull-request gate lights checks, review and merge in order, and one green Merged card leaves on the right. The
-next intent then waits in the doorway. This is a conceptual illustration, not measured output.
+building the factory. One factory silhouette is mostly its pull-request gate. A ragged card labelled Intent rides the belt
+into the door on the left; as checks, review and merge light in order, its edges straighten, and it leaves on the right as
+one crisp green Merged card. The next ragged intent then waits in the doorway. This is a conceptual illustration, not measured output.
 
 #### Keywords
 
@@ -18,7 +18,7 @@ title, factory mindset, GitHub Agentic Workflows, GitHub Universe, opening, fact
 
 #### Reading
 
-[{"type":"text","text":"Conceptual illustration: one large factory silhouette on a conveyor belt. A card labelled Intent enters the door on the left. A purple pull-request gate in the front of the building shows checks, review and merge, all passed. One green card labelled Merged leaves on the right. Heading: turn intent into reviewed changes; build the factory."}]
+[{"type":"text","text":"Conceptual illustration: one large factory silhouette on a conveyor belt. A ragged, tilted card labelled Intent enters the door on the left. A large purple pull-request gate fills most of the building and shows checks, review and merge, all passed. One crisp green card labelled Merged leaves on the right. Heading: turn intent into reviewed changes; build the factory."}]
 
 #### Visualization
 
