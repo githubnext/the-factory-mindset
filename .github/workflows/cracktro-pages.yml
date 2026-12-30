@@ -34,7 +34,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           # Keep the immutable tag in sync with .github/cracktro.md.
-          gh skill install githubnext/cracktro skills/cracktro@v0.16.2 \
+          gh skill install githubnext/cracktro skills/cracktro@v0.16.4 \
             --agent universal --scope project --force </dev/null
       - name: Prepare cracktro
         run: |

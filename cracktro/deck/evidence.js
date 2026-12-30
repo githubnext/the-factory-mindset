@@ -8,7 +8,7 @@ window.CracktroDeck.slide({
     .s-ev-part { padding: 32px 44px 40px; background: var(--u-muted); }
     .s-ev-tests { background: var(--u-purple); color: var(--u-canvas); }
     .s-ev-label { font-size: 44px; }
-    .s-ev-share { display: block; margin: 12px 0 20px; font-size: 132px; }
+    .s-ev-share { display: block; margin: 36px 0 20px; font-size: 132px; }
     .s-ev-count { font-size: 32px; }
     .s-ev-source { margin-top: 64px; font: 400 26px/1.6 var(--mono); color: var(--u-ink-3); }
     .s-ev-limit { font: 400 30px/1.5 var(--sans); color: var(--u-ink-2); }

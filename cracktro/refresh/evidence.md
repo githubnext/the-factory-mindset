@@ -41,25 +41,49 @@ For a new snapshot, update the commit, date and four counts in `cracktro/deck/ev
     "mechanism": "Split tracked Go lines by the _test.go suffix.",
     "beneficiaries": "Developers evaluating how gh-aw builds itself.",
     "success": ["Viewers recall the nearly two-thirds share and its denominator."],
-    "questions": ["What fraction of tracked Go lines are in test files?"]
+    "questions": ["What fraction of tracked Go lines are in test files?"],
+    "evolution": []
   },
   "evidence": [
     { "id": "ev-tests", "level": "activity", "claim": "Nearly two thirds of gh-aw’s Go lines are in test files.", "value": "892,052 of 1,384,116 lines (64.4%)", "source": "github/gh-aw@9e7e0d98769ec10028527d10927fce764e72c37b, git ls-files and wc -l", "window": "one repository revision", "snapshot": "2026-12-29", "uncertainty": "Filename classification includes blanks, comments and generated code. It measures neither coverage nor authorship." }
   ],
   "narrative": {
-    "patterns": ["contrast"],
+    "patterns": ["discovery"],
     "thesis": "Nearly two thirds of gh-aw’s Go lines are in test files.",
-    "structure": "comparison",
+    "structure": "recognition",
     "techniques": ["juxtaposition"],
     "limits": ["A line count is not test coverage or a measure of who wrote the code."],
     "beats": [
-      { "assertion": "Test files contain more lines than all other Go files combined.", "visual": "One bar splits all tracked Go lines into two directly labelled segments.", "evidence": ["ev-tests"] }
+      { "assertion": "Test files contain more lines than all other Go files combined.", "visual": "One bar splits all tracked Go lines into two directly labelled segments.", "evidence": ["ev-tests"] },
+      { "assertion": "The share measures where lines live, not how much code is exercised.", "visual": "The labels name the filename categories and the source defines the count.", "evidence": ["ev-tests"] }
     ]
   },
   "concepts": [
-    { "stars": 9, "selected": true, "name": "One proportional bar", "metaphor": "none", "mechanics": "Set widths from unrounded line counts and print both counts and shares.", "rationale": "Both groups share a visible denominator." }
+    {
+      "stars": 5, "name": "Two count markers", "metaphor": "none",
+      "mechanics": "Place each count on the same axis and label the total separately.",
+      "scores": { "intent": 2, "mapping": 2, "evidence": 3, "surprise": 1, "comprehension": 2, "originality": 1, "feasibility": 3 },
+      "visual": { "techniques": ["dot-plot"], "composition": "juxtaposed", "animation": "none",
+        "scores": { "perception": 2, "accuracy": 3, "memorability": 1, "accessibility": 3, "originality": 1, "performance": 3 } }
+    },
+    {
+      "stars": 9, "selected": true, "name": "One proportional bar", "metaphor": "none",
+      "mechanics": "Set widths from unrounded line counts and print both counts and shares.",
+      "rationale": "Unlike separate count markers or a rounded unit grid, the bar shows the exact split against one visible denominator.",
+      "scores": { "intent": 3, "mapping": 3, "evidence": 3, "surprise": 1, "comprehension": 3, "originality": 1, "feasibility": 3 },
+      "visual": { "techniques": ["bar-chart"], "composition": "single", "animation": "none",
+        "scores": { "perception": 3, "accuracy": 3, "memorability": 2, "accessibility": 3, "originality": 1, "performance": 3 } }
+    },
+    {
+      "stars": 11, "name": "Hundred-unit grid", "metaphor": "none",
+      "mechanics": "Fill whole cells to approximate the share and provide the exact count in a label.",
+      "scores": { "intent": 2, "mapping": 2, "evidence": 2, "surprise": 2, "comprehension": 2, "originality": 2, "feasibility": 3 },
+      "visual": { "techniques": ["unit-chart"], "composition": "single", "animation": "none",
+        "scores": { "perception": 2, "accuracy": 2, "memorability": 2, "accessibility": 2, "originality": 2, "performance": 3 } }
+    }
   ],
-  "layout": "Single horizontal stacked bar",
+  "metaphor": { "world": "none" },
+  "layout": "Static figure + fact list series: one proportional bar with counts and shares",
   "interaction": "None; the entire comparison is visible on entry.",
   "band": { "id": "evidence", "role": "Opens gh-aw builds gh-aw; stands alone in the short deck." },
   "reconsider": ["Refresh when the pinned gh-aw revision changes."],
@@ -72,6 +96,18 @@ For a new snapshot, update the commit, date and four counts in `cracktro/deck/ev
     "intent": ["part-to-whole", "comparison"],
     "patterns": ["contrast"],
     "inventory": "The full deck moves to daily schedules in #week-of-daily-runs."
+  },
+  "review": {
+    "stage": "plan",
+    "reviewer": "self",
+    "scores": { "intent": 3, "mechanism": 3, "grounding": 3, "significance": 2, "metaphor": 2, "delight": 1, "visual": 2, "originality": 1, "honesty": 3, "coherence": 3 },
+    "tests": {
+      "removal": "PASS: removing the bar leaves the exact count but hides its size relative to the whole.",
+      "substitution": "PASS: only the tracked Go line counts determine the segment widths.",
+      "causality": "PASS: the bar makes no claim about coverage or authorship.",
+      "diversity": "PASS: a common-denominator bar differs from the band's schedule grid and workflow trace.",
+      "encoding": "PASS: segment widths use unrounded counts; labels identify both categories directly."
+    }
   }
 }
 ```
