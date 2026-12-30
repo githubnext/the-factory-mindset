@@ -6,7 +6,7 @@
   // lazily loaded engine files (pdf.js) sit beside it
   const RUNTIME_SRC = import.meta.url;
   // Release identity: the release bundle and the scaffold (from installer metadata) stamp this line; null is unversioned.
-  const RELEASE = /** @type {CracktroDeck.Release | null} */ ({"repo":"githubnext/cracktro","tag":"v0.16.2"}); // cracktro-release
+  const RELEASE = /** @type {CracktroDeck.Release | null} */ ({"repo":"githubnext/cracktro","tag":"v0.16.4"}); // cracktro-release
   // Local previews can reuse a URL for different checkouts. Published decks share a Pages
   // origin, so each directory keeps its own preferences (aw-skin@/repo/talks/a/).
   // The scaffold's early loader scripts use the same scope before runtime.js loads.
