@@ -5,7 +5,7 @@ description: Illustrative checkout example for Continuous AI; no measurements to
 
 # Refresh "Reasoning enters the production line."
 
-Keep the example hypothetical. Check that shipping is free at $50 or more, the buggy code uses `> 50`, and the proposed patch changes only the test input. Recheck the review boundary against the next slide when workflow permissions change.
+Keep the example hypothetical. Check that shipping is free at $50 or more, the buggy code uses `> 50`, and the proposed patch changes only the test input. Recheck the review boundary against #agents-on-actions when workflow permissions change.
 
 ## Story
 
@@ -42,7 +42,7 @@ Keep the example hypothetical. Check that shipping is free at $50 or more, the b
   },
   "concepts": [
     {"stars":11,"name":"Inside the press","metaphor":"cutaway machine","mechanics":"A 3D camera follows a parcel into the test press.","scores":{"intent":2,"mapping":2,"evidence":2,"surprise":3,"comprehension":1,"originality":3,"feasibility":1}},
-    {"stars":9,"selected":true,"name":"The one-dollar patch","metaphor":"stopped factory conveyor","mechanics":"A failed parcel stops deployment. The reviewer opens the proposed patch.","rationale":"The fixed belt keeps the previous scene recognizable while a single dollar exposes the lost check more clearly than a cutaway or a receipt.","scores":{"intent":3,"mapping":3,"evidence":3,"surprise":3,"comprehension":3,"originality":2,"feasibility":3}},
+    {"stars":9,"selected":true,"name":"The one-dollar patch","metaphor":"stopped factory conveyor","mechanics":"A failed parcel stops deployment. The reviewer opens the proposed patch.","rationale":"The fixed belt recalls the earlier CI/CD scene while a single dollar exposes the lost check more clearly than a cutaway or a receipt.","scores":{"intent":3,"mapping":3,"evidence":3,"surprise":3,"comprehension":3,"originality":2,"feasibility":3}},
     {"stars":5,"name":"Receipt","metaphor":"checkout receipt","mechanics":"Compare two shopping totals.","scores":{"intent":2,"mapping":1,"evidence":2,"surprise":1,"comprehension":3,"originality":1,"feasibility":3}}
   ],
   "metaphor": {
@@ -52,12 +52,12 @@ Keep the example hypothetical. Check that shipping is free at $50 or more, the b
       {"source":"crossed parcel","target":"failed test"},
       {"source":"inspection station","target":"human review of the patch"}
     ],
-    "mechanics": ["composition: fixed presses echo the previous belt", "transition: inspection reveals the changed test"]
+    "mechanics": ["composition: fixed presses echo the CI/CD belt", "transition: inspection reveals the changed test"]
   },
   "layout": "custom: stopped belt and pull request",
   "interaction": "Next reveals the test edit and guardrails. Back hides them.",
   "band": {"id":"process","role":"Bridge scripted CI/CD to the agent permission model."},
-  "reconsider": ["Revisit when the preceding conveyor or next slide's review boundary changes."],
+  "reconsider": ["Revisit when the CI/CD conveyor or the review boundary in #agents-on-actions changes."],
   "spatial": {"candidate":false,"reason":"A flat inspection keeps the exact dollar change and the paused press readable together."},
   "engines": {"considered":["diagram","3d"],"reason":"Fixed press positions match the preceding conveyor. A routed diagram or camera would move the landmarks and obscure the test edit."},
   "review": {

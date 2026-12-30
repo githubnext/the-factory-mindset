@@ -30,4 +30,4 @@ techniques: illustration, custom:conveyor-patch
 composition: custom:belt-and-patch
 animation: progressive-reveal
 devices: direct-labels, annotation
-continuity: #automation-ci-cd leaves two stations empty. Agent and Review fill them here, before #agents-on-actions explains how to constrain the agent.
+continuity: After #workflow-spark, return to the empty stations from #automation-ci-cd. Agent and Review fill them to close the band before #factory-definition.
