@@ -101,7 +101,7 @@ the original "The Factory Mindset.pptx" closing slide.
     "data": "None: conceptual illustration.",
     "intent": ["hierarchy"],
     "patterns": ["journey"],
-    "inventory": "Neighbours: #delivered-is-not-adopted is a measured sankey; #factory-definition is a conveyor diagram. The zoom differs from both."
+    "inventory": "Neighbours: #workflows-evolve shows Go Fan’s edit history; #factory-definition is a conveyor diagram. The zoom differs from both."
   },
   "review": {
     "stage": "plan",

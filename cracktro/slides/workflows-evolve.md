@@ -19,7 +19,7 @@ continuous improvement, gh-aw, measured, show evidence
 - Nobody wrote it right on day one. A year of edits followed, some to its own behaviour, many swept in with fleet-wide changes.
 - So someone tweaks the prompt and hopes it helps?
 - Partly. Since October a leaner prompt is set up to run beside the current one. It only wins if it takes fewer steps without hurting the review, and its own runs will decide.
-- Better workflows, fine. But does anyone use what it delivers?
+- That's one workflow. Let's zoom out and see the whole factory.
 
 #### Steps
 
@@ -45,7 +45,7 @@ techniques: timeline, unit-chart, illustration
 composition: single
 animation: progressive-reveal, staged-transition
 devices: highlight, direct-labels, evidence-drill
-continuity: answers the question #week-of-daily-runs hands off (how do workflows get better?) with Go Fan's measured commit history; ends on an open A/B fork and hands off to #delivered-is-not-adopted by asking whether anyone uses what the factory delivers
+continuity: answers the question #week-of-daily-runs hands off (how do workflows get better?) with Go Fan's measured commit history; ends on an open A/B fork and sets up the zoom from one power tool to the whole factory in #factory-metaphor
 
 #### Rank
 

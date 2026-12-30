@@ -38,7 +38,7 @@ techniques: illustration, custom:zoom-lens
 composition: nested
 animation: semantic-zoom, staged-transition, ambient
 devices: pictograms, direct-labels, highlight
-continuity: follows #delivered-is-not-adopted and ends the deck by zooming out from one agent to a factory, echoing the factory definition
+continuity: follows #workflows-evolve and ends the deck by zooming out from one agent to a factory, echoing the factory definition
 
 #### Rank
 

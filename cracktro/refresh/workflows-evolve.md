@@ -386,7 +386,7 @@ Dossier for `#workflows-evolve` (`.cracktro-work/` is gitignored, so it lives he
    "journey",
    "transformation"
   ],
-  "inventory": "The only document-as-canvas slide among its neighbours; #week-of-daily-runs is a calendar-like chart and #delivered-is-not-adopted a flow ribbon."
+  "inventory": "The only document-as-canvas slide among its neighbours; #week-of-daily-runs is a calendar-like chart and #factory-metaphor zooms out from one power tool to the whole factory."
  },
  "review": {
   "stage": "slide",

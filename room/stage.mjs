@@ -13,7 +13,7 @@ const firstTopics = {
   review: "ready-for-review",
   steady: "steady-throughput",
   scale: "factory-of-factories",
-  evidence: "how-prs-land",
+  evidence: "week-of-daily-runs",
 };
 const identities = [
   { name: "A", color: "#79c0ff", shape: "circle" },

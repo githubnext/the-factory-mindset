@@ -227,7 +227,7 @@ node .agents/skills/cracktro/card/finish.mjs agents-on-actions --shared --story 
       "metaphor": "car engine bay with an overhead engine hoist",
       "mechanics": "One frontmatter line drives an overhead hoist: Copilot lifts out of the open bay and parks, Claude Code rolls along the rail and drops into the same bay; the bolted firewall bulkhead, read-only repo line and rear safe-outputs gate never move; then the engine fires and its exhaust passes the gate as the pull request this workflow declares.",
       "selected": true,
-      "rationale": "Beats the top-down car because one physical lift-out/drop-in is the single focal moment, every part is a real car part (the firewall is literally the bulkhead behind the engine bay), and colour separates the one part that changes (orange) from the parts that stay (blue). The close-up bay with a hoist leads into #controlled-explosions, which cuts into the engine itself.",
+      "rationale": "Beats the top-down car because one physical lift-out/drop-in is the single focal moment, every part is a real car part (the firewall is literally the bulkhead behind the engine bay), and colour separates the one part that changes (orange) from the parts that stay (blue). The close-up bay with a hoist recalls the engine in #controlled-explosions.",
       "scores": {
         "intent": 3,
         "mapping": 3,
@@ -323,7 +323,7 @@ node .agents/skills/cracktro/card/finish.mjs agents-on-actions --shared --story 
   "interaction": "none",
   "band": {
     "id": "process",
-    "role": "Follow #automation-ci-cd's empty stations: show that the agent filling them is one swappable line on the same Actions run, before #controlled-explosions explains why containment makes it safe."
+    "role": "After #workflow-spark, close the process band before the quality check: even when the agent changes, the workflow keeps its firewall, read-only token and safe-outputs gate."
   },
   "spatial": {
     "candidate": false,
