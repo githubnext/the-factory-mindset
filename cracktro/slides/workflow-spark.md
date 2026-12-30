@@ -45,7 +45,7 @@ techniques: illustration, big-number
 composition: juxtaposed
 animation: staged-transition, ambient
 devices: direct-labels, highlight, annotation
-continuity: the v1 tag the #process opener pins on its station; compares two runs of the weekly refresh from #starts-with-a-prompt; leads into #factory-definition
+continuity: the v1 tag the #process opener pins on its station; compares two runs of the weekly refresh from #starts-with-a-prompt; leads into #agents-on-actions
 
 #### Rank
 

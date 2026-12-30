@@ -15,12 +15,12 @@ firewall, read-only token, safe outputs, separate job, pull request, engine hois
 
 #### Captions
 
-- Those empty stations need an agent. If we want to try a different agent, do we need a new platform?
+- We changed how the workflow fetches data. If we change the agent itself, do we need a new platform?
 - No. The engine is one line in the workflow file. Change it and the same Actions run hoists in a different agent; you supply its credentials and pick its model.
 - And the security around it? Do we rebuild that every time?
 - No. Those parts belong to the workflow, so every engine gets the same ones. At most you add the new provider to the firewall's allow-list.
 - So what comes out when the new engine runs?
-- Same as before: only the outputs this workflow declares, applied by a separate job. Here that is a pull request you review. So what is actually going on inside that engine?
+- Just a pull request for you to review. The firewall and read-only token stay in place. A separate job still checks that the workflow allows that pull request before opening it.
 
 #### Steps
 
@@ -43,7 +43,7 @@ techniques: illustration
 composition: single
 animation: staged-transition, progressive-reveal
 devices: direct-labels, highlight, evidence-drill
-continuity: follows #automation-ci-cd, whose empty stations on the same Actions rails need an agent; one frontmatter line drives an engine hoist that lifts Copilot out of the bay and drops Claude Code in while the bolted-on firewall, token and gate stay put, then #controlled-explosions cuts into that engine to explain why containment makes the run safe
+continuity: follows #workflow-spark, where tuning the weekly refresh left the controls intact; swapping Copilot for Claude Code tests the same idea and closes the process band before the quality check with the firewall, read-only token and safe-outputs gate still in place
 
 #### Rank
 

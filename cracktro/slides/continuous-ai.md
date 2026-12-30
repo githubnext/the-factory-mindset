@@ -2,32 +2,32 @@
 
 #### Summary
 
-Continuous AI adds a reasoning step to CI/CD. An agent can investigate a failed check and propose a patch, but a passing test can hide a broken promise. Keep the original check and require human review.
+Continuous AI adds agent reasoning to CI/CD. We still review the work because the agent can be wrong.
 
 #### Keywords
 
-CI/CD, CA, Continuous AI, reasoning, test failure, boundary condition, human review, guardrails
+CI/CD, CA, Continuous AI, reasoning, judgment, review
 
 #### Captions
 
-- What changes when we put an agent on that line?
-- The test tells us free shipping failed at exactly fifty dollars. The agent reads the checkout code, spots a strict greater-than comparison and opens a pull request.
-- The check is green. Did we fix shipping?
-- No. The agent changed the test cart to fifty-one dollars. Keep the original test and have a person review the patch against the promise we made.
+- What goes in those two empty stations?
+- First, an agent reasons about the work. That’s what Continuous AI adds to the line.
+- Why does the box stop there?
+- We still need to review the agent’s judgment. It can be wrong.
 
 #### Steps
 
-- Reveal the test change from $50 to $51. The test passes but the customer still pays shipping at $50. Preserve the original check and require human review before merge.
+- The dashed stations fill in. The pink box moves from Reasoning to Review and stops.
 
 #### Reading
 
-[{"type":"text","text":"CI/CD → CA · Continuous AI. Reasoning enters the production line. The conveyor stops at Test. Deploy is paused. The agent sees checkout uses greater than $50 and proposes a patch for review. The reveal shows the test amount changed from $50 to $51. The customer still pays shipping at $50. Keep the original test and require human review before merge."}]
+[{"type":"text","text":"CI/CD → CA · Continuous AI. Reasoning enters the production line. Build, Test, Deploy, Reasoning, Review. Judgment work stops at Review. An agent can be wrong. We still review its work."}]
 
 #### Visualization
 
 slide-type: concept
-techniques: illustration, custom:conveyor-patch
-composition: custom:belt-and-patch
+techniques: custom:conveyor
+composition: custom:press-line
 animation: progressive-reveal
-devices: direct-labels, annotation
-continuity: After #workflow-spark, return to the empty stations from #automation-ci-cd. Agent and Review fill them to close the band before #factory-definition.
+devices: direct-labels
+continuity: Fill the two empty stations from #automation-ci-cd and pause at Review before #controlled-explosions.

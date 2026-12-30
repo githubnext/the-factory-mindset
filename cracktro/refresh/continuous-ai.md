@@ -1,11 +1,11 @@
 ---
 name: cracktro-refresh-continuous-ai
-description: Illustrative checkout example for Continuous AI; no measurements to refresh.
+description: Conceptual continuation of the CI/CD conveyor. No measurements to refresh.
 ---
 
 # Refresh "Reasoning enters the production line."
 
-Keep the example hypothetical. Check that shipping is free at $50 or more, the buggy code uses `> 50`, and the proposed patch changes only the test input. Recheck the review boundary against #agents-on-actions when workflow permissions change.
+Keep Build, Test and Deploy recognizable from the previous slide. Reasoning and Review must be legible before Next. Advance once: both outlines become presses and the pink box stops at Review. Back restores the outlines and the box at Reasoning. Replay with reduced motion and check both states without transitions.
 
 ## Story
 
@@ -16,57 +16,57 @@ Keep the example hypothetical. Check that shipping is free at $50 or more, the b
   "status": "illustrative",
   "intent": {
     "source": "prompt",
-    "provenance": ["User brief: CI/CD to Continuous AI, the difference and the risks", "cracktro/slides/automation-ci-cd.md"],
-    "problem": "A passing check can look like proof that an agent fixed the bug.",
-    "outcome": "Viewers distinguish an agent's proposal from a verified repair.",
-    "mechanism": "An agent inspects a boundary failure but changes the test input rather than the comparison.",
+    "provenance": ["User brief: conceptual reasoning on the CI/CD conveyor", "cracktro/slides/automation-ci-cd.md"],
+    "problem": "What happens to work that needs judgment?",
+    "outcome": "Viewers can explain why agent reasoning still needs review.",
+    "mechanism": "Fill the two empty stations and stop the work at Review.",
     "beneficiaries": "Developers and engineering leaders using CI/CD.",
-    "success": ["Viewers identify the missing $50 check and name a review safeguard."],
-    "questions": ["What can reasoning add to a failed run?", "Which behavior does the patch actually change?"],
+    "success": ["Viewers identify reasoning as the new capability and review as the safeguard."],
+    "questions": ["What can an agent add to the line?", "Why stop at Review?"],
     "evolution": []
   },
   "evidence": [
-    {"id":"ev-agent","level":"mechanism","claim":"An agent can propose a pull request for review.","source":"cracktro/slides/agents-on-actions.md:5"},
-    {"id":"ev-case","level":"context","claim":"For a strict greater-than comparison, $51 passes and $50 fails.","source":"Illustrative checkout rule in this refresh plan, not a production incident."}
+    {"id":"ev-line","level":"context","claim":"The CI/CD illustration leaves two stations open for judgment work.","source":"cracktro/deck/automation-ci-cd.js"},
+    {"id":"ev-review","level":"context","claim":"Agents can be wrong, so the proposed process includes review.","source":"User brief for Continuous AI."}
   ],
   "narrative": {
-    "patterns": ["irony"],
-    "thesis": "Continuous AI can investigate a failure and propose a fix, but a passing test can still leave the customer paying shipping.",
+    "patterns": ["transformation"],
+    "thesis": "Continuous AI brings reasoning onto the line without removing the need for review.",
     "structure": "tension",
     "techniques": ["extended-metaphor"],
-    "limits": ["Hypothetical example, not a measured failure rate or an automatic deployment."],
+    "limits": ["Conceptual stations, not a required execution order or a guarantee of correctness."],
     "beats": [
-      {"assertion":"An agent can investigate a test failure and propose a patch.","visual":"The belt stops at Test; Agent and Review occupy the two open stations.","evidence":["ev-agent"]},
-      {"assertion":"Changing the input hides the bug.","visual":"The pull request reveals $50 becoming $51 and a requirement for review.","evidence":["ev-case"]}
+      {"assertion":"Agent reasoning fits on the existing line.","visual":"The two dashed stations now read Reasoning and Review.","evidence":["ev-line"]},
+      {"assertion":"The agent can be wrong.","visual":"The pink box stops at Review and the risk line appears.","evidence":["ev-review"]}
     ]
   },
   "concepts": [
-    {"stars":11,"name":"Inside the press","metaphor":"cutaway machine","mechanics":"A 3D camera follows a parcel into the test press.","scores":{"intent":2,"mapping":2,"evidence":2,"surprise":3,"comprehension":1,"originality":3,"feasibility":1}},
-    {"stars":9,"selected":true,"name":"The one-dollar patch","metaphor":"stopped factory conveyor","mechanics":"A failed parcel stops deployment. The reviewer opens the proposed patch.","rationale":"The fixed belt recalls the earlier CI/CD scene while a single dollar exposes the lost check more clearly than a cutaway or a receipt.","scores":{"intent":3,"mapping":3,"evidence":3,"surprise":3,"comprehension":3,"originality":2,"feasibility":3}},
-    {"stars":5,"name":"Receipt","metaphor":"checkout receipt","mechanics":"Compare two shopping totals.","scores":{"intent":2,"mapping":1,"evidence":2,"surprise":1,"comprehension":3,"originality":1,"feasibility":3}}
+    {"stars":11,"name":"Inside the press","metaphor":"cutaway machine","mechanics":"Follow the work through a 3D press.","scores":{"intent":2,"mapping":2,"evidence":2,"surprise":3,"comprehension":1,"originality":3,"feasibility":1}},
+    {"stars":9,"selected":true,"name":"The missing stations","metaphor":"conveyor","mechanics":"Fill the outlines and move one box to Review.","rationale":"The same presses answer the preceding question without a camera move or a new metaphor.","scores":{"intent":3,"mapping":3,"evidence":3,"surprise":2,"comprehension":3,"originality":2,"feasibility":3}},
+    {"stars":5,"name":"Hand-off","metaphor":"relay","mechanics":"Pass a baton from agent to reviewer.","scores":{"intent":2,"mapping":2,"evidence":2,"surprise":1,"comprehension":2,"originality":1,"feasibility":3}}
   ],
   "metaphor": {
-    "world": "stopped factory conveyor",
+    "world": "conveyor",
     "mapping": [
-      {"source":"stamping presses","target":"scripted CI/CD jobs"},
-      {"source":"crossed parcel","target":"failed test"},
-      {"source":"inspection station","target":"human review of the patch"}
+      {"source":"belt","target":"existing CI/CD infrastructure"},
+      {"source":"pink box","target":"judgment work"},
+      {"source":"station stop","target":"review of agent output"}
     ],
-    "mechanics": ["composition: fixed presses echo the CI/CD belt", "transition: inspection reveals the changed test"]
+    "mechanics": ["composition: align the five presses", "transition: stop the pink box at Review"]
   },
-  "layout": "custom: stopped belt and pull request",
-  "interaction": "Next reveals the test edit and guardrails. Back hides them.",
-  "band": {"id":"process","role":"Bridge scripted CI/CD to the agent permission model."},
-  "reconsider": ["Revisit when the CI/CD conveyor or the review boundary in #agents-on-actions changes."],
-  "spatial": {"candidate":false,"reason":"A flat inspection keeps the exact dollar change and the paused press readable together."},
-  "engines": {"considered":["diagram","3d"],"reason":"Fixed press positions match the preceding conveyor. A routed diagram or camera would move the landmarks and obscure the test edit."},
+  "layout": "custom: press line",
+  "interaction": "Next installs both presses and moves work to Review. Back restores the starting position.",
+  "band": {"id":"process","role":"Introduce agent reasoning and the need for review."},
+  "reconsider": ["Revisit if the preceding conveyor changes."],
+  "spatial": {"candidate":false,"reason":"A straight horizontal path keeps both labels visible without changing viewpoint."},
+  "engines": {"considered":["diagram","3d"],"reason":"The stepper drives the existing conveyor geometry in SVG. Automatic routing or depth would break the visual match to the preceding presses."},
   "review": {
     "stage":"plan","reviewer":"self",
     "scores":{"intent":3,"mechanism":3,"grounding":2,"significance":3,"metaphor":3,"delight":2,"visual":2,"originality":2,"honesty":3,"coherence":3},
     "tests":{
-      "removal":"Without the changed input viewers cannot tell why the passing test is misleading.",
-      "substitution":"A generic warning loses the precise boundary the customer relies on.",
-      "causality":"The comparison explains both outcomes without claiming observed agent behavior."
+      "removal":"Without the stop, the line suggests agent output proceeds unchecked.",
+      "substitution":"A relay loses the empty stations established on the previous slide.",
+      "causality":"The possibility of error motivates review without promising review catches every error."
     }
   }
 }
