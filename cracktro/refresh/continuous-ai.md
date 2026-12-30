@@ -5,7 +5,7 @@ description: Conceptual continuation of the CI/CD conveyor. No measurements to r
 
 # Refresh "Reasoning enters the production line."
 
-Keep Build, Test and Deploy recognizable from the previous slide. Reasoning and Review must be legible before Next. Advance once: both outlines become presses and the pink box stops at Review. Back restores the outlines and the box at Reasoning. Replay with reduced motion and check both states without transitions.
+Keep Build, Test and Deploy recognizable from the previous slide. Start with Goal under the dashed Reasoning station. Advance once: the press stamps Proposal on the same parcel. Advance again: it stops at Review. Back returns Proposal to Reasoning, then restores Goal and both outlines. Check all three states with reduced motion. The closing question about limiting damage leads into #controlled-explosions.
 
 ## Story
 
@@ -19,7 +19,7 @@ Keep Build, Test and Deploy recognizable from the previous slide. Reasoning and 
     "provenance": ["User brief: conceptual reasoning on the CI/CD conveyor", "cracktro/slides/automation-ci-cd.md"],
     "problem": "What happens to work that needs judgment?",
     "outcome": "Viewers can explain why agent reasoning still needs review.",
-    "mechanism": "Fill the two empty stations and stop the work at Review.",
+    "mechanism": "Hand the agent a goal, then stop its proposal at Review for a human decision.",
     "beneficiaries": "Developers and engineering leaders using CI/CD.",
     "success": ["Viewers identify reasoning as the new capability and review as the safeguard."],
     "questions": ["What can an agent add to the line?", "Why stop at Review?"],
@@ -36,8 +36,9 @@ Keep Build, Test and Deploy recognizable from the previous slide. Reasoning and 
     "techniques": ["extended-metaphor"],
     "limits": ["Conceptual stations, not a required execution order or a guarantee of correctness."],
     "beats": [
-      {"assertion":"Agent reasoning fits on the existing line.","visual":"The two dashed stations now read Reasoning and Review.","evidence":["ev-line"]},
-      {"assertion":"The agent can be wrong.","visual":"The pink box stops at Review and the risk line appears.","evidence":["ev-review"]}
+      {"assertion":"CI/CD runs steps people still have to write.","visual":"A pink Goal waits beyond Build, Test and Deploy.","evidence":["ev-line"]},
+      {"assertion":"An agent can weigh the context and propose what to do.","visual":"Reasoning stamps Proposal on the same parcel.","evidence":["ev-line","ev-review"]},
+      {"assertion":"The agent can miss important context, so we decide.","visual":"The proposal stops at Review.","evidence":["ev-review"]}
     ]
   },
   "concepts": [
@@ -49,13 +50,14 @@ Keep Build, Test and Deploy recognizable from the previous slide. Reasoning and 
     "world": "conveyor",
     "mapping": [
       {"source":"belt","target":"existing CI/CD infrastructure"},
-      {"source":"pink box","target":"judgment work"},
+      {"source":"pink box","target":"the goal we hand to the agent"},
+      {"source":"new stamp","target":"the proposal the agent hands back"},
       {"source":"station stop","target":"review of agent output"}
     ],
     "mechanics": ["composition: align the five presses", "transition: stop the pink box at Review"]
   },
   "layout": "custom: press line",
-  "interaction": "Next installs both presses and moves work to Review. Back restores the starting position.",
+  "interaction": "Next stamps Proposal under Reasoning. Next stops it at Review. Back reverses one beat at a time.",
   "band": {"id":"process","role":"Introduce agent reasoning and the need for review."},
   "reconsider": ["Revisit if the preceding conveyor changes."],
   "spatial": {"candidate":false,"reason":"A straight horizontal path keeps both labels visible without changing viewpoint."},
