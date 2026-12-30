@@ -222,7 +222,7 @@ window.CracktroDeck.slide({
 
     const title = h("h2", { class: `u-h ${P}-title` },
       h("span", {}, "With a dead laptop, the agent wrote the code —"), " ",
-      h("span", { class: "u-em" }, "and I still decided what shipped."));
+      h("span", { class: "u-em" }, "and we still decided what shipped."));
     const root = h("div", { class: "slide" },
       h("div", { class: `u-slide ${P}` }, eyebrow(), title,
         h("section", { class: `${P}-stage`, "aria-label": "Illustrative: the laptop is dead; a phone hands a coding task to a cloud agent that writes the code, and its two added lines come back to the phone, where they wait until the person presses Approve and the change ships" },

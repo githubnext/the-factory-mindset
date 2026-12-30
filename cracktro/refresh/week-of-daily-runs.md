@@ -358,7 +358,7 @@ Dossier for `#week-of-daily-runs` (`.cracktro-work/` is gitignored, so it lives 
    "contrast",
    "transformation"
   ],
-  "inventory": "No other skyline or counterfactual in this deck; #how-prs-land uses unit-tile histograms, so this slide varies the mechanic with a single-tower-to-skyline morph."
+  "inventory": "#evidence uses a proportional bar to show what share of gh-aw's Go files are tests. Here, one block per daily workflow moves from a hypothetical midnight tower to its measured UTC hour, forming a skyline."
  },
  "review": {
   "stage": "slide",

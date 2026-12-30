@@ -218,8 +218,8 @@
   const TOURS = {
     short: {
       title: "Five-minute tour",
-      summary: "Phone-first agent work, how a workflow runs safely and gets reviewed, how agent pull requests land, whether they are adopted and the closing factory metaphor",
-      slides: ["title", "phone-agent-session", "safety-and-control", "factory-definition", "ready-for-review", "factory-mindset", "how-prs-land", "delivered-is-not-adopted", "factory-metaphor"],
+      summary: "Phone-first agent work, safe workflows and review, how much of gh-aw's Go code is in test files, and the closing factory metaphor",
+      slides: ["title", "phone-agent-session", "factory-in-our-pocket", "safety-and-control", "factory-definition", "ready-for-review", "factory-mindset", "evidence", "factory-metaphor"],
     },
     full: {
       title: "Full talk",

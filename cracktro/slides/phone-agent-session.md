@@ -1,4 +1,4 @@
-### With a dead laptop, the agent wrote the code — and I still decided what shipped. {#phone-agent-session}
+### With a dead laptop, the agent wrote the code — and we still decided what shipped. {#phone-agent-session}
 
 #### Summary
 

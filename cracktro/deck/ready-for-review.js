@@ -4,7 +4,7 @@ window.CracktroDeck.slide({
   build: ({ h, s, stepper, how, eyebrow, frame, uid, url }) => {
     const P = "s-rfr";
     const aw = window.CracktroDeck.aw;
-    const LAST = 4;
+    const LAST = 3;
     const CSS = `
       .${P}-h { position: absolute; left: var(--u-mx); top: 104px; }
       .${P}-h > span { display: block; white-space: nowrap; }
@@ -46,10 +46,6 @@ window.CracktroDeck.slide({
       .${P}-ready .${P}-r { opacity: 1; }
       .${P}-rv { opacity: 0; transition: opacity .45s; }
       .${P}-rv.on { opacity: 1; }
-      .${P}-div { stroke: var(--u-ink-3); stroke-width: 2; }
-      .${P} .${P}-num { font: 400 46px/1 var(--display); letter-spacing: -0.02em; fill: var(--u-blue-ink); }
-      .${P} .${P}-lede { font: 400 32px/1 var(--sans); letter-spacing: 0; fill: var(--u-ink); }
-      .${P} .${P}-src { font-size: 22px; fill: var(--u-ink-2); }
       .${P}-ev { position: absolute; left: 520px; top: 574px; z-index: 5; }
       .${P}-inst, .${P}-inst * { transition: none !important; }
       @media (prefers-reduced-motion: reduce) { .${P}, .${P} * { transition: none !important; animation: none !important; } }
@@ -65,7 +61,7 @@ window.CracktroDeck.slide({
       s("image", { href: aw.avatars.mona, x: x - r, y: y - r, width: 2 * r, height: 2 * r, "clip-path": url("clip"), "aria-hidden": "true" }),
     ];
 
-    // Two rallies on the same grid of review rounds (x is rounds, not time). Illustrative: no measured baseline exists.
+    // Two illustrative rallies on the same grid of review rounds (x is rounds, not time).
     const SEG = 420, X = [420, 551, 683, 814, 946, 1077, 1209, 1340];
     const A = { top: 376, bot: 536 }, B = { top: 650, bot: 810, mid: 730 };
     const table = ({ top, bot }) => [
@@ -124,18 +120,11 @@ window.CracktroDeck.slide({
       rv(3, 700, tx(1400, B.bot + 36, `${P}-m ${P}-mg`, "Clean PR: review and merge", "end")),
       rv(1, 0, pill));
 
-    // the footnote: the one measured number, small and ruled off from the illustrative rallies
-    const measured = rv(4, 0,
-      s("line", { x1: 210, x2: 1856, y1: 874, y2: 874, class: `${P}-div` }),
-      s("text", { x: 210, y: 922, class: `${P}-num` }, "1.8 h", s("tspan", { dx: 16, class: `${P}-lede` }, "median from ready for review to merge")),
-      tx(210, 958, `${P}-src`, "Measured: github/gh-aw PRs merged 15 Oct – 13 Nov 2026 · snapshot 14 Nov 2026 · n = 678 agent-reviewed PRs"),
-      tx(210, 990, `${P}-src`, "One repository · no baseline without agents, not a controlled comparison"));
-
     const ball = s("circle", { r: 17, class: `${P}-ball` });
     const svg = s("svg", { class: `${P}-svg`, viewBox: "0 0 1920 1080", "aria-hidden": "true", focusable: "false" },
       s("defs", {},
         s("clipPath", { id: uid("clip"), clipPathUnits: "objectBoundingBox" }, s("circle", { cx: ".5", cy: ".5", r: ".5" }))),
-      laneA, laneB, measured, ball);
+      laneA, laneB, ball);
 
     const DUR_A = SEG * (ptsA.length - 1), FLIP_PRESS = 250, FLIP_AT = 700, RALLY_AT = 900, DUR_B = SEG * (ptsB.length - 1), DUR_X = 700;
     const evBtn = window.CracktroDeck.evidence({
@@ -162,7 +151,7 @@ window.CracktroDeck.slide({
     const slideEl = root.firstChild;
     const rvEls = [...root.querySelectorAll(`.${P}-rv`)];
 
-    const STEP_END = [DUR_A + 400, 500, RALLY_AT + DUR_B + 400, DUR_X + 500, 450];
+    const STEP_END = [DUR_A + 400, 500, RALLY_AT + DUR_B + 400, DUR_X + 500];
     let step = 0, now = 0, t0 = 0, settled = true;
     const draw = () => {
       const el = settled ? Infinity : now - t0;
@@ -209,7 +198,6 @@ window.CracktroDeck.slide({
       "A second table appears below, agents review first, also illustrative: 5 agent reviewers on one side, PR Sous Chef on the other, a counter reading 0 human touches, and the same pull request as a dashed grey pill labelled Draft.",
       "Ready for review is pressed: the same pill flips from a dashed grey Draft to a solid green Ready, and that flip starts the rally between agents. The pull request bounces between a row of five purple reviewer dots and PR Sous Chef, which asks Copilot to address their reviews; in this picture that takes three review passes, until the last row ticks converged. The human counter still reads 0.",
       "Only now does the pull request leave the agents: a green line carries it to a single large Mona, labelled clean PR, review and merge. The counter turns to 1 human touch, against 4 in the rally above.",
-      "The two counts stay: 4 human review rounds against 1 human touch, both illustrative; human touches were not counted. Ruled off below them, a small measured line: 1.8 hours, the median from ready for review to merge on github/gh-aw for 678 agent-reviewed pull requests merged 15 October to 13 November 2026, snapshot 14 November 2026. One repository, no baseline without agents, not a controlled comparison.",
     ];
     const st = stepper(LAST, {
       onStep: (k, n, o) => {
@@ -222,7 +210,7 @@ window.CracktroDeck.slide({
     return {
       group: "review",
       notes:
-        "What: Two illustrative rallies on the same grid of review rounds. Before: the pull request bounces between author and a human reviewer, four human rounds. Agents first: marking it ready for review flips the same PR from Draft to Ready and starts a rally between five agent reviewers and PR Sous Chef, which asks Copilot to address their reviews. In this picture agents recheck the fixes until it converges and a person steps in once, to review and merge. The rounds, the recheck loop and the touch counts are illustrative; human touches were not counted. Measured on github/gh-aw (PRs merged 15 Oct - 13 Nov 2026, snapshot 14 Nov 2026): median 1.8 h from ready for review to merge, n = 678 agent-reviewed PRs; one repository, no baseline without agents, not a controlled comparison. Same window, off the slide: 938 of 1,263 merged PRs were checked by agents first, with 1,337 reviews and 965 Copilot fix commits. PR Sous Chef is a real gh-aw workflow (.github/workflows/pr-sous-chef.md) that nudges the Copilot coding agent to answer review threads; reviewers such as PR Code Quality Reviewer start on ready_for_review.\nWhy: Agents trade the review rounds among themselves, with the aim that a person spends one look on a clean pull request.\nWhen: After the prompt-to-workflow slide opens a pull request; press once per stage, let the top rally count to four, pause on the Draft-to-Ready flip, land 4 against 1, then read the small measured line, 1.8 h, and say there is no baseline, then hand off to feedback loops.",
+        "What: Two illustrative rallies on the same grid of review rounds. Before: the pull request bounces between author and a human reviewer, four human rounds. Agents first: marking it ready for review flips the same PR from Draft to Ready and starts a rally between five agent reviewers and PR Sous Chef, which asks Copilot to address their reviews. In this picture agents recheck the fixes until it converges and a person steps in once, to review and merge. The rounds, the recheck loop and the touch counts are illustrative; human touches were not counted. PR Sous Chef is a real gh-aw workflow (.github/workflows/pr-sous-chef.md) that nudges the Copilot coding agent to answer review threads; reviewers such as PR Code Quality Reviewer start on ready_for_review.\nWhy: Agents trade the review rounds among themselves, with the aim that a person spends one look on a clean pull request.\nWhen: After the prompt-to-workflow slide opens a pull request; press once per stage, let the top rally count to four, pause on the Draft-to-Ready flip, land 4 against 1, then hand off to feedback loops.",
       el: root,
       ...st,
       remaining() { return settled ? 0 : Math.max(0, STEP_END[step] - (now - t0)); },

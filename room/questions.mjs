@@ -80,11 +80,11 @@ export const polls = {
     ],
   },
   evidence: {
-    question: "What's your team's main signal that agents are helping?",
+    question: "How much of your team's code lives in test files?",
     answers: [
-      "We're not measuring yet",
-      "What teammates tell us",
-      "Metrics like time saved or PRs merged",
+      "We haven't counted",
+      "Half or less",
+      "More than half",
     ],
   },
 };

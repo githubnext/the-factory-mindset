@@ -8,14 +8,14 @@ staging generates the browser's `captions.js`.
 
 This mainstage talk follows one arc:
 
-- **Opening:** phone-first agent work and a quote frame the shift from augmentation to reconstruction.
-- **Agents are Power Tools:** define when agents run, their boundaries and how workflows evolve.
+- **Opening:** a phone session reveals a factory in our pocket: a prompt goes to a cloud agent and comes back as a pull request for review.
+- **Agents are Power Tools:** show how Continuous AI adds reasoning to CI/CD, what can go wrong and how to limit what agents can do.
 - **Factory definition:** connect human intent, agent work and human review.
 - **Transform your process:** weave agents into PR review and feedback loops.
 - **Factory mindset:** state the thesis before moving from individual workflows to sustained production.
 - **The Steady Factory:** pace work, subscribe to improvements and reduce maintenance toil.
 - **Scale the factory:** reuse the factory design across repositories and campaigns.
-- **Evidence:** test the thesis against gh-aw's measured factory, then close with the factory metaphor.
+- **Evidence:** count gh-aw's Go lines in test and other files, then explore daily schedules and one workflow's history.
 
 The five activity sections (power tools, process, steady, scale and evidence) each have a room poll and a
 quality check inserted during staging. Solo rows are deliberate transitions, not missing band headers.
@@ -24,9 +24,11 @@ The short tour follows the same order as the full talk. Slides marked `illustrat
 <!-- cracktro:slides -->
 - [title](slides/title.md)
 - [phone-agent-session](slides/phone-agent-session.md)
+- [factory-in-our-pocket](slides/factory-in-our-pocket.md)
 - [augmentation-automation-reconstruction](slides/augmentation-automation-reconstruction.md)
 - [process](slides/process.md)
 - [automation-ci-cd](slides/automation-ci-cd.md)
+- [continuous-ai](slides/continuous-ai.md)
 - [agents-on-actions](slides/agents-on-actions.md)
 - [controlled-explosions](slides/controlled-explosions.md)
 - [safety-and-control](slides/safety-and-control.md)
@@ -49,8 +51,6 @@ The short tour follows the same order as the full talk. Slides marked `illustrat
 - [factory-of-factories](slides/factory-of-factories.md)
 - [enterprise-campaigns](slides/enterprise-campaigns.md)
 - [evidence](slides/evidence.md)
-- [how-prs-land](slides/how-prs-land.md)
 - [week-of-daily-runs](slides/week-of-daily-runs.md)
 - [workflows-evolve](slides/workflows-evolve.md)
-- [delivered-is-not-adopted](slides/delivered-is-not-adopted.md)
 - [factory-metaphor](slides/factory-metaphor.md)

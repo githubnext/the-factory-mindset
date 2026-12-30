@@ -16,7 +16,7 @@ counterfactual, load spikes, thundering herd, fleet, GitHub Actions, gh-aw, meas
 
 #### Captions
 
-- It ships. But a factory runs daily with nobody watching. A hundred and forty-four workflows say "daily". What if they all meant midnight?
+- We've counted test files. Now look at what runs every day in that same repo. A hundred and forty-four workflows say "daily". What if they all meant midnight?
 - That tower, and it's hypothetical: one fixed cron, every agent hitting the same runners and rate limits in the same hour.
 - So what does the compiler actually do with "daily"?
 - Plain daily hashes the repository and file path into a scattered time: never 00 or 01 UTC, triple weight on 02 to 05. Some authors ask for an hour, and it scatters around that.
@@ -49,7 +49,7 @@ techniques: unit-chart, big-number
 composition: single
 animation: morph
 devices: highlight, annotation, direct-labels, reference-line, evidence-drill
-continuity: answers the question #how-prs-land hands off (does the factory keep running without a stampede?) by scattering a hypothetical midnight tower into the measured skyline; hands off to #workflows-evolve by asking how the workflows themselves get better
+continuity: shifts from the share of gh-aw's Go files that are tests in #evidence to when its daily workflows run, scattering a hypothetical midnight tower into the measured skyline; hands off to #workflows-evolve by asking how the workflows themselves get better
 
 #### Rank
 
