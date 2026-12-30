@@ -1,7 +1,4 @@
-window.CracktroDeck.slide({
-  id: "automation-ci-cd",
-  scope: true,
-  build: ({ h, s, stepper, how, eyebrow, frame }) => {
+export function conveyor({ h, s }) {
     const P = "s-acd";
     const BY = 820, GY = 1000, BX0 = 150, BX1 = 1160, HOP = 230, DROP = 750;
     const DONE = [["Build", 370], ["Test", 530], ["Deploy", 690]];
@@ -91,29 +88,22 @@ window.CracktroDeck.slide({
           s("g", { class: `${P}-box` }, s("rect", { x, y, width: w, height: ht, rx: 4 }))),
         s("path", { class: `${P}-ln`, d: "M20 2V-58M54 2V-58" })));
     const WHO_X = 1700, WHO_S = 2.1;
+    const outlines = EMPTY.map(x => gantry(x, true));
     const art = s("svg", { class: `${P}-art`, viewBox: "0 0 1920 1080", "aria-hidden": "true", focusable: "false" },
       s("path", { class: `${P}-ln`, d: `M200 ${GY}H1900`, style: "stroke-width:3" }),
       s("text", { class: `${P}-push`, x: HOP - 40, y: 578 }, "push"), s("text", { class: `${P}-push`, x: HOP - 40, y: 612 }, "to main"),
       s("path", { class: `${P}-ink`, d: `M${HOP - 100} 640H${HOP + 20}L${HOP - 10} 724H${HOP - 70}Z` }),
       [240, 480, 930, 1120].map(x => s("rect", { class: `${P}-dk`, x: x - 7, y: BY + 26, width: 14, height: GY - BY - 26 })),
-      stations.map(st => st.g), EMPTY.map(x => gantry(x, true)),
+      stations.map(st => st.g), outlines,
       s("rect", { class: `${P}-ink`, x: BX0, y: BY, width: BX1 - BX0, height: 28, rx: 14 }), beltLine,
       parcels.map(p => p.g),
       [[728, 952], [782, 952], [755, 904]].map(([x, y]) => s("rect", { class: `${P}-binok`, x, y, width: 44, height: 44, rx: 4 })),
       s("path", { class: `${P}-bin`, d: `M712 890V${GY}H842V890`, style: "fill: none" }),
       s("text", { class: `${P}-bk`, x: 694, y: 966 }, "Shipped"),
       s("g", { class: `${P}-who` }, who), pile, mover);
-    const title = h("h2", { class: `u-h ${P}-t` },
-      h("span", {}, "CI/CD runs every script."), " ", h("span", { class: "u-em" }, "Judgment work still rides on your back."));
-    const root = frame(`u-process ${P}`, eyebrow("Automation today · CI/CD"), title, art,
-      DONE.map(([name, x]) => h("p", { class: `${P}-st`, style: { left: `${x}px` } }, name)),
-      h("p", { class: `${P}-call` }, h("span", {}, "Same triggers, runners, permissions."), h("span", {}, "Nothing runs there yet.")));
-    const slideEl = root.firstChild;
-
-    const reduced = () => window.CracktroDeck.reducedMotion();
+    const labels = DONE.map(([name, x]) => h("p", { class: `${P}-st`, style: { left: `${x}px` } }, name));
     // Parcels ride to DROP, just past Deploy, then tip off the front of the belt into the Shipped bin.
     const START = HOP - 40, RIDE = DROP - START, V = 100, L = 640, PERIOD = L / V * 1000;
-    let step = 0, t0 = 0;
     const along = (i, d) => (d + i * 160 + 60) % L;
     const place = dt => {
       const d = dt * V / 1000;
@@ -132,6 +122,21 @@ window.CracktroDeck.slide({
       beltLine.setAttribute("stroke-dashoffset", (-d % 24).toFixed(1));
       who.setAttribute("transform", `translate(${WHO_X} ${(GY - Math.abs(Math.sin(dt / 380 * Math.PI)) * 6).toFixed(1)}) scale(${WHO_S})`);
     };
+    return { P, art, labels, place, PERIOD, EMPTY, gantry, outlines, pile, mover, who };
+}
+
+window.CracktroDeck.slide({
+  id: "automation-ci-cd",
+  scope: true,
+  build: ({ h, s, stepper, how, eyebrow, frame }) => {
+    const { P, art, labels, place, PERIOD } = conveyor({ h, s });
+    const title = h("h2", { class: `u-h ${P}-t` },
+      h("span", {}, "CI/CD runs every script."), " ", h("span", { class: "u-em" }, "Judgment work still rides on your back."));
+    const root = frame(`u-process ${P}`, eyebrow("Automation today · CI/CD"), title, art, labels,
+      h("p", { class: `${P}-call` }, h("span", {}, "Same triggers, runners, permissions."), h("span", {}, "Nothing runs there yet.")));
+    const slideEl = root.firstChild;
+    const reduced = () => window.CracktroDeck.reducedMotion();
+    let step = 0, t0 = 0;
     const paint = () => {
       slideEl.classList.toggle("is-gap", step >= 1);
       slideEl.classList.toggle("is-rail", step >= 2);

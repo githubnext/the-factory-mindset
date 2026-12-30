@@ -19,12 +19,12 @@ CI/CD, CA, Continuous AI, reasoning, judgment, goal, proposal, review
 
 #### Steps
 
-- The two presses appear. Reasoning stamps the pink parcel, changing Goal to Proposal.
-- The same parcel moves to Review and stops. We decide whether to act.
+- The dashed stations become Reasoning and Review. The Cleanup box from the pile moves under Reasoning as our goal.
+- Reasoning stamps Proposal on the same box. It stops at Review, where the person stands free of the load. We decide whether to act.
 
 #### Reading
 
-[{"type":"text","text":"CI/CD → CA · Continuous AI. Reasoning enters the production line. Build, Test, Deploy, Reasoning, Review. CI/CD runs the steps we write. We set the goal. The agent proposes how. The pink parcel changes from Goal to Proposal and stops at Review. The agent can be wrong. We decide."}]
+[{"type":"text","text":"CI/CD → CA · Continuous AI. Reasoning enters the production line. The pink Cleanup box from the pile is still on the belt beyond Build, Test and Deploy. We set the goal. The agent works out the steps. Reasoning stamps Proposal on our goal. The box stops at Review beside the person who was carrying the load. The agent proposes. We decide."}]
 
 #### Visualization
 

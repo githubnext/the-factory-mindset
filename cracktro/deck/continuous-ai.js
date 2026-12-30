@@ -1,89 +1,91 @@
+import { conveyor } from "./automation-ci-cd.js";
+
 window.CracktroDeck.slide({
   id: "continuous-ai",
   scope: true,
   css: `
-    .ca-line .u-h { font-size: 88px; }
-    .ca-art { position: absolute; inset: 0; width: 1920px; height: 1080px;
-      fill: var(--u-canvas); stroke: var(--u-ink); stroke-width: 4; stroke-linejoin: round; }
-    .ca-solid { fill: var(--u-ink); stroke: none; }
-    .ca-ghost { fill: none; stroke: var(--u-blue); stroke-dasharray: 10 10; }
-    .ca-label { position: absolute; top: 348px; width: 320px; margin: 0 0 0 -160px;
-      text-align: center; font: 400 46px/1 var(--display); letter-spacing: -.02em; }
-    .ca-new { color: var(--u-pink-ink); }
-    .ca-work rect { fill: var(--u-pink-lt); stroke: var(--u-pink); }
-    .ca-work text { font: 600 38px/1 var(--sans); text-anchor: middle; }
-    .ca-beat { position: absolute; inset: 874px 0 auto; margin: 0;
-      text-align: center; font: 400 60px/1.2 var(--display); letter-spacing: -.025em; }
-    .ca-press, .ca-proposal { opacity: 0; }
-    .ca-reason .ca-press, .ca-reason .ca-proposal { opacity: 1; }
-    .ca-reason .ca-ghost, .ca-reason .ca-goal { opacity: 0; }
-    .ca-review .ca-work { transform: translateX(370px); }
-    @media (prefers-reduced-motion: no-preference) {
-      .ca-play .ca-press, .ca-play .ca-ghost { transition: opacity .2s; }
-      .ca-play:not(.ca-review) .ca-stamp { animation: ca-stamp .6s .2s ease-in-out; }
-      @keyframes ca-stamp { 45%, 55% { transform: translateY(18px); } }
-      .ca-play .ca-work text { transition: opacity .12s .44s; }
-      .ca-play .ca-work { transition: transform .8s ease-in-out; }
-      .motion-off .ca-play *, .still .ca-play * { transition: none; animation: none; }
-    }
+    .ca-line .ca-station { width: 188px; margin-left: -94px; font-size: 36px; color: var(--u-blue-ink); }
+    .ca-line .ca-reason { color: var(--u-pink-ink); }
+    .ca-line .ca-reason .s-acd-ink { stroke: var(--u-pink); }
+    .ca-line .ca-reason .s-acd-dk { fill: var(--u-pink); }
+    .ca-line .ca-work text { font-weight: 600; font-size: 30px; }
   `,
-  build: ({ h, s, frame, eyebrow, stepper }) => {
+  build: ({ h, s, frame, eyebrow, stepper, how }) => {
     const D = window.CracktroDeck;
-    const stations = [["Build", 360], ["Test", 600], ["Deploy", 840], ["Reasoning", 1230], ["Review", 1600]];
-    const press = ([, x], i) => s("g", { transform: `translate(${x} 420)` },
-      i >= 3 ? s("g", { class: "ca-ghost" },
-        s("path", { d: "M-86 274V10H86V274" }),
-        s("rect", { x: -38, y: 66, width: 76, height: 50, rx: 6 })) : null,
-      s("g", { class: i >= 3 ? "ca-press" : "" },
-        s("path", { d: "M-66 274V18H-54V274ZM54 274V18H66V274ZM0 18V94" }),
-        s("rect", { x: -76, width: 152, height: 18, rx: 4 }),
-        s("g", { class: i === 3 ? "ca-stamp" : "" },
-          s("path", { d: "M0 70V90" }),
-          s("rect", { x: -36, y: 90, width: 72, height: 50, rx: 6 }),
-          s("rect", { class: "ca-solid", x: -24, y: 140, width: 48, height: 8, rx: 3 }))));
-    const art = s("svg", { class: "ca-art", viewBox: "0 0 1920 1080", "aria-hidden": "true" },
-      s("path", { d: "M150 820H1770" }),
-      [220, 720, 1170, 1700].map(x => s("rect", { class: "ca-solid", x: x - 7, y: 722, width: 14, height: 98 })),
-      stations.map(press),
-      s("rect", { x: 150, y: 694, width: 1620, height: 28, rx: 14 }),
-      s("path", { d: "M170 708H1750", "stroke-dasharray": "14 10" }),
-      s("g", { class: "ca-work" },
-        s("rect", { x: 1120, y: 588, width: 220, height: 104, rx: 7 }),
-        s("text", { class: "ca-solid ca-goal", x: 1230, y: 653 }, "Goal"),
-        s("text", { class: "ca-solid ca-proposal", x: 1230, y: 653 }, "Proposal")));
-    const beats = [
-      "CI/CD runs the steps we write.",
-      "We set the goal. The agent proposes how.",
-      "The agent can be wrong. We decide.",
-    ];
-    const beat = h("p", { class: "ca-beat" }, beats[0]);
-    const root = frame("u-process ca-line", eyebrow("CI/CD → CA · Continuous AI"),
-      h("h2", { class: "u-h" }, "Reasoning enters the production line."), art,
-      stations.map(([name, x], i) => h("p", { class: i >= 3 ? "ca-label ca-new" : "ca-label", style: { left: `${x}px` } }, name)),
-      beat);
-    const scene = root.firstChild;
-    let until = 0;
+    const { P, art, labels, place, EMPTY, gantry, outlines, pile, mover, who } = conveyor({ h, s });
+    place(0);
+    const presses = EMPTY.map(x => gantry(x));
+    presses[0].g.classList.add("ca-reason");
+    const names = ["Reasoning", "Review"].map((name, i) => {
+      outlines[i].after(presses[i].g);
+      return h("p", { class: `${P}-st ca-station${i ? "" : " ca-reason"}`, style: { left: `${EMPTY[i]}px` } }, name);
+    });
+    const work = mover.querySelector(`.${P}-box text`);
+    const reviewer = s("g", {},
+      s("path", { class: `${P}-ln`, d: "M-30 0L0 -96L24 0M0 -96L-6 -162M-4 -140L-42 -102L-72 -114M-4 -140L20 -106L4 -88" }),
+      s("circle", { class: `${P}-ink`, cx: -10, cy: -184, r: 18 }));
+    who.after(reviewer);
+    const beats = ["We set the goal.", "The agent works out the steps.", "The agent proposes. We decide."];
+    const beat = h("span", { class: "u-em" }, beats[0]);
+    const root = frame(`u-process ${P} is-gap is-rail ${P}-still ca-line`,
+      eyebrow("CI/CD → CA · Continuous AI"),
+      h("h2", { class: `u-h ${P}-t` }, h("span", {}, "Reasoning enters the production line."), " ", beat),
+      art, labels, names);
+
+    const ease = t => {
+      const u = Math.max(0, Math.min(1, t));
+      return u * u * (3 - 2 * u);
+    };
+    const draw = (step, progress) => {
+      const reason = step === 1 ? progress : Number(step === 2);
+      const review = step === 2 ? progress : 0;
+      const solid = ease(reason * 3);
+      presses.forEach(({ g }, i) => {
+        outlines[i].style.opacity = 1 - solid;
+        g.style.opacity = names[i].style.opacity = solid;
+      });
+      // Keep the Cleanup parcel that just left the pile, including its inherited rail offset.
+      const travel = ease(reason) - ease((review - .34) / .66);
+      mover.style.transform = `translateX(${(EMPTY[0] - EMPTY[1]) * travel}px)`;
+      mover.classList.toggle("ca-work", reason > .4);
+      work.textContent = reason < .4 ? "Cleanup" : review < .18 ? "Goal" : "Proposal";
+      presses[0].head.setAttribute("transform", `translate(0 ${20 * Math.sin(Math.PI * Math.min(1, review / .36))})`);
+
+      // The backlog stays visible behind the reviewer; only a proposal reaches the stop.
+      const turn = ease(review / .75);
+      pile.forEach(box => { box.style.transform = `translateX(${178 * turn}px)`; });
+      who.style.opacity = 1 - ease(review * 3);
+      reviewer.style.opacity = ease((review - .65) / .35);
+      reviewer.setAttribute("transform", `translate(${1340 - 44 * turn} 1000) scale(2.1)`);
+    };
+    let step = 0, start = 0, duration = 0;
+    draw(0, 1);
     return {
       group: "process",
       el: root,
-      notes: "What: CI/CD runs the steps we wrote. Figuring them out was still on our backs.\nWhy: With Continuous AI, we hand an agent a goal. It weighs the context and proposes what to do. It can miss something we know.\nWhen: Advance to stamp the proposal. Advance again and let it stop. We decide. How do we keep a wrong call from doing damage?",
+      notes: "What: That pink box came off our pile. We know the goal, but we haven't written the steps.\nWhy: Continuous AI lets an agent reason about those steps. It can miss important context.\nWhen: Advance to bring the goal under Reasoning. Advance again to hold the proposal at Review. We decide. How do we keep a wrong call from doing damage?",
       ...stepper(2, {
-        el: scene,
+        el: root.firstChild,
         onStep(k, n, o) {
-          const animate = k > 0 && o.direction > 0 && !o.instant && !D.reducedMotion();
-          scene.classList.toggle("ca-play", animate);
-          scene.classList.toggle("ca-reason", k > 0);
-          scene.classList.toggle("ca-review", k === 2);
+          step = k;
           beat.textContent = beats[k];
-          until = D.now() + (animate ? 800 : 0);
+          start = D.now();
+          duration = how(k, n, o) === "next" && !D.reducedMotion() ? (k === 1 ? 850 : 1250) : 0;
+          draw(step, duration ? 0 : 1);
         },
         describe: k => [
-          "Beyond Build, Test and Deploy, a pink box marked Goal waits under the outline of Reasoning.",
-          "The Reasoning press stamps the same pink box. Its label changes from Goal to Proposal.",
-          "The proposal moves one station and stops at Review.",
+          "Cleanup has just left the pink pile. Two stations are empty and a person still carries boxes.",
+          "The same pink parcel now reads Goal under Reasoning. The next station is Review.",
+          "Reasoning stamps Proposal on the parcel. It stops at Review beside the person, now standing upright.",
         ][k] + " " + beats[k],
       }),
-      remaining: () => D.reducedMotion() ? 0 : Math.max(0, until - D.now()),
+      tick(t) {
+        if (!duration) return;
+        const progress = D.reducedMotion() ? 1 : Math.min(1, Math.max(0, (t - start) / duration));
+        draw(step, progress);
+        if (progress === 1) duration = 0;
+      },
+      remaining: () => D.reducedMotion() ? 0 : Math.max(0, start + duration - D.now()),
     };
   },
 });

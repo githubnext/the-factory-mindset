@@ -5,7 +5,7 @@ description: Conceptual continuation of the CI/CD conveyor. No measurements to r
 
 # Refresh "Reasoning enters the production line."
 
-Keep Build, Test and Deploy recognizable from the previous slide. Start with Goal under the dashed Reasoning station. Advance once: the press stamps Proposal on the same parcel. Advance again: it stops at Review. Back returns Proposal to Reasoning, then restores Goal and both outlines. Check all three states with reduced motion. The closing question about limiting damage leads into #controlled-explosions.
+Compare the opening frame with the final CI/CD hold: the same conveyor, dashed stations, Cleanup parcel, pile and burdened person. Advance once: Cleanup becomes the goal under Reasoning. Advance again: the press stamps Proposal and the box stops beside the reviewer, not in Shipped. Back restores Goal, then Cleanup and both outlines. Check all three states with reduced motion. The closing question about limiting damage leads into #controlled-explosions.
 
 ## Story
 
@@ -36,9 +36,9 @@ Keep Build, Test and Deploy recognizable from the previous slide. Start with Goa
     "techniques": ["extended-metaphor"],
     "limits": ["Conceptual stations, not a required execution order or a guarantee of correctness."],
     "beats": [
-      {"assertion":"CI/CD runs steps people still have to write.","visual":"A pink Goal waits beyond Build, Test and Deploy.","evidence":["ev-line"]},
-      {"assertion":"An agent can weigh the context and propose what to do.","visual":"Reasoning stamps Proposal on the same parcel.","evidence":["ev-line","ev-review"]},
-      {"assertion":"The agent can miss important context, so we decide.","visual":"The proposal stops at Review.","evidence":["ev-review"]}
+      {"assertion":"We know the goal but not the steps.","visual":"Cleanup has just left the pink pile. The person still carries a load.","evidence":["ev-line"]},
+      {"assertion":"An agent can work out the steps.","visual":"The outlines fill in and the same box becomes Goal under Reasoning.","evidence":["ev-line","ev-review"]},
+      {"assertion":"The agent can miss important context, so we decide.","visual":"Reasoning stamps Proposal. It stops at Review beside the person, now upright.","evidence":["ev-review"]}
     ]
   },
   "concepts": [
@@ -57,7 +57,7 @@ Keep Build, Test and Deploy recognizable from the previous slide. Start with Goa
     "mechanics": ["composition: align the five presses", "transition: stop the pink box at Review"]
   },
   "layout": "custom: press line",
-  "interaction": "Next stamps Proposal under Reasoning. Next stops it at Review. Back reverses one beat at a time.",
+  "interaction": "Next moves Cleanup to Reasoning as the goal. Next stamps Proposal and stops it at Review. Back reverses one beat at a time.",
   "band": {"id":"process","role":"Introduce agent reasoning and the need for review."},
   "reconsider": ["Revisit if the preceding conveyor changes."],
   "spatial": {"candidate":false,"reason":"A straight horizontal path keeps both labels visible without changing viewpoint."},
